@@ -7,13 +7,14 @@ type Difficulty = "basic" | "medium" | "high";
 type Player = { id: string; nickname: string; avatar: string; isHost: boolean };
 type Room = {
   code: string; name: string; maxPlayers: number; password: string;
-  isLocked: boolean; language: Language;
+  isLocked: boolean;
   difficulty: Difficulty; players: Player[];
 };
 type JoinRequest = { id: string; nickname: string; avatar: string };
 type PreviewSnapshot = { room: Room; request: JoinRequest | null; capacityRequest: JoinRequest | null };
 const PREVIEW_STORAGE_KEY = "1zainwonglao.preview-session.v1";
 const THEME_STORAGE_KEY = "1zainwonglao.personal-theme.v1";
+const LANGUAGE_STORAGE_KEY = "1zainwonglao.personal-language.v1";
 
 function readPreviewSnapshot(): PreviewSnapshot | null {
   try {
@@ -30,6 +31,16 @@ function readPreviewSnapshot(): PreviewSnapshot | null {
 
 const AVATARS = ["🍋", "🍇", "🍒", "🍉", "🪩", "🎲", "🦊", "🐸", "🐼", "🐯", "🐙", "👾"];
 const THEMES: Theme[] = ["midnight", "ember", "violet", "paper", "ocean", "mint"];
+
+function readLanguagePreference(): Language {
+  try {
+    const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    if (saved === "th" || saved === "en") return saved;
+  } catch {
+    // Use Thai when browser storage is unavailable.
+  }
+  return "th";
+}
 
 function readThemePreference(): Theme {
   try {
@@ -125,6 +136,9 @@ const copy = {
     capacityLimitReached: "ห้องถึงจำนวนสูงสุดที่ระบบตัวอย่างกำหนดแล้ว",
     capacityExtended: "เพิ่มจำนวนสมาชิกแล้ว กรุณาอนุมัติคำขอเข้าห้อง",
     capacityRejected: "ปฏิเสธคำขอเนื่องจากห้องเต็มแล้ว",
+    decreaseCapacity: "ลดจำนวนสมาชิกสูงสุด",
+    capacityDecreased: "ลดจำนวนสมาชิกสูงสุดลง 1 คนแล้ว",
+    capacityMinimum: "ไม่สามารถลดจำนวนสมาชิกสูงสุดให้ต่ำกว่าจำนวนสมาชิกปัจจุบัน หรือ 2 คนได้",
     memberApproved: "อนุมัติสมาชิกตัวอย่างแล้ว",
     hostTag: "เจ้าของห้อง",
     languageThai: "ภาษาไทย",
@@ -218,6 +232,9 @@ const copy = {
     capacityLimitReached: "The preview room has reached its player limit.",
     capacityExtended: "Player limit increased. Approve the pending join request.",
     capacityRejected: "Join request rejected because the room is full.",
+    decreaseCapacity: "Decrease player limit",
+    capacityDecreased: "The player limit was reduced by 1.",
+    capacityMinimum: "The player limit cannot be lower than the current member count or 2.",
     memberApproved: "Preview member approved.",
     hostTag: "Host",
     languageThai: "Thai",
@@ -238,7 +255,7 @@ function id() { return Math.random().toString(36).slice(2, 10); }
 
 export default function App() {
   const [page, setPage] = useState<Page>("home");
-  const [language, setLanguage] = useState<Language>("th");
+  const [language, setLanguage] = useState<Language>(() => readLanguagePreference());
   const [theme, setTheme] = useState<Theme>(() => readThemePreference());
   const [room, setRoom] = useState<Room | null>(() => readPreviewSnapshot()?.room ?? null);
   const [request, setRequest] = useState<JoinRequest | null>(() => readPreviewSnapshot()?.request ?? null);
@@ -266,6 +283,14 @@ export default function App() {
 
   useEffect(() => {
     try {
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    } catch {
+      // The selected language remains active for this session when storage is unavailable.
+    }
+  }, [language]);
+
+  useEffect(() => {
+    try {
       if (!room) {
         window.sessionStorage.removeItem(PREVIEW_STORAGE_KEY);
         return;
@@ -287,11 +312,10 @@ export default function App() {
     if (createForm.password && createForm.password.length < 4) return setNotice(t.passwordShort);
     setRoom({
       code: roomCode(), name, maxPlayers, password: createForm.password,
-      isLocked: Boolean(createForm.password), language: createForm.language,
+      isLocked: Boolean(createForm.password),
       difficulty: createForm.difficulty,
       players: [{ id: id(), nickname, avatar: createForm.avatar, isHost: true }]
     });
-    setLanguage(createForm.language);
     setRequest(null);
     setCapacityRequest(null);
     setNotice(t.created);
@@ -353,6 +377,17 @@ export default function App() {
     setNotice(t.capacityRejected);
   }
 
+  function decreaseCapacity() {
+    if (!room) return;
+    const minimumCapacity = Math.max(2, room.players.length);
+    if (room.maxPlayers <= minimumCapacity) {
+      setNotice(t.capacityMinimum);
+      return;
+    }
+    setRoom({ ...room, maxPlayers: room.maxPlayers - 1 });
+    setNotice(t.capacityDecreased);
+  }
+
   function approve() {
     if (!room || !request) return;
     if (room.players.length >= room.maxPlayers) { setNotice(t.full); setRequest(null); return; }
@@ -399,7 +434,7 @@ export default function App() {
               {THEMES.map(item => <option key={item} value={item}>{t.themeLabels[item]}</option>)}
             </select>
           </label>
-          <button className="language" onClick={() => setLanguage(language === "th" ? "en" : "th")}>{language.toUpperCase()}⌄</button>
+          <button className="language" aria-label={language === "th" ? "Switch language to English" : "เปลี่ยนภาษาเป็นไทย"} onClick={() => setLanguage(language === "th" ? "en" : "th")}>{language.toUpperCase()}⌄</button>
         </nav>
       </header>
 
@@ -451,7 +486,6 @@ export default function App() {
             <label>{t.nickname}<input value={createForm.nickname} maxLength={20} onChange={e => setCreateForm({ ...createForm, nickname: e.target.value })} required /></label>
             <div className="two-col">
               <label>{t.max}<input type="number" min="2" max="100" value={createForm.maxPlayers} onChange={e => setCreateForm({ ...createForm, maxPlayers: e.target.value })} /></label>
-              <label>{t.language}<select value={createForm.language} onChange={e => setCreateForm({ ...createForm, language: e.target.value as Language })}><option value="th">{t.languageThai}</option><option value="en">{t.languageEnglish}</option></select></label>
             </div>
             <label>{t.password}<input type="password" value={createForm.password} onChange={e => setCreateForm({ ...createForm, password: e.target.value })} placeholder={t.passwordPlaceholder} /></label>
             <small className="hint">{t.passwordHelp}</small>
@@ -517,7 +551,10 @@ export default function App() {
             <div className="setting"><span>{t.lock}</span><b>{room.isLocked ? "ON" : "OFF"}</b></div>
             <button className="btn secondary full" disabled={!room.isLocked && !room.password} title={!room.password ? t.lockHintTitle : ""} onClick={() => setRoom({ ...room, isLocked: !room.isLocked })}>{room.isLocked ? t.unlock : t.lock}</button>
             {!room.password && <small className="hint">{t.lockHint}</small>}
-            <button className="btn secondary full" onClick={() => setRoom({ ...room, maxPlayers: Math.min(100, room.maxPlayers + 1) })}>{t.increase}</button>
+            <div className="capacity-controls">
+              <button className="btn secondary full" disabled={room.maxPlayers >= 100} onClick={() => setRoom({ ...room, maxPlayers: Math.min(100, room.maxPlayers + 1) })}>＋ {t.increase}</button>
+              <button className="btn secondary full" disabled={room.maxPlayers <= Math.max(2, room.players.length)} onClick={decreaseCapacity}>－ {t.decreaseCapacity}</button>
+            </div>
             <div className="qr-placeholder"><span>▦</span><small>{t.inviteLater}</small></div>
           </aside>
         </div>
