@@ -407,7 +407,7 @@ export default function GameSessionFlow({
   }
 
   if (view === "playing" && activeRun) {
-    if (["random-wheel", "never-have-i-ever", "most-likely-to"].includes(activeRun.gameId)) {
+    if (["random-wheel", "never-have-i-ever", "most-likely-to", "truth-or-dare", "quiz"].includes(activeRun.gameId)) {
       return (
         <GamePlayBoard
           run={activeRun}
@@ -478,6 +478,19 @@ export default function GameSessionFlow({
             <span>{activeRun.amount} {getCountUnitLabel(activeRun.unit, language)}</span>
             <span>{progress}%</span>
           </div>
+          {isCompleted && activeRun.gameId === "quiz" && (
+            <div className="quiz-final-scores">
+              <h2>{language === "th" ? "คะแนนรวม" : "Final scores"}</h2>
+              {[...activeRun.turnOrder]
+                .sort((a, b) => (activeRun.gameplay?.quizScores?.[b.id] ?? 0) - (activeRun.gameplay?.quizScores?.[a.id] ?? 0))
+                .map((turn) => (
+                  <div className="vote-result-row" key={turn.id}>
+                    <span>{turn.name}</span>
+                    <strong>{activeRun.gameplay?.quizScores?.[turn.id] ?? 0} {language === "th" ? "คะแนน" : "points"}</strong>
+                  </div>
+                ))}
+            </div>
+          )}
           <div className="session-actions">
             {isCompleted
               ? <button className="button primary" type="button" onClick={returnHome}>{t.home}</button>
