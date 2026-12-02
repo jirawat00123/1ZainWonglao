@@ -100,7 +100,11 @@ export default function GamePlayBoard({
 }: GamePlayBoardProps) {
   const t = copy[language];
   const gameplay = run.gameplay ?? {};
-  const currentPlayer = run.participants.find((player) => player.id === gameplay.currentTargetId);
+  const wheelEntries = run.playMode === "team"
+    ? run.teams.map((team) => ({ id: team.id, name: team.name }))
+    : run.participants;
+  const currentPlayer = wheelEntries.find((player) => player.id === gameplay.currentTargetId);
+  const currentTeam = run.teams.find((team) => team.id === gameplay.currentTargetId);
   const currentVoter = run.participants[gameplay.currentVoterIndex ?? 0];
   const voteResults = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -125,7 +129,11 @@ export default function GamePlayBoard({
 
   useEffect(() => {
     if (run.gameId === "random-wheel" && !gameplay.currentTargetId) {
-      const selection = pickNextWheelPlayer(run.participants, session);
+      const selection = pickNextWheelPlayer(
+        wheelEntries,
+        session,
+        run.playMode === "team" ? "random-wheel:teams" : "random-wheel:players"
+      );
       if (!selection) return;
       void persistRun({
         ...run,
@@ -165,7 +173,11 @@ export default function GamePlayBoard({
       await completeOrAdvance(finishGameRun(run));
       return;
     }
-    const selection = pickNextWheelPlayer(run.participants, session);
+    const selection = pickNextWheelPlayer(
+      wheelEntries,
+      session,
+      run.playMode === "team" ? "random-wheel:teams" : "random-wheel:players"
+    );
     if (!selection) return;
     await completeOrAdvance({
       ...run,
@@ -240,6 +252,7 @@ export default function GamePlayBoard({
           <div className="gameplay-content-card wheel-result-card">
             <div className="eyebrow">{t.selectedPlayer}</div>
             <strong>{currentPlayer?.name ?? "…"}</strong>
+            {currentTeam && <small>{currentTeam.memberNames.join(" · ")}</small>}
             <p>{t.wheelHint}</p>
             <button className="button primary" type="button" onClick={nextWheelRound}>
               {isLastRound ? t.finish : t.next}
