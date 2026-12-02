@@ -121,7 +121,12 @@ const copy = {
     capacityFull: "ห้องเต็ม — คำขอเพิ่มจำนวนสมาชิก",
     addPlace: "เพิ่มที่ว่าง +1",
     lockHintTitle: "ตั้งรหัสผ่านห้องก่อนจึงจะล็อกได้",
-    lockHint: "หากต้องการล็อกห้อง ให้กำหนดรหัสผ่านตั้งแต่ตอนสร้างห้อง",
+    lockHint: "หากยังไม่ได้ตั้งรหัสผ่าน สามารถตั้งได้จากหน้านี้ก่อนล็อกห้อง",
+    setPasswordToLock: "ตั้งรหัสผ่านเพื่อเปิดล็อกห้อง",
+    newRoomPassword: "รหัสผ่านสำหรับล็อกห้อง",
+    setAndLock: "บันทึกรหัสผ่านและล็อกห้อง",
+    roomLockedNotice: "ล็อกห้องแล้ว ผู้เข้าร่วมต้องใช้รหัสผ่าน",
+    roomUnlockedNotice: "ปลดล็อกห้องแล้ว",
     footerTagline: "สร้างมาเพื่อช่วงเวลาดี ๆ ที่มีร่วมกัน",
     themeLabels: {
       midnight: "Midnight · กรมท่า", ember: "Ember · ส้มอำพัน", violet: "Violet · ม่วง",
@@ -217,7 +222,12 @@ const copy = {
     capacityFull: "Room full — capacity request",
     addPlace: "Add 1 place",
     lockHintTitle: "Set a room password before locking.",
-    lockHint: "Set a password when creating the room to enable locking.",
+    lockHint: "If you did not set a password when creating the room, you can set one here before locking.",
+    setPasswordToLock: "Set a password to lock this room",
+    newRoomPassword: "Room password",
+    setAndLock: "Save password and lock room",
+    roomLockedNotice: "Room locked. A password is required to join.",
+    roomUnlockedNotice: "Room unlocked.",
     footerTagline: "Made for the moments that matter.",
     themeLabels: {
       midnight: "Midnight · Navy", ember: "Ember · Amber", violet: "Violet · Purple",
@@ -261,6 +271,8 @@ export default function App() {
   const [request, setRequest] = useState<JoinRequest | null>(() => readPreviewSnapshot()?.request ?? null);
   const [capacityRequest, setCapacityRequest] = useState<JoinRequest | null>(() => readPreviewSnapshot()?.capacityRequest ?? null);
   const [confirmRemovePlayerId, setConfirmRemovePlayerId] = useState<string | null>(null);
+  const [showLockPasswordForm, setShowLockPasswordForm] = useState(false);
+  const [lockPasswordDraft, setLockPasswordDraft] = useState("");
   const [notice, setNotice] = useState("");
   const [createForm, setCreateForm] = useState({
     name: "", nickname: "", maxPlayers: "8", password: "",
@@ -386,6 +398,37 @@ export default function App() {
     }
     setRoom({ ...room, maxPlayers: room.maxPlayers - 1 });
     setNotice(t.capacityDecreased);
+  }
+
+  function toggleRoomLock() {
+    if (!room) return;
+    if (room.isLocked) {
+      setRoom({ ...room, isLocked: false });
+      setShowLockPasswordForm(false);
+      setLockPasswordDraft("");
+      setNotice(t.roomUnlockedNotice);
+      return;
+    }
+    if (!room.password) {
+      setShowLockPasswordForm(true);
+      return;
+    }
+    setRoom({ ...room, isLocked: true });
+    setNotice(t.roomLockedNotice);
+  }
+
+  function saveLockPassword(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!room) return;
+    const password = lockPasswordDraft.trim();
+    if (password.length < 4) {
+      setNotice(t.passwordShort);
+      return;
+    }
+    setRoom({ ...room, password, isLocked: true });
+    setShowLockPasswordForm(false);
+    setLockPasswordDraft("");
+    setNotice(t.roomLockedNotice);
   }
 
   function approve() {
@@ -547,8 +590,27 @@ export default function App() {
             <div className="panel-title"><span>⚙</span><div><h2>{t.roomSettings}</h2><small>{t.hostControls}</small></div></div>
             <div className="setting"><span>{t.difficulty}</span><b>{room.difficulty === "basic" ? t.basic : room.difficulty === "medium" ? t.medium : t.high}</b></div>
             <div className="setting"><span>{t.lock}</span><b>{room.isLocked ? "ON" : "OFF"}</b></div>
-            <button className="btn secondary full" disabled={!room.isLocked && !room.password} title={!room.password ? t.lockHintTitle : ""} onClick={() => setRoom({ ...room, isLocked: !room.isLocked })}>{room.isLocked ? t.unlock : t.lock}</button>
-            {!room.password && <small className="hint">{t.lockHint}</small>}
+            <button className="btn secondary full" onClick={toggleRoomLock}>{room.isLocked ? t.unlock : t.lock}</button>
+            {!room.password && !showLockPasswordForm && <small className="hint">{t.lockHint}</small>}
+            {showLockPasswordForm && (
+              <form className="lock-password-form" onSubmit={saveLockPassword}>
+                <label>{t.setPasswordToLock}
+                  <input
+                    type="password"
+                    value={lockPasswordDraft}
+                    minLength={4}
+                    maxLength={64}
+                    autoComplete="new-password"
+                    placeholder={t.passwordPlaceholder}
+                    onChange={event => setLockPasswordDraft(event.target.value)}
+                    required
+                  />
+                </label>
+                <small className="hint">{t.passwordHelp}</small>
+                <button className="btn primary full" type="submit">{t.setAndLock}</button>
+                <button className="btn secondary full" type="button" onClick={() => { setShowLockPasswordForm(false); setLockPasswordDraft(""); }}>{t.cancel}</button>
+              </form>
+            )}
             <div className="capacity-controls">
               <button className="btn secondary full" disabled={room.maxPlayers >= 100} onClick={() => setRoom({ ...room, maxPlayers: Math.min(100, room.maxPlayers + 1) })}>＋ {t.increase}</button>
               <button className="btn secondary full" disabled={room.maxPlayers <= Math.max(2, room.players.length)} onClick={decreaseCapacity}>－ {t.decreaseCapacity}</button>
