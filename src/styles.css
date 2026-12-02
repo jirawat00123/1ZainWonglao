@@ -297,3 +297,37 @@ button:disabled { cursor: not-allowed; opacity: .45; }
   .resume-session-banner { align-items:stretch;flex-direction:column;padding:15px; }
   .resume-session-banner>.button { width:100%; }
 }
+
+
+/* Phase 3A — playable first-batch game interfaces */
+.content-category-field { max-width:440px;margin:0 0 16px; }
+.gameplay-board { text-align:center; }
+.gameplay-board>h1 { margin:8px 0 18px; }
+.gameplay-content-card { display:grid;justify-items:center;gap:14px;margin:22px 0 8px;padding:clamp(20px,4vw,34px);border:1px solid var(--line);border-radius:19px;background:var(--panel-alt); }
+.gameplay-content-card>strong { color:var(--accent);font-size:clamp(31px,7vw,54px);font-weight:900; }
+.gameplay-content-card>p:not(.gameplay-prompt) { max-width:620px;margin:0;color:var(--muted);font-size:12px;line-height:1.8; }
+.gameplay-category { justify-self:start;padding:6px 11px;border-radius:999px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);font-size:10px;font-weight:800; }
+.gameplay-prompt { max-width:740px;margin:8px auto!important;color:var(--text)!important;font-size:clamp(22px,4vw,34px)!important;font-weight:850;line-height:1.55!important; }
+.gameplay-content-card>.button { min-width:190px;margin-top:8px; }
+.voting-card { justify-items:stretch;text-align:left; }
+.voting-card .gameplay-category { justify-self:start; }
+.voting-card .gameplay-prompt { text-align:center; }
+.voting-instruction { text-align:center; }
+.voter-banner { padding:13px 15px;border:1px solid var(--line);border-radius:12px;color:var(--muted);background:var(--panel);font-size:11px;text-align:center; }
+.voter-banner strong { color:var(--accent);font-size:15px; }
+.vote-options { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px; }
+.vote-option { min-height:48px;padding:10px 13px;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--panel);font:inherit;font-size:12px;font-weight:750; }
+.vote-option:hover { border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--panel)); }
+.vote-results { display:grid;gap:8px; }
+.vote-result-row { display:flex;justify-content:space-between;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:12px; }
+.vote-result-row strong { color:var(--accent);font-variant-numeric:tabular-nums; }
+.winner-line { color:var(--accent)!important;font-weight:850;text-align:center; }
+.gameplay-actions { justify-content:center; }
+@media(max-width:640px) {
+  .gameplay-board { text-align:left; }
+  .gameplay-content-card { align-items:stretch;padding:18px; }
+  .gameplay-content-card>strong { text-align:center; }
+  .gameplay-prompt { text-align:center; }
+  .vote-options { grid-template-columns:1fr; }
+  .gameplay-actions .button { min-width:0; }
+}
