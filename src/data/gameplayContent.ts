@@ -89,7 +89,7 @@ export const GAME_CONTENT: GameContentItem[] = [
   { id:"mlt-secrets-02", gameId:"most-likely-to", category:"secrets", difficulty:"basic", text:{th:"ใครมีโอกาสมากที่สุดที่จะเก็บของที่ระลึกจากอดีตไว้",en:"Who is most likely to keep souvenirs from the past?"} },
   { id:"mlt-secrets-03", gameId:"most-likely-to", category:"secrets", difficulty:"medium", text:{th:"ใครมีโอกาสมากที่สุดที่จะมีเรื่องเซอร์ไพรส์ที่ยังไม่เคยเล่า",en:"Who is most likely to have a surprise story they have never told?"} },
   { id:"mlt-secrets-04", gameId:"most-likely-to", category:"secrets", difficulty:"medium", text:{th:"ใครมีโอกาสมากที่สุดที่จะเขียนบันทึกส่วนตัวเป็นประจำ",en:"Who is most likely to keep a personal journal?"} },
-  { id:"mlt-secrets-05", gameId:"most-likely-to", category:"secrets", difficulty:"high", text:{th:"ใครมีโอกาสมากที่สุดที่จะมีเป้าหมายใหญ่ที่ยังไม่บอกใคร",en:"Who is most likely to have a big goal they have not told anyone about?"} }
+  { id:"mlt-secrets-05", gameId:"most-likely-to", category:"secrets", difficulty:"high", text:{th:"ใครมีโอกาสมากที่สุดที่จะมีเป้าหมายใหญ่ที่ยังไม่บอกใคร",en:"Who is most likely to have a big goal they have not told anyone about?"} },
 
   { id: "td-general-truth-01", gameId: "truth-or-dare", category: "general", difficulty: "basic", promptType: "truth", text: { th: "เรื่องเล็ก ๆ อะไรที่ทำให้คุณมีความสุขได้เสมอ?", en: "What small thing can always make you happy?" } },
   { id: "td-general-truth-02", gameId: "truth-or-dare", category: "general", difficulty: "basic", promptType: "truth", text: { th: "ทักษะอะไรที่คุณอยากเรียนรู้ในปีนี้?", en: "What skill would you like to learn this year?" } },
