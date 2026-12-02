@@ -279,9 +279,7 @@ export default function GameSessionFlow({
       && !window.confirm(t.confirmReplace)) return;
 
     const participants: GameParticipant[] = players.map(({ id, name }) => ({ id, name }));
-    const teams = playMode === "team" ? makeTeams(
-      players, availableTeamCount, teamSetupMode, assignments, language
-    ) : [];
+    const teams = playMode === "team" ? teamsPreview : [];
     const nextRun = createGameRun({
       gameId: game.id,
       difficulty,
