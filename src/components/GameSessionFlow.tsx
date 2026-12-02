@@ -28,6 +28,8 @@ import {
   type PartySession
 } from "../data/partySessionRepository";
 import { GAMES } from "../data/games";
+import GamePlayBoard from "./GamePlayBoard";
+import { CONTENT_CATEGORIES, type ContentCategoryId } from "../data/gameplayContent";
 
 type Language = "th" | "en";
 type SessionView = "loading" | "settings" | "resume" | "playing" | "paused" | "completed";
@@ -207,6 +209,7 @@ export default function GameSessionFlow({
   const t = copy[language];
   const gameSetting = getGameSetting(game.id);
   const [difficulty, setDifficulty] = useState<DifficultyLevel>("basic");
+  const [contentCategory, setContentCategory] = useState<ContentCategoryId>("general");
   const [amount, setAmount] = useState(() => getDefaultAmount(game.id, "basic"));
   const [playMode, setPlayMode] = useState<PlayMode>("individual");
   const [teamSetupMode, setTeamSetupMode] = useState<TeamSetupMode>("random");
@@ -280,16 +283,23 @@ export default function GameSessionFlow({
 
     const participants: GameParticipant[] = players.map(({ id, name }) => ({ id, name }));
     const teams = playMode === "team" ? teamsPreview : [];
-    const nextRun = createGameRun({
-      gameId: game.id,
-      difficulty,
-      amount: Math.max(minimumAmount, Math.floor(amount)),
-      unit: gameSetting.unit,
-      playMode,
-      teamSetupMode: playMode === "team" ? teamSetupMode : null,
-      participants,
-      teams
-    });
+    const nextRun = {
+      ...createGameRun({
+        gameId: game.id,
+        difficulty,
+        amount: Math.max(minimumAmount, Math.floor(amount)),
+        unit: gameSetting.unit,
+        playMode,
+        teamSetupMode: playMode === "team" ? teamSetupMode : null,
+        participants,
+        teams
+      }),
+      gameplay: ["never-have-i-ever", "most-likely-to"].includes(game.id)
+        ? { contentCategory, currentContentId: null, currentContent: null, currentVoterIndex: 0, votes: {}, revealed: false }
+        : game.id === "random-wheel"
+          ? { currentTargetId: null }
+          : undefined
+    };
     const saved = await commitSession({ ...partySession, currentGame: nextRun });
     if (saved) setView("playing");
   }
@@ -389,6 +399,20 @@ export default function GameSessionFlow({
   }
 
   if (view === "playing" && activeRun) {
+    if (["random-wheel", "never-have-i-ever", "most-likely-to"].includes(activeRun.gameId)) {
+      return (
+        <GamePlayBoard
+          run={activeRun}
+          session={partySession!}
+          language={language}
+          persistSession={commitSession}
+          onPause={pauseGame}
+          onFinish={finishEarly}
+          onHome={returnHome}
+          onComplete={() => setView("completed")}
+        />
+      );
+    }
     return (
       <main className="page-content setup-page session-page">
         <div className="session-top-actions">
@@ -524,6 +548,20 @@ export default function GameSessionFlow({
             <small>{t.minAmount} · {minimumAmount} {getCountUnitLabel(gameSetting.unit, language)}</small>
           </label>
         </div>
+
+        {["never-have-i-ever", "most-likely-to"].includes(game.id) && (
+          <label className="session-field content-category-field">
+            <span>หมวดเนื้อหา / Content category</span>
+            <select
+              value={contentCategory}
+              onChange={(event) => setContentCategory(event.target.value as ContentCategoryId)}
+            >
+              {CONTENT_CATEGORIES.map((item) => (
+                <option key={item.id} value={item.id}>{item.label[language]}</option>
+              ))}
+            </select>
+          </label>
+        )}
 
         {gameSetting.supportsTeams && (
           <div className="team-settings">
