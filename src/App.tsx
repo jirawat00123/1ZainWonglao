@@ -42,6 +42,34 @@ const copy = {
     created: "สร้างห้องตัวอย่างสำเร็จ", missing: "ไม่พบห้องนี้ในตัวอย่างปัจจุบัน",
     duplicateName: "ชื่อเล่นนี้มีผู้ใช้แล้วในห้อง", duplicateAvatar: "รูปประจำตัวนี้ถูกใช้แล้ว",
     full: "ห้องเต็มแล้ว", wrongPassword: "รหัสผ่านห้องไม่ถูกต้อง",
+    brandTagline: "เกมดี ๆ กับเพื่อนที่รู้ใจ",
+    heroEyebrow: "วงของคุณ เกมของคุณ",
+    heroArtTop: "เกมคืนนี้",
+    heroArtBottom: "เพื่อน · สนุก · เล่น",
+    noAccount: "ไม่ต้องสมัครสมาชิก · แค่มีเพื่อนและความสนุก",
+    howLabel: "วิธีเริ่มต้น",
+    formEyebrow: "เริ่มจัดวง",
+    formArt: "มารวมวงกัน",
+    roomSetup: "ตั้งค่าห้อง / 01",
+    joinArtTitle: "เพื่อนของคุณ\nอยู่ที่นี่แล้ว",
+    joinArtSub: "ห้อง · เพื่อน · สนุก",
+    joinPanelSub: "เข้าร่วมห้อง",
+    passwordPlaceholder: "อย่างน้อย 4 ตัวอักษร",
+    passwordHelp: "รหัสผ่านแยกจากรหัสห้อง และใช้เมื่อเปิดล็อกห้อง",
+    lobbyEyebrow: "ล็อบบี้ห้อง",
+    playersSub: "ผู้เล่นในห้องนี้",
+    hostControls: "เครื่องมือเจ้าของห้อง / ตัวอย่าง",
+    roomSettings: "ตั้งค่าห้อง",
+    localRoomTitle: "ห้องตัวอย่างในแท็บนี้",
+    localRoomHelp: "ใช้รหัสนี้เพื่อทดลองส่งคำขอเข้าห้องในแท็บเดียวกัน",
+    useLocalRoom: "ใช้ห้องนี้ทดสอบ",
+    localOnlyJoinHelp: "Prototype นี้ค้นพบได้เฉพาะห้องที่สร้างในแท็บ Browser เดียวกัน ไม่รองรับการเข้าจากอีกแท็บหรืออุปกรณ์",
+    testJoinFilled: "กรอกข้อมูลห้องตัวอย่างแล้ว เปลี่ยนชื่อเล่นได้ก่อนส่งคำขอ",
+    createRequired: "กรุณากรอกชื่อห้องและชื่อเล่น",
+    maxInvalid: "จำนวนสมาชิกต้องอยู่ระหว่าง 2–100 คน",
+    passwordShort: "รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร",
+    copySuccess: "คัดลอกรหัสห้องแล้ว",
+    copyFailed: "คัดลอกรหัสไม่สำเร็จ รหัสห้องคือ",
     steps: ["สร้างห้อง", "ชวนเพื่อน", "เลือกเกม"],
     descriptions: ["ตั้งชื่อวงและเลือกจำนวนคน", "แชร์รหัสห้องให้เพื่อนเข้าร่วม", "เตรียมสนุกไปด้วยกัน"]
   },
@@ -67,6 +95,34 @@ const copy = {
     missing: "Room not found in this preview.", duplicateName: "Nickname is already in this room.",
     duplicateAvatar: "Avatar is already used in this room.", full: "This room is full.",
     wrongPassword: "Incorrect room password.",
+    brandTagline: "Good games with great company",
+    heroEyebrow: "Your group, your game",
+    heroArtTop: "TONIGHT'S PICK",
+    heroArtBottom: "FRIENDS · FUN · PLAY",
+    noAccount: "NO ACCOUNT NEEDED · JUST FRIENDS AND FUN",
+    howLabel: "HOW IT WORKS",
+    formEyebrow: "SET THE SCENE",
+    formArt: "LET'S GATHER",
+    roomSetup: "ROOM SETUP / 01",
+    joinArtTitle: "YOUR PEOPLE\nARE HERE.",
+    joinArtSub: "ROOM · FRIENDS · FUN",
+    joinPanelSub: "JOIN A ROOM",
+    passwordPlaceholder: "At least 4 characters",
+    passwordHelp: "The room password is separate from the room code and is required when the room is locked.",
+    lobbyEyebrow: "ROOM LOBBY",
+    playersSub: "PLAYERS IN THIS ROOM",
+    hostControls: "HOST CONTROLS / PREVIEW",
+    roomSettings: "Room settings",
+    localRoomTitle: "Local preview room",
+    localRoomHelp: "Use this code to test a join request in this same browser tab.",
+    useLocalRoom: "Use this room",
+    localOnlyJoinHelp: "This prototype can only find a room created in the same browser tab. Joining from another tab or device requires the backend.",
+    testJoinFilled: "Preview room details filled in. Change the nickname before sending the request if needed.",
+    createRequired: "Enter a room name and nickname.",
+    maxInvalid: "The player limit must be between 2 and 100.",
+    passwordShort: "The password must contain at least 4 characters.",
+    copySuccess: "Room code copied.",
+    copyFailed: "Could not copy the room code. Room code:",
     steps: ["Create a room", "Invite friends", "Pick a game"],
     descriptions: ["Name your room and set the player limit", "Share the room code with your group", "Get everyone playing together"]
   }
@@ -101,9 +157,9 @@ export default function App() {
     const name = createForm.name.trim();
     const nickname = createForm.nickname.trim();
     const maxPlayers = Number(createForm.maxPlayers);
-    if (!name || !nickname) return setNotice("กรุณากรอกชื่อห้องและชื่อเล่น");
-    if (!Number.isInteger(maxPlayers) || maxPlayers < 2 || maxPlayers > 100) return setNotice("จำนวนสมาชิกต้องอยู่ระหว่าง 2–100 คน");
-    if (createForm.password && createForm.password.length < 4) return setNotice("รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร");
+    if (!name || !nickname) return setNotice(t.createRequired);
+    if (!Number.isInteger(maxPlayers) || maxPlayers < 2 || maxPlayers > 100) return setNotice(t.maxInvalid);
+    if (createForm.password && createForm.password.length < 4) return setNotice(t.passwordShort);
     setRoom({
       code: roomCode(), name, maxPlayers, password: createForm.password,
       isLocked: Boolean(createForm.password), language: createForm.language,
@@ -115,6 +171,18 @@ export default function App() {
     setCapacityRequest(null);
     setNotice(t.created);
     setPage("lobby");
+  }
+
+  function fillPreviewJoin() {
+    if (!room) return;
+    const usedNames = new Set(room.players.map(player => player.nickname.toLowerCase()));
+    const nameOptions = language === "th"
+      ? ["ผู้เล่นทดสอบ", "เพื่อนทดสอบ", "สมาชิกใหม่"]
+      : ["Test Player", "Guest Player", "New Player"];
+    const nickname = nameOptions.find(name => !usedNames.has(name.toLowerCase())) ?? (language === "th" ? "ผู้เล่นใหม่" : "Player 2");
+    const avatar = AVATARS.find(candidate => !room.players.some(player => player.avatar === candidate)) ?? joinForm.avatar;
+    setJoinForm({ ...joinForm, code: room.code, password: room.password, nickname, avatar });
+    setNotice(t.testJoinFilled);
   }
 
   function submitJoin(event: FormEvent<HTMLFormElement>) {
@@ -168,10 +236,10 @@ export default function App() {
     if (!room) return;
     if (navigator.clipboard) {
       void navigator.clipboard.writeText(room.code).then(
-        () => setNotice(language === "th" ? "คัดลอกรหัสห้องแล้ว" : "Room code copied."),
-        () => setNotice("Room code: " + room.code)
+        () => setNotice(t.copySuccess),
+        () => setNotice(t.copyFailed + " " + room.code)
       );
-    } else setNotice("Room code: " + room.code);
+    } else setNotice(t.copyFailed + " " + room.code);
   }
   function leave() { setRoom(null); setRequest(null); setCapacityRequest(null); setNotice(""); setPage("home"); }
 
@@ -182,7 +250,7 @@ export default function App() {
       <header className="topbar">
         <button className="brand" onClick={() => setPage("home")}>
           <span className="brand-mark">1Z</span>
-          <span><b>1ZainWonglao</b><small>GOOD GAMES. GOOD COMPANY.</small></span>
+          <span><b>1ZainWonglao</b><small>{t.brandTagline}</small></span>
         </button>
         <nav>
           <button onClick={() => setPage("home")}>{t.home}</button>
@@ -201,7 +269,7 @@ export default function App() {
       {page === "home" && <section className="page home">
         <div className="hero">
           <div className="hero-copy">
-            <div className="eyebrow">✦ &nbsp; YOUR GROUP. YOUR GAME.</div>
+            <div className="eyebrow">✦ &nbsp; {t.heroEyebrow}</div>
             <h1>{t.headline1}<br /><em>{t.headline2}</em></h1>
             <p>{t.intro}</p>
             <div className="actions">
@@ -209,18 +277,18 @@ export default function App() {
               <button className="btn secondary" onClick={() => setPage("join")}>{t.joinHint} ↗</button>
               <button className="btn text-button" onClick={() => setNotice(language === "th" ? "โหมดเล่นคนเดียวจะเปิดเมื่อเชื่อม Game Engine ใน Phase ถัดไป" : "Solo play will be enabled when the Game Engine is added in a later phase.")}>{t.solo} · {language === "th" ? "เร็ว ๆ นี้" : "Coming soon"}</button>
             </div>
-            <small className="microcopy">✦ &nbsp; NO ACCOUNT NEEDED · JUST FRIENDS AND FUN</small>
+            <small className="microcopy">✦ &nbsp; {t.noAccount}</small>
           </div>
           <div className="hero-art" aria-label="Party game artwork">
             <div className="orbit orbit-one" /><div className="orbit orbit-two" />
             <div className="game-card back-card"><span>✦</span><b>LET'S<br />PLAY</b><small>01 / PARTY</small></div>
-            <div className="game-card front-card"><small>TONIGHT'S PICK</small><strong>🎲</strong><b>GAME<br /><em>ON!</em></b><small>FRIENDS · FUN · PLAY</small></div>
+            <div className="game-card front-card"><small>{t.heroArtTop}</small><strong>🎲</strong><b>GAME<br /><em>ON!</em></b><small>{t.heroArtBottom}</small></div>
             <div className="float-tag tag-one">🎤 &nbsp; YOUR TURN</div>
             <div className="float-tag tag-two">🍋 &nbsp; GOOD VIBES</div>
           </div>
         </div>
         <div className="steps">
-          <div className="steps-title"><small>HOW IT WORKS</small><h2>{t.how}</h2></div>
+          <div className="steps-title"><small>{t.howLabel}</small><h2>{t.how}</h2></div>
           <div className="step-grid">
             {t.steps.map((title, i) => <article className="step" key={title}>
               <div><small>0{i + 1}</small><b>{["✳", "↗", "🎲"][i]}</b></div>
@@ -233,17 +301,17 @@ export default function App() {
       {page === "create" && <section className="page form-page">
         <button className="back" onClick={() => setPage("home")}>← {t.back}</button>
         <div className="form-layout">
-          <div className="form-side"><div className="eyebrow">✦ &nbsp; SET THE SCENE</div><h1>{t.createTitle}</h1><p>{t.createDesc}</p><div className="form-art">🎲<b>LET'S<br />GATHER</b></div></div>
+          <div className="form-side"><div className="eyebrow">✦ &nbsp; {t.formEyebrow}</div><h1>{t.createTitle}</h1><p>{t.createDesc}</p><div className="form-art">🎲<b>{t.formArt}</b></div></div>
           <form className="panel" onSubmit={createRoom}>
-            <div className="panel-title"><span>✳</span><div><h2>{t.create}</h2><small>ROOM SETUP / 01</small></div></div>
+            <div className="panel-title"><span>✳</span><div><h2>{t.create}</h2><small>{t.roomSetup}</small></div></div>
             <label>{t.roomName}<input value={createForm.name} maxLength={40} onChange={e => setCreateForm({ ...createForm, name: e.target.value })} required /></label>
             <label>{t.nickname}<input value={createForm.nickname} maxLength={20} onChange={e => setCreateForm({ ...createForm, nickname: e.target.value })} required /></label>
             <div className="two-col">
               <label>{t.max}<input type="number" min="2" max="100" value={createForm.maxPlayers} onChange={e => setCreateForm({ ...createForm, maxPlayers: e.target.value })} /></label>
               <label>{t.language}<select value={createForm.language} onChange={e => setCreateForm({ ...createForm, language: e.target.value as Language })}><option value="th">ภาษาไทย</option><option value="en">English</option></select></label>
             </div>
-            <label>{t.password}<input type="password" value={createForm.password} onChange={e => setCreateForm({ ...createForm, password: e.target.value })} placeholder="อย่างน้อย 4 ตัวอักษร" /></label>
-            <small className="hint">รหัสผ่านแยกจากรหัสห้อง ใช้เมื่อเปิดล็อกห้อง</small>
+            <label>{t.password}<input type="password" value={createForm.password} onChange={e => setCreateForm({ ...createForm, password: e.target.value })} placeholder={t.passwordPlaceholder} /></label>
+            <small className="hint">{t.passwordHelp}</small>
             <div className="field-label">{t.avatar}</div>
             <div className="avatars">{AVATARS.map(a => <button type="button" key={a} className={createForm.avatar === a ? "avatar chosen" : "avatar"} onClick={() => setCreateForm({ ...createForm, avatar: a })}>{a}</button>)}</div>
             <div className="field-label">{t.theme}</div>
@@ -257,9 +325,10 @@ export default function App() {
       {page === "join" && <section className="page form-page">
         <button className="back" onClick={() => setPage("home")}>← {t.back}</button>
         <div className="join-layout">
-          <div className="join-art"><div><span>✦</span><b>YOUR PEOPLE<br /><em>ARE HERE.</em></b><small>ROOM · FRIENDS · FUN</small></div></div>
+          <div className="join-art"><div><span>✦</span><b>{t.joinArtTitle.split("\n").map((line, index) => <span key={index}>{line}{index === 0 ? <br /> : null}</span>)}</b><small>{t.joinArtSub}</small></div></div>
           <form className="panel" onSubmit={submitJoin}>
-            <div className="panel-title"><span>↗</span><div><h2>{t.joinTitle}</h2><small>JOIN A ROOM</small></div></div>
+            <div className="panel-title"><span>↗</span><div><h2>{t.joinTitle}</h2><small>{t.joinPanelSub}</small></div></div>
+            {room ? <div className="request local-room-preview"><div><b>{t.localRoomTitle}</b><p>{room.name} · {room.code}</p><small>{t.localRoomHelp}</small></div><button type="button" className="btn secondary small" onClick={fillPreviewJoin}>{t.useLocalRoom}</button></div> : <p className="hint local-room-note">{t.localOnlyJoinHelp}</p>}
             <label>{t.code}<input className="code-input" value={joinForm.code} maxLength={6} onChange={e => setJoinForm({ ...joinForm, code: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "") })} placeholder="ABC123" required /></label>
             <label>{t.roomPassword}<input type="password" value={joinForm.password} onChange={e => setJoinForm({ ...joinForm, password: e.target.value })} /></label>
             <label>{t.nickname}<input value={joinForm.nickname} maxLength={20} onChange={e => setJoinForm({ ...joinForm, nickname: e.target.value })} required /></label>
@@ -272,18 +341,18 @@ export default function App() {
 
       {page === "lobby" && room && <section className="page lobby-page">
         <div className="lobby-head">
-          <div><button className="back" onClick={leave}>← {t.leave}</button><div className="eyebrow">✦ &nbsp; ROOM LOBBY</div><h1>{room.name}</h1><p>{t.members} · {room.players.length}/{room.maxPlayers}</p></div>
+          <div><button className="back" onClick={leave}>← {t.leave}</button><div className="eyebrow">✦ &nbsp; {t.lobbyEyebrow}</div><h1>{room.name}</h1><p>{t.members} · {room.players.length}/{room.maxPlayers}</p></div>
           <div className="room-code"><small>{t.inviteCode}</small><strong>{room.code}</strong><button className="btn secondary" onClick={copyCode}>▣ {language === "th" ? "คัดลอกรหัส" : "Copy code"}</button></div>
         </div>
         <div className="lobby-grid">
           <div className="panel lobby-panel">
-            <div className="panel-title"><span>♟</span><div><h2>{t.members}</h2><small>PLAYERS IN THIS ROOM</small></div><b className="count">{room.players.length}/{room.maxPlayers}</b></div>
+            <div className="panel-title"><span>♟</span><div><h2>{t.members}</h2><small>{t.playersSub}</small></div><b className="count">{room.players.length}/{room.maxPlayers}</b></div>
             {room.players.map(player => <div className="player" key={player.id}><span className="player-avatar">{player.avatar}</span><div><b>{player.nickname}</b><small>{player.isHost ? t.host : t.online}</small></div>{player.isHost && <strong className="host-tag">HOST</strong>}<i /></div>)}
             {capacityRequest && <div className="request"><div><b>{language === "th" ? "ห้องเต็ม — คำขอเพิ่มจำนวนสมาชิก" : "Room full — capacity request"}</b><p>{capacityRequest.avatar} {capacityRequest.nickname}</p></div><div className="request-actions"><button className="btn primary small" onClick={increaseCapacityForRequest}>{language === "th" ? "เพิ่มที่ว่าง +1" : "Add 1 place"}</button><button className="btn secondary small" onClick={rejectCapacityRequest}>{t.reject}</button></div></div>}
             {request ? <div className="request"><div><b>{t.pending}</b><p>{request.avatar} {request.nickname}</p></div><div className="request-actions"><button className="btn primary small" onClick={approve}>{t.approve}</button><button className="btn secondary small" onClick={() => { setRequest(null); setNotice(t.reject); }}>{t.reject}</button></div></div> : !capacityRequest ? <div className="empty">{t.noPending}</div> : null}
           </div>
           <aside className="panel lobby-panel">
-            <div className="panel-title"><span>⚙</span><div><h2>{language === "th" ? "ตั้งค่าห้อง" : "Room settings"}</h2><small>HOST CONTROLS / PREVIEW</small></div></div>
+            <div className="panel-title"><span>⚙</span><div><h2>{t.roomSettings}</h2><small>{t.hostControls}</small></div></div>
             <div className="setting"><span>{t.difficulty}</span><b>{room.difficulty === "basic" ? t.basic : room.difficulty === "medium" ? t.medium : t.high}</b></div>
             <div className="setting"><span>{t.theme}</span><b>{room.theme}</b></div>
             <div className="setting"><span>{t.lock}</span><b>{room.isLocked ? "ON" : "OFF"}</b></div>
