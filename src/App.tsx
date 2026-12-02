@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
 type Page = "home" | "create" | "join" | "lobby";
 type Language = "th" | "en";
@@ -83,6 +83,7 @@ export default function App() {
   const [language, setLanguage] = useState<Language>("th");
   const [room, setRoom] = useState<Room | null>(null);
   const [request, setRequest] = useState<JoinRequest | null>(null);
+  const [capacityRequest, setCapacityRequest] = useState<JoinRequest | null>(null);
   const [notice, setNotice] = useState("");
   const [createForm, setCreateForm] = useState({
     name: "แก๊งคืนนี้", nickname: "", maxPlayers: "8", password: "",
@@ -95,7 +96,7 @@ export default function App() {
   const t = copy[language];
   const activeTheme = room?.theme ?? "midnight";
 
-  function createRoom(event: React.FormEvent<HTMLFormElement>) {
+  function createRoom(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const name = createForm.name.trim();
     const nickname = createForm.nickname.trim();
@@ -111,22 +112,49 @@ export default function App() {
     });
     setLanguage(createForm.language);
     setRequest(null);
+    setCapacityRequest(null);
     setNotice(t.created);
     setPage("lobby");
   }
 
-  function submitJoin(event: React.FormEvent<HTMLFormElement>) {
+  function submitJoin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const enteredCode = joinForm.code.trim().toUpperCase();
     const nickname = joinForm.nickname.trim();
+    if (!enteredCode || !nickname) return setNotice(language === "th" ? "กรุณากรอกรหัสห้องและชื่อเล่น" : "Enter a room code and nickname.");
     if (!room || room.code !== enteredCode) return setNotice(t.missing);
     if (room.isLocked && room.password !== joinForm.password) return setNotice(t.wrongPassword);
-    if (room.players.length >= room.maxPlayers) return setNotice(t.full);
     if (room.players.some(p => p.nickname.toLowerCase() === nickname.toLowerCase())) return setNotice(t.duplicateName);
     if (room.players.some(p => p.avatar === joinForm.avatar)) return setNotice(t.duplicateAvatar);
-    setRequest({ id: id(), nickname, avatar: joinForm.avatar });
+    const playerRequest = { id: id(), nickname, avatar: joinForm.avatar };
+    if (room.players.length >= room.maxPlayers) {
+      setCapacityRequest(playerRequest);
+      setNotice(language === "th"
+        ? "ห้องเต็มแล้ว ส่งคำขอให้เจ้าของห้องพิจารณาเพิ่มจำนวนสมาชิก"
+        : "The room is full. The host has been notified to increase the player limit.");
+      setPage("lobby");
+      return;
+    }
+    setRequest(playerRequest);
     setNotice(language === "th" ? "ส่งคำขอเข้าห้องตัวอย่างแล้ว กลับไปอนุมัติใน Lobby" : "Preview request sent. Approve it in the lobby.");
     setPage("lobby");
+  }
+
+  function increaseCapacityForRequest() {
+    if (!room || !capacityRequest) return;
+    if (room.maxPlayers >= 100) {
+      setNotice(language === "th" ? "ห้องถึงจำนวนสูงสุดที่ระบบตัวอย่างกำหนดแล้ว" : "The preview room has reached its player limit.");
+      setCapacityRequest(null);
+      return;
+    }
+    setRoom({ ...room, maxPlayers: room.maxPlayers + 1 });
+    setRequest(capacityRequest);
+    setCapacityRequest(null);
+    setNotice(language === "th" ? "เพิ่มจำนวนสมาชิกแล้ว กรุณาอนุมัติคำขอเข้าห้อง" : "Player limit increased. Approve the pending join request.");
+  }
+  function rejectCapacityRequest() {
+    setCapacityRequest(null);
+    setNotice(language === "th" ? "ปฏิเสธคำขอเนื่องจากห้องเต็มแล้ว" : "Join request rejected because the room is full.");
   }
 
   function approve() {
@@ -145,7 +173,7 @@ export default function App() {
       );
     } else setNotice("Room code: " + room.code);
   }
-  function leave() { setRoom(null); setRequest(null); setNotice(""); setPage("home"); }
+  function leave() { setRoom(null); setRequest(null); setCapacityRequest(null); setNotice(""); setPage("home"); }
 
   return (
     <main className={"app-shell theme-" + activeTheme}>
@@ -179,6 +207,7 @@ export default function App() {
             <div className="actions">
               <button className="btn primary" onClick={() => setPage("create")}>＋ {t.createCta}</button>
               <button className="btn secondary" onClick={() => setPage("join")}>{t.joinHint} ↗</button>
+              <button className="btn text-button" onClick={() => setNotice(language === "th" ? "โหมดเล่นคนเดียวจะเปิดเมื่อเชื่อม Game Engine ใน Phase ถัดไป" : "Solo play will be enabled when the Game Engine is added in a later phase.")}>{t.solo} · {language === "th" ? "เร็ว ๆ นี้" : "Coming soon"}</button>
             </div>
             <small className="microcopy">✦ &nbsp; NO ACCOUNT NEEDED · JUST FRIENDS AND FUN</small>
           </div>
@@ -250,14 +279,16 @@ export default function App() {
           <div className="panel lobby-panel">
             <div className="panel-title"><span>♟</span><div><h2>{t.members}</h2><small>PLAYERS IN THIS ROOM</small></div><b className="count">{room.players.length}/{room.maxPlayers}</b></div>
             {room.players.map(player => <div className="player" key={player.id}><span className="player-avatar">{player.avatar}</span><div><b>{player.nickname}</b><small>{player.isHost ? t.host : t.online}</small></div>{player.isHost && <strong className="host-tag">HOST</strong>}<i /></div>)}
-            {request ? <div className="request"><div><b>{t.pending}</b><p>{request.avatar} {request.nickname}</p></div><div className="request-actions"><button className="btn primary small" onClick={approve}>{t.approve}</button><button className="btn secondary small" onClick={() => { setRequest(null); setNotice(t.reject); }}>{t.reject}</button></div></div> : <div className="empty">{t.noPending}</div>}
+            {capacityRequest && <div className="request"><div><b>{language === "th" ? "ห้องเต็ม — คำขอเพิ่มจำนวนสมาชิก" : "Room full — capacity request"}</b><p>{capacityRequest.avatar} {capacityRequest.nickname}</p></div><div className="request-actions"><button className="btn primary small" onClick={increaseCapacityForRequest}>{language === "th" ? "เพิ่มที่ว่าง +1" : "Add 1 place"}</button><button className="btn secondary small" onClick={rejectCapacityRequest}>{t.reject}</button></div></div>}
+            {request ? <div className="request"><div><b>{t.pending}</b><p>{request.avatar} {request.nickname}</p></div><div className="request-actions"><button className="btn primary small" onClick={approve}>{t.approve}</button><button className="btn secondary small" onClick={() => { setRequest(null); setNotice(t.reject); }}>{t.reject}</button></div></div> : !capacityRequest ? <div className="empty">{t.noPending}</div> : null}
           </div>
           <aside className="panel lobby-panel">
             <div className="panel-title"><span>⚙</span><div><h2>{language === "th" ? "ตั้งค่าห้อง" : "Room settings"}</h2><small>HOST CONTROLS / PREVIEW</small></div></div>
             <div className="setting"><span>{t.difficulty}</span><b>{room.difficulty === "basic" ? t.basic : room.difficulty === "medium" ? t.medium : t.high}</b></div>
             <div className="setting"><span>{t.theme}</span><b>{room.theme}</b></div>
             <div className="setting"><span>{t.lock}</span><b>{room.isLocked ? "ON" : "OFF"}</b></div>
-            <button className="btn secondary full" onClick={() => setRoom({ ...room, isLocked: !room.isLocked })}>{room.isLocked ? t.unlock : t.lock}</button>
+            <button className="btn secondary full" disabled={!room.isLocked && !room.password} title={!room.password ? (language === "th" ? "ตั้งรหัสผ่านห้องก่อนจึงจะล็อกได้" : "Set a room password before locking.") : ""} onClick={() => setRoom({ ...room, isLocked: !room.isLocked })}>{room.isLocked ? t.unlock : t.lock}</button>
+            {!room.password && <small className="hint">{language === "th" ? "หากต้องการล็อกห้อง ให้กำหนดรหัสผ่านตั้งแต่ตอนสร้างห้อง" : "Set a password when creating the room to enable locking."}</small>}
             <button className="btn secondary full" onClick={() => setRoom({ ...room, maxPlayers: Math.min(100, room.maxPlayers + 1) })}>{t.increase}</button>
             <div className="qr-placeholder"><span>▦</span><small>{t.inviteLater}</small></div>
           </aside>
