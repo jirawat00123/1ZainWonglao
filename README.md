@@ -18,8 +18,17 @@ A local-first party-game web app. Players share one device, select a game, set u
 
 - main: stable baseline.
 - feature/v2-phase-0-foundation: accepted Phase 0 foundation.
-- feature/v2-phase-1-home-catalog-player-management: current Phase 1 work.
+- feature/v2-phase-1-home-catalog-player-management: accepted Phase 1.
+- feature/v2-phase-2-game-engine-session-flow: accepted Phase 2.
+- feature/v2-phase-3-gameplay-content-packs: Phase 3A first playable game batch; awaiting owner testing.
 - feature/phase-1-home-room-foundation: retained V1 Room prototype; Draft PR #1 is intentionally not merged.
+
+## Current implementation status
+
+- Phase 0: accepted and merged.
+- Phase 1: accepted and merged — Home, bilingual catalogue, player management.
+- Phase 2: accepted and merged — game settings, generic GameRun lifecycle, persistent Party Session.
+- Phase 3A: G1 Random Wheel, G2 Never Have I Ever, and G3 Most Likely To are implemented as the first playable batch. Starter packs are smaller than full release targets; G4–G9 and pack expansion remain in progress.
 
 ## Development environment
 
