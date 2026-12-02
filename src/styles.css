@@ -110,3 +110,20 @@ footer{max-width:1440px;margin:auto;min-height:58px;border-top:1px solid var(--l
 :is(.theme-paper,.theme-ocean,.theme-mint) footer{border-top-color:var(--line);color:var(--muted)}
 
 @media(max-width:680px){.topbar nav{gap:8px}.theme-picker span{display:none}.theme-select{max-width:135px;min-height:34px;font-size:9px;padding-left:7px}}
+
+
+/* Lobby member management */
+.room-code-hint{font-size:8px!important;letter-spacing:0!important;color:var(--muted)!important;line-height:1.5}
+.player-identity{min-width:0}
+.player-actions{display:flex!important;align-items:center;justify-content:flex-end;margin-left:auto;min-width:0}
+.remove-member-btn{min-height:32px}
+.remove-confirm{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px}
+.remove-confirm>small{flex-basis:100%;text-align:right;color:var(--muted);font-size:9px;line-height:1.4}
+.remove-confirm .btn{min-height:30px;padding:0 9px;font-size:8px}
+.player>i{flex:0 0 auto}
+@media(max-width:680px){
+  .player{flex-wrap:wrap}
+  .player-actions{margin-left:auto}
+  .remove-confirm{justify-content:flex-start}
+  .remove-confirm>small{text-align:left}
+}
