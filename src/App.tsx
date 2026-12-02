@@ -264,7 +264,7 @@ export default function App() {
   const [notice, setNotice] = useState("");
   const [createForm, setCreateForm] = useState({
     name: "", nickname: "", maxPlayers: "8", password: "",
-    avatar: AVATARS[0], language: "th" as Language,
+    avatar: AVATARS[0],
     difficulty: "basic" as Difficulty
   });
   const [joinForm, setJoinForm] = useState({
@@ -484,9 +484,7 @@ export default function App() {
             <div className="panel-title"><span>✳</span><div><h2>{t.create}</h2><small>{t.roomSetup}</small></div></div>
             <label>{t.roomName}<input placeholder={t.roomNamePlaceholder} value={createForm.name} maxLength={40} onChange={e => setCreateForm({ ...createForm, name: e.target.value })} required /></label>
             <label>{t.nickname}<input value={createForm.nickname} maxLength={20} onChange={e => setCreateForm({ ...createForm, nickname: e.target.value })} required /></label>
-            <div className="two-col">
-              <label>{t.max}<input type="number" min="2" max="100" value={createForm.maxPlayers} onChange={e => setCreateForm({ ...createForm, maxPlayers: e.target.value })} /></label>
-            </div>
+            <label>{t.max}<input type="number" min="2" max="100" value={createForm.maxPlayers} onChange={e => setCreateForm({ ...createForm, maxPlayers: e.target.value })} /></label>
             <label>{t.password}<input type="password" value={createForm.password} onChange={e => setCreateForm({ ...createForm, password: e.target.value })} placeholder={t.passwordPlaceholder} /></label>
             <small className="hint">{t.passwordHelp}</small>
             <div className="field-label">{t.avatar}</div>
