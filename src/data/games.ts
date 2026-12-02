@@ -39,13 +39,13 @@ export const GAMES: GameDefinition[] = [
   {
     id: "truth-or-dare",
     name: { th: "จริงหรือกล้า", en: "Truth or Dare" },
-    description: { th: "เลือกตอบคำถามจริงใจหรือรับภารกิจสนุก ๆ ตามความสมัครใจ", en: "Choose an honest question or a playful challenge, always by choice." },
+    description: { th: "ผู้เล่นเลือกจริงหรือกล้าในแต่ละตา พร้อมสิทธิ์ขอผ่านได้เสมอ", en: "Choose Truth or Dare on each turn, with the option to skip at any time." },
     category: "party", emoji: "🎤", accent: "pink"
   },
   {
     id: "quiz",
     name: { th: "เกมตอบคำถาม", en: "Quiz" },
-    description: { th: "ทดสอบความรู้ แข่งขันตอบคำถามได้ทั้งแบบเดี่ยวและแบบทีม", en: "Test your knowledge with individual or team trivia rounds." },
+    description: { th: "ตอบคำถามแบบ 4 ตัวเลือก แข่งขันได้ทั้งแบบเดี่ยวและแบบทีม", en: "Answer four-option questions in individual or team play." },
     category: "knowledge", emoji: "🧠", accent: "gold"
   },
   {
