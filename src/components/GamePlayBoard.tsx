@@ -119,8 +119,8 @@ export default function GamePlayBoard({
     };
   }, [gameplay.votes, run.participants]);
 
-  async function persistRun(nextRun: GameRun, usedContentIds = session.usedContentIds) {
-    await persistSession({
+  async function persistRun(nextRun: GameRun, usedContentIds = session.usedContentIds): Promise<boolean> {
+    return persistSession({
       ...session,
       currentGame: nextRun,
       usedContentIds
