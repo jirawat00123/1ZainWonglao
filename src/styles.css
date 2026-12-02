@@ -133,3 +133,9 @@ footer{max-width:1440px;margin:auto;min-height:58px;border-top:1px solid var(--l
 .capacity-controls .btn{margin:0;min-width:0;white-space:normal;line-height:1.35;padding:9px 10px}
 .capacity-controls .btn:disabled{opacity:.42;cursor:not-allowed}
 @media(max-width:420px){.capacity-controls{grid-template-columns:1fr}}
+
+/* Lobby lock setup */
+.lock-password-form{display:grid;gap:9px;margin-top:12px;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--soft-surface)}
+.lock-password-form label{display:grid;gap:6px;color:var(--app-text);font-size:10px}
+.lock-password-form input{width:100%;min-width:0;box-sizing:border-box}
+.lock-password-form .btn{margin:0}
