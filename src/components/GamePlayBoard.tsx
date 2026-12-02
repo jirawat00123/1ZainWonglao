@@ -8,7 +8,7 @@ import {
   pickNextWheelPlayer
 } from "../data/gameplayRuntime";
 import type { PartySession } from "../data/partySessionRepository";
-import type { ContentCategoryId } from "../data/gameplayContent";
+import { CONTENT_CATEGORIES, type ContentCategoryId } from "../data/gameplayContent";
 
 interface GamePlayBoardProps {
   run: GameRun;
@@ -103,6 +103,14 @@ export default function GamePlayBoard({
   const wheelEntries = run.playMode === "team"
     ? run.teams.map((team) => ({ id: team.id, name: team.name }))
     : run.participants;
+  const selectedCategories = gameplay.contentCategories?.length
+    ? gameplay.contentCategories as ContentCategoryId[]
+    : gameplay.contentCategory
+      ? [gameplay.contentCategory as ContentCategoryId]
+      : ["general" as ContentCategoryId];
+  const categoryLabel = selectedCategories
+    .map((category) => CONTENT_CATEGORIES.find((item) => item.id === category)?.label[language] ?? category)
+    .join(" · ");
   const currentPlayer = wheelEntries.find((player) => player.id === gameplay.currentTargetId);
   const currentTeam = run.teams.find((team) => team.id === gameplay.currentTargetId);
   const currentVoter = run.participants[gameplay.currentVoterIndex ?? 0];
@@ -145,14 +153,13 @@ export default function GamePlayBoard({
       (run.gameId === "never-have-i-ever" || run.gameId === "most-likely-to")
       && !gameplay.currentContentId
     ) {
-      const category = (gameplay.contentCategory ?? "general") as ContentCategoryId;
-      const selection = pickNextPrompt(run.gameId, category, run.difficulty, session);
+      const selection = pickNextPrompt(run.gameId, selectedCategories, run.difficulty, session);
       if (!selection) return;
       void persistRun({
         ...run,
         gameplay: {
           ...gameplay,
-          contentCategory: category,
+          contentCategories: selectedCategories,
           currentContentId: selection.item.id,
           currentContent: selection.item.text,
           currentVoterIndex: 0,
@@ -193,8 +200,7 @@ export default function GamePlayBoard({
       await completeOrAdvance(finishGameRun(run));
       return;
     }
-    const category = (gameplay.contentCategory ?? "general") as ContentCategoryId;
-    const selection = pickNextPrompt(run.gameId, category, run.difficulty, session);
+    const selection = pickNextPrompt(run.gameId, selectedCategories, run.difficulty, session);
     if (!selection) return;
     await completeOrAdvance({
       ...run,
@@ -262,7 +268,7 @@ export default function GamePlayBoard({
 
         {isNever && (
           <div className="gameplay-content-card">
-            <div className="gameplay-category">{t.categories[gameplay.contentCategory as ContentCategoryId] ?? t.categories.general}</div>
+            <div className="gameplay-category">{categoryLabel}</div>
             <p className="gameplay-prompt">{promptText || t.noContent}</p>
             <p>{t.promptHint}</p>
             <button className="button primary" type="button" onClick={nextPrompt} disabled={!promptText}>
@@ -273,7 +279,7 @@ export default function GamePlayBoard({
 
         {isMostLikely && (
           <div className="gameplay-content-card voting-card">
-            <div className="gameplay-category">{t.categories[gameplay.contentCategory as ContentCategoryId] ?? t.categories.general}</div>
+            <div className="gameplay-category">{categoryLabel}</div>
             <p className="gameplay-prompt">{promptText || t.noContent}</p>
             {!gameplay.revealed ? (
               <>
