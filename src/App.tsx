@@ -82,6 +82,17 @@ const copy = {
     themeNotes: { midnight: "ดำ เรียบ เท่", ember: "ส้ม อบอุ่น", violet: "ม่วง ลึกลับ" },
     artworkTurn: "ตาคุณแล้ว",
     artworkVibe: "บรรยากาศดี",
+    joinRequired: "กรุณากรอกรหัสห้องและชื่อเล่น",
+    capacityFullNotice: "ห้องเต็มแล้ว ส่งคำขอให้เจ้าของห้องพิจารณาเพิ่มจำนวนสมาชิก",
+    previewRequestSent: "ส่งคำขอเข้าห้องตัวอย่างแล้ว กลับไปอนุมัติใน Lobby",
+    capacityLimitReached: "ห้องถึงจำนวนสูงสุดที่ระบบตัวอย่างกำหนดแล้ว",
+    capacityExtended: "เพิ่มจำนวนสมาชิกแล้ว กรุณาอนุมัติคำขอเข้าห้อง",
+    capacityRejected: "ปฏิเสธคำขอเนื่องจากห้องเต็มแล้ว",
+    memberApproved: "อนุมัติสมาชิกตัวอย่างแล้ว",
+    hostTag: "เจ้าของห้อง",
+    languageThai: "ภาษาไทย",
+    languageEnglish: "ภาษาอังกฤษ",
+    themeLabels: { midnight: "มิดไนท์", ember: "เอมเบอร์", violet: "ไวโอเล็ต" },
     steps: ["สร้างห้อง", "ชวนเพื่อน", "เลือกเกม"],
     descriptions: ["ตั้งชื่อวงและเลือกจำนวนคน", "แชร์รหัสห้องให้เพื่อนเข้าร่วม", "เตรียมสนุกไปด้วยกัน"]
   },
@@ -147,6 +158,17 @@ const copy = {
     themeNotes: { midnight: "Minimal dark", ember: "Warm orange", violet: "Mysterious purple" },
     artworkTurn: "YOUR TURN",
     artworkVibe: "GOOD VIBES",
+    joinRequired: "Enter a room code and nickname.",
+    capacityFullNotice: "The room is full. Ask the host to increase the player limit.",
+    previewRequestSent: "Preview request sent. Approve it in the lobby.",
+    capacityLimitReached: "The preview room has reached its player limit.",
+    capacityExtended: "Player limit increased. Approve the pending join request.",
+    capacityRejected: "Join request rejected because the room is full.",
+    memberApproved: "Preview member approved.",
+    hostTag: "Host",
+    languageThai: "Thai",
+    languageEnglish: "English",
+    themeLabels: { midnight: "Midnight", ember: "Ember", violet: "Violet" },
     steps: ["Create a room", "Invite friends", "Pick a game"],
     descriptions: ["Name your room and set the player limit", "Share the room code with your group", "Get everyone playing together"]
   }
@@ -213,7 +235,7 @@ export default function App() {
     event.preventDefault();
     const enteredCode = joinForm.code.trim().toUpperCase();
     const nickname = joinForm.nickname.trim();
-    if (!enteredCode || !nickname) return setNotice(language === "th" ? "กรุณากรอกรหัสห้องและชื่อเล่น" : "Enter a room code and nickname.");
+    if (!enteredCode || !nickname) return setNotice(t.joinRequired);
     if (!room || room.code !== enteredCode) return setNotice(t.missing);
     if (room.isLocked && room.password !== joinForm.password) return setNotice(t.wrongPassword);
     if (room.players.some(p => p.nickname.toLowerCase() === nickname.toLowerCase())) return setNotice(t.duplicateName);
@@ -221,32 +243,30 @@ export default function App() {
     const playerRequest = { id: id(), nickname, avatar: joinForm.avatar };
     if (room.players.length >= room.maxPlayers) {
       setCapacityRequest(playerRequest);
-      setNotice(language === "th"
-        ? "ห้องเต็มแล้ว ส่งคำขอให้เจ้าของห้องพิจารณาเพิ่มจำนวนสมาชิก"
-        : "The room is full. The host has been notified to increase the player limit.");
+      setNotice(t.capacityFullNotice);
       setPage("lobby");
       return;
     }
     setRequest(playerRequest);
-    setNotice(language === "th" ? "ส่งคำขอเข้าห้องตัวอย่างแล้ว กลับไปอนุมัติใน Lobby" : "Preview request sent. Approve it in the lobby.");
+    setNotice(t.previewRequestSent);
     setPage("lobby");
   }
 
   function increaseCapacityForRequest() {
     if (!room || !capacityRequest) return;
     if (room.maxPlayers >= 100) {
-      setNotice(language === "th" ? "ห้องถึงจำนวนสูงสุดที่ระบบตัวอย่างกำหนดแล้ว" : "The preview room has reached its player limit.");
+      setNotice(t.capacityLimitReached);
       setCapacityRequest(null);
       return;
     }
     setRoom({ ...room, maxPlayers: room.maxPlayers + 1 });
     setRequest(capacityRequest);
     setCapacityRequest(null);
-    setNotice(language === "th" ? "เพิ่มจำนวนสมาชิกแล้ว กรุณาอนุมัติคำขอเข้าห้อง" : "Player limit increased. Approve the pending join request.");
+    setNotice(t.capacityExtended);
   }
   function rejectCapacityRequest() {
     setCapacityRequest(null);
-    setNotice(language === "th" ? "ปฏิเสธคำขอเนื่องจากห้องเต็มแล้ว" : "Join request rejected because the room is full.");
+    setNotice(t.capacityRejected);
   }
 
   function approve() {
@@ -254,7 +274,7 @@ export default function App() {
     if (room.players.length >= room.maxPlayers) { setNotice(t.full); setRequest(null); return; }
     setRoom({ ...room, players: [...room.players, { ...request, isHost: false }] });
     setRequest(null);
-    setNotice(language === "th" ? "อนุมัติสมาชิกตัวอย่างแล้ว" : "Preview member approved.");
+    setNotice(t.memberApproved);
   }
   function copyCode() {
     if (!room) return;
@@ -332,14 +352,14 @@ export default function App() {
             <label>{t.nickname}<input value={createForm.nickname} maxLength={20} onChange={e => setCreateForm({ ...createForm, nickname: e.target.value })} required /></label>
             <div className="two-col">
               <label>{t.max}<input type="number" min="2" max="100" value={createForm.maxPlayers} onChange={e => setCreateForm({ ...createForm, maxPlayers: e.target.value })} /></label>
-              <label>{t.language}<select value={createForm.language} onChange={e => setCreateForm({ ...createForm, language: e.target.value as Language })}><option value="th">ภาษาไทย</option><option value="en">English</option></select></label>
+              <label>{t.language}<select value={createForm.language} onChange={e => setCreateForm({ ...createForm, language: e.target.value as Language })}><option value="th">{t.languageThai}</option><option value="en">{t.languageEnglish}</option></select></label>
             </div>
             <label>{t.password}<input type="password" value={createForm.password} onChange={e => setCreateForm({ ...createForm, password: e.target.value })} placeholder={t.passwordPlaceholder} /></label>
             <small className="hint">{t.passwordHelp}</small>
             <div className="field-label">{t.avatar}</div>
             <div className="avatars">{AVATARS.map(a => <button type="button" key={a} className={createForm.avatar === a ? "avatar chosen" : "avatar"} onClick={() => setCreateForm({ ...createForm, avatar: a })}>{a}</button>)}</div>
             <div className="field-label">{t.theme}</div>
-            <div className="themes">{THEMES.map(item => <button type="button" key={item.id} className={"theme-choice " + item.id + (createForm.theme === item.id ? " chosen" : "")} onClick={() => setCreateForm({ ...createForm, theme: item.id })}><i /><b>{item.name}</b><small>{t.themeNotes[item.id]}</small></button>)}</div>
+            <div className="themes">{THEMES.map(item => <button type="button" key={item.id} className={"theme-choice " + item.id + (createForm.theme === item.id ? " chosen" : "")} onClick={() => setCreateForm({ ...createForm, theme: item.id })}><i /><b>{t.themeLabels[item.id]}</b><small>{t.themeNotes[item.id]}</small></button>)}</div>
             <label>{t.difficulty}<select value={createForm.difficulty} onChange={e => setCreateForm({ ...createForm, difficulty: e.target.value as Difficulty })}><option value="basic">{t.basic}</option><option value="medium">{t.medium}</option><option value="high">{t.high}</option></select></label>
             <button className="btn primary full" type="submit">{t.submitCreate} →</button>
           </form>
@@ -371,14 +391,14 @@ export default function App() {
         <div className="lobby-grid">
           <div className="panel lobby-panel">
             <div className="panel-title"><span>♟</span><div><h2>{t.members}</h2><small>{t.playersSub}</small></div><b className="count">{room.players.length}/{room.maxPlayers}</b></div>
-            {room.players.map(player => <div className="player" key={player.id}><span className="player-avatar">{player.avatar}</span><div><b>{player.nickname}</b><small>{player.isHost ? t.host : t.online}</small></div>{player.isHost && <strong className="host-tag">HOST</strong>}<i /></div>)}
+            {room.players.map(player => <div className="player" key={player.id}><span className="player-avatar">{player.avatar}</span><div><b>{player.nickname}</b><small>{player.isHost ? t.host : t.online}</small></div>{player.isHost && <strong className="host-tag">{t.hostTag.toUpperCase()}</strong>}<i /></div>)}
             {capacityRequest && <div className="request"><div><b>{t.capacityFull}</b><p>{capacityRequest.avatar} {capacityRequest.nickname}</p></div><div className="request-actions"><button className="btn primary small" onClick={increaseCapacityForRequest}>{t.addPlace}</button><button className="btn secondary small" onClick={rejectCapacityRequest}>{t.reject}</button></div></div>}
             {request ? <div className="request"><div><b>{t.pending}</b><p>{request.avatar} {request.nickname}</p></div><div className="request-actions"><button className="btn primary small" onClick={approve}>{t.approve}</button><button className="btn secondary small" onClick={() => { setRequest(null); setNotice(t.reject); }}>{t.reject}</button></div></div> : !capacityRequest ? <div className="empty">{t.noPending}</div> : null}
           </div>
           <aside className="panel lobby-panel">
             <div className="panel-title"><span>⚙</span><div><h2>{t.roomSettings}</h2><small>{t.hostControls}</small></div></div>
             <div className="setting"><span>{t.difficulty}</span><b>{room.difficulty === "basic" ? t.basic : room.difficulty === "medium" ? t.medium : t.high}</b></div>
-            <div className="setting"><span>{t.theme}</span><b>{room.theme}</b></div>
+            <div className="setting"><span>{t.theme}</span><b>{t.themeLabels[room.theme]}</b></div>
             <div className="setting"><span>{t.lock}</span><b>{room.isLocked ? "ON" : "OFF"}</b></div>
             <button className="btn secondary full" disabled={!room.isLocked && !room.password} title={!room.password ? t.lockHintTitle : ""} onClick={() => setRoom({ ...room, isLocked: !room.isLocked })}>{room.isLocked ? t.unlock : t.lock}</button>
             {!room.password && <small className="hint">{t.lockHint}</small>}
