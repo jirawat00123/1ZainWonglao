@@ -29,24 +29,39 @@ export function pickNextPrompt(
   const selectedCategories = [...new Set(categories)].sort();
   if (selectedCategories.length === 0) return null;
 
-  // A multi-category selection is treated as one combined pack. A single
-  // category keeps its previous history key for saved-session compatibility.
+  // Combine eligible prompts across all selected categories, while keeping
+  // history per category so switching category combinations cannot re-show
+  // prompts that were already used in the same Party Session.
   const pack = selectedCategories
     .flatMap((category) => getContentPack(gameId, category))
     .filter((item) => difficultyRank[item.difficulty] <= difficultyRank[difficulty]);
   if (pack.length === 0) return null;
 
-  const historyKey = `${gameId}:${selectedCategories.join()}`;
-  const previous = session.usedContentIds[historyKey] ?? [];
-  const available = pack.filter((item) => !previous.includes(item.id));
+  const usedByCategory = new Map(
+    selectedCategories.map((category) => [
+      category,
+      session.usedContentIds[`${gameId}:${category}`] ?? []
+    ])
+  );
+  const available = pack.filter((item) => !(usedByCategory.get(item.category) ?? []).includes(item.id));
   const cycle = available.length === 0;
   const pool = cycle ? pack : available;
   const item = pool[randomIndex(pool.length)];
-  const nextUsed = cycle ? [item.id] : [...previous, item.id];
+  const nextUsed = { ...session.usedContentIds };
+
+  selectedCategories.forEach((category) => {
+    const historyKey = `${gameId}:${category}`;
+    if (cycle) nextUsed[historyKey] = [];
+  });
+  const itemHistoryKey = `${gameId}:${item.category}`;
+  const previousForItemCategory = cycle
+    ? []
+    : nextUsed[itemHistoryKey] ?? [];
+  nextUsed[itemHistoryKey] = [...previousForItemCategory, item.id];
 
   return {
     item,
-    usedContentIds: { ...session.usedContentIds, [historyKey]: nextUsed },
+    usedContentIds: nextUsed,
     packCycle: cycle ? 2 : 1
   };
 }
