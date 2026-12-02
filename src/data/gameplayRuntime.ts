@@ -22,15 +22,21 @@ export interface PromptSelection {
 
 export function pickNextPrompt(
   gameId: string,
-  category: ContentCategoryId,
+  categories: ContentCategoryId[],
   difficulty: DifficultyLevel,
   session: PartySession
 ): PromptSelection | null {
-  const pack = getContentPack(gameId, category)
+  const selectedCategories = [...new Set(categories)].sort();
+  if (selectedCategories.length === 0) return null;
+
+  // A multi-category selection is treated as one combined pack. A single
+  // category keeps its previous history key for saved-session compatibility.
+  const pack = selectedCategories
+    .flatMap((category) => getContentPack(gameId, category))
     .filter((item) => difficultyRank[item.difficulty] <= difficultyRank[difficulty]);
   if (pack.length === 0) return null;
 
-  const historyKey = `${gameId}:${category}`;
+  const historyKey = `${gameId}:${selectedCategories.join()}`;
   const previous = session.usedContentIds[historyKey] ?? [];
   const available = pack.filter((item) => !previous.includes(item.id));
   const cycle = available.length === 0;
