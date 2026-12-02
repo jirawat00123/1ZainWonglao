@@ -340,3 +340,32 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 .content-category-option.selected { border-color:var(--accent);color:var(--accent-contrast);background:var(--accent); }
 .content-category-option>span { width:18px;height:18px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;font-size:11px;line-height:1; }
 .content-category-field>small { display:block;margin-top:3px;color:var(--muted);font-size:10px;line-height:1.7; }
+
+
+/* Phase 3B — Truth or Dare and Quiz */
+.truth-dare-actions { display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%;margin-top:8px; }
+.content-type-badge { justify-self:center;padding:7px 13px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);font-size:11px;font-weight:850; }
+.quiz-card { justify-items:stretch;text-align:left; }
+.quiz-card .gameplay-category { justify-self:start; }
+.quiz-card .gameplay-prompt { text-align:center; }
+.quiz-options { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%; }
+.quiz-option { min-height:58px;padding:13px 15px;border:1px solid var(--line);border-radius:13px;color:var(--text);background:var(--panel);font:inherit;font-size:12px;font-weight:750;text-align:left;cursor:pointer;transition:border-color .15s,background .15s; }
+.quiz-option:hover { border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel)); }
+.quiz-feedback { justify-self:center;padding:9px 15px;border-radius:999px;font-size:13px;font-weight:900; }
+.quiz-feedback.correct { color:#4eaa78;background:#4eaa7818; }
+.quiz-feedback.incorrect { color:#d7837b;background:#d7837b18; }
+.quiz-answer { display:grid;gap:8px;padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--panel);font-size:12px;line-height:1.7; }
+.quiz-answer strong { color:var(--accent); }
+.quiz-answer p { margin:0;color:var(--muted); }
+.quiz-score-strip { display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line); }
+.quiz-score-strip span { display:inline-flex;gap:6px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--panel);font-size:10px; }
+.quiz-score-strip b { color:var(--accent); }
+.quiz-final-scores { display:grid;gap:8px;margin:18px 0; }
+.quiz-final-scores h2 { margin:0 0 4px;font-size:16px; }
+@media(max-width:640px) {
+  .truth-dare-actions { flex-direction:column; }
+  .truth-dare-actions .button { width:100%; }
+  .quiz-options { grid-template-columns:1fr; }
+  .quiz-option { min-height:50px; }
+  .quiz-card { text-align:left; }
+}

@@ -1,12 +1,6 @@
 import { useEffect, useMemo } from "react";
-import {
-  finishGameRun,
-  type GameRun
-} from "../data/gameEngine";
-import {
-  pickNextPrompt,
-  pickNextWheelPlayer
-} from "../data/gameplayRuntime";
+import { finishGameRun, type GameRun } from "../data/gameEngine";
+import { pickNextPrompt, pickNextWheelPlayer } from "../data/gameplayRuntime";
 import type { PartySession } from "../data/partySessionRepository";
 import { CONTENT_CATEGORIES, GAME_CONTENT, type ContentCategoryId } from "../data/gameplayContent";
 
@@ -23,80 +17,35 @@ interface GamePlayBoardProps {
 
 const copy = {
   th: {
-    playing: "กำลังเล่น",
-    round: "รอบ",
-    next: "ข้อต่อไป",
-    pause: "พักเกม",
-    finish: "จบเกมก่อนกำหนด",
-    selectedPlayer: "ผู้เล่นที่ถูกสุ่มได้",
-    wheelHint: "ระบบจะไม่สุ่มคนเดิมซ้ำจนกว่าผู้เล่นทุกคนจะถูกเลือกครบ",
+    playing: "กำลังเล่น", round: "รอบ", question: "ข้อ", next: "ข้อต่อไป", pause: "พักเกม", finish: "จบเกมก่อนกำหนด",
+    selectedPlayer: "ผู้เล่นที่ถูกสุ่มได้", wheelHint: "ระบบจะไม่สุ่มคนเดิมซ้ำจนกว่าผู้เล่นทุกคนจะถูกเลือกครบ",
     promptHint: "อ่านข้อความให้ทุกคนฟัง แล้วกดปุ่มเพื่อไปข้อต่อไป",
-    nextPrompt: "เปิดข้อความถัดไป",
-    voteInstruction: "ส่งอุปกรณ์ให้ผู้เล่นที่แสดงอยู่ แล้วเลือกคนที่คิดว่าตรงกับคำถามมากที่สุด",
-    voter: "ตาของผู้โหวต",
-    submitVote: "ส่งคะแนนโหวต",
-    waitingReveal: "ทุกคนโหวตครบแล้ว แสดงผลคะแนนของแต่ละคนด้านล่าง",
-    reveal: "เปิดผลโหวต",
-    results: "ผลโหวต",
-    votes: "คะแนน",
-    winner: "ได้รับคะแนนโหวตสูงสุด",
-    tie: "คะแนนเสมอกัน",
-    nextQuestion: "ไปคำถามถัดไป",
-    noContent: "หมวดนี้ยังไม่มีเนื้อหาในชุดเริ่มต้น",
-    saved: "บันทึกความคืบหน้าแล้ว",
-    home: "หน้าแรก",
-    category: "หมวดเนื้อหา",
-    categories: {
-      general: "ทั่วไป",
-      friends: "เพื่อน",
-      love: "ความรัก",
-      humor: "สายฮา",
-      secrets: "ความลับ"
-    }
+    nextPrompt: "เปิดข้อความถัดไป", voteInstruction: "ส่งอุปกรณ์ให้ผู้เล่นที่แสดงอยู่ แล้วเลือกคนที่คิดว่าตรงกับคำถามมากที่สุด",
+    voter: "ตาของผู้โหวต", waitingReveal: "ทุกคนโหวตครบแล้ว แสดงผลคะแนนของแต่ละคนด้านล่าง",
+    results: "ผลโหวต", votes: "คะแนน", winner: "ได้รับคะแนนโหวตสูงสุด", tie: "คะแนนเสมอกัน",
+    nextQuestion: "ไปคำถามถัดไป", noContent: "หมวดนี้ยังไม่มีเนื้อหาในชุดเริ่มต้น",
+    home: "หน้าแรก", categories: { general: "ทั่วไป", friends: "เพื่อน", love: "ความรัก", humor: "สายฮา", secrets: "ความลับ", science: "วิทยาศาสตร์", history: "ประวัติศาสตร์", geography: "ภูมิศาสตร์", technology: "เทคโนโลยี", entertainment: "บันเทิง" },
+    truth: "จริง (Truth)", dare: "กล้า (Dare)", chooseTruthDare: "เลือกคำท้าสำหรับผู้เล่นคนนี้", currentPlayer: "ผู้เล่นที่ถึงตา", truthHint: "ตอบตามความสมัครใจ สามารถขอผ่านได้", dareHint: "ทำภารกิจอย่างปลอดภัยและตามความสมัครใจ", done: "เรียบร้อย ไปคนถัดไป", skip: "ขอผ่าน",
+    quizTurn: "ตาของ", score: "คะแนน", correct: "ถูกต้อง!", incorrect: "ยังไม่ถูก", correctAnswer: "คำตอบที่ถูกต้อง", yourAnswer: "คำตอบของคุณ", explanation: "คำอธิบาย", submitAnswer: "เลือกคำตอบหนึ่งข้อ", continue: "ข้อต่อไป",
+    team: "ทีม", player: "ผู้เล่น"
   },
   en: {
-    playing: "In progress",
-    round: "Round",
-    next: "Next",
-    pause: "Pause",
-    finish: "Finish early",
-    selectedPlayer: "Selected player",
-    wheelHint: "A player will not be selected again until everyone has had a turn.",
+    playing: "In progress", round: "Round", question: "Question", next: "Next", pause: "Pause", finish: "Finish early",
+    selectedPlayer: "Selected player", wheelHint: "A player will not be selected again until everyone has had a turn.",
     promptHint: "Read the prompt to the group, then move to the next one.",
-    nextPrompt: "Next prompt",
-    voteInstruction: "Pass the device to the displayed voter and select who best fits the prompt.",
-    voter: "Current voter",
-    submitVote: "Submit vote",
-    waitingReveal: "Everyone has voted. The results are now shown below.",
-    reveal: "Reveal results",
-    results: "Voting results",
-    votes: "votes",
-    winner: "Top-voted",
-    tie: "Tie",
-    nextQuestion: "Next question",
-    noContent: "This category has no starter content yet.",
-    saved: "Progress saved",
-    home: "Home",
-    category: "Content category",
-    categories: {
-      general: "General",
-      friends: "Friends",
-      love: "Love",
-      humor: "Humor",
-      secrets: "Secrets"
-    }
+    nextPrompt: "Next prompt", voteInstruction: "Pass the device to the displayed voter and select who best fits the prompt.",
+    voter: "Current voter", waitingReveal: "Everyone has voted. The results are now shown below.",
+    results: "Voting results", votes: "votes", winner: "Top-voted", tie: "Tie",
+    nextQuestion: "Next question", noContent: "This category has no starter content yet.",
+    home: "Home", categories: { general: "General", friends: "Friends", love: "Love", humor: "Humor", secrets: "Secrets", science: "Science", history: "History", geography: "Geography", technology: "Technology", entertainment: "Entertainment" },
+    truth: "Truth", dare: "Dare", chooseTruthDare: "Choose a prompt type for this turn", currentPlayer: "Current player", truthHint: "Answer only if you feel comfortable. You may skip.", dareHint: "Keep the challenge safe and voluntary.", done: "Done — next player", skip: "Skip",
+    quizTurn: "Up next", score: "Points", correct: "Correct!", incorrect: "Not quite", correctAnswer: "Correct answer", yourAnswer: "Your answer", explanation: "Explanation", submitAnswer: "Choose one answer", continue: "Next question",
+    team: "Team", player: "Player"
   }
 } as const;
 
 export default function GamePlayBoard({
-  run,
-  session,
-  language,
-  persistSession,
-  onPause,
-  onFinish,
-  onHome,
-  onComplete
+  run, session, language, persistSession, onPause, onFinish, onHome, onComplete
 }: GamePlayBoardProps) {
   const t = copy[language];
   const gameplay = run.gameplay ?? {};
@@ -106,57 +55,37 @@ export default function GamePlayBoard({
   const selectedCategories = useMemo<ContentCategoryId[]>(
     () => gameplay.contentCategories?.length
       ? gameplay.contentCategories as ContentCategoryId[]
-      : gameplay.contentCategory
-        ? [gameplay.contentCategory as ContentCategoryId]
-        : ["general"],
+      : gameplay.contentCategory ? [gameplay.contentCategory as ContentCategoryId] : ["general"],
     [gameplay.contentCategories, gameplay.contentCategory]
   );
+  const activeTurn = run.turnOrder[run.currentTurnIndex] ?? run.turnOrder[0];
   const currentPromptCategory = GAME_CONTENT.find((item) => item.id === gameplay.currentContentId)?.category;
   const categoryLabel = currentPromptCategory
     ? CONTENT_CATEGORIES.find((item) => item.id === currentPromptCategory)?.label[language] ?? currentPromptCategory
-    : selectedCategories
-      .map((category) => CONTENT_CATEGORIES.find((item) => item.id === category)?.label[language] ?? category)
-      .join(" · ");
+    : selectedCategories.map((category) => CONTENT_CATEGORIES.find((item) => item.id === category)?.label[language] ?? category).join(" · ");
   const currentPlayer = wheelEntries.find((player) => player.id === gameplay.currentTargetId);
   const currentTeam = run.teams.find((team) => team.id === gameplay.currentTargetId);
   const currentVoter = run.participants[gameplay.currentVoterIndex ?? 0];
   const voteResults = useMemo(() => {
     const counts: Record<string, number> = {};
-    Object.values(gameplay.votes ?? {}).forEach((targetId) => {
-      counts[targetId] = (counts[targetId] ?? 0) + 1;
-    });
+    Object.values(gameplay.votes ?? {}).forEach((targetId) => { counts[targetId] = (counts[targetId] ?? 0) + 1; });
     const maxVotes = Math.max(0, ...Object.values(counts));
-    return {
-      counts,
-      maxVotes,
-      winners: run.participants.filter((player) => counts[player.id] === maxVotes && maxVotes > 0)
-    };
+    return { counts, winners: run.participants.filter((player) => counts[player.id] === maxVotes && maxVotes > 0) };
   }, [gameplay.votes, run.participants]);
 
   async function persistRun(nextRun: GameRun, usedContentIds = session.usedContentIds): Promise<boolean> {
-    return persistSession({
-      ...session,
-      currentGame: nextRun,
-      usedContentIds
-    });
+    return persistSession({ ...session, currentGame: nextRun, usedContentIds });
   }
 
   useEffect(() => {
     if (run.gameId === "random-wheel" && !gameplay.currentTargetId) {
-      const selection = pickNextWheelPlayer(
-        wheelEntries,
-        session,
-        run.playMode === "team" ? "random-wheel:teams" : "random-wheel:players"
-      );
+      const selection = pickNextWheelPlayer(wheelEntries, session, run.playMode === "team" ? "random-wheel:teams" : "random-wheel:players");
       if (!selection) return;
-      void persistRun({
-        ...run,
-        gameplay: { ...gameplay, currentTargetId: selection.player.id }
-      }, selection.usedContentIds);
+      void persistRun({ ...run, gameplay: { ...gameplay, currentTargetId: selection.player.id } }, selection.usedContentIds);
       return;
     }
     if (
-      (run.gameId === "never-have-i-ever" || run.gameId === "most-likely-to")
+      (run.gameId === "never-have-i-ever" || run.gameId === "most-likely-to" || run.gameId === "quiz")
       && !gameplay.currentContentId
     ) {
       const selection = pickNextPrompt(run.gameId, selectedCategories, run.difficulty, session);
@@ -168,6 +97,11 @@ export default function GamePlayBoard({
           contentCategories: selectedCategories,
           currentContentId: selection.item.id,
           currentContent: selection.item.text,
+          currentOptions: selection.item.options ?? null,
+          correctOptionIndex: selection.item.correctOptionIndex ?? null,
+          currentExplanation: selection.item.explanation ?? null,
+          selectedOptionIndex: null,
+          answerRevealed: false,
           currentVoterIndex: 0,
           votes: {},
           revealed: false
@@ -182,45 +116,22 @@ export default function GamePlayBoard({
   }
 
   async function nextWheelRound() {
-    if (run.currentRound >= run.totalRounds) {
-      await completeOrAdvance(finishGameRun(run));
-      return;
-    }
-    const selection = pickNextWheelPlayer(
-      wheelEntries,
-      session,
-      run.playMode === "team" ? "random-wheel:teams" : "random-wheel:players"
-    );
+    if (run.currentRound >= run.totalRounds) { await completeOrAdvance(finishGameRun(run)); return; }
+    const selection = pickNextWheelPlayer(wheelEntries, session, run.playMode === "team" ? "random-wheel:teams" : "random-wheel:players");
     if (!selection) return;
     await completeOrAdvance({
-      ...run,
-      currentRound: run.currentRound + 1,
-      currentTurnIndex: 0,
-      updatedAt: new Date().toISOString(),
+      ...run, currentRound: run.currentRound + 1, currentTurnIndex: 0, updatedAt: new Date().toISOString(),
       gameplay: { ...gameplay, currentTargetId: selection.player.id }
     }, selection.usedContentIds);
   }
 
   async function nextPrompt() {
-    if (run.currentRound >= run.totalRounds) {
-      await completeOrAdvance(finishGameRun(run));
-      return;
-    }
+    if (run.currentRound >= run.totalRounds) { await completeOrAdvance(finishGameRun(run)); return; }
     const selection = pickNextPrompt(run.gameId, selectedCategories, run.difficulty, session);
     if (!selection) return;
     await completeOrAdvance({
-      ...run,
-      currentRound: run.currentRound + 1,
-      currentTurnIndex: 0,
-      updatedAt: new Date().toISOString(),
-      gameplay: {
-        ...gameplay,
-        currentContentId: selection.item.id,
-        currentContent: selection.item.text,
-        currentVoterIndex: 0,
-        votes: {},
-        revealed: false
-      }
+      ...run, currentRound: run.currentRound + 1, currentTurnIndex: 0, updatedAt: new Date().toISOString(),
+      gameplay: { ...gameplay, currentContentId: selection.item.id, currentContent: selection.item.text, currentVoterIndex: 0, votes: {}, revealed: false }
     }, selection.usedContentIds);
   }
 
@@ -228,25 +139,74 @@ export default function GamePlayBoard({
     if (!currentVoter || gameplay.revealed) return;
     const votes = { ...(gameplay.votes ?? {}), [currentVoter.id]: targetId };
     const nextIndex = (gameplay.currentVoterIndex ?? 0) + 1;
-    const revealed = nextIndex >= run.participants.length;
+    await persistRun({ ...run, updatedAt: new Date().toISOString(), gameplay: { ...gameplay, votes, currentVoterIndex: nextIndex, revealed: nextIndex >= run.participants.length } });
+  }
+
+  async function chooseTruthDare(promptType: "truth" | "dare") {
+    if (gameplay.currentContentId) return;
+    const selection = pickNextPrompt("truth-or-dare", selectedCategories, run.difficulty, session, promptType);
+    if (!selection) return;
     await persistRun({
+      ...run, updatedAt: new Date().toISOString(),
+      gameplay: { ...gameplay, contentCategories: selectedCategories, promptType, currentContentId: selection.item.id, currentContent: selection.item.text }
+    }, selection.usedContentIds);
+  }
+
+  async function nextTruthDareRound() {
+    if (run.currentRound >= run.totalRounds) { await completeOrAdvance(finishGameRun(run)); return; }
+    await completeOrAdvance({
       ...run,
+      currentRound: run.currentRound + 1,
+      currentTurnIndex: (run.currentTurnIndex + 1) % run.turnOrder.length,
+      updatedAt: new Date().toISOString(),
+      gameplay: { ...gameplay, promptType: undefined, currentContentId: null, currentContent: null }
+    });
+  }
+
+  async function answerQuiz(optionIndex: number) {
+    if (gameplay.answerRevealed || !gameplay.currentContentId) return;
+    const isCorrect = optionIndex === gameplay.correctOptionIndex;
+    const scores = { ...(gameplay.quizScores ?? {}) };
+    if (isCorrect && activeTurn) scores[activeTurn.id] = (scores[activeTurn.id] ?? 0) + 1;
+    await persistRun({
+      ...run, updatedAt: new Date().toISOString(),
+      gameplay: { ...gameplay, selectedOptionIndex: optionIndex, answerRevealed: true, quizScores: scores }
+    });
+  }
+
+  async function nextQuizQuestion() {
+    if (run.currentRound >= run.totalRounds) { await completeOrAdvance(finishGameRun(run)); return; }
+    const selection = pickNextPrompt("quiz", selectedCategories, run.difficulty, session);
+    if (!selection) return;
+    await completeOrAdvance({
+      ...run,
+      currentRound: run.currentRound + 1,
+      currentTurnIndex: (run.currentTurnIndex + 1) % run.turnOrder.length,
       updatedAt: new Date().toISOString(),
       gameplay: {
         ...gameplay,
-        votes,
-        currentVoterIndex: nextIndex,
-        revealed
+        currentContentId: selection.item.id,
+        currentContent: selection.item.text,
+        currentOptions: selection.item.options ?? null,
+        correctOptionIndex: selection.item.correctOptionIndex ?? null,
+        currentExplanation: selection.item.explanation ?? null,
+        selectedOptionIndex: null,
+        answerRevealed: false
       }
-    });
+    }, selection.usedContentIds);
   }
 
   const promptText = gameplay.currentContent?.[language] ?? "";
   const isWheel = run.gameId === "random-wheel";
   const isNever = run.gameId === "never-have-i-ever";
   const isMostLikely = run.gameId === "most-likely-to";
+  const isTruthOrDare = run.gameId === "truth-or-dare";
+  const isQuiz = run.gameId === "quiz";
   const progress = Math.min(100, Math.round(((run.currentRound - 1) / run.totalRounds) * 100));
   const isLastRound = run.currentRound >= run.totalRounds;
+  const answerOptions = gameplay.currentOptions?.[language] ?? [];
+  const correctOption = gameplay.correctOptionIndex ?? -1;
+  const scores = gameplay.quizScores ?? {};
 
   return (
     <main className="page-content setup-page session-page">
@@ -256,7 +216,7 @@ export default function GamePlayBoard({
       </div>
       <section className="session-panel game-run-panel gameplay-board">
         <div className="eyebrow">{run.gameId.replaceAll("-", " ").toUpperCase()}</div>
-        <h1>{t.round} {run.currentRound} <span className="muted-inline">/ {run.totalRounds}</span></h1>
+        <h1>{(isQuiz ? t.question : t.round)} {run.currentRound} <span className="muted-inline">/ {run.totalRounds}</span></h1>
         <div className="session-progress-label"><span>{t.playing}</span><strong>{progress}%</strong></div>
         <div className="session-progress"><span style={{ width: `${progress}%` }}/></div>
 
@@ -266,9 +226,7 @@ export default function GamePlayBoard({
             <strong>{currentPlayer?.name ?? "…"}</strong>
             {currentTeam && <small>{currentTeam.memberNames.join(" · ")}</small>}
             <p>{t.wheelHint}</p>
-            <button className="button primary" type="button" onClick={nextWheelRound}>
-              {isLastRound ? t.finish : t.next}
-            </button>
+            <button className="button primary" type="button" onClick={nextWheelRound}>{isLastRound ? t.finish : t.next}</button>
           </div>
         )}
 
@@ -277,9 +235,7 @@ export default function GamePlayBoard({
             <div className="gameplay-category">{categoryLabel}</div>
             <p className="gameplay-prompt">{promptText || t.noContent}</p>
             <p>{t.promptHint}</p>
-            <button className="button primary" type="button" onClick={nextPrompt} disabled={!promptText}>
-              {isLastRound ? t.finish : t.nextPrompt}
-            </button>
+            <button className="button primary" type="button" onClick={nextPrompt} disabled={!promptText}>{isLastRound ? t.finish : t.nextPrompt}</button>
           </div>
         )}
 
@@ -293,14 +249,7 @@ export default function GamePlayBoard({
                 <div className="voter-banner">{t.voter}: <strong>{currentVoter?.name ?? "—"}</strong></div>
                 <div className="vote-options">
                   {run.participants.map((player) => (
-                    <button
-                      className="vote-option"
-                      type="button"
-                      key={player.id}
-                      onClick={() => void submitVote(player.id)}
-                    >
-                      {player.name}
-                    </button>
+                    <button className="vote-option" type="button" key={player.id} onClick={() => void submitVote(player.id)}>{player.name}</button>
                   ))}
                 </div>
                 <p className="session-help">{(gameplay.currentVoterIndex ?? 0) + 1}/{run.participants.length}</p>
@@ -308,26 +257,75 @@ export default function GamePlayBoard({
             ) : (
               <>
                 <h2>{t.results}</h2>
-                <p>{t.waitingReveal}</p>
                 <div className="vote-results">
-                  {run.participants
-                    .map((player) => ({ ...player, votes: voteResults.counts[player.id] ?? 0 }))
-                    .sort((a,b) => b.votes - a.votes)
-                    .map((player) => (
-                      <div className="vote-result-row" key={player.id}>
-                        <span>{player.name}</span>
-                        <strong>{player.votes} {t.votes}</strong>
-                      </div>
-                    ))}
+                  {run.participants.map((player) => ({ ...player, votes: voteResults.counts[player.id] ?? 0 })).sort((a,b) => b.votes - a.votes).map((player) => (
+                    <div className="vote-result-row" key={player.id}><span>{player.name}</span><strong>{player.votes} {t.votes}</strong></div>
+                  ))}
                 </div>
-                <p className="winner-line">
-                  {voteResults.winners.length > 1 ? t.tie : t.winner}: {voteResults.winners.map((player) => player.name).join(", ")}
-                </p>
-                <button className="button primary" type="button" onClick={nextPrompt}>
-                  {isLastRound ? t.finish : t.nextQuestion}
-                </button>
+                <p className="winner-line">{voteResults.winners.length > 1 ? t.tie : t.winner}: {voteResults.winners.map((player) => player.name).join(", ")}</p>
+                <button className="button primary" type="button" onClick={nextPrompt}>{isLastRound ? t.finish : t.nextQuestion}</button>
               </>
             )}
+          </div>
+        )}
+
+        {isTruthOrDare && (
+          <div className="gameplay-content-card">
+            <div className="gameplay-category">{categoryLabel}</div>
+            <div className="voter-banner">{t.currentPlayer}: <strong>{activeTurn?.name ?? "—"}</strong></div>
+            {!gameplay.currentContentId ? (
+              <>
+                <p className="gameplay-prompt">{t.chooseTruthDare}</p>
+                <div className="truth-dare-actions">
+                  <button className="button primary" type="button" onClick={() => void chooseTruthDare("truth")}>{t.truth}</button>
+                  <button className="button secondary" type="button" onClick={() => void chooseTruthDare("dare")}>{t.dare}</button>
+                </div>
+                <p className="session-help">{t.truthHint} · {t.dareHint}</p>
+              </>
+            ) : (
+              <>
+                <span className="content-type-badge">{gameplay.promptType === "truth" ? t.truth : t.dare}</span>
+                <p className="gameplay-prompt">{promptText}</p>
+                <p>{gameplay.promptType === "truth" ? t.truthHint : t.dareHint}</p>
+                <div className="truth-dare-actions">
+                  <button className="button primary" type="button" onClick={nextTruthDareRound}>{isLastRound ? t.finish : t.done}</button>
+                  <button className="button secondary" type="button" onClick={nextTruthDareRound}>{t.skip}</button>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+
+        {isQuiz && (
+          <div className="gameplay-content-card quiz-card">
+            <div className="gameplay-category">{categoryLabel}</div>
+            <div className="voter-banner">{t.quizTurn}: <strong>{activeTurn?.name ?? "—"}</strong>{activeTurn?.kind === "team" && <small> · {activeTurn.memberNames.join(", ")}</small>}</div>
+            <p className="gameplay-prompt">{promptText || t.noContent}</p>
+            {!gameplay.answerRevealed ? (
+              <>
+                <p>{t.submitAnswer}</p>
+                <div className="quiz-options">
+                  {answerOptions.map((option,index) => (
+                    <button className="quiz-option" type="button" key={index} onClick={() => void answerQuiz(index)}>{String.fromCharCode(65+index)}. {option}</button>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <>
+                <div className={gameplay.selectedOptionIndex === correctOption ? "quiz-feedback correct" : "quiz-feedback incorrect"}>
+                  {gameplay.selectedOptionIndex === correctOption ? t.correct : t.incorrect}
+                </div>
+                <div className="quiz-answer">
+                  <p><b>{t.yourAnswer}:</b> {answerOptions[gameplay.selectedOptionIndex ?? -1] ?? "—"}</p>
+                  <strong>{t.correctAnswer}: {answerOptions[correctOption] ?? "—"}</strong>
+                  {gameplay.currentExplanation?.[language] && <p><b>{t.explanation}:</b> {gameplay.currentExplanation[language]}</p>}
+                </div>
+                <button className="button primary" type="button" onClick={nextQuizQuestion}>{isLastRound ? t.finish : t.continue}</button>
+              </>
+            )}
+            <div className="quiz-score-strip">
+              {run.turnOrder.map((turn) => <span key={turn.id}>{turn.name}: <b>{scores[turn.id] ?? 0}</b></span>)}
+            </div>
           </div>
         )}
 

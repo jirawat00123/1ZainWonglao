@@ -16,13 +16,16 @@ The approved game scope needs bilingual content packs, category filtering, game-
 5. Persist used IDs in PartySession.usedContentIds. In a multi-category run, draw randomly from all still-unused eligible prompts across the selected categories. Start a new combined cycle only after every selected category's eligible prompts have been used.
 6. Use a separate `random-wheel:players` history key for Random Wheel; a participant is not reselected until all participants have been selected.
 7. Keep Most Likely To votes in GameRun but never render the vote totals until every participant has submitted a vote.
-8. Exclude 18+ starter content until the dedicated content-safety/consent flow is implemented.
+8. Truth and Dare prompts share the category-based selection runtime but use separate history namespaces for each prompt type, so consuming a Truth prompt does not consume the Dare pack.
+9. Quiz questions carry four localized answer choices, a correct option index, and a localized explanation. The selected answer and reveal state are persisted before advancing the next turn.
+10. Exclude 18+ starter content until the dedicated content-safety/consent flow is implemented.
 
 ## Consequences
 
 - The starter packs can be expanded without changing the gameplay component contract.
 - The shared setup flow can expose multi-category selection for any future game that registers category-based content packs. Games without category-based content do not show a category selector.
 - The minimum content amount is the difficulty default multiplied by the number of selected categories.
+- Quiz score totals are stored with the active GameRun and do not require a server-side score service.
 - No-repeat behavior survives refresh and browser restart on the same device.
 - Starting a New Party Session clears the used-ID history.
 - The Phase 3A seed packs are intentionally smaller than the approved release targets; Phase 3 release cannot be considered content-complete until all target quantities are met.
