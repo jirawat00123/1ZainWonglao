@@ -29,7 +29,7 @@ import {
 } from "../data/partySessionRepository";
 import { GAMES } from "../data/games";
 import GamePlayBoard from "./GamePlayBoard";
-import { CONTENT_CATEGORIES, type ContentCategoryId } from "../data/gameplayContent";
+import { getAvailableCategories, type ContentCategoryId } from "../data/gameplayContent";
 
 type Language = "th" | "en";
 type SessionView = "loading" | "settings" | "resume" | "playing" | "paused" | "completed";
@@ -54,7 +54,9 @@ const copy = {
     medium: "ปานกลาง",
     high: "ท้าทาย",
     amount: "จำนวนที่ต้องการเล่น",
-    minAmount: "ปรับเพิ่มได้ แต่ลดต่ำกว่าค่าเริ่มต้นของระดับนี้ไม่ได้",
+    minAmount: "ปรับเพิ่มได้ แต่ลดต่ำกว่าจำนวนขั้นต่ำที่คำนวณจากระดับและจำนวนหมวดไม่ได้",
+    categories: "เลือกหมวดเนื้อหา (เลือกได้หลายหมวด)",
+    categoryHint: "ระบบจะสุ่มคำถามปะปนจากทุกหมวดที่เลือก จำนวนขั้นต่ำ = จำนวนพื้นฐานของระดับ × จำนวนหมวด",
     playMode: "รูปแบบการเล่น",
     individual: "เล่นรายบุคคล",
     team: "เล่นเป็นทีม",
@@ -111,7 +113,9 @@ const copy = {
     medium: "Medium",
     high: "High",
     amount: "Amount to play",
-    minAmount: "You can increase this amount, but not below the default for the selected level.",
+    minAmount: "You can increase this amount, but not below the minimum calculated from difficulty and selected categories.",
+    categories: "Content categories (select multiple)",
+    categoryHint: "Prompts are mixed randomly from all selected categories. Minimum amount = difficulty default × selected category count.",
     playMode: "Play mode",
     individual: "Individual",
     team: "Teams",
@@ -208,8 +212,11 @@ export default function GameSessionFlow({
 }: GameSessionFlowProps) {
   const t = copy[language];
   const gameSetting = getGameSetting(game.id);
+  const availableContentCategories = getAvailableCategories(game.id);
   const [difficulty, setDifficulty] = useState<DifficultyLevel>("basic");
-  const [contentCategory, setContentCategory] = useState<ContentCategoryId>("general");
+  const [selectedContentCategories, setSelectedContentCategories] = useState<ContentCategoryId[]>(() =>
+    availableContentCategories.length > 0 ? [availableContentCategories[0].id] : []
+  );
   const [amount, setAmount] = useState(() => getDefaultAmount(game.id, "basic"));
   const [playMode, setPlayMode] = useState<PlayMode>("individual");
   const [teamSetupMode, setTeamSetupMode] = useState<TeamSetupMode>("random");
@@ -241,7 +248,8 @@ export default function GameSessionFlow({
     return () => { active = false; };
   }, []);
 
-  const minimumAmount = gameSetting.defaultAmount[difficulty];
+  const baseMinimumAmount = gameSetting.defaultAmount[difficulty];
+  const minimumAmount = baseMinimumAmount * Math.max(1, selectedContentCategories.length);
   const activeRun = partySession?.currentGame ?? null;
   const activeGameDefinition = activeRun ? GAMES.find((item) => item.id === activeRun.gameId) ?? game : game;
   const currentTurn = activeRun ? getCurrentTurn(activeRun) : null;
@@ -294,8 +302,8 @@ export default function GameSessionFlow({
         participants,
         teams
       }),
-      gameplay: ["never-have-i-ever", "most-likely-to"].includes(game.id)
-        ? { contentCategory, currentContentId: null, currentContent: null, currentVoterIndex: 0, votes: {}, revealed: false }
+      gameplay: availableContentCategories.length > 0
+        ? { contentCategories: selectedContentCategories, currentContentId: null, currentContent: null, currentVoterIndex: 0, votes: {}, revealed: false }
         : game.id === "random-wheel"
           ? { currentTargetId: null }
           : undefined
@@ -525,7 +533,7 @@ export default function GameSessionFlow({
               onChange={(event) => {
                 const next = event.target.value as DifficultyLevel;
                 setDifficulty(next);
-                setAmount(getDefaultAmount(game.id, next));
+                setAmount(getDefaultAmount(game.id, next) * Math.max(1, selectedContentCategories.length));
               }}
             >
               {DIFFICULTY_LEVELS.map((level) => (
@@ -549,18 +557,37 @@ export default function GameSessionFlow({
           </label>
         </div>
 
-        {["never-have-i-ever", "most-likely-to"].includes(game.id) && (
-          <label className="session-field content-category-field">
-            <span>หมวดเนื้อหา / Content category</span>
-            <select
-              value={contentCategory}
-              onChange={(event) => setContentCategory(event.target.value as ContentCategoryId)}
-            >
-              {CONTENT_CATEGORIES.map((item) => (
-                <option key={item.id} value={item.id}>{item.label[language]}</option>
-              ))}
-            </select>
-          </label>
+        {availableContentCategories.length > 0 && (
+          <div className="session-field content-category-field">
+            <span>{t.categories}</span>
+            <div className="content-category-options">
+              {availableContentCategories.map((item) => {
+                const selected = selectedContentCategories.includes(item.id);
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={selected ? "content-category-option selected" : "content-category-option"}
+                    aria-pressed={selected}
+                    onClick={() => {
+                      const next = selected
+                        ? selectedContentCategories.filter((category) => category !== item.id)
+                        : [...selectedContentCategories, item.id];
+                      if (next.length === 0) return;
+                      const oldMinimum = baseMinimumAmount * Math.max(1, selectedContentCategories.length);
+                      const extraAmount = Math.max(0, amount - oldMinimum);
+                      setSelectedContentCategories(next);
+                      setAmount(baseMinimumAmount * next.length + extraAmount);
+                    }}
+                  >
+                    <span aria-hidden="true">{selected ? "✓" : "+"}</span>
+                    {item.label[language]}
+                  </button>
+                );
+              })}
+            </div>
+            <small>{t.categoryHint}</small>
+          </div>
         )}
 
         {gameSetting.supportsTeams && (
