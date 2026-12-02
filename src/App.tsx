@@ -39,7 +39,7 @@ const copy = {
     demo: "โหมดตัวอย่าง: ข้อมูลห้องอยู่ในแท็บนี้เท่านั้น",
     demoDetail: "ยังไม่เชื่อม Server จึงยังไม่ซิงก์ข้ามอุปกรณ์และข้อมูลจะหายเมื่อรีเฟรช",
     basic: "เบื้องต้น", medium: "ปานกลาง", high: "ท้าทาย",
-    created: "สร้างห้องตัวอย่างสำเร็จ", missing: "ไม่พบห้องนี้ในตัวอย่างปัจจุบัน",
+    created: "สร้างห้องตัวอย่างสำเร็จ", missing: "ไม่พบห้องในแท็บนี้ ตรวจว่าคุณเปิดแท็บเดียวกับที่สร้างห้องไว้",
     duplicateName: "ชื่อเล่นนี้มีผู้ใช้แล้วในห้อง", duplicateAvatar: "รูปประจำตัวนี้ถูกใช้แล้ว",
     full: "ห้องเต็มแล้ว", wrongPassword: "รหัสผ่านห้องไม่ถูกต้อง",
     brandTagline: "เกมดี ๆ กับเพื่อนที่รู้ใจ",
@@ -70,6 +70,18 @@ const copy = {
     passwordShort: "รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร",
     copySuccess: "คัดลอกรหัสห้องแล้ว",
     copyFailed: "คัดลอกรหัสไม่สำเร็จ รหัสห้องคือ",
+    roomNamePlaceholder: "เช่น แก๊งคืนนี้",
+    soon: "เร็ว ๆ นี้",
+    soloSoon: "โหมดเล่นคนเดียวจะเปิดเมื่อเชื่อม Game Engine ใน Phase ถัดไป",
+    copyCodeLabel: "คัดลอกรหัส",
+    capacityFull: "ห้องเต็ม — คำขอเพิ่มจำนวนสมาชิก",
+    addPlace: "เพิ่มที่ว่าง +1",
+    lockHintTitle: "ตั้งรหัสผ่านห้องก่อนจึงจะล็อกได้",
+    lockHint: "หากต้องการล็อกห้อง ให้กำหนดรหัสผ่านตั้งแต่ตอนสร้างห้อง",
+    footerTagline: "สร้างมาเพื่อช่วงเวลาดี ๆ ที่มีร่วมกัน",
+    themeNotes: { midnight: "ดำ เรียบ เท่", ember: "ส้ม อบอุ่น", violet: "ม่วง ลึกลับ" },
+    artworkTurn: "ตาคุณแล้ว",
+    artworkVibe: "บรรยากาศดี",
     steps: ["สร้างห้อง", "ชวนเพื่อน", "เลือกเกม"],
     descriptions: ["ตั้งชื่อวงและเลือกจำนวนคน", "แชร์รหัสห้องให้เพื่อนเข้าร่วม", "เตรียมสนุกไปด้วยกัน"]
   },
@@ -92,7 +104,7 @@ const copy = {
     demo: "Preview mode: room data only lives in this browser tab.",
     demoDetail: "No server is connected, so other devices cannot sync and refresh clears this preview.",
     basic: "Basic", medium: "Medium", high: "High", created: "Preview room created",
-    missing: "Room not found in this preview.", duplicateName: "Nickname is already in this room.",
+    missing: "Room not found in this tab. Open the same browser tab where the room was created.", duplicateName: "Nickname is already in this room.",
     duplicateAvatar: "Avatar is already used in this room.", full: "This room is full.",
     wrongPassword: "Incorrect room password.",
     brandTagline: "Good games with great company",
@@ -123,6 +135,18 @@ const copy = {
     passwordShort: "The password must contain at least 4 characters.",
     copySuccess: "Room code copied.",
     copyFailed: "Could not copy the room code. Room code:",
+    roomNamePlaceholder: "e.g. Tonight's group",
+    soon: "Coming soon",
+    soloSoon: "Solo play will be enabled when the Game Engine is added in a later phase.",
+    copyCodeLabel: "Copy code",
+    capacityFull: "Room full — capacity request",
+    addPlace: "Add 1 place",
+    lockHintTitle: "Set a room password before locking.",
+    lockHint: "Set a password when creating the room to enable locking.",
+    footerTagline: "Made for the moments that matter.",
+    themeNotes: { midnight: "Minimal dark", ember: "Warm orange", violet: "Mysterious purple" },
+    artworkTurn: "YOUR TURN",
+    artworkVibe: "GOOD VIBES",
     steps: ["Create a room", "Invite friends", "Pick a game"],
     descriptions: ["Name your room and set the player limit", "Share the room code with your group", "Get everyone playing together"]
   }
@@ -142,7 +166,7 @@ export default function App() {
   const [capacityRequest, setCapacityRequest] = useState<JoinRequest | null>(null);
   const [notice, setNotice] = useState("");
   const [createForm, setCreateForm] = useState({
-    name: "แก๊งคืนนี้", nickname: "", maxPlayers: "8", password: "",
+    name: "", nickname: "", maxPlayers: "8", password: "",
     avatar: AVATARS[0], language: "th" as Language,
     theme: "midnight" as Theme, difficulty: "basic" as Difficulty
   });
@@ -275,16 +299,16 @@ export default function App() {
             <div className="actions">
               <button className="btn primary" onClick={() => setPage("create")}>＋ {t.createCta}</button>
               <button className="btn secondary" onClick={() => setPage("join")}>{t.joinHint} ↗</button>
-              <button className="btn text-button" onClick={() => setNotice(language === "th" ? "โหมดเล่นคนเดียวจะเปิดเมื่อเชื่อม Game Engine ใน Phase ถัดไป" : "Solo play will be enabled when the Game Engine is added in a later phase.")}>{t.solo} · {language === "th" ? "เร็ว ๆ นี้" : "Coming soon"}</button>
+              <button className="btn text-button" onClick={() => setNotice(t.soloSoon)}>{t.solo} · {t.soon}</button>
             </div>
             <small className="microcopy">✦ &nbsp; {t.noAccount}</small>
           </div>
           <div className="hero-art" aria-label="Party game artwork">
             <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-            <div className="game-card back-card"><span>✦</span><b>LET'S<br />PLAY</b><small>01 / PARTY</small></div>
+            <div className="game-card back-card"><span>✦</span><b>{language === "th" ? "มาเล่น\nกันเถอะ" : "LET'S\nPLAY"}</b><small>01 / PARTY</small></div>
             <div className="game-card front-card"><small>{t.heroArtTop}</small><strong>🎲</strong><b>GAME<br /><em>ON!</em></b><small>{t.heroArtBottom}</small></div>
-            <div className="float-tag tag-one">🎤 &nbsp; YOUR TURN</div>
-            <div className="float-tag tag-two">🍋 &nbsp; GOOD VIBES</div>
+            <div className="float-tag tag-one">🎤 &nbsp; {t.artworkTurn}</div>
+            <div className="float-tag tag-two">🍋 &nbsp; {t.artworkVibe}</div>
           </div>
         </div>
         <div className="steps">
@@ -304,7 +328,7 @@ export default function App() {
           <div className="form-side"><div className="eyebrow">✦ &nbsp; {t.formEyebrow}</div><h1>{t.createTitle}</h1><p>{t.createDesc}</p><div className="form-art">🎲<b>{t.formArt}</b></div></div>
           <form className="panel" onSubmit={createRoom}>
             <div className="panel-title"><span>✳</span><div><h2>{t.create}</h2><small>{t.roomSetup}</small></div></div>
-            <label>{t.roomName}<input value={createForm.name} maxLength={40} onChange={e => setCreateForm({ ...createForm, name: e.target.value })} required /></label>
+            <label>{t.roomName}<input placeholder={t.roomNamePlaceholder} value={createForm.name} maxLength={40} onChange={e => setCreateForm({ ...createForm, name: e.target.value })} required /></label>
             <label>{t.nickname}<input value={createForm.nickname} maxLength={20} onChange={e => setCreateForm({ ...createForm, nickname: e.target.value })} required /></label>
             <div className="two-col">
               <label>{t.max}<input type="number" min="2" max="100" value={createForm.maxPlayers} onChange={e => setCreateForm({ ...createForm, maxPlayers: e.target.value })} /></label>
@@ -315,7 +339,7 @@ export default function App() {
             <div className="field-label">{t.avatar}</div>
             <div className="avatars">{AVATARS.map(a => <button type="button" key={a} className={createForm.avatar === a ? "avatar chosen" : "avatar"} onClick={() => setCreateForm({ ...createForm, avatar: a })}>{a}</button>)}</div>
             <div className="field-label">{t.theme}</div>
-            <div className="themes">{THEMES.map(item => <button type="button" key={item.id} className={"theme-choice " + item.id + (createForm.theme === item.id ? " chosen" : "")} onClick={() => setCreateForm({ ...createForm, theme: item.id })}><i /><b>{item.name}</b><small>{item.note}</small></button>)}</div>
+            <div className="themes">{THEMES.map(item => <button type="button" key={item.id} className={"theme-choice " + item.id + (createForm.theme === item.id ? " chosen" : "")} onClick={() => setCreateForm({ ...createForm, theme: item.id })}><i /><b>{item.name}</b><small>{t.themeNotes[item.id]}</small></button>)}</div>
             <label>{t.difficulty}<select value={createForm.difficulty} onChange={e => setCreateForm({ ...createForm, difficulty: e.target.value as Difficulty })}><option value="basic">{t.basic}</option><option value="medium">{t.medium}</option><option value="high">{t.high}</option></select></label>
             <button className="btn primary full" type="submit">{t.submitCreate} →</button>
           </form>
@@ -342,13 +366,13 @@ export default function App() {
       {page === "lobby" && room && <section className="page lobby-page">
         <div className="lobby-head">
           <div><button className="back" onClick={leave}>← {t.leave}</button><div className="eyebrow">✦ &nbsp; {t.lobbyEyebrow}</div><h1>{room.name}</h1><p>{t.members} · {room.players.length}/{room.maxPlayers}</p></div>
-          <div className="room-code"><small>{t.inviteCode}</small><strong>{room.code}</strong><button className="btn secondary" onClick={copyCode}>▣ {language === "th" ? "คัดลอกรหัส" : "Copy code"}</button></div>
+          <div className="room-code"><small>{t.inviteCode}</small><strong>{room.code}</strong><button className="btn secondary" onClick={copyCode}>▣ {t.copyCodeLabel}</button></div>
         </div>
         <div className="lobby-grid">
           <div className="panel lobby-panel">
             <div className="panel-title"><span>♟</span><div><h2>{t.members}</h2><small>{t.playersSub}</small></div><b className="count">{room.players.length}/{room.maxPlayers}</b></div>
             {room.players.map(player => <div className="player" key={player.id}><span className="player-avatar">{player.avatar}</span><div><b>{player.nickname}</b><small>{player.isHost ? t.host : t.online}</small></div>{player.isHost && <strong className="host-tag">HOST</strong>}<i /></div>)}
-            {capacityRequest && <div className="request"><div><b>{language === "th" ? "ห้องเต็ม — คำขอเพิ่มจำนวนสมาชิก" : "Room full — capacity request"}</b><p>{capacityRequest.avatar} {capacityRequest.nickname}</p></div><div className="request-actions"><button className="btn primary small" onClick={increaseCapacityForRequest}>{language === "th" ? "เพิ่มที่ว่าง +1" : "Add 1 place"}</button><button className="btn secondary small" onClick={rejectCapacityRequest}>{t.reject}</button></div></div>}
+            {capacityRequest && <div className="request"><div><b>{t.capacityFull}</b><p>{capacityRequest.avatar} {capacityRequest.nickname}</p></div><div className="request-actions"><button className="btn primary small" onClick={increaseCapacityForRequest}>{t.addPlace}</button><button className="btn secondary small" onClick={rejectCapacityRequest}>{t.reject}</button></div></div>}
             {request ? <div className="request"><div><b>{t.pending}</b><p>{request.avatar} {request.nickname}</p></div><div className="request-actions"><button className="btn primary small" onClick={approve}>{t.approve}</button><button className="btn secondary small" onClick={() => { setRequest(null); setNotice(t.reject); }}>{t.reject}</button></div></div> : !capacityRequest ? <div className="empty">{t.noPending}</div> : null}
           </div>
           <aside className="panel lobby-panel">
@@ -356,15 +380,15 @@ export default function App() {
             <div className="setting"><span>{t.difficulty}</span><b>{room.difficulty === "basic" ? t.basic : room.difficulty === "medium" ? t.medium : t.high}</b></div>
             <div className="setting"><span>{t.theme}</span><b>{room.theme}</b></div>
             <div className="setting"><span>{t.lock}</span><b>{room.isLocked ? "ON" : "OFF"}</b></div>
-            <button className="btn secondary full" disabled={!room.isLocked && !room.password} title={!room.password ? (language === "th" ? "ตั้งรหัสผ่านห้องก่อนจึงจะล็อกได้" : "Set a room password before locking.") : ""} onClick={() => setRoom({ ...room, isLocked: !room.isLocked })}>{room.isLocked ? t.unlock : t.lock}</button>
-            {!room.password && <small className="hint">{language === "th" ? "หากต้องการล็อกห้อง ให้กำหนดรหัสผ่านตั้งแต่ตอนสร้างห้อง" : "Set a password when creating the room to enable locking."}</small>}
+            <button className="btn secondary full" disabled={!room.isLocked && !room.password} title={!room.password ? t.lockHintTitle : ""} onClick={() => setRoom({ ...room, isLocked: !room.isLocked })}>{room.isLocked ? t.unlock : t.lock}</button>
+            {!room.password && <small className="hint">{t.lockHint}</small>}
             <button className="btn secondary full" onClick={() => setRoom({ ...room, maxPlayers: Math.min(100, room.maxPlayers + 1) })}>{t.increase}</button>
             <div className="qr-placeholder"><span>▦</span><small>{t.inviteLater}</small></div>
           </aside>
         </div>
       </section>}
 
-      <footer><span>© 2026 1ZainWonglao</span><span>MADE FOR THE MOMENTS THAT MATTER.</span></footer>
+      <footer><span>© 2026 1ZainWonglao</span><span>{t.footerTagline}</span></footer>
     </main>
   );
 }
