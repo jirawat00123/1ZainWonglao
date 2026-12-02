@@ -13,7 +13,7 @@ Connect the Phase 1 player-preparation flow to reusable game settings and a pers
 
 ### Game settings
 
-- Difficulty levels: Basic, Medium, High.
+- Difficulty levels: Basic, Medium, High. The initial selection is Basic.
 - Each game's default amount follows the approved Product Scope V2.2 table.
 - The organizer may increase the amount, but cannot set it below the default for the selected difficulty.
 - Changing difficulty resets the amount to that difficulty's default.
@@ -45,7 +45,7 @@ The first implementation exposes team mode for Random Wheel, Quiz, and Charades.
 - Create or load one active Party Session on the same device.
 - Persist game configuration, player snapshots, team assignments, current round, current turn, and lifecycle status in IndexedDB.
 - Support start, next turn, pause, resume, finish early, and completed states.
-- When the browser is reopened, the saved game is offered for continuation after the user enters a game-preparation flow.
+- When the browser is reopened, the Home page displays a Resume banner for the saved game. The user can continue without rebuilding the player roster.
 - Starting a New Party Session requires confirmation. It resets the active game, score ledger, and used-content history while preserving the separate player roster and preferences.
 - The generic controller advances through each player/team turn in a round, then moves to the next round. Phase 3 may provide game-specific advancement behavior.
 
@@ -92,7 +92,7 @@ The first implementation exposes team mode for Random Wheel, Quiz, and Charades.
 - [ ] Next Turn advances through player/team turns and then moves to the next round.
 - [ ] Pause and Resume preserve the current round and turn.
 - [ ] Finish Early changes the session to completed.
-- [ ] Refreshing or reopening the browser preserves the active Party Session; entering a game-preparation flow offers the saved game.
+- [ ] Refreshing or reopening the browser preserves the active Party Session; Home displays a Resume banner and offers the saved game directly.
 - [ ] New Party Session asks for confirmation, clears active game/session score/history state, and preserves the player roster.
 - [ ] Thai/English and all six themes remain usable.
 - [ ] Test phone, tablet, and desktop layouts.
