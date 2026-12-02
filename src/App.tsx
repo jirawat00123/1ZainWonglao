@@ -123,7 +123,6 @@ const copy = {
     hostTag: "เจ้าของห้อง",
     languageThai: "ภาษาไทย",
     languageEnglish: "ภาษาอังกฤษ",
-    themeLabels: { midnight: "มิดไนท์", ember: "เอมเบอร์", violet: "ไวโอเล็ต" },
     gameCardTitle: "เริ่ม\\nเกม!",
     artworkNumber: "01 / ปาร์ตี้",
     artworkLabel: "ภาพประกอบเกมปาร์ตี้",
@@ -211,7 +210,6 @@ const copy = {
     hostTag: "Host",
     languageThai: "Thai",
     languageEnglish: "English",
-    themeLabels: { midnight: "Midnight", ember: "Ember", violet: "Violet" },
     gameCardTitle: "GAME\\nON!",
     artworkNumber: "01 / PARTY",
     artworkLabel: "Party game artwork",
@@ -373,7 +371,7 @@ export default function App() {
           <button onClick={() => setPage("home")}>{t.home}</button>
           <button onClick={() => setPage("create")}>{t.create}</button>
           <button onClick={() => setPage("join")}>{t.join}</button>
-          <label className="theme-picker">
+          <label className="theme-picker" title={t.themeHelp}>
             <span>{t.siteTheme}</span>
             <select className="theme-select" aria-label={t.siteTheme} value={theme} onChange={event => setTheme(event.target.value as Theme)}>
               {THEMES.map(item => <option key={item} value={item}>{t.themeLabels[item]}</option>)}
