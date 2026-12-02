@@ -554,7 +554,16 @@ export default function GameSessionFlow({
                       value={availableTeamCount}
                       onChange={(event) => {
                         const next = Number(event.target.value);
-                        if (Number.isSafeInteger(next)) setTeamCount(Math.max(2, Math.min(players.length, next)));
+                        if (Number.isSafeInteger(next)) {
+                          const safeCount = Math.max(2, Math.min(players.length, next));
+                          setTeamCount(safeCount);
+                          setAssignments((current) => Object.fromEntries(
+                            Object.entries(current).map(([playerId, teamIndex]) => [
+                              playerId,
+                              Math.min(teamIndex, safeCount - 1)
+                            ])
+                          ));
+                        }
                       }}
                     />
                   </label>
