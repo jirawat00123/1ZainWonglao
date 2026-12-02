@@ -29,9 +29,9 @@ function readPreviewSnapshot(): PreviewSnapshot | null {
 
 const AVATARS = ["🍋", "🍇", "🍒", "🍉", "🪩", "🎲", "🦊", "🐸", "🐼", "🐯", "🐙", "👾"];
 const THEMES: { id: Theme; name: string; note: string }[] = [
-  { id: "midnight", name: "Midnight", note: "ดำ เรียบ เท่" },
-  { id: "ember", name: "Ember", note: "ส้ม อบอุ่น" },
-  { id: "violet", name: "Violet", note: "ม่วง ลึกลับ" },
+  { id: "midnight", name: "Midnight", note: "ดำอมกรมท่า · ฟ้าเย็น" },
+  { id: "ember", name: "Ember", note: "น้ำตาลเข้ม · ส้มอำพัน" },
+  { id: "violet", name: "Violet", note: "ม่วงเข้ม · ไลแลค" },
 ];
 
 const copy = {
@@ -99,7 +99,7 @@ const copy = {
     lockHintTitle: "ตั้งรหัสผ่านห้องก่อนจึงจะล็อกได้",
     lockHint: "หากต้องการล็อกห้อง ให้กำหนดรหัสผ่านตั้งแต่ตอนสร้างห้อง",
     footerTagline: "สร้างมาเพื่อช่วงเวลาดี ๆ ที่มีร่วมกัน",
-    themeNotes: { midnight: "ดำ เรียบ เท่", ember: "ส้ม อบอุ่น", violet: "ม่วง ลึกลับ" },
+    themeNotes: { midnight: "ดำอมกรมท่า · ฟ้าเย็น", ember: "น้ำตาลเข้ม · ส้มอำพัน", violet: "ม่วงเข้ม · ไลแลค" },
     artworkTurn: "ตาคุณแล้ว",
     artworkVibe: "บรรยากาศดี",
     joinRequired: "กรุณากรอกรหัสห้องและชื่อเล่น",
@@ -183,7 +183,7 @@ const copy = {
     lockHintTitle: "Set a room password before locking.",
     lockHint: "Set a password when creating the room to enable locking.",
     footerTagline: "Made for the moments that matter.",
-    themeNotes: { midnight: "Minimal dark", ember: "Warm orange", violet: "Mysterious purple" },
+    themeNotes: { midnight: "Deep navy · ice blue", ember: "Dark brown · amber orange", violet: "Deep purple · lilac" },
     artworkTurn: "YOUR TURN",
     artworkVibe: "GOOD VIBES",
     joinRequired: "Enter a room code and nickname.",
