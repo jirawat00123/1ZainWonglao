@@ -21,31 +21,54 @@ Implement all nine approved games with game-specific rules, interaction patterns
 
 ### G2 — Never Have I Ever
 
-- Shows one bilingual prompt at a time in the selected content category.
+- Shows one bilingual prompt at a time, randomly drawn from all selected content categories.
+- The setup screen supports selecting one or multiple categories; at least one category must remain selected.
+- The prompt card shows the category from which the current prompt was drawn.
 - The group reads the statement and proceeds together.
 - Difficulty filters the eligible prompts: Basic uses Basic prompts; Medium includes Basic and Medium; High includes all levels.
-- No prompt repeats until the eligible selected-category pack is exhausted. Once exhausted, the next cycle begins.
+- The minimum amount is the difficulty default multiplied by the number of selected categories: Basic 10, Medium 15, High 20 per category. Users may increase the amount but cannot reduce it below this calculated minimum.
+- No prompt repeats within a category until that category's eligible prompts are exhausted. A multi-category selection draws only from unused prompts across the combined selected categories; the cycle resets only when all selected categories are exhausted.
+- Category history remains stored per category, including when a later game session uses a different combination of categories.
 - Initial starter categories: General, Friends, Love, Humor, Secrets.
 - The current starter pack contains five prompt entries per category (25 entries total). This is a playable seed pack, not the approved full pack quantity.
 
 ### G3 — Most Likely To
 
-- Shows one bilingual prompt at a time.
+- Shows one bilingual prompt at a time, randomly drawn from all selected content categories.
+- The setup screen supports selecting one or multiple categories; at least one category must remain selected.
+- The prompt card shows the category from which the current prompt was drawn.
 - The device is passed to each voter in sequence.
 - Each voter privately selects one participant.
 - Previous votes remain hidden until every participant has voted.
-- After all votes are submitted, the app reveals the count and top-voted participant(s); ties are displayed as ties.
-- No prompt repeats until the eligible selected-category pack is exhausted.
+- After the final participant submits a vote, the app reveals the count and top-voted participant(s); ties are displayed as ties.
+- The minimum amount is the difficulty default multiplied by the number of selected categories: Basic 10, Medium 15, High 20 per category. Users may increase the amount but cannot reduce it below this calculated minimum.
+- No prompt repeats within a category until that category's eligible prompts are exhausted. A multi-category selection draws only from unused prompts across the combined selected categories; the cycle resets only when all selected categories are exhausted.
+- Category history remains stored per category, including when a later game session uses a different combination of categories.
 - Initial starter categories: General, Friends, Love, Humor, Secrets.
 - The current starter pack contains five prompt entries per category (25 entries total). This is a playable seed pack, not the approved full pack quantity.
 
 ### Persistence
 
-- Current prompt ID and bilingual text snapshot are persisted in the active GameRun.
+- Selected content category IDs, current prompt ID, and bilingual text snapshot are persisted in the active GameRun.
 - Current wheel selection or secret voting progress is persisted.
-- Used prompt IDs are persisted in PartySession.usedContentIds using the game/category key.
+- Used prompt IDs are persisted in PartySession.usedContentIds by game and category, so category history is retained across different multi-category combinations.
 - Random Wheel selection history is persisted using the key `random-wheel:players`.
+- Older saved GameRuns that contain the single `contentCategory` field remain readable.
 - The Party Session remains local to the same browser profile and device.
+
+## Multi-category selection contract
+
+The multi-category selection behavior is shared by all content-based games. The setup screen discovers the categories available for a game from its registered content packs, so the same selector and amount calculation can be used as later game packs are added. Games that do not use category-based prompts or content (for example, Random Wheel and Reaction Test) do not show an irrelevant category selector.
+
+The amount rule is:
+
+| Difficulty | Base amount per category | 1 category | 2 categories | 3 categories |
+|---|---:|---:|---:|---:|
+| Basic | 10 | 10 | 20 | 30 |
+| Medium | 15 | 15 | 30 | 45 |
+| High | 20 | 20 | 40 | 60 |
+
+The selected categories are mixed into one random prompt pool. No-repeat history remains separated by category so a prompt already used in one category does not return merely because the user changes the selected category combination.
 
 ## Current content vs approved full target
 
@@ -87,26 +110,44 @@ Phase 3A provides 5 per category as a seed pack for verifying the complete inter
 
 ## User Acceptance Testing
 
+### When each behavior occurs
+
+| Test | When it occurs | Expected behavior |
+|---|---|---|
+| Category selection | Before pressing Start, on the Game Settings screen | Select multiple categories; at least one must stay selected. |
+| Amount multiplication | Immediately when category selection or difficulty changes | Minimum amount recalculates live as difficulty base × selected-category count. |
+| Mixed prompt selection | During G2/G3, when the first prompt loads and after each Next action | Each prompt is randomly drawn from the combined selected categories; its actual source category is shown on the prompt card. |
+| G3 private voting | After each voter submits and the device passes to the next voter | The next voter's name appears; previous vote choices and totals remain hidden. |
+| G3 reveal and tie | Immediately after the final participant submits a vote | The totals and top-voted participant(s) appear; a tie is shown when top totals are equal. |
+| No-repeat cycle | After each Next action during content gameplay | Unused prompts from all selected categories are drawn first. The combined pool resets only after every selected category's eligible prompts have been used. |
+
+### Detailed checklist
+
 - [ ] G1 Random Wheel selects a player at random.
 - [ ] G1 does not select the same player/team again until all participants/teams have been selected.
 - [ ] G1 selection history survives refresh and resuming the same Party Session.
 - [ ] G1 starts a new selection cycle after all participants have been selected.
-- [ ] G2 shows a prompt in the selected category and current language.
+- [ ] G2 allows multiple categories to be selected before the game starts.
+- [ ] G2 minimum amount equals difficulty base × number of selected categories (10/15/20 per category).
+- [ ] G2 randomly mixes prompts from all selected categories and displays the source category of each prompt.
+- [ ] G2 shows the prompt in the current language.
 - [ ] G2 changes the prompt when Next is pressed.
-- [ ] G2 does not repeat a prompt until the eligible category pack is exhausted.
+- [ ] G2 does not repeat prompts in any selected category until the combined eligible pool is exhausted.
 - [ ] G2 selection history survives refresh/resume.
-- [ ] G3 shows a prompt in the selected category and current language.
-- [ ] G3 shows the current voter's name and passes the device from voter to voter.
-- [ ] G3 does not show previous votes before all participants have voted.
-- [ ] G3 reveals the vote totals only after the final voter submits.
-- [ ] G3 displays ties when multiple participants share the highest count.
+- [ ] G3 allows multiple categories to be selected before the game starts.
+- [ ] G3 minimum amount equals difficulty base × number of selected categories (10/15/20 per category).
+- [ ] G3 randomly mixes prompts from all selected categories and displays the source category of each prompt.
+- [ ] G3 shows the prompt in the current language.
+- [x] G3 shows the current voter's name and passes the device from voter to voter (previous UAT passed).
+- [x] G3 hides all vote selections and totals before the final voter submits (previous UAT passed).
+- [x] G3 reveals totals only after the final voter submits, and displays ties correctly (previous UAT passed).
 - [ ] G3 resets vote entries for the next prompt.
-- [ ] G3 does not repeat a prompt until the eligible category pack is exhausted.
+- [ ] G3 does not repeat prompts in any selected category until the combined eligible pool is exhausted.
 - [ ] G3 vote progress survives refresh/resume without exposing votes early.
 - [ ] Thai/English content changes correctly.
 - [ ] Changing Party Session resets used prompt/player history.
 - [ ] Test mobile, tablet, and desktop layouts.
-- [ ] Confirm G4–G9 remain explicitly marked as later Phase 3 batches and do not falsely behave as completed game implementations.
+- [ ] Confirm future content-based games (G4–G6, G8–G9) use the same multi-category selection contract when their category packs are implemented; games without category-based content remain unchanged.
 
 ## Remaining Phase 3 batches
 
