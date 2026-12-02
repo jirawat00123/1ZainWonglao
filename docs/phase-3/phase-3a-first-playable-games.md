@@ -123,30 +123,30 @@ Phase 3A provides 5 per category as a seed pack for verifying the complete inter
 
 ### Detailed checklist
 
-- [ ] G1 Random Wheel selects a player at random.
-- [ ] G1 does not select the same player/team again until all participants/teams have been selected.
-- [ ] G1 selection history survives refresh and resuming the same Party Session.
-- [ ] G1 starts a new selection cycle after all participants have been selected.
+- [x] G1 Random Wheel selects a player at random.
+- [x] G1 does not select the same player/team again until all participants/teams have been selected.
+- [x] G1 selection history survives refresh and resuming the same Party Session.
+- [x] G1 starts a new selection cycle after all participants have been selected.
 - [ ] G2 allows multiple categories to be selected before the game starts.
 - [ ] G2 minimum amount equals difficulty base × number of selected categories (10/15/20 per category).
 - [ ] G2 randomly mixes prompts from all selected categories and displays the source category of each prompt.
-- [ ] G2 shows the prompt in the current language.
-- [ ] G2 changes the prompt when Next is pressed.
+- [x] G2 shows the prompt in the current language.
+- [x] G2 changes the prompt when Next is pressed.
 - [ ] G2 does not repeat prompts in any selected category until the combined eligible pool is exhausted.
 - [ ] G2 selection history survives refresh/resume.
 - [ ] G3 allows multiple categories to be selected before the game starts.
 - [ ] G3 minimum amount equals difficulty base × number of selected categories (10/15/20 per category).
 - [ ] G3 randomly mixes prompts from all selected categories and displays the source category of each prompt.
-- [ ] G3 shows the prompt in the current language.
+- [x] G3 shows the prompt in the current language.
 - [x] G3 shows the current voter's name and passes the device from voter to voter (previous UAT passed).
 - [x] G3 hides all vote selections and totals before the final voter submits (previous UAT passed).
 - [x] G3 reveals totals only after the final voter submits, and displays ties correctly (previous UAT passed).
-- [ ] G3 resets vote entries for the next prompt.
+- [x] G3 resets vote entries for the next prompt.
 - [ ] G3 does not repeat prompts in any selected category until the combined eligible pool is exhausted.
-- [ ] G3 vote progress survives refresh/resume without exposing votes early.
-- [ ] Thai/English content changes correctly.
-- [ ] Changing Party Session resets used prompt/player history.
-- [ ] Test mobile, tablet, and desktop layouts.
+- [x] G3 vote progress survives refresh/resume without exposing votes early.
+- [x] Thai/English content changes correctly.
+- [x] Changing Party Session resets used prompt/player history.
+- [x] Test mobile, tablet, and desktop layouts.
 - [ ] Confirm future content-based games (G4–G6, G8–G9) use the same multi-category selection contract when their category packs are implemented; games without category-based content remain unchanged.
 
 ## Remaining Phase 3 batches
