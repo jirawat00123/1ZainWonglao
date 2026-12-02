@@ -8,7 +8,7 @@ import {
   pickNextWheelPlayer
 } from "../data/gameplayRuntime";
 import type { PartySession } from "../data/partySessionRepository";
-import { CONTENT_CATEGORIES, type ContentCategoryId } from "../data/gameplayContent";
+import { CONTENT_CATEGORIES, GAME_CONTENT, type ContentCategoryId } from "../data/gameplayContent";
 
 interface GamePlayBoardProps {
   run: GameRun;
@@ -103,14 +103,20 @@ export default function GamePlayBoard({
   const wheelEntries = run.playMode === "team"
     ? run.teams.map((team) => ({ id: team.id, name: team.name }))
     : run.participants;
-  const selectedCategories = gameplay.contentCategories?.length
-    ? gameplay.contentCategories as ContentCategoryId[]
-    : gameplay.contentCategory
-      ? [gameplay.contentCategory as ContentCategoryId]
-      : ["general" as ContentCategoryId];
-  const categoryLabel = selectedCategories
-    .map((category) => CONTENT_CATEGORIES.find((item) => item.id === category)?.label[language] ?? category)
-    .join(" · ");
+  const selectedCategories = useMemo<ContentCategoryId[]>(
+    () => gameplay.contentCategories?.length
+      ? gameplay.contentCategories as ContentCategoryId[]
+      : gameplay.contentCategory
+        ? [gameplay.contentCategory as ContentCategoryId]
+        : ["general"],
+    [gameplay.contentCategories, gameplay.contentCategory]
+  );
+  const currentPromptCategory = GAME_CONTENT.find((item) => item.id === gameplay.currentContentId)?.category;
+  const categoryLabel = currentPromptCategory
+    ? CONTENT_CATEGORIES.find((item) => item.id === currentPromptCategory)?.label[language] ?? currentPromptCategory
+    : selectedCategories
+      .map((category) => CONTENT_CATEGORIES.find((item) => item.id === category)?.label[language] ?? category)
+      .join(" · ");
   const currentPlayer = wheelEntries.find((player) => player.id === gameplay.currentTargetId);
   const currentTeam = run.teams.find((team) => team.id === gameplay.currentTargetId);
   const currentVoter = run.participants[gameplay.currentVoterIndex ?? 0];
@@ -168,7 +174,7 @@ export default function GamePlayBoard({
         }
       }, selection.usedContentIds);
     }
-  }, [run.id, run.gameId, run.currentRound, gameplay.currentTargetId, gameplay.currentContentId]);
+  }, [run.id, run.gameId, run.currentRound, gameplay.currentTargetId, gameplay.currentContentId, selectedCategories]);
 
   async function completeOrAdvance(nextRun: GameRun, used = session.usedContentIds) {
     const saved = await persistRun(nextRun, used);
