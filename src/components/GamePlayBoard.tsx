@@ -26,7 +26,7 @@ const copy = {
     nextQuestion: "ไปคำถามถัดไป", noContent: "หมวดนี้ยังไม่มีเนื้อหาในชุดเริ่มต้น",
     home: "หน้าแรก", categories: { general: "ทั่วไป", friends: "เพื่อน", love: "ความรัก", humor: "สายฮา", secrets: "ความลับ", science: "วิทยาศาสตร์", history: "ประวัติศาสตร์", geography: "ภูมิศาสตร์", technology: "เทคโนโลยี", entertainment: "บันเทิง" },
     truth: "จริง (Truth)", dare: "กล้า (Dare)", chooseTruthDare: "เลือกคำท้าสำหรับผู้เล่นคนนี้", currentPlayer: "ผู้เล่นที่ถึงตา", truthHint: "ตอบตามความสมัครใจ สามารถขอผ่านได้", dareHint: "ทำภารกิจอย่างปลอดภัยและตามความสมัครใจ", done: "เรียบร้อย ไปคนถัดไป", skip: "ขอผ่าน",
-    quizTurn: "ตาของ", score: "คะแนน", correct: "ถูกต้อง!", incorrect: "ยังไม่ถูก", correctAnswer: "คำตอบที่ถูกต้อง", explanation: "คำอธิบาย", submitAnswer: "เลือกคำตอบหนึ่งข้อ", continue: "ข้อต่อไป",
+    quizTurn: "ตาของ", score: "คะแนน", correct: "ถูกต้อง!", incorrect: "ยังไม่ถูก", correctAnswer: "คำตอบที่ถูกต้อง", yourAnswer: "คำตอบของคุณ", explanation: "คำอธิบาย", submitAnswer: "เลือกคำตอบหนึ่งข้อ", continue: "ข้อต่อไป",
     team: "ทีม", player: "ผู้เล่น"
   },
   en: {
@@ -39,7 +39,7 @@ const copy = {
     nextQuestion: "Next question", noContent: "This category has no starter content yet.",
     home: "Home", categories: { general: "General", friends: "Friends", love: "Love", humor: "Humor", secrets: "Secrets", science: "Science", history: "History", geography: "Geography", technology: "Technology", entertainment: "Entertainment" },
     truth: "Truth", dare: "Dare", chooseTruthDare: "Choose a prompt type for this turn", currentPlayer: "Current player", truthHint: "Answer only if you feel comfortable. You may skip.", dareHint: "Keep the challenge safe and voluntary.", done: "Done — next player", skip: "Skip",
-    quizTurn: "Up next", score: "Points", correct: "Correct!", incorrect: "Not quite", correctAnswer: "Correct answer", explanation: "Explanation", submitAnswer: "Choose one answer", continue: "Next question",
+    quizTurn: "Up next", score: "Points", correct: "Correct!", incorrect: "Not quite", correctAnswer: "Correct answer", yourAnswer: "Your answer", explanation: "Explanation", submitAnswer: "Choose one answer", continue: "Next question",
     team: "Team", player: "Player"
   }
 } as const;
@@ -316,6 +316,7 @@ export default function GamePlayBoard({
                   {gameplay.selectedOptionIndex === correctOption ? t.correct : t.incorrect}
                 </div>
                 <div className="quiz-answer">
+                  <p><b>{t.yourAnswer}:</b> {answerOptions[gameplay.selectedOptionIndex ?? -1] ?? "—"}</p>
                   <strong>{t.correctAnswer}: {answerOptions[correctOption] ?? "—"}</strong>
                   {gameplay.currentExplanation?.[language] && <p><b>{t.explanation}:</b> {gameplay.currentExplanation[language]}</p>}
                 </div>
