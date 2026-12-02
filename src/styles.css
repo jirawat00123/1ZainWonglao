@@ -216,3 +216,70 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; }
 }
+
+
+/* Phase 2 — Game setup and persistent Party Session */
+.session-page { max-width:940px; }
+.session-top-actions { display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px; }
+.session-top-actions .back-link { margin:0; }
+.session-panel { margin-top:20px;padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--panel); }
+.session-panel h1 { margin:7px 0 9px;font-size:clamp(25px,4vw,36px); }
+.session-panel h2 { margin:6px 0;font-size:25px; }
+.session-panel>p { color:var(--muted);font-size:12px;line-height:1.8; }
+.session-heading { align-items:center;margin:0 0 20px; }
+.session-heading h2 { margin:6px 0; }
+.player-count-badge { flex:0 0 auto;padding:9px 12px;border:1px solid var(--line);border-radius:999px;color:var(--accent);background:var(--panel-alt);font-size:11px;font-weight:800; }
+.session-form-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0; }
+.session-field { min-width:0;display:grid;gap:7px; }
+.session-field>span { color:var(--muted);font-size:11px;font-weight:750; }
+.session-field select,.session-field input { width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:11px;color:var(--text);background:var(--panel-alt);font:inherit;font-size:12px; }
+.session-field small,.session-help { color:var(--muted);font-size:10px;line-height:1.7; }
+.team-settings { display:grid;gap:12px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line); }
+.manual-team-list { display:grid;gap:8px; }
+.manual-team-row { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--panel-alt); }
+.manual-team-row>span { min-width:0;overflow-wrap:anywhere;font-size:11px;font-weight:700; }
+.manual-team-row select { min-width:125px;min-height:36px;padding:0 9px;border:1px solid var(--line);border-radius:8px;color:var(--text);background:var(--panel);font:inherit;font-size:10px; }
+.team-chip-list { display:flex;flex-wrap:wrap;gap:8px;margin-top:12px; }
+.team-chip { display:inline-flex;align-items:center;gap:5px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--muted);background:var(--panel-alt);font-size:10px;line-height:1.6; }
+.team-chip b { color:var(--accent); }
+.session-actions { display:flex;justify-content:flex-end;gap:10px;margin-top:22px; }
+.session-actions .button { min-width:150px; }
+.session-help { margin:14px 0 0; }
+.session-validation { margin:12px 0;padding:10px 12px;border:1px solid #b85e5e66;border-radius:10px;color:#e9aaa5!important;background:#b85e5e12;font-size:11px!important; }
+.session-storage-note { margin:12px 0 0;color:var(--muted);font-size:10px; }
+.saved-session-summary { display:grid;gap:8px;margin:18px 0;padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--panel-alt); }
+.saved-session-summary strong { color:var(--text);font-size:15px; }
+.saved-session-summary span { color:var(--muted);font-size:11px; }
+.session-link { display:block;margin:17px auto 0;padding:7px 10px;border:0;color:var(--muted);background:transparent;font-size:11px; }
+.danger-link { color:#df9692; }
+.session-status { display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;font-weight:800; }
+.status-dot { width:8px;height:8px;border-radius:50%;background:#d5a44d; }
+.status-dot.paused { background:#d5a44d; }
+.status-dot.done { background:#65ba8c; }
+.game-run-panel { text-align:center; }
+.game-run-panel>p { max-width:650px;margin:12px auto 22px; }
+.muted-inline { color:var(--muted);font-weight:500; }
+.session-progress-label { display:flex;justify-content:space-between;gap:12px;margin:20px 0 8px;color:var(--muted);font-size:11px; }
+.session-progress-label strong { color:var(--accent);font-variant-numeric:tabular-nums; }
+.session-progress { height:9px;overflow:hidden;border-radius:999px;background:var(--panel-alt); }
+.session-progress>span { display:block;height:100%;border-radius:inherit;background:var(--accent);transition:width .2s ease; }
+.current-turn-card { display:grid;justify-items:center;gap:7px;margin:22px auto 0;padding:25px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel-alt); }
+.current-turn-card .eyebrow { color:var(--accent); }
+.current-turn-card strong { font-size:clamp(24px,5vw,34px); }
+.current-turn-card>span,.current-turn-card small { color:var(--muted);font-size:11px; }
+.locked-team-list { margin-top:18px;text-align:left; }
+.locked-team-list>strong { color:var(--muted);font-size:11px; }
+.locked-team-list .team-chip-list { margin-top:8px; }
+@media(max-width:640px) {
+  .session-panel { padding:16px; }
+  .session-heading { align-items:stretch; }
+  .player-count-badge { align-self:flex-start; }
+  .session-form-grid { grid-template-columns:1fr;gap:12px; }
+  .session-actions { flex-direction:column-reverse; }
+  .session-actions .button { width:100%; }
+  .session-top-actions { align-items:flex-start; }
+  .manual-team-row { align-items:stretch;flex-direction:column; }
+  .manual-team-row select { width:100%; }
+  .game-run-panel { text-align:left; }
+  .game-run-panel .session-progress-label { margin-top:22px; }
+}
