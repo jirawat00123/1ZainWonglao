@@ -5,6 +5,7 @@ import {
 } from "./data/games";
 import { loadPlayers, savePlayers, createPlayer, type Player } from "./data/playerRepository";
 import GameSessionFlow from "./components/GameSessionFlow";
+import ResumeSessionBanner from "./components/ResumeSessionBanner";
 
 type Language = "th" | "en";
 type Theme = "midnight" | "ember" | "violet" | "paper" | "ocean" | "mint";
@@ -417,6 +418,17 @@ export default function App() {
   } else {
     pageContent = (
       <main className="page-content home-page">
+        <ResumeSessionBanner
+          language={language}
+          onResume={(gameId) => {
+            const savedGame = GAMES.find((item) => item.id === gameId);
+            if (savedGame) {
+              setSelectedGame(savedGame);
+              setPage("session");
+              setNotice("");
+            }
+          }}
+        />
         <section className="hero-panel">
           <div className="hero-copy">
             <div className="eyebrow">✦ &nbsp; {t.eyebrow}</div>
