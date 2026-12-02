@@ -1,8 +1,8 @@
-export type ContentCategoryId = "general" | "friends" | "love" | "humor" | "secrets";
+export type ContentCategoryId = string;
 
 export interface GameContentItem {
   id: string;
-  gameId: "never-have-i-ever" | "most-likely-to";
+  gameId: string;
   category: ContentCategoryId;
   difficulty: "basic" | "medium" | "high";
   text: { th: string; en: string };
