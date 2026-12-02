@@ -76,6 +76,9 @@ const copy = {
     hostControls: "เครื่องมือเจ้าของห้อง / ตัวอย่าง",
     roomSettings: "ตั้งค่าห้อง",
     localRoomTitle: "ห้องตัวอย่างในแท็บนี้",
+    noLocalRoomTitle: "ยังไม่มีห้องตัวอย่างในแท็บนี้",
+    createInThisTab: "สร้างห้องในแท็บนี้",
+    localJoinDisabled: "ต้องสร้างห้องในแท็บนี้ก่อนจึงจะทดลองเข้าร่วมได้",
     localRoomHelp: "ห้องตัวอย่างนี้ถูกเก็บไว้ในแท็บปัจจุบัน กดปุ่มเพื่อกรอกข้อมูลและทดลองส่งคำขอได้เลย",
     useLocalRoom: "ใช้ห้องนี้ทดสอบ",
     localOnlyJoinHelp: "ยังไม่มีห้องตัวอย่างในแท็บนี้ ให้สร้างห้องในแท็บนี้ก่อน หรือกลับไป Lobby ของห้องเดิมแล้วกดปุ่มทดลองเข้าห้อง หากเปิดคนละแท็บหรือปิดแท็บเดิมจะไม่พบห้อง",
@@ -157,6 +160,9 @@ const copy = {
     hostControls: "HOST CONTROLS / PREVIEW",
     roomSettings: "Room settings",
     localRoomTitle: "Local preview room",
+    noLocalRoomTitle: "No preview room in this tab yet",
+    createInThisTab: "Create a room in this tab",
+    localJoinDisabled: "Create a room in this tab before testing the join flow.",
     localRoomHelp: "This preview room is saved in the current tab. Use the button to fill in the details and test a join request.",
     useLocalRoom: "Use this room",
     localOnlyJoinHelp: "There is no preview room in this tab. Create a room in this tab first, or return to the room lobby and use the test-join shortcut. A different tab or a closed original tab cannot share this preview room.",
@@ -416,13 +422,13 @@ export default function App() {
           <div className="join-art"><div><span>✦</span><b>{t.joinArtTitle.split("\n").map((line, index) => <span key={index}>{line}{index === 0 ? <br /> : null}</span>)}</b><small>{t.joinArtSub}</small></div></div>
           <form className="panel" onSubmit={submitJoin}>
             <div className="panel-title"><span>↗</span><div><h2>{t.joinTitle}</h2><small>{t.joinPanelSub}</small></div></div>
-            {room ? <div className="request local-room-preview"><div><b>{t.localRoomTitle}</b><p>{room.name} · {room.code}</p><small>{t.localRoomHelp}</small></div><button type="button" className="btn secondary small" onClick={fillPreviewJoin}>{t.useLocalRoom}</button></div> : <p className="hint local-room-note">{t.localOnlyJoinHelp}</p>}
+            {room ? <div className="request local-room-preview"><div><b>{t.localRoomTitle}</b><p>{room.name} · {room.code}</p><small>{t.localRoomHelp}</small></div><button type="button" className="btn secondary small" onClick={fillPreviewJoin}>{t.useLocalRoom}</button></div> : <div className="request local-room-note"><div><b>{t.noLocalRoomTitle}</b><p>{t.localOnlyJoinHelp}</p></div><button type="button" className="btn secondary small" onClick={() => setPage("create")}>{t.createInThisTab}</button></div>}
             <label>{t.code}<input className="code-input" value={joinForm.code} maxLength={6} onChange={e => setJoinForm({ ...joinForm, code: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "") })} placeholder="ABC123" required /></label>
             <label>{t.roomPassword}<input type="password" value={joinForm.password} onChange={e => setJoinForm({ ...joinForm, password: e.target.value })} /></label>
             <label>{t.nickname}<input value={joinForm.nickname} maxLength={20} onChange={e => setJoinForm({ ...joinForm, nickname: e.target.value })} required /></label>
             <div className="field-label">{t.avatar}</div>
             <div className="avatars">{AVATARS.map(a => <button type="button" key={a} className={joinForm.avatar === a ? "avatar chosen" : "avatar"} onClick={() => setJoinForm({ ...joinForm, avatar: a })}>{a}</button>)}</div>
-            <button className="btn primary full" type="submit">{t.sendRequest} →</button>
+            <button className="btn primary full" type="submit" disabled={!room} title={!room ? t.localJoinDisabled : ""}>{t.sendRequest} →</button>
           </form>
         </div>
       </section>}
