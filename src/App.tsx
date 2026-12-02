@@ -93,6 +93,9 @@ const copy = {
     languageThai: "ภาษาไทย",
     languageEnglish: "ภาษาอังกฤษ",
     themeLabels: { midnight: "มิดไนท์", ember: "เอมเบอร์", violet: "ไวโอเล็ต" },
+    gameCardTitle: "เริ่ม\\nเกม!",
+    artworkNumber: "01 / ปาร์ตี้",
+    artworkLabel: "ภาพประกอบเกมปาร์ตี้",
     steps: ["สร้างห้อง", "ชวนเพื่อน", "เลือกเกม"],
     descriptions: ["ตั้งชื่อวงและเลือกจำนวนคน", "แชร์รหัสห้องให้เพื่อนเข้าร่วม", "เตรียมสนุกไปด้วยกัน"]
   },
@@ -169,6 +172,9 @@ const copy = {
     languageThai: "Thai",
     languageEnglish: "English",
     themeLabels: { midnight: "Midnight", ember: "Ember", violet: "Violet" },
+    gameCardTitle: "GAME\\nON!",
+    artworkNumber: "01 / PARTY",
+    artworkLabel: "Party game artwork",
     steps: ["Create a room", "Invite friends", "Pick a game"],
     descriptions: ["Name your room and set the player limit", "Share the room code with your group", "Get everyone playing together"]
   }
@@ -323,10 +329,10 @@ export default function App() {
             </div>
             <small className="microcopy">✦ &nbsp; {t.noAccount}</small>
           </div>
-          <div className="hero-art" aria-label="Party game artwork">
+          <div className="hero-art" aria-label={t.artworkLabel}>
             <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-            <div className="game-card back-card"><span>✦</span><b>{language === "th" ? "มาเล่น\nกันเถอะ" : "LET'S\nPLAY"}</b><small>01 / PARTY</small></div>
-            <div className="game-card front-card"><small>{t.heroArtTop}</small><strong>🎲</strong><b>GAME<br /><em>ON!</em></b><small>{t.heroArtBottom}</small></div>
+            <div className="game-card back-card"><span>✦</span><b>{language === "th" ? "มาเล่น\nกันเถอะ" : "LET'S\nPLAY"}</b><small>{t.artworkNumber}</small></div>
+            <div className="game-card front-card"><small>{t.heroArtTop}</small><strong>🎲</strong><b>{t.gameCardTitle.split("\\n").map((line, index) => <span key={index}>{line}{index === 0 ? <br /> : null}</span>)}</b><small>{t.heroArtBottom}</small></div>
             <div className="float-tag tag-one">🎤 &nbsp; {t.artworkTurn}</div>
             <div className="float-tag tag-two">🍋 &nbsp; {t.artworkVibe}</div>
           </div>
