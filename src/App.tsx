@@ -91,6 +91,12 @@ const copy = {
     localOnlyJoinHelp: "ยังไม่มีห้องตัวอย่างในแท็บนี้ ให้สร้างห้องในแท็บนี้ก่อน หรือกลับไป Lobby ของห้องเดิมแล้วกดปุ่มทดลองเข้าห้อง หากเปิดคนละแท็บหรือปิดแท็บเดิมจะไม่พบห้อง",
     testJoinFilled: "กรอกข้อมูลห้องตัวอย่างแล้ว เปลี่ยนชื่อเล่นหรือ Avatar ได้ก่อนส่งคำขอ",
     testJoinShortcut: "ทดลองเข้าห้องในแท็บนี้",
+    addMember: "เพิ่มสมาชิก",
+    removeMember: "นำออกจากห้อง",
+    confirmRemovePrompt: "ต้องการนำสมาชิกนี้ออกจากห้องหรือไม่?",
+    confirmRemove: "ยืนยันนำออก",
+    cancel: "ยกเลิก",
+    memberRemoved: "นำสมาชิกออกจากห้องแล้ว",
     themeLivePreview: "เลือกธีมแล้วหน้าตาของเว็บจะเปลี่ยนให้ดูทันที",
     createRequired: "กรุณากรอกชื่อห้องและชื่อเล่น",
     maxInvalid: "จำนวนสมาชิกต้องอยู่ระหว่าง 2–100 คน",
@@ -178,6 +184,12 @@ const copy = {
     localOnlyJoinHelp: "There is no preview room in this tab. Create a room in this tab first, or return to the room lobby and use the test-join shortcut. A different tab or a closed original tab cannot share this preview room.",
     testJoinFilled: "Preview room details filled in. Change the nickname or avatar before sending the request if needed.",
     testJoinShortcut: "Test joining in this tab",
+    addMember: "Add member",
+    removeMember: "Remove",
+    confirmRemovePrompt: "Remove this member from the room?",
+    confirmRemove: "Confirm remove",
+    cancel: "Cancel",
+    memberRemoved: "Member removed from the room.",
     themeLivePreview: "Select a theme to preview the website appearance immediately.",
     createRequired: "Enter a room name and nickname.",
     maxInvalid: "The player limit must be between 2 and 100.",
@@ -231,6 +243,7 @@ export default function App() {
   const [room, setRoom] = useState<Room | null>(() => readPreviewSnapshot()?.room ?? null);
   const [request, setRequest] = useState<JoinRequest | null>(() => readPreviewSnapshot()?.request ?? null);
   const [capacityRequest, setCapacityRequest] = useState<JoinRequest | null>(() => readPreviewSnapshot()?.capacityRequest ?? null);
+  const [confirmRemovePlayerId, setConfirmRemovePlayerId] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
   const [createForm, setCreateForm] = useState({
     name: "", nickname: "", maxPlayers: "8", password: "",
@@ -347,6 +360,15 @@ export default function App() {
     setRequest(null);
     setNotice(t.memberApproved);
   }
+  function removePlayer(playerId: string) {
+    if (!room) return;
+    const target = room.players.find(player => player.id === playerId);
+    if (!target || target.isHost) return;
+    setRoom({ ...room, players: room.players.filter(player => player.id !== playerId) });
+    setConfirmRemovePlayerId(null);
+    setNotice(t.memberRemoved);
+  }
+
   function copyCode() {
     if (!room) return;
     if (navigator.clipboard) {
@@ -356,7 +378,7 @@ export default function App() {
       );
     } else setNotice(t.copyFailed + " " + room.code);
   }
-  function leave() { setRoom(null); setRequest(null); setCapacityRequest(null); setNotice(""); setPage("home"); }
+  function leave() { setRoom(null); setRequest(null); setCapacityRequest(null); setConfirmRemovePlayerId(null); setNotice(""); setPage("home"); }
 
   return (
     <main className={"app-shell theme-" + activeTheme}>
@@ -461,12 +483,31 @@ export default function App() {
       {page === "lobby" && room && <section className="page lobby-page">
         <div className="lobby-head">
           <div><button className="back" onClick={leave}>← {t.leave}</button><div className="eyebrow">✦ &nbsp; {t.lobbyEyebrow}</div><h1>{room.name}</h1><p>{t.members} · {room.players.length}/{room.maxPlayers}</p></div>
-          <div className="room-code"><small>{t.inviteCode}</small><strong>{room.code}</strong><button className="btn secondary" onClick={copyCode}>▣ {t.copyCodeLabel}</button><button className="btn primary" onClick={openPreviewJoin}>{t.testJoinShortcut}</button></div>
+          <div className="room-code"><small>{t.inviteCode}</small><strong>{room.code}</strong><button className="btn secondary" onClick={copyCode}>▣ {t.copyCodeLabel}</button><button className="btn primary" onClick={openPreviewJoin}>＋ {t.addMember}</button><small className="room-code-hint">{t.testJoinShortcut}</small></div>
         </div>
         <div className="lobby-grid">
           <div className="panel lobby-panel">
             <div className="panel-title"><span>♟</span><div><h2>{t.members}</h2><small>{t.playersSub}</small></div><b className="count">{room.players.length}/{room.maxPlayers}</b></div>
-            {room.players.map(player => <div className="player" key={player.id}><span className="player-avatar">{player.avatar}</span><div><b>{player.nickname}</b><small>{player.isHost ? t.host : t.online}</small></div>{player.isHost && <strong className="host-tag">{t.hostTag.toUpperCase()}</strong>}<i /></div>)}
+            {room.players.map(player => (
+              <div className="player" key={player.id}>
+                <span className="player-avatar">{player.avatar}</span>
+                <div className="player-identity"><b>{player.nickname}</b><small>{player.isHost ? t.host : t.online}</small></div>
+                {player.isHost ? <strong className="host-tag">{t.hostTag.toUpperCase()}</strong> : (
+                  <div className="player-actions">
+                    {confirmRemovePlayerId === player.id ? (
+                      <div className="remove-confirm">
+                        <small>{t.confirmRemovePrompt}</small>
+                        <button className="btn primary small" onClick={() => removePlayer(player.id)}>{t.confirmRemove}</button>
+                        <button className="btn secondary small" onClick={() => setConfirmRemovePlayerId(null)}>{t.cancel}</button>
+                      </div>
+                    ) : (
+                      <button className="btn secondary small remove-member-btn" onClick={() => setConfirmRemovePlayerId(player.id)}>{t.removeMember}</button>
+                    )}
+                  </div>
+                )}
+                <i />
+              </div>
+            ))}
             {capacityRequest && <div className="request"><div><b>{t.capacityFull}</b><p>{capacityRequest.avatar} {capacityRequest.nickname}</p></div><div className="request-actions"><button className="btn primary small" onClick={increaseCapacityForRequest}>{t.addPlace}</button><button className="btn secondary small" onClick={rejectCapacityRequest}>{t.reject}</button></div></div>}
             {request ? <div className="request"><div><b>{t.pending}</b><p>{request.avatar} {request.nickname}</p></div><div className="request-actions"><button className="btn primary small" onClick={approve}>{t.approve}</button><button className="btn secondary small" onClick={() => { setRequest(null); setNotice(t.reject); }}>{t.reject}</button></div></div> : !capacityRequest ? <div className="empty">{t.noPending}</div> : null}
           </div>
