@@ -53,10 +53,10 @@ export interface WheelSelection {
 
 export function pickNextWheelPlayer(
   participants: GameParticipant[],
-  session: PartySession
+  session: PartySession,
+  historyKey = "random-wheel:players"
 ): WheelSelection | null {
   if (participants.length === 0) return null;
-  const historyKey = "random-wheel:players";
   const previous = session.usedContentIds[historyKey] ?? [];
   const available = participants.filter((player) => !previous.includes(player.id));
   const cycleReset = available.length === 0;
