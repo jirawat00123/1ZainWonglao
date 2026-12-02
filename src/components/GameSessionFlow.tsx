@@ -375,7 +375,7 @@ export default function GameSessionFlow({
           <div className="saved-session-summary">
             <strong>{savedGame?.name[language] ?? activeRun.gameId}</strong>
             <span>{difficultyNames[activeRun.difficulty]} · {activeRun.amount} {getCountUnitLabel(activeRun.unit, language)}</span>
-            <span>{t.round} {activeRun.currentRound}/{activeRun.totalRounds}</span>
+            <span>{getCountUnitLabel(activeRun.unit, language)} {activeRun.currentRound}/{activeRun.totalRounds}</span>
             <span>{activeRun.status === "paused" ? t.paused : t.playing}</span>
           </div>
           <div className="session-actions">
@@ -397,7 +397,7 @@ export default function GameSessionFlow({
         </div>
         <section className="session-panel game-run-panel">
           <div className="eyebrow">{activeGameDefinition.name[language]}</div>
-          <h1>{t.round} {activeRun.currentRound} <span className="muted-inline">/ {activeRun.totalRounds}</span></h1>
+          <h1>{getCountUnitLabel(activeRun.unit, language)} {activeRun.currentRound} <span className="muted-inline">/ {activeRun.totalRounds}</span></h1>
           <p>{t.phasePreview}</p>
           <div className="session-progress-label"><span>{t.sessionProgress}</span><strong>{progress}%</strong></div>
           <div className="session-progress"><span style={{ width: `${progress}%` }}/></div>
@@ -442,7 +442,7 @@ export default function GameSessionFlow({
           <h1>{isCompleted ? t.completeTitle : t.paused}</h1>
           <p>{isCompleted ? t.completeDescription : t.resumeDescription}</p>
           <div className="saved-session-summary">
-            <strong>{t.round} {activeRun.currentRound}/{activeRun.totalRounds}</strong>
+            <strong>{getCountUnitLabel(activeRun.unit, language)} {activeRun.currentRound}/{activeRun.totalRounds}</strong>
             <span>{activeRun.amount} {getCountUnitLabel(activeRun.unit, language)}</span>
             <span>{progress}%</span>
           </div>
