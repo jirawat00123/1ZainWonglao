@@ -19,6 +19,16 @@ export interface TurnSlot {
   memberNames: string[];
 }
 
+export interface GamePlayState {
+  contentCategory?: string;
+  currentContentId?: string | null;
+  currentContent?: { th: string; en: string } | null;
+  currentTargetId?: string | null;
+  currentVoterIndex?: number;
+  votes?: Record<string, string>;
+  revealed?: boolean;
+}
+
 export type GameRunStatus = "playing" | "paused" | "completed";
 
 export interface GameRun {
@@ -39,6 +49,7 @@ export interface GameRun {
   startedAt: string;
   updatedAt: string;
   completedAt?: string;
+  gameplay?: GamePlayState;
 }
 
 export interface CreateGameRunInput {
