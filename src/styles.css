@@ -127,3 +127,9 @@ footer{max-width:1440px;margin:auto;min-height:58px;border-top:1px solid var(--l
   .remove-confirm{justify-content:flex-start}
   .remove-confirm>small{text-align:left}
 }
+
+/* Lobby player-capacity controls */
+.capacity-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.capacity-controls .btn{margin:0;min-width:0;white-space:normal;line-height:1.35;padding:9px 10px}
+.capacity-controls .btn:disabled{opacity:.42;cursor:not-allowed}
+@media(max-width:420px){.capacity-controls{grid-template-columns:1fr}}
