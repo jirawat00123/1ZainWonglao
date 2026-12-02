@@ -28,6 +28,8 @@ import {
   type PartySession
 } from "../data/partySessionRepository";
 import { GAMES } from "../data/games";
+import GamePlayBoard from "./GamePlayBoard";
+import { getAvailableCategories, type ContentCategoryId } from "../data/gameplayContent";
 
 type Language = "th" | "en";
 type SessionView = "loading" | "settings" | "resume" | "playing" | "paused" | "completed";
@@ -52,7 +54,9 @@ const copy = {
     medium: "ปานกลาง",
     high: "ท้าทาย",
     amount: "จำนวนที่ต้องการเล่น",
-    minAmount: "ปรับเพิ่มได้ แต่ลดต่ำกว่าค่าเริ่มต้นของระดับนี้ไม่ได้",
+    minAmount: "ปรับเพิ่มได้ แต่ลดต่ำกว่าจำนวนขั้นต่ำที่คำนวณจากระดับและจำนวนหมวดไม่ได้",
+    categories: "เลือกหมวดเนื้อหา (เลือกได้หลายหมวด)",
+    categoryHint: "ระบบจะสุ่มคำถามปะปนจากทุกหมวดที่เลือก จำนวนขั้นต่ำ = จำนวนพื้นฐานของระดับ × จำนวนหมวด",
     playMode: "รูปแบบการเล่น",
     individual: "เล่นรายบุคคล",
     team: "เล่นเป็นทีม",
@@ -87,7 +91,7 @@ const copy = {
     resume: "เล่นต่อ",
     completeTitle: "จบ Session เกมแล้ว",
     completeDescription: "ระบบบันทึกสถานะเกมเรียบร้อย คุณสามารถกลับไปเลือกเกมอื่นได้",
-    phasePreview: "หน้าจอนี้เป็นโครงควบคุม Session สำหรับ Phase 2 กติกา คำถาม ไพ่ และภารกิจจริงของแต่ละเกมจะเพิ่มใน Phase 3",
+    phasePreview: "เกมนี้จะได้รับกติกาและรูปแบบการเล่นจริงในชุดถัดไปของ Phase 3",
     frozenTeams: "ทีมถูกล็อกแล้วระหว่างเล่นเกม",
     storageSaved: "บันทึก Session ในอุปกรณ์นี้แล้ว",
     confirmReplace: "เกมที่เล่นค้างอยู่จะถูกแทนที่ด้วยเกมใหม่ ต้องการดำเนินการต่อหรือไม่?",
@@ -109,7 +113,9 @@ const copy = {
     medium: "Medium",
     high: "High",
     amount: "Amount to play",
-    minAmount: "You can increase this amount, but not below the default for the selected level.",
+    minAmount: "You can increase this amount, but not below the minimum calculated from difficulty and selected categories.",
+    categories: "Content categories (select multiple)",
+    categoryHint: "Prompts are mixed randomly from all selected categories. Minimum amount = difficulty default × selected category count.",
     playMode: "Play mode",
     individual: "Individual",
     team: "Teams",
@@ -144,7 +150,7 @@ const copy = {
     resume: "Resume",
     completeTitle: "Game session completed",
     completeDescription: "The game state has been saved. You can return to the catalogue and choose another game.",
-    phasePreview: "This is the Phase 2 session-control framework. Game-specific rules, questions, cards and challenges will be added in Phase 3.",
+    phasePreview: "This game will receive its full rules and gameplay in a later Phase 3 batch.",
     frozenTeams: "Teams are locked for the duration of this game.",
     storageSaved: "Session saved on this device",
     confirmReplace: "The saved game will be replaced by a new game. Continue?",
@@ -206,7 +212,11 @@ export default function GameSessionFlow({
 }: GameSessionFlowProps) {
   const t = copy[language];
   const gameSetting = getGameSetting(game.id);
+  const availableContentCategories = getAvailableCategories(game.id);
   const [difficulty, setDifficulty] = useState<DifficultyLevel>("basic");
+  const [selectedContentCategories, setSelectedContentCategories] = useState<ContentCategoryId[]>(() =>
+    availableContentCategories.length > 0 ? [availableContentCategories[0].id] : []
+  );
   const [amount, setAmount] = useState(() => getDefaultAmount(game.id, "basic"));
   const [playMode, setPlayMode] = useState<PlayMode>("individual");
   const [teamSetupMode, setTeamSetupMode] = useState<TeamSetupMode>("random");
@@ -238,7 +248,8 @@ export default function GameSessionFlow({
     return () => { active = false; };
   }, []);
 
-  const minimumAmount = gameSetting.defaultAmount[difficulty];
+  const baseMinimumAmount = gameSetting.defaultAmount[difficulty];
+  const minimumAmount = baseMinimumAmount * Math.max(1, selectedContentCategories.length);
   const activeRun = partySession?.currentGame ?? null;
   const activeGameDefinition = activeRun ? GAMES.find((item) => item.id === activeRun.gameId) ?? game : game;
   const currentTurn = activeRun ? getCurrentTurn(activeRun) : null;
@@ -280,16 +291,23 @@ export default function GameSessionFlow({
 
     const participants: GameParticipant[] = players.map(({ id, name }) => ({ id, name }));
     const teams = playMode === "team" ? teamsPreview : [];
-    const nextRun = createGameRun({
-      gameId: game.id,
-      difficulty,
-      amount: Math.max(minimumAmount, Math.floor(amount)),
-      unit: gameSetting.unit,
-      playMode,
-      teamSetupMode: playMode === "team" ? teamSetupMode : null,
-      participants,
-      teams
-    });
+    const nextRun = {
+      ...createGameRun({
+        gameId: game.id,
+        difficulty,
+        amount: Math.max(minimumAmount, Math.floor(amount)),
+        unit: gameSetting.unit,
+        playMode,
+        teamSetupMode: playMode === "team" ? teamSetupMode : null,
+        participants,
+        teams
+      }),
+      gameplay: availableContentCategories.length > 0
+        ? { contentCategories: selectedContentCategories, currentContentId: null, currentContent: null, currentVoterIndex: 0, votes: {}, revealed: false }
+        : game.id === "random-wheel"
+          ? { currentTargetId: null }
+          : undefined
+    };
     const saved = await commitSession({ ...partySession, currentGame: nextRun });
     if (saved) setView("playing");
   }
@@ -389,6 +407,20 @@ export default function GameSessionFlow({
   }
 
   if (view === "playing" && activeRun) {
+    if (["random-wheel", "never-have-i-ever", "most-likely-to"].includes(activeRun.gameId)) {
+      return (
+        <GamePlayBoard
+          run={activeRun}
+          session={partySession!}
+          language={language}
+          persistSession={commitSession}
+          onPause={pauseGame}
+          onFinish={finishEarly}
+          onHome={returnHome}
+          onComplete={() => setView("completed")}
+        />
+      );
+    }
     return (
       <main className="page-content setup-page session-page">
         <div className="session-top-actions">
@@ -501,7 +533,7 @@ export default function GameSessionFlow({
               onChange={(event) => {
                 const next = event.target.value as DifficultyLevel;
                 setDifficulty(next);
-                setAmount(getDefaultAmount(game.id, next));
+                setAmount(getDefaultAmount(game.id, next) * Math.max(1, selectedContentCategories.length));
               }}
             >
               {DIFFICULTY_LEVELS.map((level) => (
@@ -524,6 +556,39 @@ export default function GameSessionFlow({
             <small>{t.minAmount} · {minimumAmount} {getCountUnitLabel(gameSetting.unit, language)}</small>
           </label>
         </div>
+
+        {availableContentCategories.length > 0 && (
+          <div className="session-field content-category-field">
+            <span>{t.categories}</span>
+            <div className="content-category-options">
+              {availableContentCategories.map((item) => {
+                const selected = selectedContentCategories.includes(item.id);
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={selected ? "content-category-option selected" : "content-category-option"}
+                    aria-pressed={selected}
+                    onClick={() => {
+                      const next = selected
+                        ? selectedContentCategories.filter((category) => category !== item.id)
+                        : [...selectedContentCategories, item.id];
+                      if (next.length === 0) return;
+                      const oldMinimum = baseMinimumAmount * Math.max(1, selectedContentCategories.length);
+                      const extraAmount = Math.max(0, amount - oldMinimum);
+                      setSelectedContentCategories(next);
+                      setAmount(baseMinimumAmount * next.length + extraAmount);
+                    }}
+                  >
+                    <span aria-hidden="true">{selected ? "✓" : "+"}</span>
+                    {item.label[language]}
+                  </button>
+                );
+              })}
+            </div>
+            <small>{t.categoryHint}</small>
+          </div>
+        )}
 
         {gameSetting.supportsTeams && (
           <div className="team-settings">
