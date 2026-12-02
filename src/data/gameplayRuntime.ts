@@ -24,7 +24,8 @@ export function pickNextPrompt(
   gameId: string,
   categories: ContentCategoryId[],
   difficulty: DifficultyLevel,
-  session: PartySession
+  session: PartySession,
+  promptType?: "truth" | "dare"
 ): PromptSelection | null {
   const selectedCategories = [...new Set(categories)].sort();
   if (selectedCategories.length === 0) return null;
@@ -32,15 +33,19 @@ export function pickNextPrompt(
   // Combine eligible prompts across all selected categories, while keeping
   // history per category so switching category combinations cannot re-show
   // prompts that were already used in the same Party Session.
+  const historyScope = promptType ? `${gameId}:${promptType}` : gameId;
   const pack = selectedCategories
     .flatMap((category) => getContentPack(gameId, category))
-    .filter((item) => difficultyRank[item.difficulty] <= difficultyRank[difficulty]);
+    .filter((item) =>
+      difficultyRank[item.difficulty] <= difficultyRank[difficulty]
+      && (!promptType || item.promptType === promptType)
+    );
   if (pack.length === 0) return null;
 
   const usedByCategory = new Map(
     selectedCategories.map((category) => [
       category,
-      session.usedContentIds[`${gameId}:${category}`] ?? []
+      session.usedContentIds[`${historyScope}:${category}`] ?? []
     ])
   );
   const available = pack.filter((item) => !(usedByCategory.get(item.category) ?? []).includes(item.id));
@@ -50,10 +55,10 @@ export function pickNextPrompt(
   const nextUsed = { ...session.usedContentIds };
 
   selectedCategories.forEach((category) => {
-    const historyKey = `${gameId}:${category}`;
+    const historyKey = `${historyScope}:${category}`;
     if (cycle) nextUsed[historyKey] = [];
   });
-  const itemHistoryKey = `${gameId}:${item.category}`;
+  const itemHistoryKey = `${historyScope}:${item.category}`;
   const previousForItemCategory = cycle
     ? []
     : nextUsed[itemHistoryKey] ?? [];
