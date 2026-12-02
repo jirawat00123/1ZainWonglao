@@ -24,6 +24,13 @@ export interface GamePlayState {
   contentCategories?: string[];
   currentContentId?: string | null;
   currentContent?: { th: string; en: string } | null;
+  promptType?: "truth" | "dare";
+  currentOptions?: { th: string[]; en: string[] } | null;
+  correctOptionIndex?: number | null;
+  currentExplanation?: { th: string; en: string } | null;
+  selectedOptionIndex?: number | null;
+  answerRevealed?: boolean;
+  quizScores?: Record<string, number>;
   currentTargetId?: string | null;
   currentVoterIndex?: number;
   votes?: Record<string, string>;
