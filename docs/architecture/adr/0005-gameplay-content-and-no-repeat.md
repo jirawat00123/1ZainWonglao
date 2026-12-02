@@ -11,9 +11,9 @@ The approved game scope needs bilingual content packs, category filtering, game-
 
 1. Keep starter content as typed, repository-owned data. No Admin Dashboard or content backend is introduced.
 2. Identify each content entry with a stable ID and store both Thai and English text on the same record.
-3. Use game ID and content category as the no-repeat history key. Difficulty filters the eligible entries for a play run.
+3. Use game ID and content category as the no-repeat history key. A run can select multiple categories; its eligible prompt pool is the union of the selected categories, while usage history remains tracked per category. Difficulty filters the eligible entries for a play run.
 4. Persist selected content ID/text and game-specific interaction state inside GameRun so a resumed session displays the exact same prompt.
-5. Persist used IDs in PartySession.usedContentIds. Once a selected pack is exhausted, start a new cycle.
+5. Persist used IDs in PartySession.usedContentIds. In a multi-category run, draw randomly from all still-unused eligible prompts across the selected categories. Start a new combined cycle only after every selected category's eligible prompts have been used.
 6. Use a separate `random-wheel:players` history key for Random Wheel; a participant is not reselected until all participants have been selected.
 7. Keep Most Likely To votes in GameRun but never render the vote totals until every participant has submitted a vote.
 8. Exclude 18+ starter content until the dedicated content-safety/consent flow is implemented.
@@ -21,6 +21,8 @@ The approved game scope needs bilingual content packs, category filtering, game-
 ## Consequences
 
 - The starter packs can be expanded without changing the gameplay component contract.
+- The shared setup flow can expose multi-category selection for any future game that registers category-based content packs. Games without category-based content do not show a category selector.
+- The minimum content amount is the difficulty default multiplied by the number of selected categories.
 - No-repeat behavior survives refresh and browser restart on the same device.
 - Starting a New Party Session clears the used-ID history.
 - The Phase 3A seed packs are intentionally smaller than the approved release targets; Phase 3 release cannot be considered content-complete until all target quantities are met.
