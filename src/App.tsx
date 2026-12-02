@@ -2,17 +2,18 @@ import { useEffect, useState, type FormEvent } from "react";
 
 type Page = "home" | "create" | "join" | "lobby";
 type Language = "th" | "en";
-type Theme = "midnight" | "ember" | "violet";
+type Theme = "midnight" | "ember" | "violet" | "paper" | "ocean" | "mint";
 type Difficulty = "basic" | "medium" | "high";
 type Player = { id: string; nickname: string; avatar: string; isHost: boolean };
 type Room = {
   code: string; name: string; maxPlayers: number; password: string;
-  isLocked: boolean; language: Language; theme: Theme;
+  isLocked: boolean; language: Language;
   difficulty: Difficulty; players: Player[];
 };
 type JoinRequest = { id: string; nickname: string; avatar: string };
 type PreviewSnapshot = { room: Room; request: JoinRequest | null; capacityRequest: JoinRequest | null };
 const PREVIEW_STORAGE_KEY = "1zainwonglao.preview-session.v1";
+const THEME_STORAGE_KEY = "1zainwonglao.personal-theme.v1";
 
 function readPreviewSnapshot(): PreviewSnapshot | null {
   try {
@@ -28,11 +29,17 @@ function readPreviewSnapshot(): PreviewSnapshot | null {
 }
 
 const AVATARS = ["🍋", "🍇", "🍒", "🍉", "🪩", "🎲", "🦊", "🐸", "🐼", "🐯", "🐙", "👾"];
-const THEMES: { id: Theme; name: string; note: string }[] = [
-  { id: "midnight", name: "Midnight", note: "ดำอมกรมท่า · ฟ้าเย็น" },
-  { id: "ember", name: "Ember", note: "น้ำตาลเข้ม · ส้มอำพัน" },
-  { id: "violet", name: "Violet", note: "ม่วงเข้ม · ไลแลค" },
-];
+const THEMES: Theme[] = ["midnight", "ember", "violet", "paper", "ocean", "mint"];
+
+function readThemePreference(): Theme {
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved && THEMES.includes(saved as Theme)) return saved as Theme;
+  } catch {
+    // Use the default theme when browser storage is unavailable.
+  }
+  return "midnight";
+}
 
 const copy = {
   th: {
@@ -42,7 +49,7 @@ const copy = {
     createCta: "สร้างห้องใหม่", joinHint: "มีรหัสห้องแล้ว?", how: "เริ่มเล่นง่าย ๆ",
     createTitle: "สร้างห้องของคุณ", createDesc: "ตั้งค่าพื้นฐานก่อนชวนเพื่อนเข้าวง",
     roomName: "ชื่อห้อง", nickname: "ชื่อเล่นของคุณ", max: "จำนวนสมาชิกสูงสุด",
-    password: "รหัสผ่านห้อง (ไม่บังคับ)", language: "ภาษาเริ่มต้น", theme: "ธีมห้อง",
+    password: "รหัสผ่านห้อง (ไม่บังคับ)", language: "ภาษาเริ่มต้น", siteTheme: "ธีมส่วนตัว",
     difficulty: "ระดับการเล่น", avatar: "เลือกรูปประจำตัว", submitCreate: "สร้างห้อง",
     joinTitle: "เข้าร่วมวงเพื่อน", code: "รหัสห้อง", roomPassword: "รหัสผ่านห้อง",
     sendRequest: "ส่งคำขอเข้าห้อง", back: "ย้อนกลับ", room: "ห้องของคุณ",
@@ -99,7 +106,11 @@ const copy = {
     lockHintTitle: "ตั้งรหัสผ่านห้องก่อนจึงจะล็อกได้",
     lockHint: "หากต้องการล็อกห้อง ให้กำหนดรหัสผ่านตั้งแต่ตอนสร้างห้อง",
     footerTagline: "สร้างมาเพื่อช่วงเวลาดี ๆ ที่มีร่วมกัน",
-    themeNotes: { midnight: "ดำอมกรมท่า · ฟ้าเย็น", ember: "น้ำตาลเข้ม · ส้มอำพัน", violet: "ม่วงเข้ม · ไลแลค" },
+    themeLabels: {
+      midnight: "Midnight · กรมท่า", ember: "Ember · ส้มอำพัน", violet: "Violet · ม่วง",
+      paper: "Paper · ครีม", ocean: "Ocean · ฟ้า", mint: "Mint · เขียว"
+    },
+    themeHelp: "ธีมนี้มีผลเฉพาะหน้าจอของคุณ ไม่เปลี่ยนธีมให้สมาชิกคนอื่น",
     artworkTurn: "ตาคุณแล้ว",
     artworkVibe: "บรรยากาศดี",
     joinRequired: "กรุณากรอกรหัสห้องและชื่อเล่น",
@@ -126,7 +137,7 @@ const copy = {
     createCta: "Create a room", joinHint: "Already have a room code?", how: "Three easy steps",
     createTitle: "Create your room", createDesc: "Set up the basics before inviting your friends.",
     roomName: "Room name", nickname: "Your nickname", max: "Maximum players",
-    password: "Room password (optional)", language: "Room default language", theme: "Room theme",
+    password: "Room password (optional)", language: "Room default language", siteTheme: "My website theme",
     difficulty: "Difficulty", avatar: "Choose your avatar", submitCreate: "Create room",
     joinTitle: "Join your friends", code: "Room code", roomPassword: "Room password",
     sendRequest: "Send join request", back: "Go back", room: "Your room",
@@ -183,7 +194,11 @@ const copy = {
     lockHintTitle: "Set a room password before locking.",
     lockHint: "Set a password when creating the room to enable locking.",
     footerTagline: "Made for the moments that matter.",
-    themeNotes: { midnight: "Deep navy · ice blue", ember: "Dark brown · amber orange", violet: "Deep purple · lilac" },
+    themeLabels: {
+      midnight: "Midnight · Navy", ember: "Ember · Amber", violet: "Violet · Purple",
+      paper: "Paper · Cream", ocean: "Ocean · Blue", mint: "Mint · Green"
+    },
+    themeHelp: "This theme only changes your screen. It does not affect other room members.",
     artworkTurn: "YOUR TURN",
     artworkVibe: "GOOD VIBES",
     joinRequired: "Enter a room code and nickname.",
@@ -214,6 +229,7 @@ function id() { return Math.random().toString(36).slice(2, 10); }
 export default function App() {
   const [page, setPage] = useState<Page>("home");
   const [language, setLanguage] = useState<Language>("th");
+  const [theme, setTheme] = useState<Theme>(() => readThemePreference());
   const [room, setRoom] = useState<Room | null>(() => readPreviewSnapshot()?.room ?? null);
   const [request, setRequest] = useState<JoinRequest | null>(() => readPreviewSnapshot()?.request ?? null);
   const [capacityRequest, setCapacityRequest] = useState<JoinRequest | null>(() => readPreviewSnapshot()?.capacityRequest ?? null);
@@ -221,13 +237,21 @@ export default function App() {
   const [createForm, setCreateForm] = useState({
     name: "", nickname: "", maxPlayers: "8", password: "",
     avatar: AVATARS[0], language: "th" as Language,
-    theme: "midnight" as Theme, difficulty: "basic" as Difficulty
+    difficulty: "basic" as Difficulty
   });
   const [joinForm, setJoinForm] = useState({
     code: "", password: "", nickname: "", avatar: AVATARS[1]
   });
   const t = copy[language];
-  const activeTheme = page === "create" ? createForm.theme : room?.theme ?? "midnight";
+  const activeTheme = theme;
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // The selected theme remains active for this session when storage is unavailable.
+    }
+  }, [theme]);
 
   useEffect(() => {
     try {
@@ -253,7 +277,7 @@ export default function App() {
     setRoom({
       code: roomCode(), name, maxPlayers, password: createForm.password,
       isLocked: Boolean(createForm.password), language: createForm.language,
-      theme: createForm.theme, difficulty: createForm.difficulty,
+      difficulty: createForm.difficulty,
       players: [{ id: id(), nickname, avatar: createForm.avatar, isHost: true }]
     });
     setLanguage(createForm.language);
@@ -349,6 +373,12 @@ export default function App() {
           <button onClick={() => setPage("home")}>{t.home}</button>
           <button onClick={() => setPage("create")}>{t.create}</button>
           <button onClick={() => setPage("join")}>{t.join}</button>
+          <label className="theme-picker">
+            <span>{t.siteTheme}</span>
+            <select className="theme-select" aria-label={t.siteTheme} value={theme} onChange={event => setTheme(event.target.value as Theme)}>
+              {THEMES.map(item => <option key={item} value={item}>{t.themeLabels[item]}</option>)}
+            </select>
+          </label>
           <button className="language" onClick={() => setLanguage(language === "th" ? "en" : "th")}>{language.toUpperCase()}⌄</button>
         </nav>
       </header>
@@ -407,9 +437,6 @@ export default function App() {
             <small className="hint">{t.passwordHelp}</small>
             <div className="field-label">{t.avatar}</div>
             <div className="avatars">{AVATARS.map(a => <button type="button" key={a} className={createForm.avatar === a ? "avatar chosen" : "avatar"} onClick={() => setCreateForm({ ...createForm, avatar: a })}>{a}</button>)}</div>
-            <div className="field-label">{t.theme}</div>
-            <div className="themes">{THEMES.map(item => <button type="button" key={item.id} aria-pressed={createForm.theme === item.id} className={"theme-choice " + item.id + (createForm.theme === item.id ? " chosen" : "")} onClick={() => setCreateForm({ ...createForm, theme: item.id })}><i /><b>{t.themeLabels[item.id]}</b><small>{t.themeNotes[item.id]}</small></button>)}</div>
-            <small className="hint theme-live-preview">{t.themeLivePreview}</small>
             <label>{t.difficulty}<select value={createForm.difficulty} onChange={e => setCreateForm({ ...createForm, difficulty: e.target.value as Difficulty })}><option value="basic">{t.basic}</option><option value="medium">{t.medium}</option><option value="high">{t.high}</option></select></label>
             <button className="btn primary full" type="submit">{t.submitCreate} →</button>
           </form>
@@ -448,7 +475,6 @@ export default function App() {
           <aside className="panel lobby-panel">
             <div className="panel-title"><span>⚙</span><div><h2>{t.roomSettings}</h2><small>{t.hostControls}</small></div></div>
             <div className="setting"><span>{t.difficulty}</span><b>{room.difficulty === "basic" ? t.basic : room.difficulty === "medium" ? t.medium : t.high}</b></div>
-            <div className="setting"><span>{t.theme}</span><b>{t.themeLabels[room.theme]}</b></div>
             <div className="setting"><span>{t.lock}</span><b>{room.isLocked ? "ON" : "OFF"}</b></div>
             <button className="btn secondary full" disabled={!room.isLocked && !room.password} title={!room.password ? t.lockHintTitle : ""} onClick={() => setRoom({ ...room, isLocked: !room.isLocked })}>{room.isLocked ? t.unlock : t.lock}</button>
             {!room.password && <small className="hint">{t.lockHint}</small>}
