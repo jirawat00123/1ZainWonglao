@@ -4,10 +4,12 @@ import {
   type GameCategoryId, type GameDefinition
 } from "./data/games";
 import { loadPlayers, savePlayers, createPlayer, type Player } from "./data/playerRepository";
+import GameSessionFlow from "./components/GameSessionFlow";
+import ResumeSessionBanner from "./components/ResumeSessionBanner";
 
 type Language = "th" | "en";
 type Theme = "midnight" | "ember" | "violet" | "paper" | "ocean" | "mint";
-type Page = "home" | "setup" | "players";
+type Page = "home" | "setup" | "players" | "session";
 type ViewMode = "grid" | "list";
 
 const LANGUAGE_KEY = "1zw.v2.language";
@@ -41,7 +43,7 @@ const text = {
     back: "ย้อนกลับ", selectedGame: "เกมที่เลือก",
     prepareTitle: "เตรียมผู้เล่น",
     prepareDescription: "ตรวจสอบจำนวนและรายชื่อผู้เล่นก่อนเข้าสู่การตั้งค่าเกม",
-    readyNote: "การตั้งค่าเกมและระบบเล่นจริงจะพัฒนาใน Phase ถัดไป",
+    readyNote: "หลังยืนยันรายชื่อ จะเข้าสู่หน้าตั้งค่าเกมและเริ่ม Party Session",
     confirmed: "ยืนยันรายชื่อเรียบร้อย พร้อมสำหรับขั้นตอนตั้งค่าเกมใน Phase ถัดไป",
     playerUnit: "คน", rosterSaved: "บันทึกในอุปกรณ์นี้",
     featuredTag: "แนะนำสำหรับวงคืนนี้", footer: "สร้างช่วงเวลาดี ๆ ด้วยเกมที่เล่นร่วมกัน",
@@ -83,7 +85,7 @@ const text = {
     back: "Back", selectedGame: "Selected game",
     prepareTitle: "Prepare players",
     prepareDescription: "Review the player count and names before game setup.",
-    readyNote: "Game settings and actual gameplay will be built in a later phase.",
+    readyNote: "Confirm the players to open game settings and start a Party Session.",
     confirmed: "Players confirmed. Ready for game setup in the next phase.",
     playerUnit: "players", rosterSaved: "Saved on this device",
     featuredTag: "A pick for tonight", footer: "Make good moments with games you play together.",
@@ -263,7 +265,8 @@ export default function App() {
       setNotice(t.fillAllNames);
       return;
     }
-    setNotice(t.confirmed);
+    setNotice("");
+    setPage("session");
   }
 
   const playerManager = (
@@ -380,6 +383,20 @@ export default function App() {
         <p className="phase-note">{t.readyNote}</p>
       </main>
     );
+  } else if (page === "session" && selectedGame) {
+    pageContent = (
+      <GameSessionFlow
+        game={selectedGame}
+        players={players}
+        language={language}
+        onBack={() => setPage("setup")}
+        onHome={() => {
+          setPage("home");
+          setSelectedGame(null);
+          setNotice("");
+        }}
+      />
+    );
   } else if (page === "players") {
     pageContent = (
       <main className="page-content setup-page">
@@ -401,6 +418,17 @@ export default function App() {
   } else {
     pageContent = (
       <main className="page-content home-page">
+        <ResumeSessionBanner
+          language={language}
+          onResume={(gameId) => {
+            const savedGame = GAMES.find((item) => item.id === gameId);
+            if (savedGame) {
+              setSelectedGame(savedGame);
+              setPage("session");
+              setNotice("");
+            }
+          }}
+        />
         <section className="hero-panel">
           <div className="hero-copy">
             <div className="eyebrow">✦ &nbsp; {t.eyebrow}</div>
