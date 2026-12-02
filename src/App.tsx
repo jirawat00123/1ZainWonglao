@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 type Page = "home" | "create" | "join" | "lobby";
 type Language = "th" | "en";
@@ -11,6 +11,21 @@ type Room = {
   difficulty: Difficulty; players: Player[];
 };
 type JoinRequest = { id: string; nickname: string; avatar: string };
+type PreviewSnapshot = { room: Room; request: JoinRequest | null; capacityRequest: JoinRequest | null };
+const PREVIEW_STORAGE_KEY = "1zainwonglao.preview-session.v1";
+
+function readPreviewSnapshot(): PreviewSnapshot | null {
+  try {
+    if (typeof window === "undefined") return null;
+    const raw = window.sessionStorage.getItem(PREVIEW_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as PreviewSnapshot;
+    if (!parsed || !parsed.room || typeof parsed.room.code !== "string") return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
 
 const AVATARS = ["🍋", "🍇", "🍒", "🍉", "🪩", "🎲", "🦊", "🐸", "🐼", "🐯", "🐙", "👾"];
 const THEMES: { id: Theme; name: string; note: string }[] = [
@@ -37,7 +52,7 @@ const copy = {
     approve: "อนุมัติ", reject: "ปฏิเสธ", noPending: "ยังไม่มีคำขอเข้าร่วม",
     inviteLater: "QR Code และลิงก์เชิญจริงจะเชื่อมกับระบบห้องในขั้น Backend",
     demo: "โหมดตัวอย่าง: ข้อมูลห้องอยู่ในแท็บนี้เท่านั้น",
-    demoDetail: "ยังไม่เชื่อม Server จึงยังไม่ซิงก์ข้ามอุปกรณ์และข้อมูลจะหายเมื่อรีเฟรช",
+    demoDetail: "ห้องตัวอย่างจำไว้ในแท็บนี้และกู้คืนได้เมื่อรีเฟรช แต่ยังไม่ซิงก์ข้ามแท็บหรืออุปกรณ์ และจะถูกล้างเมื่อออกจากห้องหรือปิดแท็บ",
     basic: "เบื้องต้น", medium: "ปานกลาง", high: "ท้าทาย",
     created: "สร้างห้องตัวอย่างสำเร็จ", missing: "ไม่พบห้องในแท็บนี้ ตรวจว่าคุณเปิดแท็บเดียวกับที่สร้างห้องไว้",
     duplicateName: "ชื่อเล่นนี้มีผู้ใช้แล้วในห้อง", duplicateAvatar: "รูปประจำตัวนี้ถูกใช้แล้ว",
@@ -61,10 +76,12 @@ const copy = {
     hostControls: "เครื่องมือเจ้าของห้อง / ตัวอย่าง",
     roomSettings: "ตั้งค่าห้อง",
     localRoomTitle: "ห้องตัวอย่างในแท็บนี้",
-    localRoomHelp: "ใช้รหัสนี้เพื่อทดลองส่งคำขอเข้าห้องในแท็บเดียวกัน",
+    localRoomHelp: "ห้องตัวอย่างนี้ถูกเก็บไว้ในแท็บปัจจุบัน กดปุ่มเพื่อกรอกข้อมูลและทดลองส่งคำขอได้เลย",
     useLocalRoom: "ใช้ห้องนี้ทดสอบ",
-    localOnlyJoinHelp: "Prototype นี้ค้นพบได้เฉพาะห้องที่สร้างในแท็บ Browser เดียวกัน ไม่รองรับการเข้าจากอีกแท็บหรืออุปกรณ์",
-    testJoinFilled: "กรอกข้อมูลห้องตัวอย่างแล้ว เปลี่ยนชื่อเล่นได้ก่อนส่งคำขอ",
+    localOnlyJoinHelp: "ยังไม่มีห้องตัวอย่างในแท็บนี้ ให้สร้างห้องในแท็บนี้ก่อน หรือกลับไป Lobby ของห้องเดิมแล้วกดปุ่มทดลองเข้าห้อง หากเปิดคนละแท็บหรือปิดแท็บเดิมจะไม่พบห้อง",
+    testJoinFilled: "กรอกข้อมูลห้องตัวอย่างแล้ว เปลี่ยนชื่อเล่นหรือ Avatar ได้ก่อนส่งคำขอ",
+    testJoinShortcut: "ทดลองเข้าห้องในแท็บนี้",
+    themeLivePreview: "เลือกธีมแล้วหน้าตาของเว็บจะเปลี่ยนให้ดูทันที",
     createRequired: "กรุณากรอกชื่อห้องและชื่อเล่น",
     maxInvalid: "จำนวนสมาชิกต้องอยู่ระหว่าง 2–100 คน",
     passwordShort: "รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร",
@@ -116,7 +133,7 @@ const copy = {
     reject: "Reject", noPending: "No pending requests",
     inviteLater: "Real QR codes and invite links will connect to the room backend.",
     demo: "Preview mode: room data only lives in this browser tab.",
-    demoDetail: "No server is connected, so other devices cannot sync and refresh clears this preview.",
+    demoDetail: "This preview is saved only in this browser tab and can be restored after refresh. It is not shared across tabs or devices and is cleared when you leave the room or close the tab.",
     basic: "Basic", medium: "Medium", high: "High", created: "Preview room created",
     missing: "Room not found in this tab. Open the same browser tab where the room was created.", duplicateName: "Nickname is already in this room.",
     duplicateAvatar: "Avatar is already used in this room.", full: "This room is full.",
@@ -140,10 +157,12 @@ const copy = {
     hostControls: "HOST CONTROLS / PREVIEW",
     roomSettings: "Room settings",
     localRoomTitle: "Local preview room",
-    localRoomHelp: "Use this code to test a join request in this same browser tab.",
+    localRoomHelp: "This preview room is saved in the current tab. Use the button to fill in the details and test a join request.",
     useLocalRoom: "Use this room",
-    localOnlyJoinHelp: "This prototype can only find a room created in the same browser tab. Joining from another tab or device requires the backend.",
-    testJoinFilled: "Preview room details filled in. Change the nickname before sending the request if needed.",
+    localOnlyJoinHelp: "There is no preview room in this tab. Create a room in this tab first, or return to the room lobby and use the test-join shortcut. A different tab or a closed original tab cannot share this preview room.",
+    testJoinFilled: "Preview room details filled in. Change the nickname or avatar before sending the request if needed.",
+    testJoinShortcut: "Test joining in this tab",
+    themeLivePreview: "Select a theme to preview the website appearance immediately.",
     createRequired: "Enter a room name and nickname.",
     maxInvalid: "The player limit must be between 2 and 100.",
     passwordShort: "The password must contain at least 4 characters.",
@@ -189,9 +208,9 @@ function id() { return Math.random().toString(36).slice(2, 10); }
 export default function App() {
   const [page, setPage] = useState<Page>("home");
   const [language, setLanguage] = useState<Language>("th");
-  const [room, setRoom] = useState<Room | null>(null);
-  const [request, setRequest] = useState<JoinRequest | null>(null);
-  const [capacityRequest, setCapacityRequest] = useState<JoinRequest | null>(null);
+  const [room, setRoom] = useState<Room | null>(() => readPreviewSnapshot()?.room ?? null);
+  const [request, setRequest] = useState<JoinRequest | null>(() => readPreviewSnapshot()?.request ?? null);
+  const [capacityRequest, setCapacityRequest] = useState<JoinRequest | null>(() => readPreviewSnapshot()?.capacityRequest ?? null);
   const [notice, setNotice] = useState("");
   const [createForm, setCreateForm] = useState({
     name: "", nickname: "", maxPlayers: "8", password: "",
@@ -202,7 +221,20 @@ export default function App() {
     code: "", password: "", nickname: "", avatar: AVATARS[1]
   });
   const t = copy[language];
-  const activeTheme = room?.theme ?? "midnight";
+  const activeTheme = page === "create" ? createForm.theme : room?.theme ?? "midnight";
+
+  useEffect(() => {
+    try {
+      if (!room) {
+        window.sessionStorage.removeItem(PREVIEW_STORAGE_KEY);
+        return;
+      }
+      const snapshot: PreviewSnapshot = { room, request, capacityRequest };
+      window.sessionStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(snapshot));
+    } catch {
+      // The room preview still works in memory when browser storage is unavailable.
+    }
+  }, [room, request, capacityRequest]);
 
   function createRoom(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -235,6 +267,11 @@ export default function App() {
     const avatar = AVATARS.find(candidate => !room.players.some(player => player.avatar === candidate)) ?? joinForm.avatar;
     setJoinForm({ ...joinForm, code: room.code, password: room.password, nickname, avatar });
     setNotice(t.testJoinFilled);
+  }
+
+  function openPreviewJoin() {
+    fillPreviewJoin();
+    setPage("join");
   }
 
   function submitJoin(event: FormEvent<HTMLFormElement>) {
@@ -365,7 +402,8 @@ export default function App() {
             <div className="field-label">{t.avatar}</div>
             <div className="avatars">{AVATARS.map(a => <button type="button" key={a} className={createForm.avatar === a ? "avatar chosen" : "avatar"} onClick={() => setCreateForm({ ...createForm, avatar: a })}>{a}</button>)}</div>
             <div className="field-label">{t.theme}</div>
-            <div className="themes">{THEMES.map(item => <button type="button" key={item.id} className={"theme-choice " + item.id + (createForm.theme === item.id ? " chosen" : "")} onClick={() => setCreateForm({ ...createForm, theme: item.id })}><i /><b>{t.themeLabels[item.id]}</b><small>{t.themeNotes[item.id]}</small></button>)}</div>
+            <div className="themes">{THEMES.map(item => <button type="button" key={item.id} aria-pressed={createForm.theme === item.id} className={"theme-choice " + item.id + (createForm.theme === item.id ? " chosen" : "")} onClick={() => setCreateForm({ ...createForm, theme: item.id })}><i /><b>{t.themeLabels[item.id]}</b><small>{t.themeNotes[item.id]}</small></button>)}</div>
+            <small className="hint theme-live-preview">{t.themeLivePreview}</small>
             <label>{t.difficulty}<select value={createForm.difficulty} onChange={e => setCreateForm({ ...createForm, difficulty: e.target.value as Difficulty })}><option value="basic">{t.basic}</option><option value="medium">{t.medium}</option><option value="high">{t.high}</option></select></label>
             <button className="btn primary full" type="submit">{t.submitCreate} →</button>
           </form>
@@ -392,7 +430,7 @@ export default function App() {
       {page === "lobby" && room && <section className="page lobby-page">
         <div className="lobby-head">
           <div><button className="back" onClick={leave}>← {t.leave}</button><div className="eyebrow">✦ &nbsp; {t.lobbyEyebrow}</div><h1>{room.name}</h1><p>{t.members} · {room.players.length}/{room.maxPlayers}</p></div>
-          <div className="room-code"><small>{t.inviteCode}</small><strong>{room.code}</strong><button className="btn secondary" onClick={copyCode}>▣ {t.copyCodeLabel}</button></div>
+          <div className="room-code"><small>{t.inviteCode}</small><strong>{room.code}</strong><button className="btn secondary" onClick={copyCode}>▣ {t.copyCodeLabel}</button><button className="btn primary" onClick={openPreviewJoin}>{t.testJoinShortcut}</button></div>
         </div>
         <div className="lobby-grid">
           <div className="panel lobby-panel">
