@@ -14,8 +14,8 @@ Implement all nine approved games with game-specific rules, interaction patterns
 ### G1 — Random Wheel
 
 - Uses the participant roster snapshot saved when the game starts.
-- Randomly selects one participant for each round.
-- The same participant is not selected again until all participants have been selected once.
+- In Individual mode, randomly selects one participant for each round. In Team mode, randomly selects one team.
+- The same participant/team is not selected again until every participant/team in the current play mode has been selected once.
 - When all participants have been selected, the selection cycle resets.
 - The selection history persists inside the current Party Session and survives refresh/browser restart.
 
@@ -88,7 +88,7 @@ Phase 3A provides 5 per category as a seed pack for verifying the complete inter
 ## User Acceptance Testing
 
 - [ ] G1 Random Wheel selects a player at random.
-- [ ] G1 does not select the same player again until all participants have been selected.
+- [ ] G1 does not select the same player/team again until all participants/teams have been selected.
 - [ ] G1 selection history survives refresh and resuming the same Party Session.
 - [ ] G1 starts a new selection cycle after all participants have been selected.
 - [ ] G2 shows a prompt in the selected category and current language.
