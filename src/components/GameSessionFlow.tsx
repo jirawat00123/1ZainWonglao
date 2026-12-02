@@ -240,6 +240,7 @@ export default function GameSessionFlow({
 
   const minimumAmount = gameSetting.defaultAmount[difficulty];
   const activeRun = partySession?.currentGame ?? null;
+  const activeGameDefinition = activeRun ? GAMES.find((item) => item.id === activeRun.gameId) ?? game : game;
   const currentTurn = activeRun ? getCurrentTurn(activeRun) : null;
   const progress = activeRun ? getGameRunProgress(activeRun) : 0;
   const expectedPlayerCount = players.length >= gameSetting.minPlayers
@@ -395,7 +396,7 @@ export default function GameSessionFlow({
           <button className="button secondary" type="button" onClick={returnHome}>{t.home}</button>
         </div>
         <section className="session-panel game-run-panel">
-          <div className="eyebrow">{game.name[language]}</div>
+          <div className="eyebrow">{activeGameDefinition.name[language]}</div>
           <h1>{t.round} {activeRun.currentRound} <span className="muted-inline">/ {activeRun.totalRounds}</span></h1>
           <p>{t.phasePreview}</p>
           <div className="session-progress-label"><span>{t.sessionProgress}</span><strong>{progress}%</strong></div>
@@ -437,7 +438,7 @@ export default function GameSessionFlow({
           <button className="button secondary" type="button" onClick={returnHome}>{t.home}</button>
         </div>
         <section className="session-panel">
-          <div className="eyebrow">{game.name[language]}</div>
+          <div className="eyebrow">{activeGameDefinition.name[language]}</div>
           <h1>{isCompleted ? t.completeTitle : t.paused}</h1>
           <p>{isCompleted ? t.completeDescription : t.resumeDescription}</p>
           <div className="saved-session-summary">
