@@ -149,9 +149,10 @@ Phase 3A provides 5 per category as a seed pack for verifying the complete inter
 - [x] Test mobile, tablet, and desktop layouts.
 - [ ] Confirm future content-based games (G4–G6, G8–G9) use the same multi-category selection contract when their category packs are implemented; games without category-based content remain unchanged.
 
-## Remaining Phase 3 batches
+## Phase 3 status after Phase 3A acceptance
 
-- Phase 3B: G4 Truth or Dare and G5 Quiz.
+- Phase 3A: accepted and merged into main.
+- Phase 3B: G4 Truth or Dare and G5 Quiz are being implemented on branch `feature/v2-phase-3b-truth-dare-quiz`; see `phase-3b-truth-dare-quiz.md` for current scope and UAT.
 - Phase 3C: G6 Charades, G7 Reaction Test, and G8 King's Cup.
 - Phase 3D: G9 Deep Talk Couples.
 - Phase 3E: Expand content packs to the approved quantities, implement 18+ consent/safety, and complete end-to-end integration/UAT.
