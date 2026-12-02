@@ -21,6 +21,7 @@ export interface TurnSlot {
 
 export interface GamePlayState {
   contentCategory?: string;
+  contentCategories?: string[];
   currentContentId?: string | null;
   currentContent?: { th: string; en: string } | null;
   currentTargetId?: string | null;
