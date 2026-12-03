@@ -190,7 +190,7 @@ export function applySkip(run: GameRun, actorId = getRuleActorId(run)): SkipResu
 export function recordMissionCompletion(run: GameRun, actorId = getRuleActorId(run)): GameRun {
   if (run.gameId === "quiz") return run;
   const policy = getGameRulePolicy(run.gameId);
-  const rules = run.rules ?? createEmptyGameRulesState();
+  const rules = getNormalizedRules(run);
   const now = new Date().toISOString();
   const event: RuleCompletionEvent = {
     id: `completion-${now}-${rules.completionEvents.length + 1}`,
@@ -314,7 +314,7 @@ export function recordPunishment(
   category?: string,
   text?: { th: string; en: string }
 ): GameRun {
-  const rules = run.rules ?? createEmptyGameRulesState();
+  const rules = getNormalizedRules(run);
   const event: RulePunishmentEvent = {
     id: `punishment-${Date.now()}-${rules.punishmentEvents.length + 1}`,
     actorId,
@@ -338,7 +338,7 @@ export function recordSafetyStop(
   actorId = getRuleActorId(run),
   category?: string
 ): GameRun {
-  const rules = run.rules ?? createEmptyGameRulesState();
+  const rules = getNormalizedRules(run);
   const event: RuleSafetyStopEvent = {
     id: `safety-stop-${Date.now()}-${(rules.safetyStopEvents ?? []).length + 1}`,
     actorId,
@@ -360,7 +360,7 @@ export function recordUnsuitableTask(
   actorId = getRuleActorId(run),
   category?: string
 ): GameRun {
-  const rules = run.rules ?? createEmptyGameRulesState();
+  const rules = getNormalizedRules(run);
   const event: RuleUnsuitableTaskEvent = {
     id: `unsuitable-${Date.now()}-${(rules.unsuitableTaskEvents ?? []).length + 1}`,
     actorId,
@@ -383,7 +383,7 @@ export function requestDifficultyChange(
   changedBy: string
 ): GameRun {
   if (difficulty === run.difficulty && !run.rules?.pendingDifficulty) return run;
-  const rules = run.rules ?? createEmptyGameRulesState();
+  const rules = getNormalizedRules(run);
   return {
     ...run,
     rules: {
