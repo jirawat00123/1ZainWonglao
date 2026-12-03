@@ -413,6 +413,37 @@ export default function GamePlayBoard({
   const answerOptions = gameplay.currentOptions?.[language] ?? [];
   const correctOption = gameplay.correctOptionIndex ?? -1;
   const scores = gameplay.quizScores ?? {};
+  const ruleActorId = isWheel
+    ? gameplay.currentTargetId ?? activeTurn?.id
+    : isMostLikely && gameplay.revealed
+      ? gameplay.currentTargetId ?? activeTurn?.id
+      : activeTurn?.id;
+  const skipStatus = ruleActorId ? getSkipStatus(run, ruleActorId) : null;
+  const showRuleControls = isWheel
+    ? Boolean(gameplay.currentTargetId)
+    : isNever
+      ? Boolean(gameplay.currentContentId)
+      : isMostLikely
+        ? Boolean(gameplay.revealed && gameplay.currentSpecialTask)
+        : isTruthOrDare
+          ? Boolean(gameplay.currentContentId)
+          : isQuiz
+            ? Boolean(gameplay.currentContentId && !gameplay.answerRevealed)
+            : false;
+  const hasPunishment = gameplay.currentSpecialTask?.kind === "punishment";
+  const activeGame = GAMES.find((item) => item.id === run.gameId) ?? GAMES[0];
+
+  async function completeCurrentPrompt() {
+    const actorId = activeTurn?.id;
+    if (!actorId) return;
+    await nextPrompt(recordMissionCompletion(run, actorId));
+  }
+
+  async function completeCurrentTruthDare() {
+    const actorId = activeTurn?.id;
+    if (!actorId) return;
+    await nextTruthDareRound(recordMissionCompletion(run, actorId));
+  }
 
   return (
     <main className="page-content setup-page session-page">
@@ -421,12 +452,33 @@ export default function GamePlayBoard({
         <button className="button secondary" type="button" onClick={onHome}>{t.home}</button>
       </div>
       <section className="session-panel game-run-panel gameplay-board">
+        <div className="game-rule-toolbar">
+          <div className="game-rule-difficulty">
+            <span>{language === "th" ? "ระดับความยาก" : "Difficulty"}</span>
+            <strong>{run.difficulty === "basic" ? (language === "th" ? "ง่าย" : "Basic") : run.difficulty === "medium" ? (language === "th" ? "ปานกลาง" : "Medium") : (language === "th" ? "ยาก" : "High")}</strong>
+          </div>
+          <label className="game-rule-difficulty-change">
+            <span>{language === "th" ? "ผู้จัดเปลี่ยนระดับ" : "Organizer: change level"}</span>
+            <select value={run.difficulty} onChange={(event) => beginDifficultyChange(event.target.value as DifficultyLevel)}>
+              <option value="basic">{language === "th" ? "ง่าย" : "Basic"}</option>
+              <option value="medium">{language === "th" ? "ปานกลาง" : "Medium"}</option>
+              <option value="high">{language === "th" ? "ยาก" : "High"}</option>
+            </select>
+          </label>
+        </div>
+        {run.rules?.pendingDifficulty && (
+          <p className="rule-pending-notice" role="status">
+            {language === "th"
+              ? `เปลี่ยนเป็นระดับ ${run.rules.pendingDifficulty.difficulty === "basic" ? "ง่าย" : run.rules.pendingDifficulty.difficulty === "medium" ? "ปานกลาง" : "ยาก"} ตั้งแต่รอบถัดไป`
+              : `Difficulty will change to ${run.rules.pendingDifficulty.difficulty} next round.`}
+          </p>
+        )}
         <div className="eyebrow">{run.gameId.replaceAll("-", " ").toUpperCase()}</div>
         <h1>{(isQuiz ? t.question : t.round)} {run.currentRound} <span className="muted-inline">/ {run.totalRounds}</span></h1>
         <div className="session-progress-label"><span>{t.playing}</span><strong>{progress}%</strong></div>
         <div className="session-progress"><span style={{ width: `${progress}%` }}/></div>
 
-        {isWheel && (
+        {isWheel && !hasPunishment && (
           <div className="gameplay-content-card wheel-result-card">
             <div className="eyebrow">{t.selectedPlayer}</div>
             <strong>{currentPlayer?.name ?? "…"}</strong>
@@ -436,16 +488,16 @@ export default function GamePlayBoard({
           </div>
         )}
 
-        {isNever && (
+        {isNever && !hasPunishment && (
           <div className="gameplay-content-card">
             <div className="gameplay-category">{categoryLabel}</div>
             <p className="gameplay-prompt">{promptText || t.noContent}</p>
             <p>{t.promptHint}</p>
-            <button className="button primary" type="button" onClick={nextPrompt} disabled={!promptText}>{isLastRound ? t.finish : t.nextPrompt}</button>
+            <button className="button primary" type="button" onClick={completeCurrentPrompt} disabled={!promptText}>{isLastRound ? t.finish : t.nextPrompt}</button>
           </div>
         )}
 
-        {isMostLikely && (
+        {isMostLikely && !hasPunishment && (
           <div className="gameplay-content-card voting-card">
             <div className="gameplay-category">{categoryLabel}</div>
             <p className="gameplay-prompt">{promptText || t.noContent}</p>
@@ -475,7 +527,7 @@ export default function GamePlayBoard({
           </div>
         )}
 
-        {isTruthOrDare && (
+        {isTruthOrDare && !hasPunishment && (
           <div className="gameplay-content-card">
             <div className="gameplay-category">{categoryLabel}</div>
             <div className="voter-banner">{t.currentPlayer}: <strong>{activeTurn?.name ?? "—"}</strong></div>
@@ -494,7 +546,7 @@ export default function GamePlayBoard({
                 <p className="gameplay-prompt">{promptText}</p>
                 <p>{gameplay.promptType === "truth" ? t.truthHint : t.dareHint}</p>
                 <div className="truth-dare-actions">
-                  <button className="button primary" type="button" onClick={nextTruthDareRound}>{isLastRound ? t.finish : t.done}</button>
+                  <button className="button primary" type="button" onClick={completeCurrentTruthDare}>{isLastRound ? t.finish : t.done}</button>
                   <button className="button secondary" type="button" onClick={nextTruthDareRound}>{t.skip}</button>
                 </div>
               </>
@@ -502,7 +554,7 @@ export default function GamePlayBoard({
           </div>
         )}
 
-        {isQuiz && (
+        {isQuiz && !hasPunishment && (
           <div className="gameplay-content-card quiz-card">
             <div className="gameplay-category">{categoryLabel}</div>
             <div className="voter-banner">{t.quizTurn}: <strong>{activeTurn?.name ?? "—"}</strong>{activeTurn?.kind === "team" && <small> · {activeTurn.memberNames.join(", ")}</small>}</div>
@@ -535,11 +587,61 @@ export default function GamePlayBoard({
           </div>
         )}
 
+        {hasPunishment && gameplay.currentSpecialTask && (
+          <div className="rule-punishment-card" role="alert">
+            <span className="content-type-badge">{language === "th" ? "บทลงโทษที่สุ่มได้" : "Random penalty"}</span>
+            <p className="gameplay-prompt">{gameplay.currentSpecialTask.text[language]}</p>
+            <p className="session-help">{language === "th" ? "ทำภารกิจนี้ให้เสร็จ หรือใช้ Safety Stop เพื่อขอภารกิจทดแทนที่ปลอดภัย" : "Complete this task, or use Safety Stop to request a safer replacement."}</p>
+            <div className="truth-dare-actions">
+              <button className="button primary" type="button" onClick={completeSpecialTask}>{language === "th" ? "ทำแล้ว ไปต่อ" : "Done, continue"}</button>
+              <button className="button secondary" type="button" onClick={safetyStopCurrent}>Safety Stop</button>
+            </div>
+          </div>
+        )}
+
+        {showRuleControls && !hasPunishment && (
+          <div className="game-rule-actions">
+            {skipStatus?.limited && (
+              <div className="game-rule-quota" aria-live="polite">
+                {language === "th" ? "โควต้าข้ามคงเหลือ" : "Skips remaining"}:
+                <strong>{skipStatus.remaining}/{skipStatus.total}</strong>
+              </div>
+            )}
+            <div className="game-rule-action-buttons">
+              <button className="button secondary" type="button" onClick={skipCurrent}>
+                {run.difficulty === "high" && skipStatus?.limited && !skipStatus.allowed
+                  ? (language === "th" ? "ไม่ทำภารกิจ · รับบทลงโทษ" : "Refuse task · Receive penalty")
+                  : (language === "th" ? "Skip · ข้ามภารกิจ" : "Skip task")}
+              </button>
+              <button className="button secondary" type="button" onClick={safetyStopCurrent}>Safety Stop</button>
+              <button className="button secondary" type="button" onClick={reportUnsuitableTask}>
+                {language === "th" ? "ไม่เหมาะกับสถานการณ์" : "Not suitable for this situation"}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {ruleActionError && <p className="session-validation" role="alert">{ruleActionError}</p>}
+
         <div className="session-actions gameplay-actions">
           <button className="button secondary" type="button" onClick={onPause}>{t.pause}</button>
           <button className="button secondary" type="button" onClick={onFinish}>{t.finish}</button>
         </div>
       </section>
+      {difficultyModalOpen && requestedDifficulty && (
+        <RuleAcknowledgementModal
+          game={activeGame}
+          difficulty={requestedDifficulty}
+          categories={selectedCategories}
+          participants={run.participants}
+          language={language}
+          onComplete={finishDifficultyAcknowledgement}
+          onCancel={() => {
+            setDifficultyModalOpen(false);
+            setRequestedDifficulty(null);
+          }}
+        />
+      )}
     </main>
   );
 }
