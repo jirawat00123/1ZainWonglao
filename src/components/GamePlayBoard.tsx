@@ -188,7 +188,7 @@ export default function GamePlayBoard({
       return revealed && max > 0 && count === max;
     });
     const followUp = revealed
-      ? getRandomPunishment("most-likely-to", run.difficulty, selectedCategories)
+      ? getRandomPunishment("most-likely-to", run.difficulty, selectedCategories, session.usedContentIds)
       : null;
     await persistRun({
       ...run,
@@ -203,7 +203,7 @@ export default function GamePlayBoard({
           ? { ...followUp, kind: "follow-up" }
           : null
       }
-    });
+    }, followUp?.usedContentIds ?? session.usedContentIds);
   }
 
   async function chooseTruthDare(promptType: "truth" | "dare") {
@@ -277,14 +277,14 @@ export default function GamePlayBoard({
     }
 
     if (baseRun.gameId === "most-likely-to" && baseRun.gameplay?.currentSpecialTask) {
-      const replacement = getRandomPunishment("most-likely-to", baseRun.difficulty, selectedCategories);
+      const replacement = getRandomPunishment("most-likely-to", baseRun.difficulty, selectedCategories, session.usedContentIds);
       if (!replacement) return;
       const next = {
         ...baseRun,
         gameplay: { ...(baseRun.gameplay ?? {}), currentSpecialTask: { ...replacement, kind: baseRun.gameplay.currentSpecialTask.kind } },
         updatedAt: new Date().toISOString()
       };
-      await persistRun(next);
+      await persistRun(next, replacement.usedContentIds);
       return;
     }
 
@@ -326,7 +326,7 @@ export default function GamePlayBoard({
     if (!actorId) return;
     const result = applySkip(run, actorId);
     if (!result.allowed) {
-      const selection = getRandomPunishment(run.gameId, run.difficulty, selectedCategories);
+      const selection = getRandomPunishment(run.gameId, run.difficulty, selectedCategories, session.usedContentIds);
       if (!selection) {
         setRuleActionError(language === "th" ? "ไม่มีบทลงโทษในหมวดที่เลือก กรุณาใช้ Safety Stop หรือเลือกภารกิจทดแทน" : "No punishment is available in the selected categories. Use Safety Stop or choose a replacement.");
         return;
@@ -335,7 +335,7 @@ export default function GamePlayBoard({
       await persistRun({
         ...punished,
         gameplay: { ...(punished.gameplay ?? {}), currentSpecialTask: { ...selection, kind: "punishment" } }
-      });
+      }, selection.usedContentIds);
       return;
     }
 
