@@ -56,6 +56,25 @@ export interface SkipResult {
   run: GameRun;
 }
 
+
+function getNormalizedRules(run: GameRun): GameRulesState {
+  const fallback = createEmptyGameRulesState();
+  const stored = run.rules;
+  return {
+    ...fallback,
+    ...(stored ?? {}),
+    skipUsage: stored?.skipUsage ?? {},
+    scores: stored?.scores ?? {},
+    acknowledgements: stored?.acknowledgements ?? {},
+    skipEvents: stored?.skipEvents ?? [],
+    punishmentEvents: stored?.punishmentEvents ?? [],
+    safetyStopEvents: stored?.safetyStopEvents ?? [],
+    unsuitableTaskEvents: stored?.unsuitableTaskEvents ?? [],
+    completionEvents: stored?.completionEvents ?? [],
+    difficultyChanges: stored?.difficultyChanges ?? []
+  };
+}
+
 export function getGameRulePolicy(gameId: string): GameRulePolicy {
   const policy = GAME_RULE_POLICIES[gameId as GameRuleId];
   if (!policy) {
@@ -101,7 +120,7 @@ function appendSkipEvent(
 
 export function applySkip(run: GameRun, actorId = getRuleActorId(run)): SkipResult {
   const policy = getGameRulePolicy(run.gameId);
-  const rules = run.rules ?? createEmptyGameRulesState();
+  const rules = getNormalizedRules(run);
   const now = new Date().toISOString();
 
   if (run.difficulty === "high") {
@@ -391,7 +410,7 @@ export function applyPendingDifficultyAtRoundStart(run: GameRun): GameRun {
       ...run.rules!,
       pendingDifficulty: undefined,
       difficultyChanges: [
-        ...run.rules!.difficultyChanges,
+        ...(run.rules!.difficultyChanges ?? []),
         {
           from: previous,
           to: pending.difficulty,
