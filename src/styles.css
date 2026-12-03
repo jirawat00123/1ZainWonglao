@@ -417,3 +417,27 @@ button:disabled { cursor: not-allowed; opacity: .45; }
   .rules-modal-actions { flex-direction:column-reverse; }
   .rules-modal-actions .button { width:100%; }
 }
+
+
+/* Phase 3 Foundation — live shared game-rule controls */
+.game-rule-toolbar { display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--panel-alt);text-align:left; }
+.game-rule-difficulty,.game-rule-difficulty-change { display:grid;gap:4px; }
+.game-rule-difficulty>span,.game-rule-difficulty-change>span { color:var(--muted);font-size:10px;font-weight:750; }
+.game-rule-difficulty>strong { color:var(--accent);font-size:13px; }
+.game-rule-difficulty-change select { min-height:36px;min-width:120px;padding:0 10px;border:1px solid var(--line);border-radius:9px;color:var(--text);background:var(--panel);font:inherit;font-size:11px; }
+.rule-pending-notice { margin:0 0 13px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:10px;color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel));font-size:11px;line-height:1.7;text-align:left; }
+.game-rule-actions { display:grid;gap:10px;margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel-alt); }
+.game-rule-quota { display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px; }
+.game-rule-quota strong { color:var(--accent);font-size:14px;font-variant-numeric:tabular-nums; }
+.game-rule-action-buttons { display:flex;flex-wrap:wrap;gap:8px; }
+.game-rule-action-buttons .button { flex:1 1 auto;min-width:130px; }
+.rule-punishment-card { display:grid;gap:12px;margin:18px 0;padding:18px;border:1px solid #c58a4a88;border-radius:16px;background:color-mix(in srgb,#c58a4a 9%,var(--panel)); }
+.rule-punishment-card .gameplay-prompt { margin:4px 0!important; }
+.most-likely-follow-up { display:grid;gap:12px;margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel); }
+.most-likely-follow-up .gameplay-prompt { font-size:19px!important; }
+@media(max-width:640px) {
+  .game-rule-toolbar { align-items:stretch;flex-direction:column; }
+  .game-rule-difficulty-change select { width:100%; }
+  .game-rule-action-buttons { display:grid;grid-template-columns:1fr; }
+  .game-rule-action-buttons .button { width:100%; }
+}
