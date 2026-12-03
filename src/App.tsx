@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { GAMES, getGame } from "./v3/catalog";
+import { GAMES } from "./v3/catalog";
 import {
   createDefaultGameState,
   type Difficulty,
@@ -17,7 +17,7 @@ import {
 } from "./v3/preferences";
 import { createNewPartySessionAndSave, loadOrCreatePartySession, savePartySession } from "./v3/sessionRepository";
 import { dispatchFeedback, startBackgroundMusic, stopBackgroundMusic } from "./v3/media";
-import { isFullscreenAvailable, toggleAppFullscreen } from "./v3/fullscreen";
+import { toggleAppFullscreen } from "./v3/fullscreen";
 
 type StorageState = "loading" | "saved" | "saving" | "error";
 type Page = "home" | "game";
