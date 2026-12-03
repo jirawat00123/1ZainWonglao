@@ -77,7 +77,8 @@ export default function GamePlayBoard({
     [gameplay.contentCategories, gameplay.contentCategory]
   );
   const activeTurn = run.turnOrder[run.currentTurnIndex] ?? run.turnOrder[0];
-  const currentPromptCategory = GAME_CONTENT.find((item) => item.id === gameplay.currentContentId)?.category;
+  const currentPromptCategory = gameplay.currentSpecialTask?.category
+    ?? GAME_CONTENT.find((item) => item.id === gameplay.currentContentId)?.category;
   const categoryLabel = currentPromptCategory
     ? CONTENT_CATEGORIES.find((item) => item.id === currentPromptCategory)?.label[language] ?? currentPromptCategory
     : selectedCategories.map((category) => CONTENT_CATEGORIES.find((item) => item.id === category)?.label[language] ?? category).join(" · ");
@@ -260,7 +261,7 @@ export default function GamePlayBoard({
     await completeOrAdvance(progressed, selection.usedContentIds);
   }
 
-  async function rerollCurrentContent(baseRun: GameRun, actorId: string, reason: "safety" | "unsuitable") {
+  async function rerollCurrentContent(baseRun: GameRun) {
     if (baseRun.gameId === "random-wheel") {
       const selection = pickNextWheelPlayer(wheelEntries, session, baseRun.playMode === "team" ? "random-wheel:teams" : "random-wheel:players");
       if (!selection) return;
@@ -350,7 +351,7 @@ export default function GamePlayBoard({
         : activeTurn?.id;
     if (!actorId) return;
     const updated = recordSafetyStop(run, actorId, currentPromptCategory);
-    await rerollCurrentContent(updated, actorId, "safety");
+    await rerollCurrentContent(updated);
   }
 
   async function reportUnsuitableTask() {
@@ -361,7 +362,7 @@ export default function GamePlayBoard({
         : activeTurn?.id;
     if (!actorId) return;
     const updated = recordUnsuitableTask(run, "situation-mismatch", actorId, currentPromptCategory);
-    await rerollCurrentContent(updated, actorId, "unsuitable");
+    await rerollCurrentContent(updated);
   }
 
   async function completeSpecialTask() {
@@ -374,10 +375,14 @@ export default function GamePlayBoard({
     const completed = special.kind === "follow-up"
       ? recordMissionCompletion(run, actorId)
       : run;
-    await nextPrompt({
+    const cleared = {
       ...completed,
       gameplay: { ...(completed.gameplay ?? {}), currentSpecialTask: null }
-    });
+    };
+    if (run.gameId === "random-wheel") await nextWheelRound(cleared);
+    else if (run.gameId === "truth-or-dare") await nextTruthDareRound(cleared);
+    else if (run.gameId === "quiz") await nextQuizQuestion(cleared);
+    else await nextPrompt(cleared);
   }
 
   function beginDifficultyChange(next: DifficultyLevel) {
