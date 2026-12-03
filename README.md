@@ -32,7 +32,7 @@ A local-first party-game web app. Players share one device, select a game, set u
 - Phase 2: accepted and merged — game settings, generic GameRun lifecycle, persistent Party Session.
 - Phase 3A: accepted and merged — G1 Random Wheel, G2 Never Have I Ever, and G3 Most Likely To. Starter packs are smaller than full release targets.
 - Phase 3B: accepted and merged — G4 Truth or Dare and G5 Quiz. Starter packs remain smaller than approved full-release quantities.
-- Phase 3 Foundation: shared rules implementation in progress. Current branch adds the central policy model, persisted GameRun rule state, and pre-game acknowledgement modal. Skip/Safety Stop/score wiring and live difficulty-change UI are still pending Foundation work.
+- Phase 3 Foundation: shared rules implementation in progress. Current branch includes central per-game policy, persisted rule state, pre-game acknowledgement modal, G1–G5 Skip/quota controls, Safety Stop and unsuitable-task replacement, live quota status, organizer difficulty-change acknowledgement, G3 follow-up task, and completed-game rule summary. Extend controls to G6–G9 as those gameplay screens are implemented; adult content packs remain in Phase 3E.
 - Phase 3C: G6 Charades, G7 Reaction Test, and G8 King's Cup are next after Foundation acceptance.
 - Phase 3D: G9 Deep Talk Couples.
 - Phase 3E: full content-pack expansion, 18+ content packs, and end-to-end integration/UAT.
