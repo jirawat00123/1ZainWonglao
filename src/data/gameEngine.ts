@@ -42,6 +42,35 @@ export interface PendingDifficultyChange {
   effectiveFromRound: number;
 }
 
+export interface RuleSafetyStopEvent {
+  id: string;
+  actorId: string;
+  difficulty: DifficultyLevel;
+  round: number;
+  category?: string;
+  createdAt: string;
+}
+
+export interface RuleUnsuitableTaskEvent {
+  id: string;
+  actorId: string;
+  difficulty: DifficultyLevel;
+  round: number;
+  category?: string;
+  reason: "participant-count" | "situation-mismatch";
+  createdAt: string;
+}
+
+export interface RuleCompletionEvent {
+  id: string;
+  actorId: string;
+  difficulty: DifficultyLevel;
+  round: number;
+  category?: string;
+  createdAt: string;
+  pointsAwarded: number;
+}
+
 export interface GameRulesState {
   /** Keyed by game ID + difficulty + player/team ID so changing difficulty never resets a previous quota. */
   skipUsage: Record<string, number>;
@@ -51,6 +80,9 @@ export interface GameRulesState {
   acknowledgements: Record<string, RuleAcknowledgementTopic[]>;
   skipEvents: RuleSkipEvent[];
   punishmentEvents: RulePunishmentEvent[];
+  safetyStopEvents: RuleSafetyStopEvent[];
+  unsuitableTaskEvents: RuleUnsuitableTaskEvent[];
+  completionEvents: RuleCompletionEvent[];
   difficultyChanges: DifficultyChangeRecord[];
   pendingDifficulty?: PendingDifficultyChange;
 }
@@ -190,6 +222,9 @@ export function createGameRun(input: CreateGameRunInput): GameRun {
       acknowledgements: input.ruleAcknowledgements ?? {},
       skipEvents: [],
       punishmentEvents: [],
+      safetyStopEvents: [],
+      unsuitableTaskEvents: [],
+      completionEvents: [],
       difficultyChanges: []
     }
   };
