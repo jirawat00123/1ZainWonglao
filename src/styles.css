@@ -369,3 +369,89 @@ button:disabled { cursor: not-allowed; opacity: .45; }
   .quiz-option { min-height:50px; }
   .quiz-card { text-align:left; }
 }
+
+
+/* Phase 3 Foundation — shared rules acknowledgement */
+.rules-modal-backdrop {
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:grid;
+  place-items:center;
+  overflow-y:auto;
+  padding:22px;
+  background:rgba(8,11,20,.78);
+  backdrop-filter:blur(7px);
+}
+.rules-modal {
+  width:min(620px,100%);
+  max-height:min(90vh,900px);
+  overflow-y:auto;
+  padding:clamp(20px,4vw,30px);
+  border:1px solid var(--line);
+  border-radius:22px;
+  color:var(--text);
+  background:var(--panel);
+  box-shadow:0 24px 90px rgba(0,0,0,.38);
+}
+.rules-modal-topline { display:flex;align-items:center;justify-content:space-between;gap:12px; }
+.rules-modal-step { padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--accent);font-size:11px;font-weight:850;font-variant-numeric:tabular-nums; }
+.rules-modal h2 { margin:9px 0 8px;font-size:clamp(23px,4vw,30px); }
+.rules-modal-game { color:var(--muted);font-size:12px;line-height:1.7; }
+.rules-modal-progress { height:7px;overflow:hidden;margin:17px 0;border-radius:999px;background:var(--panel-alt); }
+.rules-modal-progress>span { display:block;height:100%;border-radius:inherit;background:var(--accent);transition:width .18s ease; }
+.rules-modal-person { display:grid;gap:4px;margin:18px 0;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:var(--panel-alt); }
+.rules-modal-person>span { color:var(--muted);font-size:10px; }
+.rules-modal-person>strong { font-size:17px; }
+.rules-modal-topic { padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--panel-alt); }
+.rules-modal-topic h3 { margin:8px 0 9px;font-size:19px; }
+.rules-modal-topic>p { margin:0;color:var(--text);font-size:13px;line-height:1.8; }
+.rules-modal-details { margin-top:13px;padding:13px;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;color:var(--muted);background:var(--panel);font-size:11px;line-height:1.85; }
+.rules-modal-details-toggle { margin-top:12px;padding:5px 0;border:0;color:var(--accent);background:transparent;font:inherit;font-size:11px;font-weight:800;cursor:pointer; }
+.rules-modal-notice { margin:14px 0;color:var(--muted);font-size:10px;line-height:1.7;text-align:center; }
+.rules-modal-actions { display:flex;justify-content:space-between;gap:10px;margin-top:18px; }
+.rules-modal-actions .button { min-width:150px; }
+@media(max-width:640px) {
+  .rules-modal-backdrop { align-items:end;padding:10px; }
+  .rules-modal { max-height:94vh;padding:18px;border-radius:20px 20px 14px 14px; }
+  .rules-modal-actions { flex-direction:column-reverse; }
+  .rules-modal-actions .button { width:100%; }
+}
+
+
+/* Phase 3 Foundation — live shared game-rule controls */
+.game-rule-toolbar { display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--panel-alt);text-align:left; }
+.game-rule-difficulty,.game-rule-difficulty-change { display:grid;gap:4px; }
+.game-rule-difficulty>span,.game-rule-difficulty-change>span { color:var(--muted);font-size:10px;font-weight:750; }
+.game-rule-difficulty>strong { color:var(--accent);font-size:13px; }
+.game-rule-difficulty-change select { min-height:36px;min-width:120px;padding:0 10px;border:1px solid var(--line);border-radius:9px;color:var(--text);background:var(--panel);font:inherit;font-size:11px; }
+.rule-pending-notice { margin:0 0 13px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:10px;color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel));font-size:11px;line-height:1.7;text-align:left; }
+.game-rule-actions { display:grid;gap:10px;margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel-alt); }
+.game-rule-quota { display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px; }
+.game-rule-quota strong { color:var(--accent);font-size:14px;font-variant-numeric:tabular-nums; }
+.game-rule-action-buttons { display:flex;flex-wrap:wrap;gap:8px; }
+.game-rule-action-buttons .button { flex:1 1 auto;min-width:130px; }
+.rule-punishment-card { display:grid;gap:12px;margin:18px 0;padding:18px;border:1px solid #c58a4a88;border-radius:16px;background:color-mix(in srgb,#c58a4a 9%,var(--panel)); }
+.rule-punishment-card .gameplay-prompt { margin:4px 0!important; }
+.most-likely-follow-up { display:grid;gap:12px;margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel); }
+.most-likely-follow-up .gameplay-prompt { font-size:19px!important; }
+@media(max-width:640px) {
+  .game-rule-toolbar { align-items:stretch;flex-direction:column; }
+  .game-rule-difficulty-change select { width:100%; }
+  .game-rule-action-buttons { display:grid;grid-template-columns:1fr; }
+  .game-rule-action-buttons .button { width:100%; }
+}
+
+
+.game-rule-final-summary { display:grid;gap:12px;margin:20px 0;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel-alt); }
+.game-rule-final-summary h2 { margin:0;font-size:17px; }
+.game-rule-final-summary h3 { margin:0;font-size:13px; }
+.game-rule-summary-totals { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
+.game-rule-summary-totals>span { display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--muted);font-size:10px; }
+.game-rule-summary-totals b { color:var(--accent);font-size:13px;font-variant-numeric:tabular-nums; }
+.game-rule-summary-details { display:grid;gap:7px; }
+.game-rule-summary-details .vote-result-row { align-items:center; }
+.game-rule-summary-details small { color:var(--muted);font-size:10px; }
+@media(max-width:520px) {
+  .game-rule-summary-totals { grid-template-columns:1fr; }
+}

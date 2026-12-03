@@ -10,7 +10,8 @@ import {
   pauseGameRun,
   resumeGameRun,
   type GameParticipant,
-  type GameTeam
+  type GameTeam,
+  type RuleAcknowledgementTopic
 } from "../data/gameEngine";
 import {
   DIFFICULTY_LEVELS,
@@ -29,6 +30,7 @@ import {
 } from "../data/partySessionRepository";
 import { GAMES } from "../data/games";
 import GamePlayBoard from "./GamePlayBoard";
+import RuleAcknowledgementModal from "./RuleAcknowledgementModal";
 import { getAvailableCategories, type ContentCategoryId } from "../data/gameplayContent";
 
 type Language = "th" | "en";
@@ -227,6 +229,7 @@ export default function GameSessionFlow({
   const [partySession, setPartySession] = useState<PartySession | null>(null);
   const [view, setView] = useState<SessionView>("loading");
   const [storageError, setStorageError] = useState(false);
+  const [ruleModalOpen, setRuleModalOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -288,7 +291,13 @@ export default function GameSessionFlow({
     if (!teamSetupValid) return;
     if (activeRun && activeRun.status !== "completed"
       && !window.confirm(t.confirmReplace)) return;
+    setRuleModalOpen(true);
+  }
 
+  async function startGameAfterAcknowledgement(
+    acknowledgements: Record<string, RuleAcknowledgementTopic[]>
+  ) {
+    if (!partySession) return;
     const participants: GameParticipant[] = players.map(({ id, name }) => ({ id, name }));
     const teams = playMode === "team" ? teamsPreview : [];
     const nextRun = {
@@ -300,7 +309,8 @@ export default function GameSessionFlow({
         playMode,
         teamSetupMode: playMode === "team" ? teamSetupMode : null,
         participants,
-        teams
+        teams,
+        ruleAcknowledgements: acknowledgements
       }),
       gameplay: availableContentCategories.length > 0
         ? { contentCategories: selectedContentCategories, currentContentId: null, currentContent: null, currentVoterIndex: 0, votes: {}, revealed: false }
@@ -309,7 +319,10 @@ export default function GameSessionFlow({
           : undefined
     };
     const saved = await commitSession({ ...partySession, currentGame: nextRun });
-    if (saved) setView("playing");
+    if (saved) {
+      setRuleModalOpen(false);
+      setView("playing");
+    }
   }
 
   async function continueSavedGame() {
@@ -489,6 +502,46 @@ export default function GameSessionFlow({
                     <strong>{activeRun.gameplay?.quizScores?.[turn.id] ?? 0} {language === "th" ? "คะแนน" : "points"}</strong>
                   </div>
                 ))}
+            </div>
+          )}
+
+          {isCompleted && activeRun.rules && (
+            <div className="game-rule-final-summary">
+              <h2>{language === "th" ? "สรุปกติกาและผลการเล่น" : "Rules and play summary"}</h2>
+              <div className="game-rule-summary-totals">
+                <span>{language === "th" ? "ภารกิจสำเร็จ" : "Completed"} <b>{activeRun.rules.completionEvents?.length ?? 0}</b></span>
+                <span>{language === "th" ? "ข้าม" : "Skips"} <b>{activeRun.rules.skipEvents?.length ?? 0}</b></span>
+                <span>{language === "th" ? "บทลงโทษ" : "Penalties"} <b>{activeRun.rules.punishmentEvents?.length ?? 0}</b></span>
+                <span>Safety Stop <b>{activeRun.rules.safetyStopEvents?.length ?? 0}</b></span>
+                <span>{language === "th" ? "ภารกิจไม่เหมาะสม" : "Unsuitable rerolls"} <b>{activeRun.rules.unsuitableTaskEvents?.length ?? 0}</b></span>
+                <span>{language === "th" ? "คะแนนที่ถูกหัก" : "Points deducted"} <b>{activeRun.rules.skipEvents?.reduce((sum, event) => sum + Math.max(0, -event.pointsDelta), 0) ?? 0}</b></span>
+              </div>
+              {activeRun.gameId !== "quiz" && (
+                <div className="quiz-final-scores">
+                  <h3>{language === "th" ? "คะแนนกติกาภายในเกม" : "In-game rule scores"}</h3>
+                  {[...activeRun.turnOrder]
+                    .sort((a, b) => (activeRun.rules?.scores?.[b.id] ?? 0) - (activeRun.rules?.scores?.[a.id] ?? 0))
+                    .map((turn) => (
+                      <div className="vote-result-row" key={turn.id}>
+                        <span>{turn.name}</span>
+                        <strong>{activeRun.rules?.scores?.[turn.id] ?? 0} {language === "th" ? "คะแนน" : "points"}</strong>
+                      </div>
+                    ))}
+                </div>
+              )}
+              <div className="game-rule-summary-details">
+                {activeRun.turnOrder.map((turn) => {
+                  const skipped = activeRun.rules?.skipEvents?.filter((event) => event.actorId === turn.id).length ?? 0;
+                  const punished = activeRun.rules?.punishmentEvents?.filter((event) => event.actorId === turn.id).length ?? 0;
+                  const safetyStops = activeRun.rules?.safetyStopEvents?.filter((event) => event.actorId === turn.id).length ?? 0;
+                  return (
+                    <div className="vote-result-row" key={turn.id}>
+                      <span>{turn.name}</span>
+                      <small>{language === "th" ? `ข้าม ${skipped} · บทลงโทษ ${punished} · Safety Stop ${safetyStops}` : `Skips ${skipped} · Penalties ${punished} · Safety Stops ${safetyStops}`}</small>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           )}
           <div className="session-actions">
@@ -699,6 +752,17 @@ export default function GameSessionFlow({
         <p className="session-help">{t.phasePreview}</p>
         {partySession && <p className="session-storage-note">✓ {t.storageSaved}</p>}
       </section>
+      {ruleModalOpen && (
+        <RuleAcknowledgementModal
+          game={game}
+          difficulty={difficulty}
+          categories={selectedContentCategories}
+          participants={players.map(({ id, name }) => ({ id, name }))}
+          language={language}
+          onComplete={startGameAfterAcknowledgement}
+          onCancel={() => setRuleModalOpen(false)}
+        />
+      )}
     </main>
   );
 }
