@@ -196,7 +196,7 @@ export default function GamePlayBoard({
         votes,
         currentVoterIndex: nextIndex,
         revealed,
-        currentTargetId: winners[0]?.id ?? null,
+        currentTargetId: winners.length > 0 ? winners[Math.floor(Math.random() * winners.length)].id : null,
         currentSpecialTask: followUp
           ? { ...followUp, kind: "follow-up" }
           : null
@@ -560,7 +560,6 @@ export default function GamePlayBoard({
                 <p>{gameplay.promptType === "truth" ? t.truthHint : t.dareHint}</p>
                 <div className="truth-dare-actions">
                   <button className="button primary" type="button" onClick={completeCurrentTruthDare}>{isLastRound ? t.finish : t.done}</button>
-                  <button className="button secondary" type="button" onClick={skipCurrent}>{t.skip}</button>
                 </div>
               </>
             )}
