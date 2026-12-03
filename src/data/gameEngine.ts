@@ -120,7 +120,7 @@ export interface GamePlayState {
   answerRevealed?: boolean;
   quizScores?: Record<string, number>;
   currentTargetId?: string | null;
-  currentPunishment?: { id: string; category: string; text: { th: string; en: string } } | null;
+  currentSpecialTask?: { id: string; category: string; kind: "punishment" | "follow-up"; text: { th: string; en: string } } | null;
   currentVoterIndex?: number;
   votes?: Record<string, string>;
   revealed?: boolean;
