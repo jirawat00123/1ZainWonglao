@@ -1,0 +1,121 @@
+export const ACTIVE_GAME_IDS = [
+  "random-wheel",
+  "never-have-i-ever",
+  "most-likely-to",
+  "truth-or-dare",
+  "reaction-test",
+  "kings-cup",
+  "deep-talk-couples"
+] as const;
+
+export type GameId = (typeof ACTIVE_GAME_IDS)[number];
+export type Difficulty = "basic" | "medium" | "high";
+export type Language = "th" | "en";
+export type LocalizedText = { th: string; en: string };
+export type GameStatus = "setup" | "playing";
+
+export type GameInteractionState =
+  | { kind: "random-wheel"; phase: "idle" | "spinning" | "result"; currentOutcomeId: string | null; rotation: number }
+  | { kind: "never-have-i-ever"; cardState: "front" | "revealed" }
+  | { kind: "most-likely-to"; phase: "idle" | "prompt" | "countdown" | "complete"; countdownValue: 3; promptStartedAt: string | null }
+  | { kind: "truth-or-dare"; mode: "truth-only" | "dare-only" | "random-mix"; activePool: "truth" | "dare" | null; revealState: "hidden" | "revealed" }
+  | { kind: "reaction-test"; phase: "ready" | "waiting" | "signal" | "result"; signalStartedAt: string | null; resultPosition: { x: number; y: number } | null }
+  | { kind: "kings-cup"; deckOrder: string[]; drawnCardIds: string[]; currentCardId: string | null; phase: "deck-ready" | "card-revealed" }
+  | { kind: "deep-talk-couples"; context: "couples" | "dating" | "friends" | "friend-group" | "open-to-all"; depth: "getting-to-know-you" | "reflective" | "deep" | "intimate"; revealState: "hidden" | "revealed" };
+
+export interface GameSessionState {
+  gameId: GameId;
+  difficulty: Difficulty;
+  status: GameStatus;
+  selectedCategories: string[];
+  currentContentId: string | null;
+  currentContentSnapshot: LocalizedText | null;
+  usedContentIds: string[];
+  usedContentByPool: { truth: string[]; dare: string[] };
+  cycleNumber: number;
+  firstEntryAcknowledged: boolean;
+  acknowledgedDifficulty: Difficulty | null;
+  interaction: GameInteractionState;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PartySessionV3 {
+  id: string;
+  schemaVersion: 3;
+  createdAt: string;
+  updatedAt: string;
+  activeGameId: GameId | null;
+  games: Partial<Record<GameId, GameSessionState>>;
+}
+
+function createId(prefix: string): string {
+  const value = typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+  return prefix + "-" + value;
+}
+
+export function createNewPartySession(): PartySessionV3 {
+  const now = new Date().toISOString();
+  return {
+    id: createId("party-v3"),
+    schemaVersion: 3,
+    createdAt: now,
+    updatedAt: now,
+    activeGameId: null,
+    games: {}
+  };
+}
+
+export function createDefaultInteraction(gameId: GameId): GameInteractionState {
+  switch (gameId) {
+    case "random-wheel":
+      return { kind: "random-wheel", phase: "idle", currentOutcomeId: null, rotation: 0 };
+    case "never-have-i-ever":
+      return { kind: "never-have-i-ever", cardState: "front" };
+    case "most-likely-to":
+      return { kind: "most-likely-to", phase: "idle", countdownValue: 3, promptStartedAt: null };
+    case "truth-or-dare":
+      return { kind: "truth-or-dare", mode: "random-mix", activePool: null, revealState: "hidden" };
+    case "reaction-test":
+      return { kind: "reaction-test", phase: "ready", signalStartedAt: null, resultPosition: null };
+    case "kings-cup":
+      return { kind: "kings-cup", deckOrder: [], drawnCardIds: [], currentCardId: null, phase: "deck-ready" };
+    case "deep-talk-couples":
+      return { kind: "deep-talk-couples", context: "open-to-all", depth: "getting-to-know-you", revealState: "hidden" };
+  }
+}
+
+export function createDefaultGameState(gameId: GameId, difficulty: Difficulty): GameSessionState {
+  const now = new Date().toISOString();
+  return {
+    gameId,
+    difficulty,
+    status: "setup",
+    selectedCategories: [],
+    currentContentId: null,
+    currentContentSnapshot: null,
+    usedContentIds: [],
+    usedContentByPool: { truth: [], dare: [] },
+    cycleNumber: 1,
+    firstEntryAcknowledged: false,
+    acknowledgedDifficulty: null,
+    interaction: createDefaultInteraction(gameId),
+    createdAt: now,
+    updatedAt: now
+  };
+}
+
+export function isGameId(value: unknown): value is GameId {
+  return typeof value === "string" && (ACTIVE_GAME_IDS as readonly string[]).includes(value);
+}
+
+export function isDifficulty(value: unknown): value is Difficulty {
+  return value === "basic" || value === "medium" || value === "high";
+}
+
+export function localize(value: LocalizedText | null | undefined, language: Language): string {
+  if (!value) return "";
+  return value[language] || value.th || value.en;
+}

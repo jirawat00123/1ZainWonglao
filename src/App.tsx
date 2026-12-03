@@ -1,561 +1,505 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { GAMES, getGame } from "./v3/catalog";
 import {
-  GAME_CATEGORIES, GAMES,
-  type GameCategoryId, type GameDefinition
-} from "./data/games";
-import { loadPlayers, savePlayers, createPlayer, type Player } from "./data/playerRepository";
-import GameSessionFlow from "./components/GameSessionFlow";
-import ResumeSessionBanner from "./components/ResumeSessionBanner";
+  createDefaultGameState,
+  type Difficulty,
+  type GameId,
+  type GameSessionState,
+  type Language,
+  type PartySessionV3
+} from "./v3/model";
+import {
+  DEFAULT_PREFERENCES,
+  loadPreferences,
+  savePreferences,
+  type AppPreferences,
+  type Theme
+} from "./v3/preferences";
+import { createNewPartySessionAndSave, loadOrCreatePartySession, savePartySession } from "./v3/sessionRepository";
+import { dispatchFeedback, startBackgroundMusic, stopBackgroundMusic } from "./v3/media";
+import { isFullscreenAvailable, toggleAppFullscreen } from "./v3/fullscreen";
 
-type Language = "th" | "en";
-type Theme = "midnight" | "ember" | "violet" | "paper" | "ocean" | "mint";
-type Page = "home" | "setup" | "players" | "session";
-type ViewMode = "grid" | "list";
+type StorageState = "loading" | "saved" | "saving" | "error";
+type Page = "home" | "game";
 
-const LANGUAGE_KEY = "1zw.v2.language";
-const THEME_KEY = "1zw.v2.theme";
-const themes: Theme[] = ["midnight", "ember", "violet", "paper", "ocean", "mint"];
+const THEME_OPTIONS: { id: Theme; label: { th: string; en: string } }[] = [
+  { id: "midnight", label: { th: "Midnight", en: "Midnight" } },
+  { id: "ember", label: { th: "Ember", en: "Ember" } },
+  { id: "violet", label: { th: "Violet", en: "Violet" } },
+  { id: "paper", label: { th: "Paper", en: "Paper" } },
+  { id: "ocean", label: { th: "Ocean", en: "Ocean" } },
+  { id: "mint", label: { th: "Mint", en: "Mint" } }
+];
 
-const text = {
-  th: {
-    home: "หน้าแรก", players: "ผู้เล่น", theme: "ธีมส่วนตัว",
-    language: "เปลี่ยนภาษา", eyebrow: "PARTY GAMES · ONE SHARED DEVICE",
-    headline: "คืนนี้เล่นเกมอะไรกันดี?",
-    intro: "เลือกเกมที่ใช่ ชวนทุกคนมารวมวง แล้วสนุกไปด้วยกันบนอุปกรณ์เครื่องเดียว",
-    featured: "เกมแนะนำ", browse: "ค้นหาเกมที่อยากเล่น",
-    searchPlaceholder: "ค้นหาชื่อเกมหรือคำอธิบาย...", allGames: "เกมทั้งหมด",
-    random: "สุ่มเกมให้หน่อย", categories: "หมวดหมู่เกม", all: "ทั้งหมด",
-    cardView: "การ์ด", listView: "รายการ", chooseGame: "เลือกเกมนี้",
-    removePlayer: "ลบ", moveUp: "เลื่อนขึ้น", moveDown: "เลื่อนลง",
-    noGames: "ไม่พบเกมที่ค้นหา", clearSearch: "ล้างการค้นหา",
-    rosterTitle: "จัดการรายชื่อผู้เล่น",
-    rosterDescription: "กำหนดจำนวนผู้เล่น แล้วเพิ่มชื่อให้ครบตามกลุ่มที่กำลังเล่น",
-    playerCount: "จำนวนผู้เล่น", playerName: "ชื่อผู้เล่น",
-    playerPlaceholder: "กรอกชื่อเล่น", addPlayer: "เพิ่มผู้เล่น",
-    reorderHint: "จัดลำดับผู้เล่นด้วยปุ่มลูกศร รายชื่อจะถูกบันทึกไว้ในอุปกรณ์นี้",
-    saveRoster: "ยืนยันรายชื่อ", saved: "บันทึกรายชื่อในอุปกรณ์นี้แล้ว",
-    saving: "กำลังบันทึกรายชื่อ...",
-    storageError: "บันทึกข้อมูลไม่ได้ โปรดตรวจสอบการตั้งค่า Browser",
-    loadError: "โหลดรายชื่อเดิมไม่ได้ สามารถเพิ่มรายชื่อใหม่ได้",
-    emptyRoster: "ยังไม่มีรายชื่อผู้เล่น",
-    fillAllNames: "กรุณากรอกชื่อผู้เล่นให้ครบทุกช่อง",
-    atLeastOne: "เพิ่มผู้เล่นอย่างน้อย 1 คนก่อนยืนยัน",
-    back: "ย้อนกลับ", selectedGame: "เกมที่เลือก",
-    prepareTitle: "เตรียมผู้เล่น",
-    prepareDescription: "ตรวจสอบจำนวนและรายชื่อผู้เล่นก่อนเข้าสู่การตั้งค่าเกม",
-    readyNote: "หลังยืนยันรายชื่อ จะเข้าสู่หน้าตั้งค่าเกมและเริ่ม Party Session",
-    confirmed: "ยืนยันรายชื่อเรียบร้อย พร้อมสำหรับขั้นตอนตั้งค่าเกมใน Phase ถัดไป",
-    playerUnit: "คน", rosterSaved: "บันทึกในอุปกรณ์นี้",
-    featuredTag: "แนะนำสำหรับวงคืนนี้", footer: "สร้างช่วงเวลาดี ๆ ด้วยเกมที่เล่นร่วมกัน",
-    themeNames: {
-      midnight: "Midnight · กรมท่า", ember: "Ember · อำพัน", violet: "Violet · ม่วง",
-      paper: "Paper · ครีม", ocean: "Ocean · ฟ้า", mint: "Mint · เขียว"
-    },
-    categoryNames: {
-      party: "ปาร์ตี้และสังสรรค์",
-      conversation: "พูดคุยและทำความรู้จัก",
-      knowledge: "ความรู้และตอบคำถาม",
-      action: "ทักษะและความท้าทาย",
-      couples: "คู่รักและความสัมพันธ์"
-    }
-  },
-  en: {
-    home: "Home", players: "Players", theme: "My theme",
-    language: "Change language", eyebrow: "PARTY GAMES · ONE SHARED DEVICE",
-    headline: "What shall we play tonight?",
-    intro: "Pick a game, gather everyone around, and enjoy the moment on one shared device.",
-    featured: "Featured game", browse: "Find your next game",
-    searchPlaceholder: "Search games or descriptions...", allGames: "All games",
-    random: "Pick a random game", categories: "Game categories", all: "All",
-    cardView: "Cards", listView: "List", chooseGame: "Choose this game",
-    removePlayer: "Remove", moveUp: "Move up", moveDown: "Move down",
-    noGames: "No games found", clearSearch: "Clear search",
-    rosterTitle: "Manage players",
-    rosterDescription: "Set the player count, then enter a name for everyone in your group.",
-    playerCount: "Number of players", playerName: "Player name",
-    playerPlaceholder: "Enter a nickname", addPlayer: "Add player",
-    reorderHint: "Use the arrow buttons to change player order. Names are saved on this device.",
-    saveRoster: "Confirm players", saved: "Players saved on this device.",
-    saving: "Saving players...",
-    storageError: "Could not save data. Check your browser storage settings.",
-    loadError: "Could not load the saved roster. You can add players again.",
-    emptyRoster: "No players added yet.",
-    fillAllNames: "Enter a name for every player.",
-    atLeastOne: "Add at least one player before confirming.",
-    back: "Back", selectedGame: "Selected game",
-    prepareTitle: "Prepare players",
-    prepareDescription: "Review the player count and names before game setup.",
-    readyNote: "Confirm the players to open game settings and start a Party Session.",
-    confirmed: "Players confirmed. Ready for game setup in the next phase.",
-    playerUnit: "players", rosterSaved: "Saved on this device",
-    featuredTag: "A pick for tonight", footer: "Make good moments with games you play together.",
-    themeNames: {
-      midnight: "Midnight · Navy", ember: "Ember · Amber", violet: "Violet · Purple",
-      paper: "Paper · Cream", ocean: "Ocean · Blue", mint: "Mint · Green"
-    },
-    categoryNames: {
-      party: "Party & Social",
-      conversation: "Conversation",
-      knowledge: "Knowledge & Quiz",
-      action: "Skills & Challenges",
-      couples: "Couples & Relationships"
-    }
-  }
-} as const;
-
-function readPreference<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
-  try {
-    const value = window.localStorage.getItem(key);
-    if (value && allowed.includes(value as T)) return value as T;
-  } catch {
-    // Preferences fall back to their defaults when storage is unavailable.
-  }
-  return fallback;
+function makeEventId(): string {
+  return typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : String(Date.now()) + "-" + Math.random().toString(36).slice(2);
 }
 
-function GameMark({ emoji, className = "" }: { emoji: string; className?: string }) {
-  return <span className={"game-mark " + className} aria-hidden="true">{emoji}</span>;
+function getText(language: Language, th: string, en: string): string {
+  return language === "th" ? th : en;
 }
 
-export default function App() {
-  const [language, setLanguage] = useState<Language>(
-    () => readPreference(LANGUAGE_KEY, ["th", "en"] as const, "th")
-  );
-  const [theme, setTheme] = useState<Theme>(
-    () => readPreference(THEME_KEY, themes, "midnight")
-  );
+function App() {
+  const [session, setSession] = useState<PartySessionV3 | null>(null);
+  const [preferences, setPreferences] = useState<AppPreferences>(DEFAULT_PREFERENCES);
+  const [storageState, setStorageState] = useState<StorageState>("loading");
   const [page, setPage] = useState<Page>("home");
-  const [selectedGame, setSelectedGame] = useState<GameDefinition | null>(null);
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState<GameCategoryId | "all">("all");
-  const [viewMode, setViewMode] = useState<ViewMode>("grid");
-  const [players, setPlayers] = useState<Player[]>([]);
-  const [playersLoaded, setPlayersLoaded] = useState(false);
-  const [saveState, setSaveState] = useState<"loading" | "saved" | "saving" | "error">("loading");
-  const [notice, setNotice] = useState("");
-  const t = text[language];
+  const [selectedGameId, setSelectedGameId] = useState<GameId | null>(null);
+  const [rulesOpen, setRulesOpen] = useState(false);
+  const [newSessionOpen, setNewSessionOpen] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  const language = preferences.language;
+  const currentGame = selectedGameId ? GAMES.find((game) => game.id === selectedGameId) ?? null : null;
+  const currentGameState = selectedGameId && session ? session.games[selectedGameId] ?? null : null;
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(LANGUAGE_KEY, language);
-      document.documentElement.lang = language;
-    } catch {
-      // Keep the preference in memory if local storage is unavailable.
-    }
-  }, [language]);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(THEME_KEY, theme);
-    } catch {
-      // Keep the preference in memory if local storage is unavailable.
-    }
-  }, [theme]);
-
-  useEffect(() => {
-    let active = true;
-    loadPlayers()
-      .then((saved) => {
-        if (!active) return;
-        setPlayers(saved);
-        setSaveState("saved");
-        setPlayersLoaded(true);
+    let cancelled = false;
+    setPreferences(loadPreferences());
+    loadOrCreatePartySession()
+      .then((savedSession) => {
+        if (cancelled) return;
+        setSession(savedSession);
+        setStorageState("saved");
+        if (savedSession.activeGameId) {
+          setSelectedGameId(savedSession.activeGameId);
+          setPage("game");
+          const state = savedSession.games[savedSession.activeGameId];
+          if (!state || !state.firstEntryAcknowledged || state.acknowledgedDifficulty !== state.difficulty) {
+            setRulesOpen(true);
+          }
+        }
       })
       .catch(() => {
-        if (!active) return;
-        setSaveState("error");
-        setPlayersLoaded(true);
-        setNotice(t.loadError);
+        if (!cancelled) setStorageState("error");
       });
-    return () => { active = false; };
+    return () => { cancelled = true; };
   }, []);
 
   useEffect(() => {
-    if (!playersLoaded) return;
-    let active = true;
-    setSaveState("saving");
-    savePlayers(players)
-      .then(() => { if (active) setSaveState("saved"); })
-      .catch(() => { if (active) setSaveState("error"); });
-    return () => { active = false; };
-  }, [players, playersLoaded]);
+    document.documentElement.dataset.theme = preferences.theme;
+    document.documentElement.lang = language;
+  }, [preferences.theme, language]);
 
-  const filteredGames = useMemo(() => {
-    const query = search.trim().toLocaleLowerCase();
-    return GAMES.filter((game) => {
-      const matchesCategory = category === "all" || game.category === category;
-      const haystack = [
-        game.name.th, game.name.en, game.description.th, game.description.en
-      ].join(" ").toLocaleLowerCase();
-      return matchesCategory && (!query || haystack.includes(query));
+  useEffect(() => {
+    const updateFullscreen = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", updateFullscreen);
+    updateFullscreen();
+    return () => document.removeEventListener("fullscreenchange", updateFullscreen);
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 2800);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  function commitSession(next: PartySessionV3): void {
+    const updated = { ...next, updatedAt: new Date().toISOString() };
+    setSession(updated);
+    setStorageState("saving");
+    void savePartySession(updated)
+      .then(() => setStorageState("saved"))
+      .catch(() => setStorageState("error"));
+  }
+
+  function commitPreferences(next: AppPreferences): void {
+    setPreferences(next);
+    savePreferences(next);
+  }
+
+  function notify(message: string, kind: "tap" | "confirm" | "warning" | "new-session" = "confirm"): void {
+    setToast(message);
+    dispatchFeedback(makeEventId(), kind, preferences);
+  }
+
+  function openGame(gameId: GameId): void {
+    if (!session) return;
+    const previous = session.games[gameId];
+    const gameState = previous ?? createDefaultGameState(gameId, preferences.defaultDifficulty);
+    const next: PartySessionV3 = {
+      ...session,
+      activeGameId: gameId,
+      games: { ...session.games, [gameId]: gameState }
+    };
+    commitSession(next);
+    setSelectedGameId(gameId);
+    setPage("game");
+    setRulesOpen(
+      !gameState.firstEntryAcknowledged
+      || gameState.acknowledgedDifficulty !== gameState.difficulty
+    );
+    notify(getText(language, "เปิดเกมแล้ว", "Game opened."), "tap");
+  }
+
+  function changeGameDifficulty(difficulty: Difficulty): void {
+    if (!session || !selectedGameId) return;
+    const current = session.games[selectedGameId];
+    if (!current || current.status === "playing" || current.difficulty === difficulty) return;
+    const nextState: GameSessionState = {
+      ...current,
+      difficulty,
+      firstEntryAcknowledged: false,
+      acknowledgedDifficulty: null,
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({
+      ...session,
+      games: { ...session.games, [selectedGameId]: nextState }
     });
-  }, [search, category]);
-
-  const gameGroups = useMemo(() => {
-    const categories = category === "all"
-      ? GAME_CATEGORIES
-      : GAME_CATEGORIES.filter((item) => item.id === category);
-    return categories
-      .map((item) => ({
-        ...item,
-        games: filteredGames.filter((game) => game.category === item.id)
-      }))
-      .filter((item) => item.games.length > 0);
-  }, [category, filteredGames]);
-
-  function openGame(game: GameDefinition) {
-    setSelectedGame(game);
-    setPage("setup");
-    setNotice("");
+    setRulesOpen(true);
+    notify(getText(language, "เปลี่ยนระดับความยากแล้ว กรุณาอ่านกติกาอีกครั้ง", "Difficulty changed. Please review the rules again."), "confirm");
   }
 
-  function pickRandomGame() {
-    if (filteredGames.length === 0) return;
-    const index = Math.floor(Math.random() * filteredGames.length);
-    openGame(filteredGames[index]);
-  }
-
-  function changePlayerCount(rawValue: string) {
-    if (rawValue === "") {
-      setPlayers([]);
-      return;
-    }
-    const nextCount = Number(rawValue);
-    if (!Number.isSafeInteger(nextCount) || nextCount < 0) return;
-    setPlayers((current) => {
-      if (nextCount <= current.length) return current.slice(0, nextCount);
-      return [
-        ...current,
-        ...Array.from({ length: nextCount - current.length }, () => createPlayer(""))
-      ];
+  function acknowledgeRules(): void {
+    if (!session || !selectedGameId) return;
+    const current = session.games[selectedGameId];
+    if (!current) return;
+    const nextState: GameSessionState = {
+      ...current,
+      firstEntryAcknowledged: true,
+      acknowledgedDifficulty: current.difficulty,
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({
+      ...session,
+      games: { ...session.games, [selectedGameId]: nextState }
     });
+    setRulesOpen(false);
+    notify(getText(language, "บันทึกการรับทราบกติกาแล้ว", "Rules acknowledgement saved."), "confirm");
   }
 
-  function addPlayer() {
-    setPlayers((current) => [...current, createPlayer("")]);
-  }
-
-  function renamePlayer(playerId: string, name: string) {
-    setPlayers((current) => current.map((player) =>
-      player.id === playerId ? { ...player, name } : player
-    ));
-  }
-
-  function removePlayer(playerId: string) {
-    setPlayers((current) => current.filter((player) => player.id !== playerId));
-  }
-
-  function movePlayer(playerId: string, direction: -1 | 1) {
-    setPlayers((current) => {
-      const index = current.findIndex((player) => player.id === playerId);
-      const destination = index + direction;
-      if (index < 0 || destination < 0 || destination >= current.length) return current;
-      const updated = [...current];
-      [updated[index], updated[destination]] = [updated[destination], updated[index]];
-      return updated;
-    });
-  }
-
-  function confirmPlayers() {
-    if (players.length === 0) {
-      setNotice(t.atLeastOne);
-      return;
+  async function startNewSession(): Promise<void> {
+    try {
+      const fresh = await createNewPartySessionAndSave();
+      setSession(fresh);
+      setSelectedGameId(null);
+      setPage("home");
+      setRulesOpen(false);
+      setNewSessionOpen(false);
+      setStorageState("saved");
+      stopBackgroundMusic();
+      notify(getText(language, "เริ่ม Party Session ใหม่แล้ว", "A new Party Session has started."), "new-session");
+    } catch {
+      setStorageState("error");
+      notify(getText(language, "เริ่ม Session ใหม่ไม่สำเร็จ โปรดลองอีกครั้ง", "Could not start a new Session. Please try again."), "warning");
     }
-    if (players.some((player) => !player.name.trim())) {
-      setNotice(t.fillAllNames);
-      return;
-    }
-    setNotice("");
-    setPage("session");
   }
 
-  const playerManager = (
-    <section className="roster-panel" aria-labelledby="roster-title">
-      <div className="section-heading roster-heading">
-        <div>
-          <div className="eyebrow">{t.players.toUpperCase()}</div>
-          <h2 id="roster-title">{t.rosterTitle}</h2>
-          <p>{t.rosterDescription}</p>
-        </div>
-        <div className="player-count-control">
-          <label htmlFor="player-count">{t.playerCount}</label>
-          <input
-            id="player-count"
-            type="number"
-            min="0"
-            step="1"
-            value={players.length}
-            onChange={(event) => changePlayerCount(event.target.value)}
-          />
-        </div>
-      </div>
+  async function toggleFullscreen(): Promise<void> {
+    const succeeded = await toggleAppFullscreen();
+    setIsFullscreen(Boolean(document.fullscreenElement));
+    if (!succeeded) {
+      notify(getText(language, "เบราว์เซอร์นี้ไม่รองรับ Full Screen หรือไม่อนุญาตให้ใช้งาน", "Fullscreen is unavailable or was not permitted by this browser."), "warning");
+    }
+  }
 
-      {players.length === 0 ? (
-        <div className="empty-roster">
-          <span aria-hidden="true">👥</span>
-          <strong>{t.emptyRoster}</strong>
-        </div>
-      ) : (
-        <div className="player-list">
-          {players.map((player, index) => (
-            <div className="player-row" key={player.id}>
-              <span className="player-order">{String(index + 1).padStart(2, "0")}</span>
-              <label className="player-input-wrap">
-                <span>{t.playerName} {index + 1}</span>
-                <input
-                  value={player.name}
-                  onChange={(event) => renamePlayer(player.id, event.target.value)}
-                  placeholder={t.playerPlaceholder}
-                  aria-label={t.playerName + " " + (index + 1)}
-                />
-              </label>
-              <div className="player-row-actions">
-                <button
-                  type="button"
-                  className="icon-button"
-                  onClick={() => movePlayer(player.id, -1)}
-                  disabled={index === 0}
-                  aria-label={t.moveUp}
-                  title={t.moveUp}
-                >↑</button>
-                <button
-                  type="button"
-                  className="icon-button"
-                  onClick={() => movePlayer(player.id, 1)}
-                  disabled={index === players.length - 1}
-                  aria-label={t.moveDown}
-                  title={t.moveDown}
-                >↓</button>
-                <button
-                  type="button"
-                  className="remove-button"
-                  onClick={() => removePlayer(player.id)}
-                  aria-label={t.removePlayer + " " + (player.name || (index + 1))}
-                >{t.removePlayer}</button>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
+  function updatePreference<K extends keyof AppPreferences>(key: K, value: AppPreferences[K]): void {
+    const next = { ...preferences, [key]: value };
+    commitPreferences(next);
+    if (key === "backgroundMusicEnabled") {
+      if (value === true) void startBackgroundMusic(next.backgroundMusicVolume);
+      else stopBackgroundMusic();
+    }
+    if (key === "backgroundMusicVolume" && next.backgroundMusicEnabled) {
+      void startBackgroundMusic(next.backgroundMusicVolume);
+    }
+  }
 
-      <div className="roster-footer">
-        <button className="button secondary" type="button" onClick={addPlayer}>
-          <span aria-hidden="true">＋</span> {t.addPlayer}
-        </button>
-        <span className="storage-state" data-state={saveState}>
-          <span className="storage-dot" />
-          {saveState === "loading" || saveState === "saving" ? t.saving :
-            saveState === "error" ? t.storageError : t.rosterSaved}
-        </span>
-      </div>
-      <p className="helper-text">{t.reorderHint}</p>
-    </section>
+  const savedGameCount = useMemo(
+    () => session ? Object.keys(session.games).length : 0,
+    [session]
   );
 
-  let pageContent: ReactNode;
-
-  if (page === "setup" && selectedGame) {
-    pageContent = (
-      <main className="page-content setup-page">
-        <button className="back-link" type="button" onClick={() => setPage("home")}>← {t.back}</button>
-        <section className="selected-game-panel">
-          <GameMark emoji={selectedGame.emoji} className={"tone-" + selectedGame.accent}/>
-          <div className="selected-game-copy">
-            <div className="eyebrow">{t.selectedGame.toUpperCase()}</div>
-            <h1>{selectedGame.name[language]}</h1>
-            <p>{selectedGame.description[language]}</p>
-            <span className="category-chip">{t.categoryNames[selectedGame.category]}</span>
+  if (!session) {
+    return (
+      <div className="app-shell loading-shell">
+        <div className="loading-orbit" aria-hidden="true">1Z</div>
+        <p>{getText(language, "กำลังเตรียม Party Session...", "Preparing your Party Session...")}</p>
+        {storageState === "error" && (
+          <div className="storage-error">
+            <strong>{getText(language, "เปิดพื้นที่จัดเก็บข้อมูลไม่สำเร็จ", "Could not open local storage")}</strong>
+            <p>{getText(language, "โปรดเปิดใช้งาน IndexedDB และลองโหลดหน้าเว็บอีกครั้ง ข้อมูล V2 เดิมจะไม่ถูกลบ", "Enable IndexedDB and reload this page. Existing V2 data is not deleted.")}</p>
+            <button className="button primary" onClick={() => window.location.reload()}>{getText(language, "โหลดใหม่", "Reload")}</button>
           </div>
-        </section>
-        <div className="section-heading setup-heading">
-          <div>
-            <div className="eyebrow">STEP 01</div>
-            <h2>{t.prepareTitle}</h2>
-            <p>{t.prepareDescription}</p>
-          </div>
-        </div>
-        {playerManager}
-        {notice && <div className="notice" role="status">{notice}</div>}
-        <div className="setup-actions">
-          <button className="button secondary" type="button" onClick={() => setPage("home")}>{t.back}</button>
-          <button className="button primary" type="button" onClick={confirmPlayers}>{t.saveRoster} →</button>
-        </div>
-        <p className="phase-note">{t.readyNote}</p>
-      </main>
-    );
-  } else if (page === "session" && selectedGame) {
-    pageContent = (
-      <GameSessionFlow
-        game={selectedGame}
-        players={players}
-        language={language}
-        onBack={() => setPage("setup")}
-        onHome={() => {
-          setPage("home");
-          setSelectedGame(null);
-          setNotice("");
-        }}
-      />
-    );
-  } else if (page === "players") {
-    pageContent = (
-      <main className="page-content setup-page">
-        <button className="back-link" type="button" onClick={() => setPage("home")}>← {t.back}</button>
-        <div className="section-heading standalone-heading">
-          <div>
-            <div className="eyebrow">YOUR PARTY</div>
-            <h1>{t.rosterTitle}</h1>
-            <p>{t.rosterDescription}</p>
-          </div>
-        </div>
-        {playerManager}
-        {notice && <div className="notice" role="status">{notice}</div>}
-        <div className="setup-actions">
-          <button className="button primary" type="button" onClick={confirmPlayers}>{t.saveRoster}</button>
-        </div>
-      </main>
-    );
-  } else {
-    pageContent = (
-      <main className="page-content home-page">
-        <ResumeSessionBanner
-          language={language}
-          onResume={(gameId) => {
-            const savedGame = GAMES.find((item) => item.id === gameId);
-            if (savedGame) {
-              setSelectedGame(savedGame);
-              setPage("session");
-              setNotice("");
-            }
-          }}
-        />
-        <section className="hero-panel">
-          <div className="hero-copy">
-            <div className="eyebrow">✦ &nbsp; {t.eyebrow}</div>
-            <h1>{t.headline}</h1>
-            <p>{t.intro}</p>
-            <div className="hero-actions">
-              <button className="button primary" type="button" onClick={pickRandomGame}>
-                <span aria-hidden="true">✦</span> {t.random}
-              </button>
-              <button className="button secondary" type="button" onClick={() => setPage("players")}>
-                <span aria-hidden="true">👥</span> {t.players} ({players.length})
-              </button>
-            </div>
-          </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="hero-orbit orbit-one"/>
-            <div className="hero-orbit orbit-two"/>
-            <div className="hero-token token-one">🎲</div>
-            <div className="hero-token token-two">🃏</div>
-            <div className="hero-token token-three">🎤</div>
-            <div className="hero-glow">✦</div>
-          </div>
-        </section>
-
-        <section className="featured-section">
-          <div className="section-kicker">{t.featured}</div>
-          <div className="featured-card">
-            <GameMark emoji={GAMES[3].emoji} className={"tone-" + GAMES[3].accent}/>
-            <div className="featured-copy">
-              <span className="featured-tag">{t.featuredTag}</span>
-              <h2>{GAMES[3].name[language]}</h2>
-              <p>{GAMES[3].description[language]}</p>
-            </div>
-            <button className="button primary" type="button" onClick={() => openGame(GAMES[3])}>{t.chooseGame} →</button>
-          </div>
-        </section>
-
-        <section className="catalog-section" aria-labelledby="catalog-title">
-          <div className="catalog-top">
-            <div>
-              <div className="eyebrow">{t.browse}</div>
-              <h2 id="catalog-title">{t.allGames}</h2>
-            </div>
-            <div className="view-toggle" role="group" aria-label="View mode">
-              <button type="button" className={viewMode === "grid" ? "active" : ""} onClick={() => setViewMode("grid")} aria-pressed={viewMode === "grid"}>▦ {t.cardView}</button>
-              <button type="button" className={viewMode === "list" ? "active" : ""} onClick={() => setViewMode("list")} aria-pressed={viewMode === "list"}>☷ {t.listView}</button>
-            </div>
-          </div>
-
-          <label className="search-box">
-            <span aria-hidden="true">⌕</span>
-            <input
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder={t.searchPlaceholder}
-              aria-label={t.searchPlaceholder}
-            />
-            {search && <button type="button" onClick={() => setSearch("")} aria-label={t.clearSearch}>×</button>}
-          </label>
-
-          <div className="category-filters" aria-label={t.categories}>
-            <button className={category === "all" ? "active" : ""} type="button" onClick={() => setCategory("all")}>{t.all}</button>
-            {GAME_CATEGORIES.map((item) => (
-              <button key={item.id} className={category === item.id ? "active" : ""} type="button" onClick={() => setCategory(item.id)}>
-                {item.icon} {t.categoryNames[item.id]}
-              </button>
-            ))}
-          </div>
-
-          {gameGroups.length === 0 ? (
-            <div className="no-games">
-              <span aria-hidden="true">🔎</span>
-              <strong>{t.noGames}</strong>
-              <button className="button secondary" type="button" onClick={() => { setSearch(""); setCategory("all"); }}>{t.clearSearch}</button>
-            </div>
-          ) : gameGroups.map((group) => (
-            <section className="game-group" key={group.id}>
-              <div className="group-heading">
-                <div><span>{group.icon}</span><h3>{t.categoryNames[group.id]}</h3></div>
-                <small>{group.games.length} {language === "th" ? "เกม" : "games"}</small>
-              </div>
-              <div className={viewMode === "grid" ? "game-grid" : "game-list"}>
-                {group.games.map((game) => (
-                  <article className={"game-card " + (viewMode === "list" ? "list-card" : "")} key={game.id}>
-                    <GameMark emoji={game.emoji} className={"tone-" + game.accent}/>
-                    <div className="game-card-copy">
-                      <span className="game-card-category">{t.categoryNames[game.category]}</span>
-                      <h4>{game.name[language]}</h4>
-                      <p>{game.description[language]}</p>
-                    </div>
-                    <button className="card-action" type="button" onClick={() => openGame(game)} aria-label={t.chooseGame + ": " + game.name[language]}>
-                      <span>{viewMode === "grid" ? "↗" : t.chooseGame}</span>
-                    </button>
-                  </article>
-                ))}
-              </div>
-            </section>
-          ))}
-        </section>
-        {notice && <div className="notice" role="status">{notice}</div>}
-      </main>
+        )}
+      </div>
     );
   }
 
   return (
-    <div className="app-shell" data-theme={theme}>
+    <div className="app-shell">
       <header className="topbar">
-        <button className="brand" type="button" onClick={() => { setPage("home"); setSelectedGame(null); }} aria-label="1ZainWonglao home">
+        <button className="brand-button" onClick={() => setPage("home")} aria-label="1ZainWonglao Home">
           <span className="brand-mark">1Z</span>
-          <span className="brand-copy"><strong>1ZainWonglao</strong><small>Your Party Games</small></span>
+          <span className="brand-copy">
+            <strong>1ZainWonglao</strong>
+            <small>ONE DEVICE · ONE PARTY</small>
+          </span>
         </button>
-        <nav className="topbar-actions" aria-label="Site preferences">
-          <button className="nav-button" type="button" onClick={() => setPage("home")}>{t.home}</button>
-          <button className="nav-button player-nav" type="button" onClick={() => setPage("players")}>👥 {t.players} <span>{players.length}</span></button>
-          <label className="preference-control">
-            <span>{t.theme}</span>
-            <select value={theme} onChange={(event) => setTheme(event.target.value as Theme)} aria-label={t.theme}>
-              {themes.map((item) => <option key={item} value={item}>{t.themeNames[item]}</option>)}
-            </select>
-          </label>
-          <button className="language-button" type="button" onClick={() => setLanguage((current) => current === "th" ? "en" : "th")} aria-label={t.language}>
-            {language.toUpperCase()}
+        <div className="topbar-actions">
+          {page === "game" && (
+            <button className="button subtle" onClick={() => setPage("home")}>
+              <span aria-hidden="true">⌂</span> {getText(language, "หน้าเกม", "Home")}
+            </button>
+          )}
+          <button className="language-button" onClick={() => updatePreference("language", language === "th" ? "en" : "th")}>
+            {language === "th" ? "EN" : "TH"}
           </button>
-        </nav>
+          <button className="icon-button fullscreen-button" onClick={() => void toggleFullscreen()} title={getText(language, "เต็มหน้าจอ", "Fullscreen")} aria-label={getText(language, "เต็มหน้าจอ", "Fullscreen")}>
+            {isFullscreen ? "⤢" : "⛶"}
+          </button>
+        </div>
       </header>
-      {pageContent}
-      <footer className="site-footer"><span>© 2026 1ZainWonglao</span><span>{t.footer}</span></footer>
+
+      <main className="page-content">
+        {page === "home" ? (
+          <>
+            <section className="hero-panel">
+              <div className="hero-copy">
+                <span className="eyebrow">{getText(language, "วงปาร์ตี้บนอุปกรณ์เดียว", "ONE SHARED DEVICE · PARTY GAMES")}</span>
+                <h1>{getText(language, "คืนนี้เล่นเกมอะไรกันดี?", "What are we playing tonight?")}</h1>
+                <p>{getText(language, "เลือกเกม เปิดกติกา แล้วให้แอปช่วยสร้างจังหวะสนุก ๆ ในวง", "Choose a game, review its rules, and let the app set the pace for your group.")}</p>
+                <div className="hero-actions">
+                  <button className="button primary" onClick={() => setNewSessionOpen(true)}>
+                    <span aria-hidden="true">＋</span> {getText(language, "เริ่ม Session ใหม่", "New Party Session")}
+                  </button>
+                  {session.activeGameId && session.games[session.activeGameId] && (
+                    <button className="button secondary" onClick={() => openGame(session.activeGameId!)}>
+                      {getText(language, "กลับเข้าเกมล่าสุด", "Resume last game")} <span aria-hidden="true">→</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+              <div className="hero-art" aria-hidden="true">
+                <span className="hero-ring ring-one" />
+                <span className="hero-ring ring-two" />
+                <span className="hero-orb">🎲</span>
+                <span className="hero-spark spark-one">✦</span>
+                <span className="hero-spark spark-two">✧</span>
+              </div>
+            </section>
+
+            <section className="settings-panel">
+              <div className="section-heading">
+                <div>
+                  <span className="eyebrow">{getText(language, "การตั้งค่าอุปกรณ์นี้", "THIS DEVICE")}</span>
+                  <h2>{getText(language, "ตั้งค่าปาร์ตี้", "Party preferences")}</h2>
+                </div>
+                <span className={`storage-pill ${storageState}`}>
+                  <span className="storage-dot" />
+                  {storageState === "saving"
+                    ? getText(language, "กำลังบันทึก", "Saving")
+                    : storageState === "error"
+                      ? getText(language, "บันทึกไม่สำเร็จ", "Storage error")
+                      : getText(language, "บันทึกในอุปกรณ์นี้", "Saved on this device")}
+                </span>
+              </div>
+
+              <div className="settings-grid">
+                <label className="setting-control">
+                  <span>{getText(language, "ระดับเริ่มต้นของเกมใหม่", "Default difficulty for new games")}</span>
+                  <select value={preferences.defaultDifficulty} onChange={(event) => updatePreference("defaultDifficulty", event.target.value as Difficulty)}>
+                    <option value="basic">{getText(language, "พื้นฐาน", "Basic")}</option>
+                    <option value="medium">{getText(language, "ปานกลาง", "Medium")}</option>
+                    <option value="high">{getText(language, "สูง", "High")}</option>
+                  </select>
+                  <small>{getText(language, "ใช้เฉพาะตอนเปิดเกมครั้งแรก เกมที่มีการตั้งค่าแล้วจะไม่เปลี่ยนตาม", "Used only when a game is first opened. Saved game settings stay independent.")}</small>
+                </label>
+
+                <label className="setting-control">
+                  <span>{getText(language, "ธีมหน้าจอ", "App theme")}</span>
+                  <select value={preferences.theme} onChange={(event) => updatePreference("theme", event.target.value as Theme)}>
+                    {THEME_OPTIONS.map((theme) => <option key={theme.id} value={theme.id}>{theme.label[language]}</option>)}
+                  </select>
+                  <small>{getText(language, "เปลี่ยนรูปลักษณ์ของหน้าจอหลัก", "Changes the shared app-shell appearance.")}</small>
+                </label>
+
+                <div className="setting-control">
+                  <span>{getText(language, "เพลงพื้นหลัง", "Background ambience")}</span>
+                  <label className="switch-row">
+                    <input type="checkbox" checked={preferences.backgroundMusicEnabled} onChange={(event) => updatePreference("backgroundMusicEnabled", event.target.checked)} />
+                    <span>{preferences.backgroundMusicEnabled ? getText(language, "เปิด", "On") : getText(language, "ปิด", "Off")}</span>
+                  </label>
+                  <input aria-label={getText(language, "ระดับเสียงพื้นหลัง", "Background volume")} className="range-control" type="range" min="0" max="1" step="0.05" value={preferences.backgroundMusicVolume} onChange={(event) => updatePreference("backgroundMusicVolume", Number(event.target.value))} />
+                </div>
+
+                <div className="setting-control">
+                  <span>{getText(language, "เสียงเอฟเฟกต์", "Sound effects")}</span>
+                  <label className="switch-row">
+                    <input type="checkbox" checked={preferences.soundEffectsEnabled} onChange={(event) => updatePreference("soundEffectsEnabled", event.target.checked)} />
+                    <span>{preferences.soundEffectsEnabled ? getText(language, "เปิด", "On") : getText(language, "ปิด", "Off")}</span>
+                  </label>
+                  <input aria-label={getText(language, "ระดับเสียงเอฟเฟกต์", "Effects volume")} className="range-control" type="range" min="0" max="1" step="0.05" value={preferences.soundEffectsVolume} onChange={(event) => updatePreference("soundEffectsVolume", Number(event.target.value))} />
+                </div>
+
+                <label className="setting-control">
+                  <span>{getText(language, "การสั่นตอบสนอง", "Haptic feedback")}</span>
+                  <span className="switch-row">
+                    <input type="checkbox" checked={preferences.hapticsEnabled} onChange={(event) => updatePreference("hapticsEnabled", event.target.checked)} />
+                    <span>{preferences.hapticsEnabled ? getText(language, "เปิด", "On") : getText(language, "ปิด", "Off")}</span>
+                  </span>
+                  <small>{getText(language, "ใช้งานได้เมื่ออุปกรณ์และเบราว์เซอร์รองรับ", "Available when the device and browser support vibration.")}</small>
+                </label>
+              </div>
+            </section>
+
+            <section className="catalog-section">
+              <div className="catalog-heading">
+                <div>
+                  <span className="eyebrow">{getText(language, "เลือกเกม", "CHOOSE A GAME")}</span>
+                  <h2>{getText(language, "เกมที่พร้อมใช้งาน", "Active games")}</h2>
+                  <p>{getText(language, "แต่ละเกมเก็บระดับความยากและสถานะของตัวเองแยกกัน", "Each game keeps its own difficulty and saved state.")}</p>
+                </div>
+                <span className="game-count">{GAMES.length} {getText(language, "เกม", "GAMES")}</span>
+              </div>
+
+              <div className="game-grid">
+                {GAMES.map((game) => {
+                  const saved = session.games[game.id];
+                  return (
+                    <article className={`game-card accent-${game.accent}`} key={game.id}>
+                      <div className="game-card-top">
+                        <span className="game-emoji">{game.emoji}</span>
+                        {saved && <span className="saved-indicator"><span />{getText(language, "บันทึกแล้ว", "Saved")}</span>}
+                      </div>
+                      <h3>{game.name[language]}</h3>
+                      <p>{game.description[language]}</p>
+                      <div className="game-card-meta">
+                        <span>{getText(language, "ความยาก", "Difficulty")}: {saved ? difficultyLabel(saved.difficulty, language) : getText(language, "ค่าเริ่มต้น", "Default")}</span>
+                        <button className="button card-button" onClick={() => openGame(game.id)}>
+                          {getText(language, saved ? "เข้าเกมต่อ" : "เปิดเกม", saved ? "Continue" : "Open game")} <span aria-hidden="true">→</span>
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          </>
+        ) : currentGame && currentGameState ? (
+          <section className={`game-page accent-${currentGame.accent}`}>
+            <button className="back-link" onClick={() => setPage("home")}>← {getText(language, "กลับหน้ารวมเกม", "Back to games")}</button>
+            <div className="game-hero-card">
+              <span className="game-emoji large">{currentGame.emoji}</span>
+              <div>
+                <span className="eyebrow">{getText(language, "สถานะเกมใน Party Session", "PARTY SESSION GAME STATE")}</span>
+                <h1>{currentGame.name[language]}</h1>
+                <p>{currentGame.description[language]}</p>
+              </div>
+            </div>
+
+            <div className="game-settings-card">
+              <div className="section-heading compact-heading">
+                <div>
+                  <span className="eyebrow">{getText(language, "ตั้งค่ารายเกม", "PER-GAME SETTINGS")}</span>
+                  <h2>{getText(language, "ระดับความยาก", "Difficulty")}</h2>
+                </div>
+                <span className="session-state-tag">{getText(language, "สถานะ", "State")}: {getText(language, "กำหนดค่าแล้ว", "Configured")}</span>
+              </div>
+              <div className="difficulty-options">
+                {([
+                  ["basic", getText(language, "พื้นฐาน", "Basic")],
+                  ["medium", getText(language, "ปานกลาง", "Medium")],
+                  ["high", getText(language, "สูง", "High")]
+                ] as [Difficulty, string][]).map(([value, label]) => (
+                  <button key={value} className={`difficulty-option ${currentGameState.difficulty === value ? "selected" : ""}`} disabled={currentGameState.status === "playing"} onClick={() => changeGameDifficulty(value)}>
+                    <span>{label}</span>
+                    {currentGameState.difficulty === value && <b>✓</b>}
+                  </button>
+                ))}
+              </div>
+              <p className="difficulty-description">{currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</p>
+              {currentGameState.status === "playing" && (
+                <p className="notice warning">{getText(language, "เกมเริ่มแล้ว จึงไม่สามารถเปลี่ยนระดับความยากได้", "The game has started, so its difficulty can no longer be changed.")}</p>
+              )}
+              <div className="rules-status-row">
+                <span className={currentGameState.firstEntryAcknowledged && currentGameState.acknowledgedDifficulty === currentGameState.difficulty ? "status-ok" : "status-pending"}>
+                  {currentGameState.firstEntryAcknowledged && currentGameState.acknowledgedDifficulty === currentGameState.difficulty
+                    ? getText(language, "รับทราบกติกาแล้ว", "Rules acknowledged")
+                    : getText(language, "ต้องอ่านกติกาก่อนเริ่ม", "Rules acknowledgement required")}
+                </span>
+                <button className="button subtle" onClick={() => setRulesOpen(true)}>{getText(language, "ดูกติกา", "Review rules")}</button>
+              </div>
+            </div>
+
+            <div className="foundation-card">
+              <span className="foundation-icon">✦</span>
+              <h2>{getText(language, "บันทึกสถานะเกมเรียบร้อย", "Game state is ready")}</h2>
+              <p>{getText(language, "Phase R1 วางระบบ Session และการบันทึกแยกรายเกมแล้ว หน้าการเล่นและชุดเนื้อหาของเกมนี้จะถูกเพิ่มใน Phase เฉพาะของเกมต่อไป", "Phase R1 establishes the multi-game Session and independent persistence. This game's playable interface and content pack will be added in its dedicated upcoming phase.")}</p>
+              <div className="state-summary">
+                <div><small>{getText(language, "ระดับความยาก", "Difficulty")}</small><strong>{difficultyLabel(currentGameState.difficulty, language)}</strong></div>
+                <div><small>{getText(language, "รอบเนื้อหา", "Content cycle")}</small><strong>#{currentGameState.cycleNumber}</strong></div>
+                <div><small>{getText(language, "รายการที่ใช้แล้ว", "Used content")}</small><strong>{currentGameState.usedContentIds.length}</strong></div>
+              </div>
+              <p className="state-note">{getText(language, "เมื่อสลับไปเกมอื่นหรือรีเฟรชหน้า สถานะของเกมนี้จะยังคงอยู่ในอุปกรณ์เครื่องเดิม", "Switching games or refreshing the page keeps this game's state on the same device.")}</p>
+            </div>
+            <div className="game-footer-actions">
+              <button className="button secondary" onClick={() => void toggleFullscreen()}>{getText(language, "เต็มหน้าจอ", "Full Screen")}</button>
+              <button className="button primary" onClick={() => setPage("home")}>{getText(language, "เลือกเกมอื่น", "Choose another game")} →</button>
+            </div>
+          </section>
+        ) : (
+          <div className="storage-error">
+            <strong>{getText(language, "ไม่พบเกมที่เลือก", "The selected game is unavailable")}</strong>
+            <button className="button primary" onClick={() => setPage("home")}>{getText(language, "กลับหน้าหลัก", "Return home")}</button>
+          </div>
+        )}
+      </main>
+
+      <footer className="site-footer">
+        <span>1ZainWonglao · V3.0</span>
+        <span>{getText(language, "Session ส่วนตัวบนอุปกรณ์นี้", "Local Party Session on this device")}</span>
+        <span>{savedGameCount} / 7 {getText(language, "เกมที่ตั้งค่าแล้ว", "games configured")}</span>
+      </footer>
+
+      {rulesOpen && currentGame && currentGameState && (
+        <div className="modal-backdrop" role="presentation">
+          <section className="modal-card" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+            <div className="modal-topline"><span className="eyebrow">{getText(language, "ก่อนเริ่มเกม", "BEFORE YOU START")}</span><span className="modal-game-emoji">{currentGame.emoji}</span></div>
+            <h2 id="rules-title">{getText(language, "กติกาเกม", "Game rules")} · {currentGame.name[language]}</h2>
+            <p>{currentGame.rules[language]}</p>
+            <div className="modal-difficulty">
+              <strong>{getText(language, "ระดับความยาก", "Selected difficulty")}: {difficultyLabel(currentGameState.difficulty, language)}</strong>
+              <span>{currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</span>
+            </div>
+            <p className="modal-voluntary">{getText(language, "ทุกกิจกรรมในชีวิตจริงเป็นความสมัครใจ ผู้ร่วมวงสามารถเลือกไม่ทำกิจกรรมใดก็ได้โดยไม่มีการลงโทษจากแอป", "All real-world activities are voluntary. Anyone may decline an activity without an in-app penalty.")}</p>
+            <button className="button primary modal-confirm" onClick={acknowledgeRules}>
+              {getText(language, "รับทราบ — เข้าสู่เกม", "I understand — Start game")}
+            </button>
+          </section>
+        </div>
+      )}
+
+      {newSessionOpen && (
+        <div className="modal-backdrop" role="presentation">
+          <section className="modal-card compact-modal" role="dialog" aria-modal="true" aria-labelledby="new-session-title">
+            <span className="eyebrow">{getText(language, "เริ่มต้นใหม่", "START FRESH")}</span>
+            <h2 id="new-session-title">{getText(language, "เริ่ม Party Session ใหม่หรือไม่?", "Start a new Party Session?")}</h2>
+            <p>{getText(language, "การเริ่มใหม่จะล้างสถานะและประวัติเนื้อหาของทั้ง 7 เกมใน Session V3 ปัจจุบัน ข้อมูล V2 เดิมจะไม่ถูกลบ", "This clears all seven games and their content history in the current V3 Session. Legacy V2 data is not deleted.")}</p>
+            <div className="modal-actions">
+              <button className="button subtle" onClick={() => setNewSessionOpen(false)}>{getText(language, "ยกเลิก", "Cancel")}</button>
+              <button className="button primary" onClick={() => void startNewSession()}>{getText(language, "ยืนยันเริ่มใหม่", "Start new Session")}</button>
+            </div>
+          </section>
+        </div>
+      )}
+
+      {toast && <div className="toast-message" role="status" aria-live="polite">{toast}</div>}
     </div>
   );
 }
+
+function difficultyLabel(difficulty: Difficulty, language: Language): string {
+  const labels: Record<Difficulty, { th: string; en: string }> = {
+    basic: { th: "พื้นฐาน", en: "Basic" },
+    medium: { th: "ปานกลาง", en: "Medium" },
+    high: { th: "สูง", en: "High" }
+  };
+  return labels[difficulty][language];
+}
+
+export default App;

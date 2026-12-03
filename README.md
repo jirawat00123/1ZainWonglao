@@ -7,35 +7,38 @@ A local-first, single-device party-game web app. One shared device presents rand
 ## V3 active product scope
 
 - Active games: G1 Random Wheel, G2 Never Have I Ever, G3 Most Likely To, G4 Truth or Dare, G7 Reaction Test, G8 King's Cup, and G9 Deep Talk.
-- Temporarily disabled: G5 Quiz and G6 Charades.
-- One Party Session can contain multiple games. Each game retains its own difficulty, current displayed content, interaction state, and no-repeat history.
-- No player roster, player/team turns, team mode, in-app voting, scores, rankings, Skip controls, or player-specific results.
+- Temporarily disabled: G5 Quiz and G6 Charades. Disabled games are not included in the V3 playable catalogue.
+- One Party Session can contain multiple games. Each game retains independent difficulty, current content, interaction state, and no-repeat history.
+- No accounts, login, rooms, backend, cloud sync, cross-device multiplayer, player roster, player/team turns, in-app voting, scores, rankings, Skip controls, or player-specific results.
 - Thai and English content are stored together on every content item.
-- Local-first persistence on the same browser profile/device. No accounts, backend, rooms, or cross-device synchronization.
-- Content ships in versioned repository-owned packs. No Admin Dashboard or user-created content editor is included.
-- A new Party Session clears per-game states and used-content history. An exhausted game pool is reset only after an explicit choice for that game.
+- Local-first persistence on the same browser profile/device. Legacy V2 records are preserved and are not deleted by the V3 migration.
+- Content ships in versioned repository-owned packs. No Admin dashboard or user-generated content is included.
 
-## V3 active game list
+## Phase status
 
-| ID | Game | Status |
+| Phase | Scope | Status |
 |---|---|---|
-| G1 | Random Wheel | Active |
-| G2 | Never Have I Ever | Active |
-| G3 | Most Likely To | Active |
-| G4 | Truth or Dare | Active |
-| G5 | Quiz | Temporarily disabled |
-| G6 | Charades | Temporarily disabled |
-| G7 | Reaction Test | Active |
-| G8 | King's Cup | Active |
-| G9 | Deep Talk | Active |
+| R0 | Requirement and architecture revision | Accepted and merged to `main` |
+| R1 | Single-device foundation | In implementation on `feature/v3-phase-r1-single-device-foundation` |
+| R2 | G1 Random Wheel | Planned |
+| R3 | G2 Never Have I Ever and G3 Most Likely To | Planned |
+| R4 | G4 Truth or Dare | Planned |
+| R5 | G7 Reaction Test | Planned |
+| R6 | G8 King's Cup | Planned |
+| R7 | G9 Deep Talk | Planned |
+| R8 | Content completion and integration | Planned |
 
-## Repository and delivery status
+## V3 implementation baseline
 
-- `main` is the last V2 implementation baseline (current main snapshot was audited in Phase R0).
-- Phase R0 architecture revision is being documented on `feature/v3-phase-r0-architecture-revision`.
-- Legacy PR #7 (V2 shared skip/quota/scoring rules) remains Draft and must not be merged as-is because its behavior conflicts with V3.
-- V3 implementation starts only after the Phase R0 architecture/scope review is accepted.
-- The V2 source code is retained during architecture review; no legacy player/session data is deleted by R0.
+Phase R1 introduces:
+- A versioned V3 Party Session with an independent state map for each active game.
+- A V3 IndexedDB database separate from the V2 database.
+- Read-only inspection and backup of the V2 active session before a safe, limited migration.
+- Per-game difficulty, current bilingual content snapshot, no-repeat history, cycle number, and game-specific interaction state.
+- Local preferences for Thai/English, six themes, background ambience, effects volume, haptics, and manual fullscreen.
+- A single-device rules acknowledgement flow and a catalogue containing only the seven active games.
+
+Game-specific playable interfaces and full content packs are intentionally added in R2–R7. The R1 foundation screen is not a claim that those games are already playable.
 
 ## Development environment
 
@@ -52,13 +55,4 @@ A local-first, single-device party-game web app. One shared device presents rand
     npm run typecheck
     npm run build
 
-## Current implementation notes
-
-The existing `main` branch still contains V2 player/team/GameRun implementation. V3 requirements are not yet implemented in runtime code. See:
-
-- `docs/product/master-requirements-v3.md`
-- `docs/architecture/adr/0007-multi-game-session-state.md`
-- `docs/architecture/adr/0008-game-specific-content-and-interactions.md`
-- `docs/phase-r0/phase-r0-architecture-revision.md`
-
-The product owner performs browser UAT. Each implementation Phase is merged only after manual acceptance and successful CI.
+The product owner performs browser UAT. Each implementation Phase uses its own feature branch and PR, and is merged only after successful CI and explicit manual acceptance.
