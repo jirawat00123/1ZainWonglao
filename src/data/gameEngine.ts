@@ -1,5 +1,60 @@
 import type { DifficultyLevel, GameCountUnit, PlayMode, TeamSetupMode } from "./gameSettings";
 
+export type RuleAcknowledgementTopic =
+  | "game-rules"
+  | "difficulty"
+  | "scoring"
+  | "skip"
+  | "adult-warning";
+
+export interface RuleSkipEvent {
+  id: string;
+  actorId: string;
+  difficulty: DifficultyLevel;
+  round: number;
+  createdAt: string;
+  pointsDelta: number;
+  outcome: "free-skip-no-reward" | "penalty" | "quota-used";
+}
+
+export interface RulePunishmentEvent {
+  id: string;
+  actorId: string;
+  difficulty: DifficultyLevel;
+  round: number;
+  category?: string;
+  createdAt: string;
+  reason: "high-skip-quota-exhausted";
+}
+
+export interface DifficultyChangeRecord {
+  from: DifficultyLevel;
+  to: DifficultyLevel;
+  changedBy: string;
+  requestedAt: string;
+  effectiveFromRound: number;
+}
+
+export interface PendingDifficultyChange {
+  difficulty: DifficultyLevel;
+  changedBy: string;
+  requestedAt: string;
+  effectiveFromRound: number;
+}
+
+export interface GameRulesState {
+  /** Keyed by game ID + difficulty + player/team ID so changing difficulty never resets a previous quota. */
+  skipUsage: Record<string, number>;
+  /** Game-specific internal scores, kept separate from Ranking Points and legacy Quiz scores. */
+  scores: Record<string, number>;
+  /** Acknowledgements are keyed by "organizer" or participant ID. */
+  acknowledgements: Record<string, RuleAcknowledgementTopic[]>;
+  skipEvents: RuleSkipEvent[];
+  punishmentEvents: RulePunishmentEvent[];
+  difficultyChanges: DifficultyChangeRecord[];
+  pendingDifficulty?: PendingDifficultyChange;
+}
+
 export interface GameParticipant {
   id: string;
   name: string;
@@ -58,6 +113,8 @@ export interface GameRun {
   updatedAt: string;
   completedAt?: string;
   gameplay?: GamePlayState;
+  /** Optional for backwards compatibility with Party Sessions saved before Phase 3 Foundation. */
+  rules?: GameRulesState;
 }
 
 export interface CreateGameRunInput {
@@ -69,6 +126,7 @@ export interface CreateGameRunInput {
   teamSetupMode: TeamSetupMode | null;
   participants: GameParticipant[];
   teams: GameTeam[];
+  ruleAcknowledgements?: Record<string, RuleAcknowledgementTopic[]>;
 }
 
 function createId(prefix: string): string {
@@ -125,7 +183,15 @@ export function createGameRun(input: CreateGameRunInput): GameRun {
     totalRounds: input.amount,
     status: "playing",
     startedAt: now,
-    updatedAt: now
+    updatedAt: now,
+    rules: {
+      skipUsage: {},
+      scores: {},
+      acknowledgements: input.ruleAcknowledgements ?? {},
+      skipEvents: [],
+      punishmentEvents: [],
+      difficultyChanges: []
+    }
   };
 }
 
@@ -167,9 +233,31 @@ export function advanceGameRun(run: GameRun): GameRun {
     };
   }
 
+  const nextRound = run.currentRound + 1;
+  const pending = run.rules?.pendingDifficulty;
+  const applyPending = Boolean(pending && nextRound >= pending.effectiveFromRound);
+  const rules = run.rules && applyPending && pending
+    ? {
+        ...run.rules,
+        pendingDifficulty: undefined,
+        difficultyChanges: [
+          ...run.rules.difficultyChanges,
+          {
+            from: run.difficulty,
+            to: pending.difficulty,
+            changedBy: pending.changedBy,
+            requestedAt: pending.requestedAt,
+            effectiveFromRound: pending.effectiveFromRound
+          }
+        ]
+      }
+    : run.rules;
+
   return {
     ...run,
-    currentRound: run.currentRound + 1,
+    difficulty: applyPending && pending ? pending.difficulty : run.difficulty,
+    rules,
+    currentRound: nextRound,
     currentTurnIndex: 0,
     updatedAt: now
   };
