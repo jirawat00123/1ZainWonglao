@@ -155,7 +155,9 @@ export default function GamePlayBoard({
     const progressed = applyPendingDifficultyAtRoundStart({
       ...baseRun,
       currentRound: baseRun.currentRound + 1,
-      currentTurnIndex: 0,
+      currentTurnIndex: baseRun.gameId === "never-have-i-ever"
+        ? (baseRun.currentTurnIndex + 1) % baseRun.turnOrder.length
+        : 0,
       updatedAt: new Date().toISOString(),
       gameplay: {
         ...(baseRun.gameplay ?? {}),
@@ -496,6 +498,7 @@ export default function GamePlayBoard({
         {isNever && !hasPunishment && (
           <div className="gameplay-content-card">
             <div className="gameplay-category">{categoryLabel}</div>
+            <div className="voter-banner">{language === "th" ? "ผู้เล่นเริ่มรอบนี้" : "Current prompt leader"}: <strong>{activeTurn?.name ?? "—"}</strong></div>
             <p className="gameplay-prompt">{promptText || t.noContent}</p>
             <p>{t.promptHint}</p>
             <button className="button primary" type="button" onClick={completeCurrentPrompt} disabled={!promptText}>{isLastRound ? t.finish : t.nextPrompt}</button>
