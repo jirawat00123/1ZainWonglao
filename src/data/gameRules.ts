@@ -100,7 +100,7 @@ export function getSkipStatus(run: GameRun, actorId = getRuleActorId(run)): Skip
   }
 
   const key = getSkipQuotaKey(run.gameId, run.difficulty, actorId);
-  const used = run.rules?.skipUsage[key] ?? 0;
+  const used = run.rules?.skipUsage?.[key] ?? 0;
   const remaining = Math.max(0, policy.highSkipQuota - used);
   return {
     limited: true,
@@ -159,9 +159,18 @@ export function applySkip(run: GameRun, actorId = getRuleActorId(run)): SkipResu
   }
 
   const pointsDelta = run.difficulty === "medium" ? -policy.mediumSkipPenalty : 0;
-  const nextScores = pointsDelta === 0
+  const nextScores = pointsDelta === 0 || run.gameId === "quiz"
     ? rules.scores
     : { ...rules.scores, [actorId]: (rules.scores[actorId] ?? 0) + pointsDelta };
+  const nextGameplay = run.gameId === "quiz" && pointsDelta !== 0
+    ? {
+        ...(run.gameplay ?? {}),
+        quizScores: {
+          ...(run.gameplay?.quizScores ?? {}),
+          [actorId]: (run.gameplay?.quizScores?.[actorId] ?? 0) + pointsDelta
+        }
+      }
+    : run.gameplay;
   const event: RuleSkipEvent = {
     id: `skip-${now}`,
     actorId,
@@ -182,6 +191,7 @@ export function applySkip(run: GameRun, actorId = getRuleActorId(run)): SkipResu
         scores: nextScores,
         skipEvents: appendSkipEvent(rules.skipEvents, event)
       },
+      gameplay: nextGameplay,
       updatedAt: now
     }
   };
