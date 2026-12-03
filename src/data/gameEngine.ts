@@ -25,6 +25,7 @@ export interface RulePunishmentEvent {
   category?: string;
   createdAt: string;
   reason: "high-skip-quota-exhausted";
+  text?: { th: string; en: string };
 }
 
 export interface DifficultyChangeRecord {
@@ -119,6 +120,7 @@ export interface GamePlayState {
   answerRevealed?: boolean;
   quizScores?: Record<string, number>;
   currentTargetId?: string | null;
+  currentPunishment?: { id: string; category: string; text: { th: string; en: string } } | null;
   currentVoterIndex?: number;
   votes?: Record<string, string>;
   revealed?: boolean;
