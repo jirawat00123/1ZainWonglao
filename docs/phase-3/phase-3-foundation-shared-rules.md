@@ -94,22 +94,21 @@ The table above is the approved Game Rules Matrix. The initial values in `src/da
 
 ## Implementation delivered in this branch so far
 
-- `src/data/gameRules.ts`: centralized policy table, skip quota key/status, skip decision and score effects, punishment event recording, difficulty-change scheduling, and bilingual difficulty/skip descriptions.
-- `src/data/gameEngine.ts`: optional backwards-compatible GameRulesState on GameRun; new GameRuns initialize the rule-state structure and retain per-run acknowledgement records.
-- `src/components/RuleAcknowledgementModal.tsx`: centered acknowledgement flow. The organizer and each participant acknowledge the required topics one at a time; summaries can be expanded for details.
+- `src/data/gameRules.ts`: centralized policy table for all nine games, per-game high skip quotas, medium skip penalties, Easy/Medium/High behavior, category-based random penalty selection, skip status, Safety Stop and unsuitable-task event recording, task-completion scoring, and bilingual difficulty descriptions.
+- `src/data/gameEngine.ts`: optional backwards-compatible GameRulesState on GameRun, including skip usage, scores, acknowledgements, skip/punishment/safety/unsuitable/completion events, and difficulty-change history.
+- `src/components/RuleAcknowledgementModal.tsx`: centered blocking acknowledgement flow. The organizer and every participant acknowledge each required topic in sequence; summaries can be expanded for details.
 - `src/components/GameSessionFlow.tsx`: Start opens the acknowledgement modal; a GameRun is created only after all acknowledgements are completed.
-- `src/styles.css`: responsive modal styling.
+- `src/components/GamePlayBoard.tsx`: G1–G5 use the shared Skip/quota behavior, Safety Stop, unsuitable-task reroll, live High quota display, organizer difficulty change with group acknowledgement and next-round activation, and G3 top-voted follow-up tasks.
+- Completed-game summary: counts completed tasks, skips, penalties, Safety Stops, unsuitable-task rerolls, points deducted, and per-player/team rule scores.
+- `src/styles.css`: responsive acknowledgement modal, live rule controls, punishment cards, and final summary styling.
 
-## Not yet wired in this first implementation slice
+## Remaining Phase 3 Foundation work
 
-The following items remain in the Phase 3 Foundation implementation/UAT scope and must not be described as complete until implemented and tested:
-
-- Wire Skip buttons in G1–G9 to the shared policy functions.
-- Wire Safety Stop and unsuitable-task replacement into playable game interfaces.
-- Add difficulty-change controls during gameplay and re-acknowledgement before resuming.
-- Show live quota counters and in-game score changes.
-- Add final summary rows for skips, penalties, failed tasks, and completed tasks.
-- Add the 18+ category to eligible game packs and supply its localized content in Phase 3E. The modal already supports the adult-warning topic when an adult category ID is passed, but empty categories must not be exposed as playable.
+- Extend the same shared Skip/Safety Stop/unsuitable-task controls and quota display to G6–G9 when their gameplay screens are implemented in Phase 3C and 3D.
+- Complete regression testing for all current G1–G5 flows, especially G3 ties/follow-up tasks, G4 Truth/Dare type-specific history, and Quiz's existing correct=1 / incorrect=0 score.
+- Verify the summary for Individual and Team modes, including team-shared quotas.
+- Add the actual 18+ content category and localized packs during Phase 3E. The acknowledgement modal already supports the adult-warning topic for an adult category, but an empty category must not be shown as playable.
+- Complete browser UAT with the product owner. Do not merge this PR until the full Foundation scope passes.
 
 ## Files added or changed
 
@@ -142,19 +141,24 @@ The following items remain in the Phase 3 Foundation implementation/UAT scope an
 - [ ] Resume a saved GameRun created before Phase 3 Foundation; confirm missing `rules` data does not crash the app.
 - [ ] Start New Party Session and confirm it resets the current run and rule state but retains the player roster.
 
-### Shared policy behavior (to be wired in subsequent Foundation work)
+### Shared policy behavior in G1–G5
 
 - [ ] Easy Skip is unlimited and awards no completion point for the skipped item.
 - [ ] Medium Skip is unlimited and deducts 1 game point.
 - [ ] High Skip consumes only the configured per-game quota.
 - [ ] High quota is tracked separately for each player/team and difficulty.
 - [ ] Switching difficulty does not reset prior quota.
-- [ ] Exhausted High quota routes refusal to a random eligible penalty.
-- [ ] Safety Stop consumes no quota and causes no score deduction.
+- [ ] Exhausted High quota routes refusal to a random eligible selected-category penalty.
+- [ ] Safety Stop consumes no quota and causes no score deduction; a replacement is shown.
 - [ ] Unsuitable tasks reroll without points or quota loss.
 - [ ] Team Mode shares quota within the active team.
-- [ ] Quiz retains correct=1 / incorrect=0 scoring.
-- [ ] All event and score state survives Refresh/resume.
+- [ ] G3 shows a follow-up activity for a randomly selected top-voted player when there is a tie.
+- [ ] G4 keeps its existing Truth/Dare selection and no-repeat behavior.
+- [ ] Quiz retains correct=1 / incorrect=0 scoring and uses the rule ledger for skip deductions.
+- [ ] Organizer can request a difficulty change; all participants acknowledge, then the new level applies from the next round.
+- [ ] Live High quota count is visible while the active task is displayed.
+- [ ] Completed summary shows scores, skips, penalties, Safety Stops, unsuitable rerolls, and point deductions.
+- [ ] All rule events and scores survive Refresh/resume.
 
 ### Regression
 
