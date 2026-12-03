@@ -195,10 +195,105 @@ export function recordMissionCompletion(run: GameRun, actorId = getRuleActorId(r
   };
 }
 
+export interface RandomPunishmentSelection {
+  id: string;
+  category: string;
+  text: { th: string; en: string };
+}
+
+const punishmentBank: Record<string, Record<DifficultyLevel, Array<{ th: string; en: string }>>> = {
+  general: {
+    basic: [{ th: "เล่าเรื่องขำ ๆ ที่เกิดขึ้นกับตัวเองหนึ่งเรื่อง", en: "Tell one funny story that happened to you." }],
+    medium: [{ th: "แต่งเรื่องสั้นจากคำ 3 คำที่เพื่อนเลือกให้ภายใน 30 วินาที", en: "Make up a 30-second story using three words chosen by the group." }],
+    high: [{ th: "เล่าเรื่องสด 60 วินาที โดยต้องเชื่อมคำ 5 คำที่กลุ่มเลือกให้ครบ", en: "Tell a 60-second improvised story that includes five words chosen by the group." }]
+  },
+  friends: {
+    basic: [{ th: "กล่าวคำชมเพื่อนหนึ่งคนอย่างจริงใจ", en: "Give one friend a sincere compliment." }],
+    medium: [{ th: "บอกจุดเด่นของเพื่อน 3 คนโดยห้ามใช้คำซ้ำ", en: "Name a strength of three friends without repeating an adjective." }],
+    high: [{ th: "กล่าวคำขอบคุณเพื่อน 3 คน พร้อมยกตัวอย่างสิ่งที่ประทับใจ", en: "Thank three friends and give a specific example of why you appreciate them." }]
+  },
+  love: {
+    basic: [{ th: "บอกคุณสมบัติหนึ่งอย่างที่ทำให้คนคนหนึ่งน่าประทับใจ", en: "Name one quality that makes someone attractive to you." }],
+    medium: [{ th: "เล่าโมเมนต์โรแมนติกในจินตนาการภายใน 30 วินาที", en: "Describe an imagined romantic moment in 30 seconds." }],
+    high: [{ th: "แต่งคำพูดชวนเดตแบบสร้างสรรค์ให้จบภายใน 45 วินาที", en: "Create an original invitation for a date within 45 seconds." }]
+  },
+  humor: {
+    basic: [{ th: "ทำเสียงตัวละครสมมติให้กลุ่มทาย", en: "Use a funny character voice for the group to guess." }],
+    medium: [{ th: "เลียนแบบเหตุการณ์ในชีวิตประจำวันโดยห้ามพูด 20 วินาที", en: "Act out an everyday situation silently for 20 seconds." }],
+    high: [{ th: "แสดงละครใบ้ 3 ฉากต่อเนื่องให้กลุ่มทายภายใน 45 วินาที", en: "Perform a three-scene silent skit for the group to guess within 45 seconds." }]
+  },
+  secrets: {
+    basic: [{ th: "เล่าเรื่องเล็ก ๆ ที่คนในกลุ่มอาจยังไม่เคยรู้ โดยเลือกเล่าได้เอง", en: "Share a small, harmless fact the group may not know; choose what to share." }],
+    medium: [{ th: "เล่าความเข้าใจผิดที่คนอื่นเคยมีเกี่ยวกับคุณ", en: "Share a misconception someone once had about you." }],
+    high: [{ th: "เล่าบทเรียนจากการตัดสินใจที่ยากหนึ่งเรื่อง โดยไม่จำเป็นต้องเปิดเผยชื่อหรือรายละเอียดส่วนตัว", en: "Share one lesson from a difficult decision without revealing names or private details." }]
+  },
+  science: {
+    basic: [{ th: "อธิบายปรากฏการณ์ธรรมชาติหนึ่งอย่างด้วยคำง่าย ๆ", en: "Explain one natural phenomenon in simple terms." }],
+    medium: [{ th: "อธิบายหลักการวิทยาศาสตร์หนึ่งอย่างภายใน 30 วินาที", en: "Explain one scientific principle within 30 seconds." }],
+    high: [{ th: "ยกตัวอย่างการใช้หลักวิทยาศาสตร์แก้ปัญหาในชีวิตประจำวัน 3 แบบ", en: "Give three examples of using science to solve everyday problems." }]
+  },
+  history: {
+    basic: [{ th: "เล่าเหตุการณ์ทางประวัติศาสตร์หนึ่งเหตุการณ์ที่คุณสนใจ", en: "Describe one historical event that interests you." }],
+    medium: [{ th: "เรียงเหตุการณ์สำคัญ 3 เหตุการณ์ตามลำดับเวลา", en: "Put three important historical events in chronological order." }],
+    high: [{ th: "อธิบายสาเหตุและผลกระทบของเหตุการณ์ทางประวัติศาสตร์หนึ่งเหตุการณ์", en: "Explain the causes and consequences of one historical event." }]
+  },
+  geography: {
+    basic: [{ th: "บอกประเทศหนึ่งประเทศและสิ่งที่คุณอยากไปดูที่นั่น", en: "Name a country and one thing you would like to see there." }],
+    medium: [{ th: "อธิบายเส้นทางท่องเที่ยว 3 จุดในประเทศที่กลุ่มเลือก", en: "Describe a three-stop travel route in a country chosen by the group." }],
+    high: [{ th: "วางแผนทริปข้ามภูมิภาคพร้อมเหตุผลเลือกเส้นทางภายใน 60 วินาที", en: "Plan a cross-region trip and justify the route within 60 seconds." }]
+  },
+  technology: {
+    basic: [{ th: "บอกเทคโนโลยีหนึ่งอย่างที่ช่วยให้ชีวิตง่ายขึ้น", en: "Name one technology that makes life easier." }],
+    medium: [{ th: "อธิบายวิธีใช้แอปหนึ่งแอปให้คนที่ไม่เคยใช้เข้าใจ", en: "Explain how to use an app to someone who has never used it." }],
+    high: [{ th: "เสนอแนวคิดเทคโนโลยีเพื่อแก้ปัญหาในชีวิตจริง พร้อมอธิบายวิธีทำงาน", en: "Propose a technology idea to solve a real-life problem and explain how it works." }]
+  },
+  entertainment: {
+    basic: [{ th: "ฮัมทำนองเพลงที่ชอบให้กลุ่มทาย", en: "Hum a tune you like for the group to guess." }],
+    medium: [{ th: "เล่าเรื่องย่อภาพยนตร์หรือซีรีส์โดยห้ามบอกชื่อ", en: "Summarize a film or series without naming it." }],
+    high: [{ th: "ใบ้ผลงานบันเทิง 3 เรื่องต่อเนื่องโดยใช้คำใบ้ไม่เกินเรื่องละ 5 คำ", en: "Clue three entertainment titles in a row using no more than five words each." }]
+  }
+};
+
+const gamePenaltyLeadIn: Record<string, { th: string; en: string }> = {
+  "random-wheel": { th: "ผู้เล่นที่ถูกวงล้อเลือก", en: "The player selected by the wheel" },
+  "never-have-i-ever": { th: "ผู้เล่นที่ถึงตา", en: "The current player" },
+  "most-likely-to": { th: "ผู้เล่นที่ได้รับคะแนนโหวตสูงสุด", en: "The top-voted player" },
+  "truth-or-dare": { th: "ผู้เล่นที่ถึงตา", en: "The current player" },
+  quiz: { th: "ผู้เล่นหรือทีมที่ถึงตา", en: "The current player or team" },
+  charades: { th: "ผู้เล่นหรือทีมที่ถึงตา", en: "The current player or team" },
+  "reaction-test": { th: "ผู้เล่นที่แพ้รอบนี้", en: "The player who lost this round" },
+  "kings-cup": { th: "ผู้เล่นที่จั่วไพ่", en: "The player who drew the card" },
+  "deep-talk-couples": { th: "ผู้เล่นที่ถึงตา", en: "The current player" }
+};
+
+export function getRandomPunishment(
+  gameId: string,
+  difficulty: DifficultyLevel,
+  categories: string[]
+): RandomPunishmentSelection | null {
+  const eligible = [...new Set(categories)]
+    .flatMap((category) => (punishmentBank[category]?.[difficulty] ?? []).map((task, index) => ({
+      category,
+      task,
+      index
+    })));
+  if (eligible.length === 0) return null;
+  const selected = eligible[Math.floor(Math.random() * eligible.length)];
+  return {
+    id: `penalty-${gameId}-${difficulty}-${selected.category}-${selected.index}`,
+    category: selected.category,
+    text: {
+      th: `${gamePenaltyLeadIn[gameId]?.th ?? "ผู้เล่น"}: ${selected.task.th}`,
+      en: `${gamePenaltyLeadIn[gameId]?.en ?? "The player"}: ${selected.task.en}`
+    }
+  };
+}
+
 export function recordPunishment(
   run: GameRun,
   actorId = getRuleActorId(run),
-  category?: string
+  category?: string,
+  text?: { th: string; en: string }
 ): GameRun {
   const rules = run.rules ?? createEmptyGameRulesState();
   const event: RulePunishmentEvent = {
@@ -208,7 +303,8 @@ export function recordPunishment(
     round: run.currentRound,
     category,
     createdAt: new Date().toISOString(),
-    reason: "high-skip-quota-exhausted"
+    reason: "high-skip-quota-exhausted",
+    text
   };
   return {
     ...run,
@@ -318,6 +414,9 @@ export function createEmptyGameRulesState(
     acknowledgements,
     skipEvents: [],
     punishmentEvents: [],
+    safetyStopEvents: [],
+    unsuitableTaskEvents: [],
+    completionEvents: [],
     difficultyChanges: []
   };
 }
