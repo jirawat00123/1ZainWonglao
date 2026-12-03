@@ -489,7 +489,7 @@ export default function GamePlayBoard({
             <strong>{currentPlayer?.name ?? "…"}</strong>
             {currentTeam && <small>{currentTeam.memberNames.join(" · ")}</small>}
             <p>{t.wheelHint}</p>
-            <button className="button primary" type="button" onClick={nextWheelRound}>{isLastRound ? t.finish : t.next}</button>
+            <button className="button primary" type="button" onClick={() => void nextWheelRound()}>{isLastRound ? t.finish : t.next}</button>
           </div>
         )}
 
@@ -526,7 +526,15 @@ export default function GamePlayBoard({
                   ))}
                 </div>
                 <p className="winner-line">{voteResults.winners.length > 1 ? t.tie : t.winner}: {voteResults.winners.map((player) => player.name).join(", ")}</p>
-                <button className="button primary" type="button" onClick={nextPrompt}>{isLastRound ? t.finish : t.nextQuestion}</button>
+                {gameplay.currentSpecialTask ? (
+                  <div className="most-likely-follow-up">
+                    <span className="content-type-badge">{language === "th" ? "ภารกิจต่อยอดสำหรับผู้ได้คะแนนสูงสุด" : "Follow-up task for the top-voted player"}</span>
+                    <p className="gameplay-prompt">{gameplay.currentSpecialTask.text[language]}</p>
+                    <button className="button primary" type="button" onClick={completeSpecialTask}>{language === "th" ? "ทำภารกิจแล้ว" : "Task completed"}</button>
+                  </div>
+                ) : (
+                  <button className="button primary" type="button" onClick={() => void nextPrompt()}>{isLastRound ? t.finish : t.nextQuestion}</button>
+                )}
               </>
             )}
           </div>
@@ -552,7 +560,7 @@ export default function GamePlayBoard({
                 <p>{gameplay.promptType === "truth" ? t.truthHint : t.dareHint}</p>
                 <div className="truth-dare-actions">
                   <button className="button primary" type="button" onClick={completeCurrentTruthDare}>{isLastRound ? t.finish : t.done}</button>
-                  <button className="button secondary" type="button" onClick={nextTruthDareRound}>{t.skip}</button>
+                  <button className="button secondary" type="button" onClick={skipCurrent}>{t.skip}</button>
                 </div>
               </>
             )}
@@ -583,7 +591,7 @@ export default function GamePlayBoard({
                   <strong>{t.correctAnswer}: {answerOptions[correctOption] ?? "—"}</strong>
                   {gameplay.currentExplanation?.[language] && <p><b>{t.explanation}:</b> {gameplay.currentExplanation[language]}</p>}
                 </div>
-                <button className="button primary" type="button" onClick={nextQuizQuestion}>{isLastRound ? t.finish : t.continue}</button>
+                <button className="button primary" type="button" onClick={() => void nextQuizQuestion()}>{isLastRound ? t.finish : t.continue}</button>
               </>
             )}
             <div className="quiz-score-strip">
