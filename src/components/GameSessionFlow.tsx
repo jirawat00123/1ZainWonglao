@@ -10,7 +10,8 @@ import {
   pauseGameRun,
   resumeGameRun,
   type GameParticipant,
-  type GameTeam
+  type GameTeam,
+  type RuleAcknowledgementTopic
 } from "../data/gameEngine";
 import {
   DIFFICULTY_LEVELS,
@@ -29,6 +30,7 @@ import {
 } from "../data/partySessionRepository";
 import { GAMES } from "../data/games";
 import GamePlayBoard from "./GamePlayBoard";
+import RuleAcknowledgementModal from "./RuleAcknowledgementModal";
 import { getAvailableCategories, type ContentCategoryId } from "../data/gameplayContent";
 
 type Language = "th" | "en";
@@ -227,6 +229,7 @@ export default function GameSessionFlow({
   const [partySession, setPartySession] = useState<PartySession | null>(null);
   const [view, setView] = useState<SessionView>("loading");
   const [storageError, setStorageError] = useState(false);
+  const [ruleModalOpen, setRuleModalOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -288,7 +291,13 @@ export default function GameSessionFlow({
     if (!teamSetupValid) return;
     if (activeRun && activeRun.status !== "completed"
       && !window.confirm(t.confirmReplace)) return;
+    setRuleModalOpen(true);
+  }
 
+  async function startGameAfterAcknowledgement(
+    acknowledgements: Record<string, RuleAcknowledgementTopic[]>
+  ) {
+    if (!partySession) return;
     const participants: GameParticipant[] = players.map(({ id, name }) => ({ id, name }));
     const teams = playMode === "team" ? teamsPreview : [];
     const nextRun = {
@@ -300,7 +309,8 @@ export default function GameSessionFlow({
         playMode,
         teamSetupMode: playMode === "team" ? teamSetupMode : null,
         participants,
-        teams
+        teams,
+        ruleAcknowledgements: acknowledgements
       }),
       gameplay: availableContentCategories.length > 0
         ? { contentCategories: selectedContentCategories, currentContentId: null, currentContent: null, currentVoterIndex: 0, votes: {}, revealed: false }
@@ -309,7 +319,10 @@ export default function GameSessionFlow({
           : undefined
     };
     const saved = await commitSession({ ...partySession, currentGame: nextRun });
-    if (saved) setView("playing");
+    if (saved) {
+      setRuleModalOpen(false);
+      setView("playing");
+    }
   }
 
   async function continueSavedGame() {
@@ -699,6 +712,17 @@ export default function GameSessionFlow({
         <p className="session-help">{t.phasePreview}</p>
         {partySession && <p className="session-storage-note">✓ {t.storageSaved}</p>}
       </section>
+      {ruleModalOpen && (
+        <RuleAcknowledgementModal
+          game={game}
+          difficulty={difficulty}
+          categories={selectedContentCategories}
+          participants={players.map(({ id, name }) => ({ id, name }))}
+          language={language}
+          onComplete={startGameAfterAcknowledgement}
+          onCancel={() => setRuleModalOpen(false)}
+        />
+      )}
     </main>
   );
 }
