@@ -228,6 +228,7 @@ export interface RandomPunishmentSelection {
   id: string;
   category: string;
   text: { th: string; en: string };
+  usedContentIds: Record<string, string[]>;
 }
 
 const punishmentBank: Record<string, Record<DifficultyLevel, Array<{ th: string; en: string }>>> = {
@@ -298,23 +299,45 @@ const gamePenaltyLeadIn: Record<string, { th: string; en: string }> = {
 export function getRandomPunishment(
   gameId: string,
   difficulty: DifficultyLevel,
-  categories: string[]
+  categories: string[],
+  usedContentIds: Record<string, string[]> = {}
 ): RandomPunishmentSelection | null {
-  const eligible = [...new Set(categories)]
-    .flatMap((category) => (punishmentBank[category]?.[difficulty] ?? []).map((task, index) => ({
+  const selectedCategories = [...new Set(categories)].sort();
+  const pack = selectedCategories.flatMap((category) =>
+    (punishmentBank[category]?.[difficulty] ?? []).map((task, index) => ({
       category,
       task,
-      index
-    })));
-  if (eligible.length === 0) return null;
-  const selected = eligible[Math.floor(Math.random() * eligible.length)];
+      index,
+      id: `penalty-${gameId}-${difficulty}-${category}-${index}`
+    }))
+  );
+  if (pack.length === 0) return null;
+
+  const available = pack.filter((item) =>
+    !(usedContentIds[`rule-task:${gameId}:${difficulty}:${item.category}`] ?? []).includes(item.id)
+  );
+  const cycleReset = available.length === 0;
+  const pool = cycleReset ? pack : available;
+  const selected = pool[Math.floor(Math.random() * pool.length)];
+  const nextUsed = { ...usedContentIds };
+
+  if (cycleReset) {
+    selectedCategories.forEach((category) => {
+      nextUsed[`rule-task:${gameId}:${difficulty}:${category}`] = [];
+    });
+  }
+  const historyKey = `rule-task:${gameId}:${difficulty}:${selected.category}`;
+  const previous = cycleReset ? [] : (nextUsed[historyKey] ?? []);
+  nextUsed[historyKey] = [...previous, selected.id];
+
   return {
-    id: `penalty-${gameId}-${difficulty}-${selected.category}-${selected.index}`,
+    id: selected.id,
     category: selected.category,
     text: {
       th: `${gamePenaltyLeadIn[gameId]?.th ?? "ผู้เล่น"}: ${selected.task.th}`,
       en: `${gamePenaltyLeadIn[gameId]?.en ?? "The player"}: ${selected.task.en}`
-    }
+    },
+    usedContentIds: nextUsed
   };
 }
 
