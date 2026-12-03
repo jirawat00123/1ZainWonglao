@@ -441,3 +441,17 @@ button:disabled { cursor: not-allowed; opacity: .45; }
   .game-rule-action-buttons { display:grid;grid-template-columns:1fr; }
   .game-rule-action-buttons .button { width:100%; }
 }
+
+
+.game-rule-final-summary { display:grid;gap:12px;margin:20px 0;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel-alt); }
+.game-rule-final-summary h2 { margin:0;font-size:17px; }
+.game-rule-final-summary h3 { margin:0;font-size:13px; }
+.game-rule-summary-totals { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
+.game-rule-summary-totals>span { display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--muted);font-size:10px; }
+.game-rule-summary-totals b { color:var(--accent);font-size:13px;font-variant-numeric:tabular-nums; }
+.game-rule-summary-details { display:grid;gap:7px; }
+.game-rule-summary-details .vote-result-row { align-items:center; }
+.game-rule-summary-details small { color:var(--muted);font-size:10px; }
+@media(max-width:520px) {
+  .game-rule-summary-totals { grid-template-columns:1fr; }
+}
