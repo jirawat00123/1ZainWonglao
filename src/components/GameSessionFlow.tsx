@@ -516,17 +516,19 @@ export default function GameSessionFlow({
                 <span>{language === "th" ? "ภารกิจไม่เหมาะสม" : "Unsuitable rerolls"} <b>{activeRun.rules.unsuitableTaskEvents?.length ?? 0}</b></span>
                 <span>{language === "th" ? "คะแนนที่ถูกหัก" : "Points deducted"} <b>{activeRun.rules.skipEvents?.reduce((sum, event) => sum + Math.max(0, -event.pointsDelta), 0) ?? 0}</b></span>
               </div>
-              <div className="quiz-final-scores">
-                <h3>{language === "th" ? "คะแนนกติกาภายในเกม" : "In-game rule scores"}</h3>
-                {[...activeRun.turnOrder]
-                  .sort((a, b) => (activeRun.rules?.scores?.[b.id] ?? 0) - (activeRun.rules?.scores?.[a.id] ?? 0))
-                  .map((turn) => (
-                    <div className="vote-result-row" key={turn.id}>
-                      <span>{turn.name}</span>
-                      <strong>{activeRun.rules?.scores?.[turn.id] ?? 0} {language === "th" ? "คะแนน" : "points"}</strong>
-                    </div>
-                  ))}
-              </div>
+              {activeRun.gameId !== "quiz" && (
+                <div className="quiz-final-scores">
+                  <h3>{language === "th" ? "คะแนนกติกาภายในเกม" : "In-game rule scores"}</h3>
+                  {[...activeRun.turnOrder]
+                    .sort((a, b) => (activeRun.rules?.scores?.[b.id] ?? 0) - (activeRun.rules?.scores?.[a.id] ?? 0))
+                    .map((turn) => (
+                      <div className="vote-result-row" key={turn.id}>
+                        <span>{turn.name}</span>
+                        <strong>{activeRun.rules?.scores?.[turn.id] ?? 0} {language === "th" ? "คะแนน" : "points"}</strong>
+                      </div>
+                    ))}
+                </div>
+              )}
               <div className="game-rule-summary-details">
                 {activeRun.turnOrder.map((turn) => {
                   const skipped = activeRun.rules?.skipEvents?.filter((event) => event.actorId === turn.id).length ?? 0;
