@@ -1,37 +1,41 @@
 # 1ZainWonglao
 
-**Product Scope V2.2 — approved**
+**Product baseline: Product Scope V3.0 — approved 2026-12-03**
 
-A local-first party-game web app. Players share one device, select a game, set up participants, and play together without creating rooms, accounts, or multiplayer sessions.
+A local-first, single-device party-game web app. One shared device presents randomized prompts, commands, cards, and timed interactions while people coordinate and participate in person.
 
-## First Release boundaries
+## V3 active product scope
 
-- Nine games: Random Wheel, Never Have I Ever, Most Likely To, Truth or Dare, Quiz, Charades, Reaction Test, King's Cup, and Deep Talk Couples.
-- One shared device; no room, account, server-side multiplayer, or cross-device synchronization.
-- Thai and English UI/content, with six personal themes.
-- Player roster, Party Session, results, and no-repeat history persist in the same browser profile.
-- Offline play for all nine games after first installation and all required content packs are downloaded.
-- No Admin Dashboard in First Release. Content is shipped with the app as versioned JSON packs.
-- Room & Multiplayer and Expense Management remain future modules.
+- Active games: G1 Random Wheel, G2 Never Have I Ever, G3 Most Likely To, G4 Truth or Dare, G7 Reaction Test, G8 King's Cup, and G9 Deep Talk.
+- Temporarily disabled: G5 Quiz and G6 Charades.
+- One Party Session can contain multiple games. Each game retains its own difficulty, current displayed content, interaction state, and no-repeat history.
+- No player roster, player/team turns, team mode, in-app voting, scores, rankings, Skip controls, or player-specific results.
+- Thai and English content are stored together on every content item.
+- Local-first persistence on the same browser profile/device. No accounts, backend, rooms, or cross-device synchronization.
+- Content ships in versioned repository-owned packs. No Admin Dashboard or user-created content editor is included.
+- A new Party Session clears per-game states and used-content history. An exhausted game pool is reset only after an explicit choice for that game.
 
-## Repository strategy
+## V3 active game list
 
-- main: stable baseline.
-- feature/v2-phase-0-foundation: accepted Phase 0 foundation.
-- feature/v2-phase-1-home-catalog-player-management: accepted Phase 1.
-- feature/v2-phase-2-game-engine-session-flow: accepted Phase 2.
-- feature/v2-phase-3-gameplay-content-packs: accepted Phase 3A; merged into main.
-- feature/v2-phase-3b-truth-dare-quiz: Phase 3B G4 Truth or Dare and G5 Quiz; implementation/UAT in progress.
-- feature/phase-1-home-room-foundation: retained V1 Room prototype; Draft PR #1 is intentionally not merged.
+| ID | Game | Status |
+|---|---|---|
+| G1 | Random Wheel | Active |
+| G2 | Never Have I Ever | Active |
+| G3 | Most Likely To | Active |
+| G4 | Truth or Dare | Active |
+| G5 | Quiz | Temporarily disabled |
+| G6 | Charades | Temporarily disabled |
+| G7 | Reaction Test | Active |
+| G8 | King's Cup | Active |
+| G9 | Deep Talk | Active |
 
-## Current implementation status
+## Repository and delivery status
 
-- Phase 0: accepted and merged.
-- Phase 1: accepted and merged — Home, bilingual catalogue, player management.
-- Phase 2: accepted and merged — game settings, generic GameRun lifecycle, persistent Party Session.
-- Phase 3A: accepted and merged — G1 Random Wheel, G2 Never Have I Ever, and G3 Most Likely To. Starter packs are smaller than full release targets.
-- Phase 3B: implemented on feature branch — G4 Truth or Dare and G5 Quiz. Awaiting owner UAT; starter packs are smaller than full release targets.
-- Phase 3C–3E: G6–G9, full content-pack expansion, 18+ consent/safety, and end-to-end integration remain in progress.
+- `main` is the last V2 implementation baseline (current main snapshot was audited in Phase R0).
+- Phase R0 architecture revision is being documented on `feature/v3-phase-r0-architecture-revision`.
+- Legacy PR #7 (V2 shared skip/quota/scoring rules) remains Draft and must not be merged as-is because its behavior conflicts with V3.
+- V3 implementation starts only after the Phase R0 architecture/scope review is accepted.
+- The V2 source code is retained during architecture review; no legacy player/session data is deleted by R0.
 
 ## Development environment
 
@@ -47,3 +51,14 @@ A local-first party-game web app. Players share one device, select a game, set u
 
     npm run typecheck
     npm run build
+
+## Current implementation notes
+
+The existing `main` branch still contains V2 player/team/GameRun implementation. V3 requirements are not yet implemented in runtime code. See:
+
+- `docs/product/master-requirements-v3.md`
+- `docs/architecture/adr/0007-multi-game-session-state.md`
+- `docs/architecture/adr/0008-game-specific-content-and-interactions.md`
+- `docs/phase-r0/phase-r0-architecture-revision.md`
+
+The product owner performs browser UAT. Each implementation Phase is merged only after manual acceptance and successful CI.
