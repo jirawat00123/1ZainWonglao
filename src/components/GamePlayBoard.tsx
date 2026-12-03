@@ -1,8 +1,23 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { finishGameRun, type GameRun } from "../data/gameEngine";
 import { pickNextPrompt, pickNextWheelPlayer } from "../data/gameplayRuntime";
 import type { PartySession } from "../data/partySessionRepository";
 import { CONTENT_CATEGORIES, GAME_CONTENT, type ContentCategoryId } from "../data/gameplayContent";
+import { GAMES } from "../data/games";
+import type { DifficultyLevel, } from "../data/gameSettings";
+import {
+  applyPendingDifficultyAtRoundStart,
+  applySkip,
+  getRandomPunishment,
+  getSkipStatus,
+  recordMissionCompletion,
+  recordPunishment,
+  recordSafetyStop,
+  recordUnsuitableTask,
+  requestDifficultyChange
+} from "../data/gameRules";
+import { createEmptyGameRulesState } from "../data/gameRules";
+import RuleAcknowledgementModal from "./RuleAcknowledgementModal";
 
 interface GamePlayBoardProps {
   run: GameRun;
@@ -48,6 +63,9 @@ export default function GamePlayBoard({
   run, session, language, persistSession, onPause, onFinish, onHome, onComplete
 }: GamePlayBoardProps) {
   const t = copy[language];
+  const [requestedDifficulty, setRequestedDifficulty] = useState<DifficultyLevel | null>(null);
+  const [difficultyModalOpen, setDifficultyModalOpen] = useState(false);
+  const [ruleActionError, setRuleActionError] = useState("");
   const gameplay = run.gameplay ?? {};
   const wheelEntries = run.playMode === "team"
     ? run.teams.map((team) => ({ id: team.id, name: team.name }))
@@ -115,31 +133,74 @@ export default function GamePlayBoard({
     if (saved && nextRun.status === "completed") onComplete();
   }
 
-  async function nextWheelRound() {
-    if (run.currentRound >= run.totalRounds) { await completeOrAdvance(finishGameRun(run)); return; }
-    const selection = pickNextWheelPlayer(wheelEntries, session, run.playMode === "team" ? "random-wheel:teams" : "random-wheel:players");
+  async function nextWheelRound(baseRun: GameRun = run) {
+    if (baseRun.currentRound >= baseRun.totalRounds) { await completeOrAdvance(finishGameRun(baseRun)); return; }
+    const selection = pickNextWheelPlayer(wheelEntries, session, baseRun.playMode === "team" ? "random-wheel:teams" : "random-wheel:players");
     if (!selection) return;
-    await completeOrAdvance({
-      ...run, currentRound: run.currentRound + 1, currentTurnIndex: 0, updatedAt: new Date().toISOString(),
-      gameplay: { ...gameplay, currentTargetId: selection.player.id }
-    }, selection.usedContentIds);
+    const progressed = applyPendingDifficultyAtRoundStart({
+      ...baseRun,
+      currentRound: baseRun.currentRound + 1,
+      currentTurnIndex: 0,
+      updatedAt: new Date().toISOString(),
+      gameplay: { ...(baseRun.gameplay ?? {}), currentTargetId: selection.player.id, currentSpecialTask: null }
+    });
+    await completeOrAdvance(progressed, selection.usedContentIds);
   }
 
-  async function nextPrompt() {
-    if (run.currentRound >= run.totalRounds) { await completeOrAdvance(finishGameRun(run)); return; }
-    const selection = pickNextPrompt(run.gameId, selectedCategories, run.difficulty, session);
+  async function nextPrompt(baseRun: GameRun = run) {
+    if (baseRun.currentRound >= baseRun.totalRounds) { await completeOrAdvance(finishGameRun(baseRun)); return; }
+    const selection = pickNextPrompt(baseRun.gameId, selectedCategories, baseRun.difficulty, session);
     if (!selection) return;
-    await completeOrAdvance({
-      ...run, currentRound: run.currentRound + 1, currentTurnIndex: 0, updatedAt: new Date().toISOString(),
-      gameplay: { ...gameplay, currentContentId: selection.item.id, currentContent: selection.item.text, currentVoterIndex: 0, votes: {}, revealed: false }
-    }, selection.usedContentIds);
+    const progressed = applyPendingDifficultyAtRoundStart({
+      ...baseRun,
+      currentRound: baseRun.currentRound + 1,
+      currentTurnIndex: 0,
+      updatedAt: new Date().toISOString(),
+      gameplay: {
+        ...(baseRun.gameplay ?? {}),
+        currentContentId: selection.item.id,
+        currentContent: selection.item.text,
+        currentOptions: selection.item.options ?? null,
+        correctOptionIndex: selection.item.correctOptionIndex ?? null,
+        currentExplanation: selection.item.explanation ?? null,
+        selectedOptionIndex: null,
+        answerRevealed: false,
+        currentVoterIndex: 0,
+        votes: {},
+        revealed: false,
+        currentSpecialTask: null
+      }
+    });
+    await completeOrAdvance(progressed, selection.usedContentIds);
   }
 
   async function submitVote(targetId: string) {
     if (!currentVoter || gameplay.revealed) return;
     const votes = { ...(gameplay.votes ?? {}), [currentVoter.id]: targetId };
     const nextIndex = (gameplay.currentVoterIndex ?? 0) + 1;
-    await persistRun({ ...run, updatedAt: new Date().toISOString(), gameplay: { ...gameplay, votes, currentVoterIndex: nextIndex, revealed: nextIndex >= run.participants.length } });
+    const revealed = nextIndex >= run.participants.length;
+    const winners = run.participants.filter((player) => {
+      const count = Object.values(votes).filter((id) => id === player.id).length;
+      const max = Math.max(0, ...run.participants.map((candidate) => Object.values(votes).filter((id) => id === candidate.id).length));
+      return revealed && max > 0 && count === max;
+    });
+    const followUp = revealed
+      ? getRandomPunishment("most-likely-to", run.difficulty, selectedCategories)
+      : null;
+    await persistRun({
+      ...run,
+      updatedAt: new Date().toISOString(),
+      gameplay: {
+        ...gameplay,
+        votes,
+        currentVoterIndex: nextIndex,
+        revealed,
+        currentTargetId: winners[0]?.id ?? null,
+        currentSpecialTask: followUp
+          ? { ...followUp, kind: "follow-up" }
+          : null
+      }
+    });
   }
 
   async function chooseTruthDare(promptType: "truth" | "dare") {
@@ -152,15 +213,16 @@ export default function GamePlayBoard({
     }, selection.usedContentIds);
   }
 
-  async function nextTruthDareRound() {
-    if (run.currentRound >= run.totalRounds) { await completeOrAdvance(finishGameRun(run)); return; }
-    await completeOrAdvance({
-      ...run,
-      currentRound: run.currentRound + 1,
-      currentTurnIndex: (run.currentTurnIndex + 1) % run.turnOrder.length,
+  async function nextTruthDareRound(baseRun: GameRun = run) {
+    if (baseRun.currentRound >= baseRun.totalRounds) { await completeOrAdvance(finishGameRun(baseRun)); return; }
+    const progressed = applyPendingDifficultyAtRoundStart({
+      ...baseRun,
+      currentRound: baseRun.currentRound + 1,
+      currentTurnIndex: (baseRun.currentTurnIndex + 1) % baseRun.turnOrder.length,
       updatedAt: new Date().toISOString(),
-      gameplay: { ...gameplay, promptType: undefined, currentContentId: null, currentContent: null }
+      gameplay: { ...(baseRun.gameplay ?? {}), promptType: undefined, currentContentId: null, currentContent: null, currentSpecialTask: null }
     });
+    await completeOrAdvance(progressed);
   }
 
   async function answerQuiz(optionIndex: number) {
@@ -174,26 +236,170 @@ export default function GamePlayBoard({
     });
   }
 
-  async function nextQuizQuestion() {
-    if (run.currentRound >= run.totalRounds) { await completeOrAdvance(finishGameRun(run)); return; }
-    const selection = pickNextPrompt("quiz", selectedCategories, run.difficulty, session);
+  async function nextQuizQuestion(baseRun: GameRun = run) {
+    if (baseRun.currentRound >= baseRun.totalRounds) { await completeOrAdvance(finishGameRun(baseRun)); return; }
+    const selection = pickNextPrompt("quiz", selectedCategories, baseRun.difficulty, session);
     if (!selection) return;
-    await completeOrAdvance({
-      ...run,
-      currentRound: run.currentRound + 1,
-      currentTurnIndex: (run.currentTurnIndex + 1) % run.turnOrder.length,
+    const progressed = applyPendingDifficultyAtRoundStart({
+      ...baseRun,
+      currentRound: baseRun.currentRound + 1,
+      currentTurnIndex: (baseRun.currentTurnIndex + 1) % baseRun.turnOrder.length,
       updatedAt: new Date().toISOString(),
       gameplay: {
-        ...gameplay,
+        ...(baseRun.gameplay ?? {}),
         currentContentId: selection.item.id,
         currentContent: selection.item.text,
         currentOptions: selection.item.options ?? null,
         correctOptionIndex: selection.item.correctOptionIndex ?? null,
         currentExplanation: selection.item.explanation ?? null,
         selectedOptionIndex: null,
-        answerRevealed: false
+        answerRevealed: false,
+        currentSpecialTask: null
       }
-    }, selection.usedContentIds);
+    });
+    await completeOrAdvance(progressed, selection.usedContentIds);
+  }
+
+  async function rerollCurrentContent(baseRun: GameRun, actorId: string, reason: "safety" | "unsuitable") {
+    if (baseRun.gameId === "random-wheel") {
+      const selection = pickNextWheelPlayer(wheelEntries, session, baseRun.playMode === "team" ? "random-wheel:teams" : "random-wheel:players");
+      if (!selection) return;
+      const next = {
+        ...baseRun,
+        gameplay: { ...(baseRun.gameplay ?? {}), currentTargetId: selection.player.id, currentSpecialTask: null },
+        updatedAt: new Date().toISOString()
+      };
+      await persistRun(next, selection.usedContentIds);
+      return;
+    }
+
+    if (baseRun.gameId === "most-likely-to" && baseRun.gameplay?.currentSpecialTask) {
+      const replacement = getRandomPunishment("most-likely-to", baseRun.difficulty, selectedCategories);
+      if (!replacement) return;
+      const next = {
+        ...baseRun,
+        gameplay: { ...(baseRun.gameplay ?? {}), currentSpecialTask: { ...replacement, kind: baseRun.gameplay.currentSpecialTask.kind } },
+        updatedAt: new Date().toISOString()
+      };
+      await persistRun(next);
+      return;
+    }
+
+    const type = baseRun.gameId === "truth-or-dare" ? baseRun.gameplay?.promptType : undefined;
+    const selection = pickNextPrompt(baseRun.gameId, selectedCategories, baseRun.difficulty, session, type);
+    if (!selection) {
+      setRuleActionError(language === "th" ? "ยังไม่มีภารกิจทดแทนในหมวดที่เลือก" : "No replacement item is available in the selected categories.");
+      return;
+    }
+    const oldState = baseRun.gameplay ?? {};
+    const nextGameplay = {
+      ...oldState,
+      currentContentId: selection.item.id,
+      currentContent: selection.item.text,
+      currentOptions: selection.item.options ?? null,
+      correctOptionIndex: selection.item.correctOptionIndex ?? null,
+      currentExplanation: selection.item.explanation ?? null,
+      selectedOptionIndex: null,
+      answerRevealed: false,
+      currentVoterIndex: 0,
+      votes: {},
+      revealed: false,
+      currentSpecialTask: null
+    };
+    const next = {
+      ...baseRun,
+      gameplay: nextGameplay,
+      updatedAt: new Date().toISOString()
+    };
+    await persistRun(next, selection.usedContentIds);
+  }
+
+  async function skipCurrent() {
+    const actorId = run.gameId === "random-wheel"
+      ? gameplay.currentTargetId ?? activeTurn?.id
+      : run.gameId === "most-likely-to" && gameplay.revealed
+        ? gameplay.currentTargetId ?? activeTurn?.id
+        : activeTurn?.id;
+    if (!actorId) return;
+    const result = applySkip(run, actorId);
+    if (!result.allowed) {
+      const selection = getRandomPunishment(run.gameId, run.difficulty, selectedCategories);
+      if (!selection) {
+        setRuleActionError(language === "th" ? "ไม่มีบทลงโทษในหมวดที่เลือก กรุณาใช้ Safety Stop หรือเลือกภารกิจทดแทน" : "No punishment is available in the selected categories. Use Safety Stop or choose a replacement.");
+        return;
+      }
+      const punished = recordPunishment(result.run, actorId, selection.category, selection.text);
+      await persistRun({
+        ...punished,
+        gameplay: { ...(punished.gameplay ?? {}), currentSpecialTask: { ...selection, kind: "punishment" } }
+      });
+      return;
+    }
+
+    if (run.gameId === "random-wheel") await nextWheelRound(result.run);
+    else if (run.gameId === "truth-or-dare") await nextTruthDareRound(result.run);
+    else if (run.gameId === "quiz") await nextQuizQuestion(result.run);
+    else await nextPrompt(result.run);
+  }
+
+  async function safetyStopCurrent() {
+    const actorId = run.gameId === "random-wheel"
+      ? gameplay.currentTargetId ?? activeTurn?.id
+      : run.gameId === "most-likely-to" && gameplay.revealed
+        ? gameplay.currentTargetId ?? activeTurn?.id
+        : activeTurn?.id;
+    if (!actorId) return;
+    const updated = recordSafetyStop(run, actorId, currentPromptCategory);
+    await rerollCurrentContent(updated, actorId, "safety");
+  }
+
+  async function reportUnsuitableTask() {
+    const actorId = run.gameId === "random-wheel"
+      ? gameplay.currentTargetId ?? activeTurn?.id
+      : run.gameId === "most-likely-to" && gameplay.revealed
+        ? gameplay.currentTargetId ?? activeTurn?.id
+        : activeTurn?.id;
+    if (!actorId) return;
+    const updated = recordUnsuitableTask(run, "situation-mismatch", actorId, currentPromptCategory);
+    await rerollCurrentContent(updated, actorId, "unsuitable");
+  }
+
+  async function completeSpecialTask() {
+    const special = gameplay.currentSpecialTask;
+    if (!special) return;
+    const actorId = run.gameId === "most-likely-to"
+      ? gameplay.currentTargetId ?? activeTurn?.id
+      : activeTurn?.id;
+    if (!actorId) return;
+    const completed = special.kind === "follow-up"
+      ? recordMissionCompletion(run, actorId)
+      : run;
+    await nextPrompt({
+      ...completed,
+      gameplay: { ...(completed.gameplay ?? {}), currentSpecialTask: null }
+    });
+  }
+
+  function beginDifficultyChange(next: DifficultyLevel) {
+    if (next === run.difficulty) return;
+    setRequestedDifficulty(next);
+    setDifficultyModalOpen(true);
+  }
+
+  async function finishDifficultyAcknowledgement(
+    acknowledgements: Record<string, import("../data/gameEngine").RuleAcknowledgementTopic[]>
+  ) {
+    if (!requestedDifficulty) return;
+    const baseRules = run.rules ?? createEmptyGameRulesState();
+    const updated = requestDifficultyChange({
+      ...run,
+      rules: { ...baseRules, acknowledgements: { ...baseRules.acknowledgements, ...acknowledgements } }
+    }, requestedDifficulty, "organizer");
+    const saved = await persistRun(updated);
+    if (saved) {
+      setDifficultyModalOpen(false);
+      setRequestedDifficulty(null);
+    }
   }
 
   const promptText = gameplay.currentContent?.[language] ?? "";
