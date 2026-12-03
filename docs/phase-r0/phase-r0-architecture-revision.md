@@ -17,7 +17,7 @@ R0 does not implement gameplay changes, remove legacy data, or merge the previou
 
 Repository: `jirawat00123/1ZainWonglao`
 
-Main baseline commit inspected: `2e5e649b9e26cf2eed74317885e7074180e6a58`
+Main baseline commit inspected: `2e5e649b9e26cf2eed74399071a30738732e4b33`
 
 Current implementation stack:
 - React 19 + TypeScript 7 + Vite 8.
