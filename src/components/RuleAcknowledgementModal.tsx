@@ -5,7 +5,6 @@ import type { DifficultyLevel } from "../data/gameSettings";
 import {
   getDifficultyDescription,
   getGameRulePolicy,
-  getRequiredAcknowledgementTopics,
   getSkipExplanation
 } from "../data/gameRules";
 
