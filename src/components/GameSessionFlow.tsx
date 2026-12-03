@@ -504,6 +504,44 @@ export default function GameSessionFlow({
                 ))}
             </div>
           )}
+
+          {isCompleted && activeRun.rules && (
+            <div className="game-rule-final-summary">
+              <h2>{language === "th" ? "สรุปกติกาและผลการเล่น" : "Rules and play summary"}</h2>
+              <div className="game-rule-summary-totals">
+                <span>{language === "th" ? "ภารกิจสำเร็จ" : "Completed"} <b>{activeRun.rules.completionEvents?.length ?? 0}</b></span>
+                <span>{language === "th" ? "ข้าม" : "Skips"} <b>{activeRun.rules.skipEvents?.length ?? 0}</b></span>
+                <span>{language === "th" ? "บทลงโทษ" : "Penalties"} <b>{activeRun.rules.punishmentEvents?.length ?? 0}</b></span>
+                <span>Safety Stop <b>{activeRun.rules.safetyStopEvents?.length ?? 0}</b></span>
+                <span>{language === "th" ? "ภารกิจไม่เหมาะสม" : "Unsuitable rerolls"} <b>{activeRun.rules.unsuitableTaskEvents?.length ?? 0}</b></span>
+                <span>{language === "th" ? "คะแนนที่ถูกหัก" : "Points deducted"} <b>{activeRun.rules.skipEvents?.reduce((sum, event) => sum + Math.max(0, -event.pointsDelta), 0) ?? 0}</b></span>
+              </div>
+              <div className="quiz-final-scores">
+                <h3>{language === "th" ? "คะแนนกติกาภายในเกม" : "In-game rule scores"}</h3>
+                {[...activeRun.turnOrder]
+                  .sort((a, b) => (activeRun.rules?.scores?.[b.id] ?? 0) - (activeRun.rules?.scores?.[a.id] ?? 0))
+                  .map((turn) => (
+                    <div className="vote-result-row" key={turn.id}>
+                      <span>{turn.name}</span>
+                      <strong>{activeRun.rules?.scores?.[turn.id] ?? 0} {language === "th" ? "คะแนน" : "points"}</strong>
+                    </div>
+                  ))}
+              </div>
+              <div className="game-rule-summary-details">
+                {activeRun.turnOrder.map((turn) => {
+                  const skipped = activeRun.rules?.skipEvents?.filter((event) => event.actorId === turn.id).length ?? 0;
+                  const punished = activeRun.rules?.punishmentEvents?.filter((event) => event.actorId === turn.id).length ?? 0;
+                  const safetyStops = activeRun.rules?.safetyStopEvents?.filter((event) => event.actorId === turn.id).length ?? 0;
+                  return (
+                    <div className="vote-result-row" key={turn.id}>
+                      <span>{turn.name}</span>
+                      <small>{language === "th" ? `ข้าม ${skipped} · บทลงโทษ ${punished} · Safety Stop ${safetyStops}` : `Skips ${skipped} · Penalties ${punished} · Safety Stops ${safetyStops}`}</small>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           <div className="session-actions">
             {isCompleted
               ? <button className="button primary" type="button" onClick={returnHome}>{t.home}</button>
