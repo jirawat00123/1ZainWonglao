@@ -4,7 +4,10 @@ import type {
   GameRulesState,
   RuleAcknowledgementTopic,
   RulePunishmentEvent,
-  RuleSkipEvent
+  RuleSkipEvent,
+  RuleSafetyStopEvent,
+  RuleUnsuitableTaskEvent,
+  RuleCompletionEvent
 } from "./gameEngine";
 
 export type GameRuleId =
@@ -169,6 +172,15 @@ export function recordMissionCompletion(run: GameRun, actorId = getRuleActorId(r
   if (run.gameId === "quiz") return run;
   const policy = getGameRulePolicy(run.gameId);
   const rules = run.rules ?? createEmptyGameRulesState();
+  const now = new Date().toISOString();
+  const event: RuleCompletionEvent = {
+    id: `completion-${now}-${rules.completionEvents.length + 1}`,
+    actorId,
+    difficulty: run.difficulty,
+    round: run.currentRound,
+    createdAt: now,
+    pointsAwarded: policy.missionCompletionPoints
+  };
   return {
     ...run,
     rules: {
@@ -176,9 +188,10 @@ export function recordMissionCompletion(run: GameRun, actorId = getRuleActorId(r
       scores: {
         ...rules.scores,
         [actorId]: (rules.scores[actorId] ?? 0) + policy.missionCompletionPoints
-      }
+      },
+      completionEvents: [...(rules.completionEvents ?? []), event]
     },
-    updatedAt: new Date().toISOString()
+    updatedAt: now
   };
 }
 
@@ -200,6 +213,51 @@ export function recordPunishment(
   return {
     ...run,
     rules: { ...rules, punishmentEvents: [...rules.punishmentEvents, event] },
+    updatedAt: new Date().toISOString()
+  };
+}
+
+
+export function recordSafetyStop(
+  run: GameRun,
+  actorId = getRuleActorId(run),
+  category?: string
+): GameRun {
+  const rules = run.rules ?? createEmptyGameRulesState();
+  const event: RuleSafetyStopEvent = {
+    id: `safety-stop-${Date.now()}-${(rules.safetyStopEvents ?? []).length + 1}`,
+    actorId,
+    difficulty: run.difficulty,
+    round: run.currentRound,
+    category,
+    createdAt: new Date().toISOString()
+  };
+  return {
+    ...run,
+    rules: { ...rules, safetyStopEvents: [...(rules.safetyStopEvents ?? []), event] },
+    updatedAt: new Date().toISOString()
+  };
+}
+
+export function recordUnsuitableTask(
+  run: GameRun,
+  reason: RuleUnsuitableTaskEvent["reason"],
+  actorId = getRuleActorId(run),
+  category?: string
+): GameRun {
+  const rules = run.rules ?? createEmptyGameRulesState();
+  const event: RuleUnsuitableTaskEvent = {
+    id: `unsuitable-${Date.now()}-${(rules.unsuitableTaskEvents ?? []).length + 1}`,
+    actorId,
+    difficulty: run.difficulty,
+    round: run.currentRound,
+    category,
+    reason,
+    createdAt: new Date().toISOString()
+  };
+  return {
+    ...run,
+    rules: { ...rules, unsuitableTaskEvents: [...(rules.unsuitableTaskEvents ?? []), event] },
     updatedAt: new Date().toISOString()
   };
 }
