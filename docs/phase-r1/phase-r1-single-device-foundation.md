@@ -34,7 +34,7 @@ Provide the V3 single-device multi-game foundation, with Home as the default lan
 18. Provide a Full Screen button on both Home and the game page, so users can activate it before selecting a game or while playing. Attempt fullscreen directly from the button press and from user-initiated Start/Resume actions where the browser permits. Explain unsupported cases; do not report false success.
 19. Detect iOS Safari tab versus Home Screen Standalone Mode. Show Add to Home Screen guidance in Safari and warn that Party Session storage may be separate. Local files in Music Player are temporary and must be selected again after a page refresh.
 20. Preserve New Party Session as a separate game-page control. Confirming it resets all V3 game states and histories, but must not delete music preferences or any Music Player data in the running page.
-21. Keep the R1 game screen as a foundation/status view. Actual game interactions and full content packs remain in the dedicated R2–R7 phases.
+22. Hide visible native scrollbar tracks across the application in normal and Full Screen modes. Preserve native scrolling so content that exceeds the viewport remains reachable with mouse wheel, touchpad, touch gestures or keyboard.
 
 ## 3. Persistence design
 
