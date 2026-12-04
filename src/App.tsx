@@ -330,8 +330,11 @@ function App() {
   ): void {
     const playlistTracks = localAudioTracks.filter((track) => track.genre === genre && track.playlist === playlist);
     const audio = localAudioElementRef.current;
-    if (!audio || playlistTracks.length === 0) {
+    if (!audio) return;
+    if (playlistTracks.length === 0) {
+      audio.pause();
       setLocalAudioPlaying(false);
+      setLocalAudioCurrentTrackId(null);
       setLocalAudioMessage(getText(language, "ยังไม่มีไฟล์เพลงในรายการนี้ กรุณาเพิ่มไฟล์ MP3 หรือ M4A", "No local tracks in this collection yet. Add MP3 or M4A files first."));
       return;
     }
