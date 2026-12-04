@@ -13,6 +13,8 @@ import {
   loadPreferences,
   savePreferences,
   type AppPreferences,
+  type MusicGenre,
+  type MusicPlaylist,
   type Theme
 } from "./v3/preferences";
 import { createNewPartySessionAndSave, loadOrCreatePartySession, savePartySession } from "./v3/sessionRepository";
@@ -24,6 +26,7 @@ import {
   startBackgroundMusic,
   stopBackgroundMusic,
   triggerHaptic,
+  triggerVisualFeedback,
   unlockAudio
 } from "./v3/media";
 import { getFullscreenSupport, toggleAppFullscreen } from "./v3/fullscreen";
@@ -71,6 +74,7 @@ function App() {
   const [newSessionOpen, setNewSessionOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isStandalone, setIsStandalone] = useState(false);
   const [soundPreviewGameId, setSoundPreviewGameId] = useState<GameId>("random-wheel");
   const [hapticsTestMessage, setHapticsTestMessage] = useState<string | null>(null);
   const [soundTestMessage, setSoundTestMessage] = useState<string | null>(null);
@@ -111,16 +115,25 @@ function App() {
   }, [preferences.theme, language]);
 
   useEffect(() => {
-    const updateFullscreen = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    const updateFullscreen = () => {
+      const support = getFullscreenSupport();
+      setIsStandalone(support.isStandalone);
+      setIsFullscreen(Boolean(document.fullscreenElement) || support.isStandalone);
+    };
     document.addEventListener("fullscreenchange", updateFullscreen);
+    const displayMode = window.matchMedia?.("(display-mode: standalone)");
+    displayMode?.addEventListener?.("change", updateFullscreen);
     updateFullscreen();
-    return () => document.removeEventListener("fullscreenchange", updateFullscreen);
+    return () => {
+      document.removeEventListener("fullscreenchange", updateFullscreen);
+      displayMode?.removeEventListener?.("change", updateFullscreen);
+    };
   }, []);
 
   useEffect(() => {
     const unlockOnInteraction = () => {
       if (preferences.backgroundMusicEnabled) {
-        void startBackgroundMusic(preferences.backgroundMusicVolume);
+        void startBackgroundMusic(preferences.backgroundMusicVolume, preferences.backgroundMusicGenre, preferences.backgroundMusicPlaylist);
       } else {
         void unlockAudio();
       }
@@ -264,13 +277,13 @@ function App() {
     commitPreferences(next);
     if (key === "backgroundMusicEnabled") {
       if (value === true) {
-        void startBackgroundMusic(next.backgroundMusicVolume);
+        void startBackgroundMusic(next.backgroundMusicVolume, next.backgroundMusicGenre, next.backgroundMusicPlaylist);
         void unlockAudio();
       } else {
         stopBackgroundMusic();
       }
     }
-    if (key === "backgroundMusicVolume" && next.backgroundMusicEnabled) {
+    if ((key === "backgroundMusicVolume" || key === "backgroundMusicGenre" || key === "backgroundMusicPlaylist") && next.backgroundMusicEnabled) {
       void startBackgroundMusic(next.backgroundMusicVolume);
     }
   }
@@ -287,7 +300,8 @@ function App() {
 
   function testHaptics(): void {
     if (!hapticsSupport.supported) {
-      setHapticsTestMessage(getText(language, "เบราว์เซอร์นี้ไม่รองรับคำสั่งสั่น", "This browser does not support the Vibration API."));
+      triggerVisualFeedback();
+      setHapticsTestMessage(getText(language, "อุปกรณ์นี้สั่นไม่ได้ จึงทดลองเอฟเฟกต์ภาพทดแทนให้แล้ว", "Vibration is unavailable here, so the visual feedback fallback was tested instead."));
       return;
     }
     const sent = triggerHaptic([30, 45, 30]);
@@ -300,12 +314,17 @@ function App() {
 
   async function toggleFullscreen(): Promise<void> {
     const result = await toggleAppFullscreen();
-    setIsFullscreen(Boolean(document.fullscreenElement));
-    if (result.status === "unsupported" && result.isIPhone) {
+    const support = getFullscreenSupport();
+    setIsStandalone(support.isStandalone);
+    setIsFullscreen(Boolean(document.fullscreenElement) || support.isStandalone);
+    if (result.status === "standalone") {
+      return;
+    }
+    if (result.status === "unsupported" && result.isIOS) {
       notify(getText(
         language,
-        "Safari บน iPhone ไม่รองรับ Full Screen สำหรับหน้าเว็บทั่วไป หากต้องการพื้นที่แสดงผลมากขึ้น ให้ใช้ Share → Add to Home Screen",
-        "Full Screen for ordinary web pages is not supported by Safari on iPhone. For a larger app-like view, use Share → Add to Home Screen."
+        "บน iPhone ให้กด Share → Add to Home Screen แล้วเปิดจากไอคอนบนหน้าจอหลัก เพื่อใช้ Standalone Mode",
+        "On iPhone, use Share → Add to Home Screen, then launch from its Home Screen icon to use Standalone Mode."
       ), "warning");
     } else if (result.status === "unsupported") {
       notify(getText(language, "เบราว์เซอร์นี้ไม่รองรับ Full Screen", "Fullscreen is not supported by this browser."), "warning");
@@ -356,6 +375,14 @@ function App() {
           </button>
         </div>
       </header>
+
+      {fullscreenSupport.isIOS && !fullscreenSupport.isStandalone && (
+        <aside className="install-notice" role="note">
+          <strong>{getText(language, "ต้องการเปิดเต็มพื้นที่หน้าจอบน iPhone?", "Want an app-like full-screen view on iPhone?")}</strong>
+          <p>{getText(language, "กด Share → Add to Home Screen แล้วเปิด 1ZainWonglao จากไอคอนบนหน้าจอหลัก", "Tap Share → Add to Home Screen, then launch 1ZainWonglao from its Home Screen icon.")}</p>
+          <small>{getText(language, "ข้อควรระวัง: ข้อมูล Party Session ใน Safari อาจไม่ปรากฏในแอปที่ติดตั้ง เพราะพื้นที่จัดเก็บอาจแยกจากกัน หากต้องการเล่น Session เดิม ให้เปิดต่อใน Safari", "Note: Safari and the installed app may use separate local storage. Your current Party Session may not appear in the installed app; keep using Safari to continue that session.")}</small>
+        </aside>
+      )}
 
       <main className="page-content">
         {page === "home" ? (
@@ -488,8 +515,8 @@ function App() {
             )}
 
             <div className="game-footer-actions">
-              <button className="button secondary fullscreen-control" onClick={() => void toggleFullscreen()} title={fullscreenSupport.available ? getText(language, "เต็มหน้าจอ", "Full Screen") : fullscreenSupport.isIPhone ? getText(language, "Safari บน iPhone ไม่รองรับ Full Screen", "Fullscreen is unavailable in iPhone Safari") : getText(language, "เบราว์เซอร์นี้ไม่รองรับ Full Screen", "Fullscreen is not supported")}>
-                {isFullscreen ? "⤢" : "⛶"} {getText(language, "เต็มหน้าจอ", "Full Screen")}
+              <button className="button secondary fullscreen-control" onClick={() => void toggleFullscreen()} disabled={isStandalone} title={isStandalone ? getText(language, "เปิดอยู่ใน Standalone Mode แล้ว", "Already running in Standalone Mode") : fullscreenSupport.available ? getText(language, "เต็มหน้าจอ", "Full Screen") : fullscreenSupport.isIOS ? getText(language, "บน iPhone ใช้ Add to Home Screen เพื่อเปิดแบบ Standalone", "Use Add to Home Screen on iPhone for Standalone display") : getText(language, "เบราว์เซอร์นี้ไม่รองรับ Full Screen", "Fullscreen is not supported")}>
+                {isStandalone ? "✓" : isFullscreen ? "⤢" : "⛶"} {getText(language, isStandalone ? "Standalone Mode" : "เต็มหน้าจอ", isStandalone ? "Standalone Mode" : "Full Screen")}
               </button>
               <button className="button subtle" onClick={() => setNewSessionOpen(true)}>
                 {getText(language, "เริ่ม Party Session ใหม่", "New Party Session")}
@@ -542,7 +569,26 @@ function App() {
                   <span>{preferences.backgroundMusicEnabled ? getText(language, "เปิด", "On") : getText(language, "ปิด", "Off")}</span>
                 </label>
                 <input aria-label={getText(language, "ระดับเสียงเพลงพื้นหลัง", "Background music volume")} className="range-control" type="range" min="0" max="1" step="0.05" value={preferences.backgroundMusicVolume} onChange={(event) => updatePreference("backgroundMusicVolume", Number(event.target.value))} />
+                <small>{getText(language, "เลือกแนวเพลงและรายการภาษาได้ด้านล่าง เพลงจะเล่นวนเองโดยไม่ต้องเลือกเพลงรายเพลง", "Choose a genre and music collection below. Music plays automatically; individual tracks are not selectable.")}</small>
               </div>
+
+              <label className="setting-control">
+                <span>{getText(language, "แนวเพลงพื้นหลัง", "Background music genre")}</span>
+                <select value={preferences.backgroundMusicGenre} onChange={(event) => updatePreference("backgroundMusicGenre", event.target.value as MusicGenre)}>
+                  <option value="chill-lounge">Chill Lounge / Party Café</option>
+                  <option value="upbeat-party">Upbeat Party</option>
+                  <option value="rnb-couples">R&B · Couples</option>
+                </select>
+              </label>
+
+              <label className="setting-control">
+                <span>{getText(language, "รายการเพลง", "Music collection")}</span>
+                <select value={preferences.backgroundMusicPlaylist} onChange={(event) => updatePreference("backgroundMusicPlaylist", event.target.value as MusicPlaylist)}>
+                  <option value="thai">{getText(language, "กลิ่นอายไทย", "Thai-inspired")}</option>
+                  <option value="international">{getText(language, "สากล", "International")}</option>
+                </select>
+                <small>{getText(language, "เป็นดนตรีต้นฉบับที่ระบบสร้างอัตโนมัติ ไม่ใช่ไฟล์เพลงต้นฉบับจากศิลปิน", "Original generated instrumentals, not the original recordings by named artists.")}</small>
+              </label>
 
               <div className="setting-control media-setting">
                 <span>{getText(language, "เสียงเอฟเฟกต์", "Sound effects")}</span>
@@ -563,10 +609,12 @@ function App() {
                 </label>
                 <small className={hapticsSupport.supported ? "capability-supported" : "capability-unavailable"}>
                   {hapticsSupport.supported
-                    ? getText(language, "เบราว์เซอร์มี Vibration API (ต้องมีฮาร์ดแวร์สั่น)", "Vibration API is available (device hardware is still required).")
-                    : getText(language, "เบราว์เซอร์นี้ไม่รองรับ Vibration API", "This browser does not support the Vibration API.")}
+                    ? getText(language, "เบราว์เซอร์มี Vibration API (ยังต้องมีฮาร์ดแวร์สั่น)", "Vibration API is available (physical vibration hardware is still required).")
+                    : getText(language, "อุปกรณ์นี้ไม่รองรับ Vibration API — ระบบจะใช้เอฟเฟกต์ภาพทดแทน", "Vibration API is unavailable here — subtle visual feedback is used instead.")}
                 </small>
-                <button className="button subtle test-button" disabled={!preferences.hapticsEnabled || !hapticsSupport.supported} onClick={testHaptics}>{getText(language, "ทดลองการสั่น", "Test haptics")}</button>
+                <button className="button subtle test-button" disabled={!preferences.hapticsEnabled} onClick={testHaptics}>
+                  {getText(language, hapticsSupport.supported ? "ทดลองการสั่น" : "ทดลองเอฟเฟกต์ภาพ", hapticsSupport.supported ? "Test haptics" : "Test visual feedback")}
+                </button>
                 {hapticsTestMessage && <small role="status">{hapticsTestMessage}</small>}
               </div>
 
@@ -580,7 +628,7 @@ function App() {
                 </button>
               </div>
             </div>
-            <p className="settings-note">{getText(language, "เสียงเริ่มเล่นได้หลังจากมีการแตะหรือกดปุ่มบนหน้าเว็บครั้งแรก การรองรับการสั่นขึ้นกับเบราว์เซอร์และฮาร์ดแวร์", "Audio can start after the first user interaction. Haptic support depends on the browser and device hardware.")}</p>
+            <p className="settings-note">{getText(language, "เพลงเป็นดนตรีต้นฉบับที่สร้างตามแนวและรายการที่เลือก เสียงเริ่มเล่นหลังจากแตะหน้าจอครั้งแรก ส่วนการสั่นจะใช้เอฟเฟกต์ภาพแทนเมื่อเบราว์เซอร์ไม่รองรับ", "Music is generated as original instrumentals for the selected style and collection. Audio starts after the first interaction; visual feedback replaces vibration where unsupported.")}</p>
             <button className="button primary modal-confirm" onClick={() => setSettingsOpen(false)}>{getText(language, "เสร็จสิ้น", "Done")}</button>
           </section>
         </div>
