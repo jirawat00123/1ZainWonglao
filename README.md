@@ -1,6 +1,6 @@
 # 1ZainWonglao
 
-**Product baseline: Product Scope V3.0 — approved 2026-12-03**
+**Product baseline: Product Scope V3.0 with V3.1 amendment — approved 2026-12-04**
 
 A local-first, single-device party-game web app. One shared device presents randomized prompts, commands, cards, and timed interactions while people coordinate and participate in person.
 

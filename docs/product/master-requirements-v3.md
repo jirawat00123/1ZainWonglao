@@ -1,7 +1,7 @@
-# Master Requirements V3.0 — 1ZainWonglao
+# Master Requirements V3.0 with V3.1 Amendment — 1ZainWonglao
 
-- **Product baseline:** Approved on 2026-12-03
-- **Document status:** Approved product direction; detailed implementation contracts are defined in Phase R0
+- **Product baseline:** V3.0 approved on 2026-12-03; V3.1 amendment approved on 2026-12-04
+- **Document status:** Approved baseline and amendment; implementation contracts are defined in Phase R0/R1
 - **Application model:** Local-first, single-device party-game web application
 - **Languages:** Thai and English
 - **Active game scope:** G1, G2, G3, G4, G7, G8, G9
