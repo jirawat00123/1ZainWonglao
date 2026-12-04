@@ -705,6 +705,8 @@ function App() {
         )}
       </main>
 
+      <audio ref={localAudioElementRef} preload="metadata" onPlay={() => setLocalAudioPlaying(true)} onPause={() => setLocalAudioPlaying(false)} onEnded={handleLocalAudioEnded} onError={() => setLocalAudioMessage(getText(language, "อ่านไฟล์นี้ไม่ได้ กรุณาลอง MP3 หรือ M4A", "This audio file could not be played. Try MP3 or M4A."))} />
+
       <footer className="site-footer">
         <span>1ZainWonglao · V3.0</span>
         <span>{getText(language, "Party Session บนอุปกรณ์นี้", "Local Party Session on this device")}</span>
@@ -761,8 +763,69 @@ function App() {
                   <option value="thai">{getText(language, "ไทย · ดนตรีบรรเลง", "Thai instrumental")}</option>
                   <option value="international">{getText(language, "สากล · ดนตรีบรรเลง", "International instrumental")}</option>
                 </select>
-                <small>{getText(language, "เป็นดนตรีต้นฉบับที่ระบบสร้างอัตโนมัติ ไม่ใช่ไฟล์เพลงต้นฉบับจากศิลปิน", "Original generated instrumentals, not the original recordings by named artists.")}</small>
+                <small>{getText(language, "เลือกคลังเพลงที่ต้องการจัดการ หรือเล่นเพลงจากไฟล์ของคุณเอง", "Choose the collection to manage or play your own audio files.")}</small>
               </label>
+
+              <section className="setting-control local-audio-library">
+                <span>{getText(language, "ไฟล์เพลงจากเครื่อง", "Local audio files")}</span>
+                <p>{getText(language, "เลือก MP3, M4A, AAC, WAV, OGG หรือ OPUS ได้หลายไฟล์ เพลงจะเล่นต่อกันและวนกลับเพลงแรกเมื่อจบรายการ", "Add multiple MP3, M4A, AAC, WAV, OGG or OPUS files. Tracks play in sequence and loop back to the first when the list ends.")}</p>
+                <small>{getText(language, "รายการปัจจุบัน: ", "Current collection: ") + currentLocalAudioTracks.length + getText(language, " เพลง", " tracks")}</small>
+                <input
+                  ref={localAudioInputRef}
+                  className="visually-hidden-file-input"
+                  type="file"
+                  accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus"
+                  multiple
+                  onChange={(event) => {
+                    const files = Array.from(event.currentTarget.files ?? []);
+                    event.currentTarget.value = "";
+                    void addLocalAudioFiles(files);
+                  }}
+                />
+                <button className="button subtle test-button" onClick={() => localAudioInputRef.current?.click()}>
+                  {getText(language, "เลือกไฟล์เพลงจากเครื่อง", "Choose local audio files")}
+                </button>
+                {currentLocalAudioTracks.length > 0 && (
+                  <div className="local-audio-track-list">
+                    {currentLocalAudioTracks.map((track, index) => (
+                      <div className="local-audio-track" key={track.id}>
+                        <span className="local-audio-track-number">{index + 1}</span>
+                        <div className="local-audio-track-copy">
+                          <strong>{track.name}</strong>
+                          <small>{formatFileSize(track.size)}</small>
+                        </div>
+                        <button className="icon-button local-audio-remove" aria-label={getText(language, "ลบ " + track.name, "Remove " + track.name)} title={getText(language, "ลบไฟล์", "Remove file")} onClick={() => void removeLocalAudioFile(track.id)}>×</button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <div className="local-audio-actions">
+                  <button className="button primary test-button" disabled={currentLocalAudioTracks.length === 0 || !preferences.backgroundMusicEnabled} onClick={toggleLocalAudioPlayback}>
+                    {getText(language, localAudioPlaying ? "หยุดชั่วคราว" : "เล่นเพลง", localAudioPlaying ? "Pause" : "Play music")}
+                  </button>
+                  <small>{localAudioMessage ?? getText(language, "ไฟล์เพลงจะเก็บเฉพาะในเบราว์เซอร์นี้ ไม่ถูกอัปโหลดเข้า GitHub หรือเซิร์ฟเวอร์", "Audio files stay in this browser only. They are not uploaded to GitHub or a server.")}</small>
+                </div>
+                {currentLocalAudioTracks.find((track) => track.id === localAudioCurrentTrackId) && (
+                  <small>{getText(language, "กำลังเลือก: ", "Selected: ") + (currentLocalAudioTracks.find((track) => track.id === localAudioCurrentTrackId)?.name ?? "")}</small>
+                )}
+              </section>
+
+              <section className="setting-control playlist-link-control">
+                <span>{getText(language, "ลิงก์ Playlist ภายนอก", "External playlist link")}</span>
+                <input
+                  type="url"
+                  inputMode="url"
+                  placeholder="https://..."
+                  value={currentExternalPlaylistUrl}
+                  onChange={(event) => savePlaylistLink(event.target.value)}
+                />
+                <small>{getText(language, "ลิงก์จะเปิดไปยังบริการต้นทางเท่านั้น แอปจะไม่ดึงเสียงจาก Playlist อัตโนมัติ หากต้องการเล่นในแอปให้เลือกไฟล์เสียงจากเครื่อง", "This link opens the original music service. The app does not extract or autoplay playlist audio; upload local audio files to play inside the app.")}</small>
+                {safeExternalPlaylistUrl && (
+                  <a className="button subtle test-button external-playlist-link" href={safeExternalPlaylistUrl} target="_blank" rel="noopener noreferrer">
+                    {getText(language, "เปิด Playlist", "Open playlist")} ↗
+                  </a>
+                )}
+              </section>
 
               <div className="setting-control media-setting">
                 <span>{getText(language, "เสียงเอฟเฟกต์", "Sound effects")}</span>
@@ -802,7 +865,7 @@ function App() {
                 </button>
               </div>
             </div>
-            <p className="settings-note">{getText(language, "เพลงเป็นดนตรีต้นฉบับที่สร้างตามแนวและรายการที่เลือก เสียงเริ่มเล่นหลังจากแตะหน้าจอครั้งแรก ส่วนการสั่นจะใช้เอฟเฟกต์ภาพแทนเมื่อเบราว์เซอร์ไม่รองรับ", "Music is generated as original instrumentals for the selected style and collection. Audio starts after the first interaction; visual feedback replaces vibration where unsupported.")}</p>
+            <p className="settings-note">{getText(language, "ไฟล์เพลงที่เลือกจะเก็บใน IndexedDB ของเบราว์เซอร์นี้และเล่นวนได้โดยไม่ส่งขึ้นเซิร์ฟเวอร์หรือ GitHub ส่วนลิงก์ Playlist จะเปิดในบริการต้นทาง", "Selected audio files are stored in this browser's IndexedDB and loop locally without being uploaded. Playlist links open in their original service.")}</p>
             <button className="button primary modal-confirm" onClick={() => setSettingsOpen(false)}>{getText(language, "เสร็จสิ้น", "Done")}</button>
           </section>
         </div>
