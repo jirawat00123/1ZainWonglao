@@ -38,7 +38,7 @@ Phase R1 provides:
 - A per-game setup flow with difficulty selection and a Resume / Start New choice when that game already has saved state.
 - A settings gear with a centered modal for language, themes, music, effects, and haptics; background music, effects, and haptics are enabled by default.
 - An audio unlock service, UI sound test, per-game sound preview profiles, and background music with Chill Lounge / Party Café, Upbeat Party, or R&B Couples plus Thai-inspired / International collections. Music is generated original instrumental audio and rotates automatically; individual tracks are not selectable.
-- Haptics are feature-detected. When Vibration API is unavailable, the same feedback setting uses a subtle visual pulse instead of claiming the device vibrated.
+- Haptics are feature-detected. The app cannot verify whether a physical vibration actuator exists even when the browser accepts a Vibration API request, so it also shows a subtle visual pulse and never claims that vibration was physically felt.
 - iOS detects Safari versus Home Screen Standalone Mode, displays Add to Home Screen guidance in Safari, and warns that locally saved Party Session data may be separated from the installed app.
 
 The R1 game screen is a foundation/status view. Game-specific playable interfaces and full content packs are intentionally added in R2–R7.
