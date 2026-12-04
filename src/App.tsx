@@ -158,10 +158,14 @@ function App() {
 
   useEffect(() => {
     const unlockOnInteraction = () => {
-      if (preferences.backgroundMusicEnabled) {
-        void startBackgroundMusic(preferences.backgroundMusicVolume, preferences.backgroundMusicGenre, preferences.backgroundMusicPlaylist);
-      } else {
-        void unlockAudio();
+      void unlockAudio();
+      if (
+        preferences.backgroundMusicEnabled
+        && !localAudioAutoStartAttemptedRef.current
+        && currentLocalAudioTracks.length > 0
+      ) {
+        localAudioAutoStartAttemptedRef.current = true;
+        playLocalAudioAt(0);
       }
     };
     document.addEventListener("pointerdown", unlockOnInteraction, true);
@@ -170,7 +174,28 @@ function App() {
       document.removeEventListener("pointerdown", unlockOnInteraction, true);
       document.removeEventListener("keydown", unlockOnInteraction, true);
     };
-  }, [preferences.backgroundMusicEnabled, preferences.backgroundMusicVolume]);
+  }, [preferences.backgroundMusicEnabled, currentLocalAudioTracks]);
+
+  useEffect(() => {
+    let cancelled = false;
+    listLocalAudioTracks()
+      .then((storedTracks) => {
+        if (cancelled) return;
+        const entries = storedTracks.map(({ blob, ...track }) => ({ ...track, objectUrl: URL.createObjectURL(blob) }));
+        localAudioObjectUrlsRef.current = entries.map((track) => track.objectUrl);
+        setLocalAudioTracks(entries);
+      })
+      .catch(() => setLocalAudioMessage(getText(language, "เปิดคลังไฟล์เพลงในเครื่องไม่ได้", "Could not open the local audio library.")));
+    return () => {
+      cancelled = true;
+      localAudioObjectUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
+      localAudioObjectUrlsRef.current = [];
+    };
+  }, []);
+
+  useEffect(() => {
+    if (localAudioElementRef.current) localAudioElementRef.current.volume = preferences.backgroundMusicVolume;
+  }, [preferences.backgroundMusicVolume]);
 
   useEffect(() => {
     if (!toast) return;
