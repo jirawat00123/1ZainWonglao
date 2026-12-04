@@ -323,19 +323,139 @@ function App() {
     }
   }
 
+  function playLocalAudioAt(
+    index: number,
+    genre: MusicGenre = preferences.backgroundMusicGenre,
+    playlist: MusicPlaylist = preferences.backgroundMusicPlaylist
+  ): void {
+    const playlistTracks = localAudioTracks.filter((track) => track.genre === genre && track.playlist === playlist);
+    const audio = localAudioElementRef.current;
+    if (!audio || playlistTracks.length === 0) {
+      setLocalAudioPlaying(false);
+      setLocalAudioMessage(getText(language, "ยังไม่มีไฟล์เพลงในรายการนี้ กรุณาเพิ่มไฟล์ MP3 หรือ M4A", "No local tracks in this collection yet. Add MP3 or M4A files first."));
+      return;
+    }
+
+    const safeIndex = ((index % playlistTracks.length) + playlistTracks.length) % playlistTracks.length;
+    const selectedTrack = playlistTracks[safeIndex];
+    audio.pause();
+    audio.src = selectedTrack.objectUrl;
+    audio.volume = preferences.backgroundMusicVolume;
+    audio.loop = false;
+    setLocalAudioCurrentTrackId(selectedTrack.id);
+    setLocalAudioMessage(getText(language, "กำลังเตรียมเพลง: " + selectedTrack.name, "Loading: " + selectedTrack.name));
+
+    void audio.play()
+      .then(() => {
+        setLocalAudioPlaying(true);
+        setLocalAudioMessage(getText(language, "กำลังเล่น: " + selectedTrack.name, "Now playing: " + selectedTrack.name));
+      })
+      .catch(() => {
+        setLocalAudioPlaying(false);
+        setLocalAudioMessage(getText(language, "เบราว์เซอร์ยังไม่อนุญาตให้เล่นเสียง กรุณากดปุ่มเล่นเพลงอีกครั้ง", "The browser blocked playback. Tap Play again to start the local track."));
+      });
+  }
+
+  function handleLocalAudioEnded(): void {
+    if (!preferences.backgroundMusicEnabled || currentLocalAudioTracks.length === 0) return;
+    const currentIndex = currentLocalAudioTracks.findIndex((track) => track.id === localAudioCurrentTrackId);
+    playLocalAudioAt((currentIndex + 1) % currentLocalAudioTracks.length);
+  }
+
+  function toggleLocalAudioPlayback(): void {
+    const audio = localAudioElementRef.current;
+    if (!audio) return;
+    if (!audio.paused) {
+      audio.pause();
+      localAudioAutoStartAttemptedRef.current = true;
+      setLocalAudioPlaying(false);
+      setLocalAudioMessage(getText(language, "หยุดเพลงชั่วคราวแล้ว", "Music paused."));
+      return;
+    }
+    localAudioAutoStartAttemptedRef.current = true;
+    const currentIndex = currentLocalAudioTracks.findIndex((track) => track.id === localAudioCurrentTrackId);
+    if (currentIndex >= 0 && audio.getAttribute("src")) {
+      void audio.play()
+        .then(() => {
+          setLocalAudioPlaying(true);
+          setLocalAudioMessage(getText(language, "เล่นเพลงต่อแล้ว", "Playback resumed."));
+        })
+        .catch(() => setLocalAudioMessage(getText(language, "กดเล่นอีกครั้งเพื่ออนุญาตเสียง", "Tap Play again to allow audio playback.")));
+    } else {
+      playLocalAudioAt(0);
+    }
+  }
+
+  async function refreshLocalAudioLibrary(): Promise<void> {
+    const audio = localAudioElementRef.current;
+    if (audio) {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+    }
+    setLocalAudioPlaying(false);
+    setLocalAudioCurrentTrackId(null);
+    localAudioObjectUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
+    localAudioObjectUrlsRef.current = [];
+    const storedTracks = await listLocalAudioTracks();
+    const entries = storedTracks.map(({ blob, ...track }) => ({ ...track, objectUrl: URL.createObjectURL(blob) }));
+    localAudioObjectUrlsRef.current = entries.map((track) => track.objectUrl);
+    setLocalAudioTracks(entries);
+  }
+
+  async function addLocalAudioFiles(files: File[]): Promise<void> {
+    if (files.length === 0) return;
+    try {
+      const count = await saveLocalAudioFiles(files, preferences.backgroundMusicGenre, preferences.backgroundMusicPlaylist);
+      await refreshLocalAudioLibrary();
+      localAudioAutoStartAttemptedRef.current = true;
+      setLocalAudioMessage(getText(language, "เพิ่มไฟล์เพลง " + count + " ไฟล์แล้ว กดเล่นเพื่อเริ่มเพลง", count + " audio file(s) added. Press Play to start."));
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Could not save local audio.";
+      setLocalAudioMessage(message);
+    }
+  }
+
+  async function removeLocalAudioFile(trackId: string): Promise<void> {
+    try {
+      await deleteLocalAudioTrack(trackId);
+      await refreshLocalAudioLibrary();
+      setLocalAudioMessage(getText(language, "ลบไฟล์เพลงออกจากคลังในเครื่องแล้ว", "Local audio file removed."));
+    } catch {
+      setLocalAudioMessage(getText(language, "ลบไฟล์เพลงไม่สำเร็จ", "Could not remove the local audio file."));
+    }
+  }
+
+  function savePlaylistLink(value: string): void {
+    const nextLinks = {
+      ...preferences.musicPlaylistLinks,
+      [preferences.backgroundMusicGenre]: {
+        ...preferences.musicPlaylistLinks[preferences.backgroundMusicGenre],
+        [preferences.backgroundMusicPlaylist]: value
+      }
+    };
+    updatePreference("musicPlaylistLinks", nextLinks);
+  }
+
   function updatePreference<K extends keyof AppPreferences>(key: K, value: AppPreferences[K]): void {
     const next = { ...preferences, [key]: value };
     commitPreferences(next);
+
     if (key === "backgroundMusicEnabled") {
       if (value === true) {
-        void startBackgroundMusic(next.backgroundMusicVolume, next.backgroundMusicGenre, next.backgroundMusicPlaylist);
-        void unlockAudio();
+        localAudioAutoStartAttemptedRef.current = true;
+        playLocalAudioAt(0);
       } else {
-        stopBackgroundMusic();
+        localAudioElementRef.current?.pause();
+        setLocalAudioPlaying(false);
+        setLocalAudioMessage(getText(language, "ปิดเพลงพื้นหลังแล้ว", "Background music is off."));
       }
     }
-    if ((key === "backgroundMusicVolume" || key === "backgroundMusicGenre" || key === "backgroundMusicPlaylist") && next.backgroundMusicEnabled) {
-      void startBackgroundMusic(next.backgroundMusicVolume, next.backgroundMusicGenre, next.backgroundMusicPlaylist);
+    if (key === "backgroundMusicVolume" && localAudioElementRef.current) {
+      localAudioElementRef.current.volume = next.backgroundMusicVolume;
+    }
+    if ((key === "backgroundMusicGenre" || key === "backgroundMusicPlaylist") && next.backgroundMusicEnabled && localAudioPlaying) {
+      playLocalAudioAt(0, next.backgroundMusicGenre, next.backgroundMusicPlaylist);
     }
   }
 
