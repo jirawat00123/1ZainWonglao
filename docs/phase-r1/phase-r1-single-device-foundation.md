@@ -31,7 +31,7 @@ Provide the V3 single-device multi-game foundation, with Home as the default lan
 15. Persist Music Player volume, shuffle and repeat preferences separately from app preferences, using its own localStorage key.
 16. Keep Sound Effects and their volume separate from Music Player. Sound Effects remain available to the V3 audio service and game-specific phases.
 17. Keep Haptics feature-detected. Use device vibration only when the browser exposes the Vibration API and the setting is enabled. When unavailable or rejected, use a visual pulse instead; when the API accepts a request, do not claim that physical vibration occurred. The visual cue may accompany an API request because actual hardware cannot be verified.
-18. Provide a Full Screen button on the game page and attempt fullscreen from the user-initiated Start/Resume action where the browser permits. Explain unsupported cases; do not report false success.
+18. Provide a Full Screen button on both Home and the game page, so users can activate it before selecting a game or while playing. Attempt fullscreen directly from the button press and from user-initiated Start/Resume actions where the browser permits. Explain unsupported cases; do not report false success.
 19. Detect iOS Safari tab versus Home Screen Standalone Mode. Show Add to Home Screen guidance in Safari and warn that Party Session storage may be separate. Local files in Music Player are temporary and must be selected again after a page refresh.
 20. Preserve New Party Session as a separate game-page control. Confirming it resets all V3 game states and histories, but must not delete music preferences or any Music Player data in the running page.
 21. Keep the R1 game screen as a foundation/status view. Actual game interactions and full content packs remain in the dedicated R2–R7 phases.
@@ -72,7 +72,7 @@ Provide the V3 single-device multi-game foundation, with Home as the default lan
 - Sound Effects has an independent On/Off toggle and volume slider. Game sound events use the shared audio service and their game-specific sound profiles.
 - Haptics has an On/Off toggle. When enabled, send vibration patterns only where supported and use visual feedback when the browser cannot provide vibration. Never use sound as a substitute for vibration.
 - When a browser accepts a vibration request, the web app still cannot prove that a physical actuator exists or that a user felt it. Provide neutral capability wording and a visual companion.
-- Full Screen has a dedicated button on the game page. Attempt it on the Start/Resume user gesture when supported, and report unsupported/failure accurately.
+- Full Screen has a dedicated button on Home and on the game page. The Home button is visible before selecting a game; both buttons attempt fullscreen from the user's direct tap. Also attempt it on the Start/Resume gesture when supported, and report unsupported/failure accurately.
 - iOS Safari tab mode shows Add to Home Screen guidance. Standalone Mode is recognized as already using the app-style display. Warn that Safari and installed-app Session storage may be separate.
 
 ## 5. Out of scope for R1
@@ -89,7 +89,7 @@ Provide the V3 single-device multi-game foundation, with Home as the default lan
 
 ## 6. Manual UAT checklist
 
-1. Open or refresh the app. Verify Home appears; an existing Session is restored without forcing navigation into the last game.
+1. Open or refresh the app. Verify Home appears; an existing Session is restored without forcing navigation into the last game. Before selecting a game, verify the Full Screen button is visible and can be tapped from Home.
 2. Verify exactly seven active game cards appear. G5 and G6 are absent.
 3. Verify Settings gear appears on Home only and is absent on the game page.
 4. Open Settings. Verify language and all six themes are available; changing them updates the app and persists after refresh.
