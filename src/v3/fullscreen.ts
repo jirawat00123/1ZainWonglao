@@ -1,19 +1,42 @@
-export async function toggleAppFullscreen(): Promise<boolean> {
-  if (typeof document === "undefined") return false;
+export interface FullscreenSupport {
+  available: boolean;
+  isIPhone: boolean;
+}
+
+export type FullscreenResult =
+  | { status: "entered" }
+  | { status: "exited" }
+  | { status: "unsupported"; isIPhone: boolean }
+  | { status: "failed"; isIPhone: boolean };
+
+export function getFullscreenSupport(): FullscreenSupport {
+  if (typeof document === "undefined" || typeof navigator === "undefined") {
+    return { available: false, isIPhone: false };
+  }
+  const isIPhone = /iPhone|iPod/i.test(navigator.userAgent);
+  const element = document.documentElement as HTMLElement & { requestFullscreen?: () => Promise<void> };
+  const available = document.fullscreenEnabled === true && typeof element.requestFullscreen === "function";
+  return { available, isIPhone };
+}
+
+export async function toggleAppFullscreen(): Promise<FullscreenResult> {
+  if (typeof document === "undefined") return { status: "unsupported", isIPhone: false };
+
+  const support = getFullscreenSupport();
+  if (!support.available) return { status: "unsupported", isIPhone: support.isIPhone };
+
   try {
     if (document.fullscreenElement) {
       await document.exitFullscreen();
-      return true;
+      return { status: "exited" };
     }
     const root = document.documentElement;
-    if (!root.requestFullscreen) return false;
+    if (typeof root.requestFullscreen !== "function") {
+      return { status: "unsupported", isIPhone: support.isIPhone };
+    }
     await root.requestFullscreen();
-    return true;
+    return { status: "entered" };
   } catch {
-    return false;
+    return { status: "failed", isIPhone: support.isIPhone };
   }
-}
-
-export function isFullscreenAvailable(): boolean {
-  return typeof document !== "undefined" && Boolean(document.documentElement.requestFullscreen);
 }
