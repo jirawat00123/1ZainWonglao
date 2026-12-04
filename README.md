@@ -19,7 +19,7 @@ A local-first, single-device party-game web app. One shared device presents rand
 | Phase | Scope | Status |
 |---|---|---|
 | R0 | Requirement and architecture revision | Accepted and merged to `main` |
-| R1 | Single-device foundation | In implementation on `feature/v3-phase-r1-single-device-foundation` |
+| R1 | Single-device foundation | In UAT on `feature/v3-phase-r1-single-device-foundation` |
 | R2 | G1 Random Wheel | Planned |
 | R3 | G2 Never Have I Ever and G3 Most Likely To | Planned |
 | R4 | G4 Truth or Dare | Planned |
@@ -30,15 +30,22 @@ A local-first, single-device party-game web app. One shared device presents rand
 
 ## V3 implementation baseline
 
-Phase R1 introduces:
+Phase R1 provides:
 - A versioned V3 Party Session with an independent state map for each active game.
 - A V3 IndexedDB database separate from the V2 database.
 - Read-only inspection and backup of the V2 active session before a safe, limited migration.
 - Per-game difficulty, current bilingual content snapshot, no-repeat history, cycle number, and game-specific interaction state.
-- Local preferences for Thai/English, six themes, background ambience, effects volume, haptics, and manual fullscreen.
-- A single-device rules acknowledgement flow and a catalogue containing only the seven active games.
+- A per-game setup flow with difficulty selection and a Resume / Start New choice when that game already has saved state.
+- A settings gear with a centered modal for language, themes, music, effects, and haptics.
+- An audio unlock service, UI sound test, per-game sound preview profiles, guarded haptics test, and fullscreen capability feedback.
 
-Game-specific playable interfaces and full content packs are intentionally added in R2–R7. The R1 foundation screen is not a claim that those games are already playable.
+The R1 game screen is a foundation/status view. Game-specific playable interfaces and full content packs are intentionally added in R2–R7.
+
+## Browser media notes
+
+- Browsers may require a real user interaction before Web Audio can play.
+- iPhone Safari does not support the standard Vibration API or arbitrary-element Fullscreen API. The app reports these capabilities instead of displaying false success.
+- Windows Chrome may expose a vibration method even when no vibration motor is present.
 
 ## Development environment
 

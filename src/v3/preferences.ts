@@ -1,10 +1,11 @@
-import type { Language } from "./model";
+import type { Difficulty, Language } from "./model";
 
 export type Theme = "midnight" | "ember" | "violet" | "paper" | "ocean" | "mint";
 
 export interface AppPreferences {
   language: Language;
   theme: Theme;
+  defaultDifficulty: Difficulty;
   backgroundMusicEnabled: boolean;
   backgroundMusicVolume: number;
   soundEffectsEnabled: boolean;
@@ -18,10 +19,11 @@ const THEMES: Theme[] = ["midnight", "ember", "violet", "paper", "ocean", "mint"
 export const DEFAULT_PREFERENCES: AppPreferences = {
   language: "th",
   theme: "midnight",
-  backgroundMusicEnabled: true,
-  backgroundMusicVolume: 0.32,
+  defaultDifficulty: "basic",
+  backgroundMusicEnabled: false,
+  backgroundMusicVolume: 0.2,
   soundEffectsEnabled: true,
-  soundEffectsVolume: 0.72,
+  soundEffectsVolume: 0.65,
   hapticsEnabled: true
 };
 
@@ -41,7 +43,8 @@ export function loadPreferences(): AppPreferences {
         return {
           language: data.language === "en" ? "en" : "th",
           theme: typeof data.theme === "string" && THEMES.includes(data.theme as Theme) ? data.theme as Theme : "midnight",
-          backgroundMusicEnabled: data.backgroundMusicEnabled !== false,
+          defaultDifficulty: data.defaultDifficulty === "medium" || data.defaultDifficulty === "high" ? data.defaultDifficulty : "basic",
+          backgroundMusicEnabled: data.backgroundMusicEnabled === true,
           backgroundMusicVolume: clampVolume(data.backgroundMusicVolume, DEFAULT_PREFERENCES.backgroundMusicVolume),
           soundEffectsEnabled: data.soundEffectsEnabled !== false,
           soundEffectsVolume: clampVolume(data.soundEffectsVolume, DEFAULT_PREFERENCES.soundEffectsVolume),
@@ -50,7 +53,7 @@ export function loadPreferences(): AppPreferences {
       }
     }
 
-    // Carry forward only language and theme. Session state is migrated separately.
+    // Carry forward only language and theme. Game/session state is migrated separately.
     const oldLanguage = localStorage.getItem("1zw.v2.language");
     const oldTheme = localStorage.getItem("1zw.v2.theme");
     return {
@@ -68,6 +71,6 @@ export function savePreferences(preferences: AppPreferences): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
   } catch {
-    // Preference storage is optional; Party Session persistence remains independent.
+    // Preferences are optional; session persistence remains independent.
   }
 }

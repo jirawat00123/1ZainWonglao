@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { GAMES, getGame } from "./v3/catalog";
+import { GAMES } from "./v3/catalog";
 import {
   createDefaultGameState,
   type Difficulty,
@@ -252,7 +252,6 @@ function App() {
       setRulesOpen(false);
       setNewSessionOpen(false);
       setStorageState("saved");
-      stopBackgroundMusic();
       notify(getText(language, "เริ่ม Party Session ใหม่แล้ว", "A new Party Session has started."), "new-session");
     } catch {
       setStorageState("error");
@@ -489,7 +488,7 @@ function App() {
             )}
 
             <div className="game-footer-actions">
-              <button className="button secondary fullscreen-control" onClick={() => void toggleFullscreen()}>
+              <button className="button secondary fullscreen-control" onClick={() => void toggleFullscreen()} title={fullscreenSupport.available ? getText(language, "เต็มหน้าจอ", "Full Screen") : fullscreenSupport.isIPhone ? getText(language, "Safari บน iPhone ไม่รองรับ Full Screen", "Fullscreen is unavailable in iPhone Safari") : getText(language, "เบราว์เซอร์นี้ไม่รองรับ Full Screen", "Fullscreen is not supported")}>
                 {isFullscreen ? "⤢" : "⛶"} {getText(language, "เต็มหน้าจอ", "Full Screen")}
               </button>
               <button className="button subtle" onClick={() => setNewSessionOpen(true)}>
