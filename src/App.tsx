@@ -268,7 +268,7 @@ function App() {
     commitPreferences(next);
   }
 
-  async function testSound(): Promise<void> {  async function testSound(): Promise<void> {
+  async function testSound(): Promise<void> {
     const success = await playUiSoundTest(preferences);
     setSoundTestMessage(
       success
