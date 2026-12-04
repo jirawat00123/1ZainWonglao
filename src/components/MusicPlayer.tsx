@@ -193,6 +193,8 @@ export default function MusicPlayer({ language }: { language: Language }) {
   const [message, setMessage] = useState("");
 
   const currentTrack = tracks.find((track) => track.id === currentTrackId) ?? null;
+  const playbackErrorRef = useRef(t.playbackError);
+  playbackErrorRef.current = t.playbackError;
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -222,9 +224,9 @@ export default function MusicPlayer({ language }: { language: Language }) {
 
     if (autoplayOnTrackChangeRef.current) {
       autoplayOnTrackChangeRef.current = false;
-      void audio.play().catch(() => setMessage(t.playbackError));
+      void audio.play().catch(() => setMessage(playbackErrorRef.current));
     }
-  }, [currentTrack?.id, currentTrack?.sourceUrl, t.playbackError]);
+  }, [currentTrack?.id, currentTrack?.sourceUrl]);
 
   useEffect(() => {
     return () => {
@@ -325,7 +327,7 @@ export default function MusicPlayer({ language }: { language: Language }) {
       const audio = audioRef.current;
       if (audio) {
         audio.currentTime = 0;
-        void audio.play().catch(() => setMessage(t.playbackError));
+        void audio.play().catch(() => setMessage(playbackErrorRef.current));
       }
       return;
     }
@@ -340,7 +342,7 @@ export default function MusicPlayer({ language }: { language: Language }) {
       if (Number.isFinite(audio.duration) && audio.currentTime >= audio.duration) {
         audio.currentTime = 0;
       }
-      void audio.play().catch(() => setMessage(t.playbackError));
+      void audio.play().catch(() => setMessage(playbackErrorRef.current));
     } else {
       audio.pause();
     }
@@ -408,8 +410,7 @@ export default function MusicPlayer({ language }: { language: Language }) {
         {tracks.length > 0 && <small>{tracks.length}</small>}
       </button>
 
-      {isOpen && (
-        <section className="music-panel" aria-label={t.title}>
+      <section className="music-panel" aria-label={t.title} hidden={!isOpen}>
           <div className="music-panel-heading">
             <div>
               <span className="music-eyebrow">1ZAINWONGLAO AUDIO</span>
@@ -578,11 +579,10 @@ export default function MusicPlayer({ language }: { language: Language }) {
             onPlay={() => setIsPlaying(true)}
             onPause={() => setIsPlaying(false)}
             onError={() => {
-              if (currentTrackId) setMessage(t.playbackError);
+              if (currentTrackId) setMessage(playbackErrorRef.current);
             }}
           />
-        </section>
-      )}
+      </section>
     </div>
   );
 }
