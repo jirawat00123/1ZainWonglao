@@ -37,7 +37,8 @@ Phase R1 provides:
 - Per-game difficulty, current bilingual content snapshot, no-repeat history, cycle number, and game-specific interaction state.
 - A per-game setup flow with difficulty selection and a Resume / Start New choice when that game already has saved state.
 - A settings gear with a centered modal for language, themes, music, effects, and haptics; background music, effects, and haptics are enabled by default.
-- An audio unlock service, UI sound test, per-game sound preview profiles, and background music with Chill Lounge / Party Café, Upbeat Party, or R&B Couples plus Thai-inspired / International collections. Music is generated original instrumental audio and rotates automatically; individual tracks are not selectable.
+- An audio unlock service, UI sound test, and per-game sound preview profiles. Background music supports user-selected local audio files (MP3, M4A, AAC, WAV, OGG, OPUS), grouped by Chill Lounge / Party Café, Upbeat Party, or R&B Couples and Thai / International collections. The app stores files in a separate browser IndexedDB library, plays tracks in sequence, and loops the collection. No audio files are committed to GitHub.
+- Users may save an HTTPS playlist link per music genre/collection; it opens the original music service in a new tab. The app does not extract or autoplay audio from external playlist URLs.
 - Haptics are feature-detected. The app cannot verify whether a physical vibration actuator exists even when the browser accepts a Vibration API request, so it also shows a subtle visual pulse and never claims that vibration was physically felt.
 - iOS detects Safari versus Home Screen Standalone Mode, displays Add to Home Screen guidance in Safari, and warns that locally saved Party Session data may be separated from the installed app.
 
@@ -49,7 +50,8 @@ The R1 game screen is a foundation/status view. Game-specific playable interface
 - iPhone Safari does not support the standard Vibration API or arbitrary-element Fullscreen API. The app reports these capabilities instead of displaying false success.
 - Windows Chrome may expose a vibration method even when no vibration motor is present.
 - An iOS Home Screen web app uses Standalone display when launched from its icon. Safari and the installed web app may have separate local storage, so a saved Party Session may not carry across.
-- Music styles are original generated instrumentals, not streamed recordings of the example artists/tracks; the browser does not need a third-party music account.
+- Local audio files remain in the browser profile where they were imported. They do not sync to GitHub, other browsers, other devices, or a newly installed iOS Home Screen app whose storage is separate.
+- Each selected local audio file is limited to 100 MB; actual storage capacity depends on the browser/device. MP3 and M4A are the recommended formats for cross-browser playback.
 
 ## Development environment
 
