@@ -36,7 +36,7 @@ Phase R1 provides:
 - Read-only inspection and backup of the V2 active session before a safe, limited migration.
 - Per-game difficulty, current bilingual content snapshot, no-repeat history, cycle number, and game-specific interaction state.
 - A per-game setup flow with difficulty selection and a Resume / Start New choice when that game already has saved state.
-- A settings gear with a centered modal for language, themes, music, effects, and haptics.
+- A settings gear with a centered modal for language, themes, music, effects, and haptics; background music, effects, and haptics are enabled by default.
 - An audio unlock service, UI sound test, per-game sound preview profiles, guarded haptics test, and fullscreen capability feedback.
 
 The R1 game screen is a foundation/status view. Game-specific playable interfaces and full content packs are intentionally added in R2–R7.
