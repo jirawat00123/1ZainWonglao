@@ -252,3 +252,70 @@ button:focus-visible,input:focus-visible,select:focus-visible { outline:2px soli
 @media(prefers-reduced-motion:reduce) {
   :root.visual-feedback-active::after { animation: none; }
 }
+
+
+/* Private local audio library and playlist shortcut */
+.visually-hidden-file-input { display:none!important; }
+.local-audio-library,.playlist-link-control { grid-column:1 / -1; }
+.local-audio-library>p,.playlist-link-control>p {
+  margin:0;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.75;
+}
+.local-audio-track-list {
+  display:grid;
+  gap:7px;
+  max-height:220px;
+  overflow:auto;
+}
+.local-audio-track {
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 10px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--panel-solid);
+}
+.local-audio-track-number {
+  width:23px;
+  height:23px;
+  flex:0 0 23px;
+  display:grid;
+  place-items:center;
+  border-radius:7px;
+  color:var(--accent);
+  background:var(--accent-soft);
+  font-size:9px;
+  font-weight:900;
+}
+.local-audio-track-copy {
+  min-width:0;
+  flex:1;
+  display:grid;
+  gap:3px;
+}
+.local-audio-track-copy strong {
+  overflow:hidden;
+  color:var(--text);
+  font-size:10px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.local-audio-track-copy small { min-height:0!important; font-size:8px!important; }
+.local-audio-remove { width:30px; min-height:30px; height:30px; border-radius:8px; }
+.local-audio-actions { display:grid; gap:7px; }
+.local-audio-actions small { min-height:0!important; }
+.playlist-link-control input[type="url"] {
+  width:100%;
+  min-height:40px;
+  padding:0 11px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  color:var(--text);
+  background:var(--panel-solid);
+  font-size:11px;
+}
+.external-playlist-link { width:max-content; text-decoration:none; }
