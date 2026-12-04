@@ -69,6 +69,7 @@ The content is written as voluntary party activities. The wheel does not assign 
 
 - `npm run build` (TypeScript typecheck and production build).
 - GitHub Actions validation must pass on the R2 head commit.
+- **CI PASS** on branch head `32be498cf0808ff84c12adb5ec1cb4740b06281d`: run [47291781858](https://github.com/jirawat00123/1ZainWonglao/actions/runs/47291781858), Frontend typecheck and build succeeded.
 - The product owner performs manual gameplay UAT; CI does not replace real-device testing.
 - Do not merge R2 until all UAT items pass and the owner explicitly accepts the phase.
 
