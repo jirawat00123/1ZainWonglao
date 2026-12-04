@@ -1,11 +1,10 @@
-import type { Difficulty, Language } from "./model";
+import type { Language } from "./model";
 
 export type Theme = "midnight" | "ember" | "violet" | "paper" | "ocean" | "mint";
 
 export interface AppPreferences {
   language: Language;
   theme: Theme;
-  defaultDifficulty: Difficulty;
   backgroundMusicEnabled: boolean;
   backgroundMusicVolume: number;
   soundEffectsEnabled: boolean;
@@ -13,53 +12,71 @@ export interface AppPreferences {
   hapticsEnabled: boolean;
 }
 
-const STORAGE_KEY = "1zw.v3.preferences";
+const STORAGE_KEY = "1zw.v3.preferences.v2";
+const PREVIOUS_V3_STORAGE_KEY = "1zw.v3.preferences";
 const THEMES: Theme[] = ["midnight", "ember", "violet", "paper", "ocean", "mint"];
 
 export const DEFAULT_PREFERENCES: AppPreferences = {
   language: "th",
   theme: "midnight",
-  defaultDifficulty: "basic",
-  backgroundMusicEnabled: false,
-  backgroundMusicVolume: 0.2,
+  backgroundMusicEnabled: true,
+  backgroundMusicVolume: 0.32,
   soundEffectsEnabled: true,
-  soundEffectsVolume: 0.65,
+  soundEffectsVolume: 0.72,
   hapticsEnabled: true
 };
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
 
 function clampVolume(value: unknown, fallback: number): number {
   if (typeof value !== "number" || !Number.isFinite(value)) return fallback;
   return Math.max(0, Math.min(1, value));
 }
 
+function normalizePreferences(value: unknown): AppPreferences | null {
+  if (!isRecord(value)) return null;
+  return {
+    language: value.language === "en" ? "en" : "th",
+    theme: typeof value.theme === "string" && THEMES.includes(value.theme as Theme)
+      ? value.theme as Theme
+      : "midnight",
+    backgroundMusicEnabled: value.backgroundMusicEnabled !== false,
+    backgroundMusicVolume: clampVolume(value.backgroundMusicVolume, DEFAULT_PREFERENCES.backgroundMusicVolume),
+    soundEffectsEnabled: value.soundEffectsEnabled !== false,
+    soundEffectsVolume: clampVolume(value.soundEffectsVolume, DEFAULT_PREFERENCES.soundEffectsVolume),
+    hapticsEnabled: value.hapticsEnabled !== false
+  };
+}
+
 export function loadPreferences(): AppPreferences {
   if (typeof localStorage === "undefined") return DEFAULT_PREFERENCES;
+
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const value: unknown = JSON.parse(raw);
-      if (typeof value === "object" && value !== null) {
-        const data = value as Record<string, unknown>;
-        return {
-          language: data.language === "en" ? "en" : "th",
-          theme: typeof data.theme === "string" && THEMES.includes(data.theme as Theme) ? data.theme as Theme : "midnight",
-          defaultDifficulty: data.defaultDifficulty === "medium" || data.defaultDifficulty === "high" ? data.defaultDifficulty : "basic",
-          backgroundMusicEnabled: data.backgroundMusicEnabled === true,
-          backgroundMusicVolume: clampVolume(data.backgroundMusicVolume, DEFAULT_PREFERENCES.backgroundMusicVolume),
-          soundEffectsEnabled: data.soundEffectsEnabled !== false,
-          soundEffectsVolume: clampVolume(data.soundEffectsVolume, DEFAULT_PREFERENCES.soundEffectsVolume),
-          hapticsEnabled: data.hapticsEnabled !== false
-        };
-      }
+    const current = localStorage.getItem(STORAGE_KEY);
+    if (current) {
+      const normalized = normalizePreferences(JSON.parse(current) as unknown);
+      if (normalized) return normalized;
     }
 
-    // Carry forward only language and theme. Game/session state is migrated separately.
+    // Upgrade the previous V3 preference record. The old R1 default had
+    // background music off, so use the newly approved on-by-default setting
+    // unless the new settings key has already been saved by the user.
+    const previousV3 = localStorage.getItem(PREVIOUS_V3_STORAGE_KEY);
+    const previous = previousV3 ? normalizePreferences(JSON.parse(previousV3) as unknown) : null;
+
     const oldLanguage = localStorage.getItem("1zw.v2.language");
     const oldTheme = localStorage.getItem("1zw.v2.theme");
     return {
       ...DEFAULT_PREFERENCES,
-      language: oldLanguage === "en" ? "en" : "th",
-      theme: oldTheme && THEMES.includes(oldTheme as Theme) ? oldTheme as Theme : "midnight"
+      language: previous?.language ?? (oldLanguage === "en" ? "en" : "th"),
+      theme: previous?.theme ?? (oldTheme && THEMES.includes(oldTheme as Theme) ? oldTheme as Theme : "midnight"),
+      backgroundMusicEnabled: true,
+      backgroundMusicVolume: previous?.backgroundMusicVolume ?? DEFAULT_PREFERENCES.backgroundMusicVolume,
+      soundEffectsEnabled: previous?.soundEffectsEnabled ?? true,
+      soundEffectsVolume: previous?.soundEffectsVolume ?? DEFAULT_PREFERENCES.soundEffectsVolume,
+      hapticsEnabled: previous?.hapticsEnabled ?? true
     };
   } catch {
     return DEFAULT_PREFERENCES;
@@ -71,6 +88,6 @@ export function savePreferences(preferences: AppPreferences): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
   } catch {
-    // Preferences are optional; session persistence remains independent.
+    // Preference storage is optional; Party Session persistence remains independent.
   }
 }
