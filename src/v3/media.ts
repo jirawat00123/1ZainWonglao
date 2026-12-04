@@ -438,11 +438,13 @@ export function dispatchFeedback(
     void playUiTone(kind, preferences.soundEffectsVolume);
   }
   if (preferences.hapticsEnabled) {
-    const vibrationSent = getHapticsSupport().supported
-      && triggerHaptic(kind === "warning" ? [35, 45, 35] : kind === "confirm" ? [18, 30, 24] : 16);
-    if (!vibrationSent) {
-      triggerVisualFeedback();
+    if (getHapticsSupport().supported) {
+      // Vibration API has no reliable way to confirm that hardware actually vibrated.
+      triggerHaptic(kind === "warning" ? [35, 45, 35] : kind === "confirm" ? [18, 30, 24] : 16);
     }
+    // Keep a visual companion on every device, including Windows browsers whose
+    // vibration API can return true even when no vibration actuator is present.
+    triggerVisualFeedback();
   }
   return true;
 }
