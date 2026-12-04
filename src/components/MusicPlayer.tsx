@@ -64,6 +64,7 @@ const copy = {
     selectingFile: "กำลังรอรับไฟล์ MP3 จาก Files...",
     noFileReceived: "เบราว์เซอร์ไม่ได้ส่งไฟล์กลับมา กรุณาลองใหม่อีกครั้ง",
     pickerCancelled: "ตัวเลือกไฟล์ปิดลงโดยไม่ได้ส่งไฟล์กลับมา",
+    pickerTimeout: "ตัวเลือกไฟล์ไม่ส่งข้อมูลกลับมาภายใน 15 วินาที กรุณาลองใหม่อีกครั้ง",
     folderHelp: "ระบบจะค้นหาไฟล์ MP3 ในโฟลเดอร์และโฟลเดอร์ย่อย",
     folderUnsupported: "เบราว์เซอร์นี้ไม่รองรับการเลือกโฟลเดอร์ กรุณาใช้ Chrome หรือ Edge รุ่นปัจจุบัน",
 
@@ -111,6 +112,7 @@ const copy = {
     selectingFile: "Waiting for an MP3 file from Files...",
     noFileReceived: "The browser did not return a file. Please try again.",
     pickerCancelled: "The file picker closed without returning a file.",
+    pickerTimeout: "The file picker did not return a file within 15 seconds. Please try again.",
     folderHelp: "MP3 files in this folder and its subfolders will be added.",
     folderUnsupported: "Folder selection is not supported in this browser. Please use a current version of Chrome or Edge.",
 
@@ -244,6 +246,7 @@ export default function MusicPlayer({ language }: { language: Language }) {
   const autoplayOnTrackChangeRef = useRef(false);
   const folderInputRef = useRef<HTMLInputElement | null>(null);
   const localFileInputRef = useRef<HTMLInputElement | null>(null);
+  const pickerTimeoutRef = useRef<ReturnType<typeof window.setTimeout> | null>(null);
   const lastHandledSelectionRef = useRef<string | null>(null);
 
   const [isOpen, setIsOpen] = useState(false);
@@ -351,8 +354,17 @@ export default function MusicPlayer({ language }: { language: Language }) {
   function consumeLocalFileInput(input: HTMLInputElement) {
     const selectedFiles = Array.from(input.files ?? []);
     if (selectedFiles.length === 0) {
+      if (pickerTimeoutRef.current !== null) {
+        window.clearTimeout(pickerTimeoutRef.current);
+        pickerTimeoutRef.current = null;
+      }
       setMessage(t.noFileReceived);
       return;
+    }
+
+    if (pickerTimeoutRef.current !== null) {
+      window.clearTimeout(pickerTimeoutRef.current);
+      pickerTimeoutRef.current = null;
     }
 
     const signature = selectedFiles
@@ -377,7 +389,13 @@ export default function MusicPlayer({ language }: { language: Language }) {
     // Attach listeners to the actual input node rather than relying only on
     // React's delegated events; this gives iOS WebKit a direct event target.
     const handleSelection = () => consumeLocalFileInput(input);
-    const handleCancel = () => setMessage(t.pickerCancelled);
+    const handleCancel = () => {
+      if (pickerTimeoutRef.current !== null) {
+        window.clearTimeout(pickerTimeoutRef.current);
+        pickerTimeoutRef.current = null;
+      }
+      setMessage(t.pickerCancelled);
+    };
 
     input.addEventListener("input", handleSelection);
     input.addEventListener("change", handleSelection);
@@ -387,6 +405,10 @@ export default function MusicPlayer({ language }: { language: Language }) {
       input.removeEventListener("input", handleSelection);
       input.removeEventListener("change", handleSelection);
       input.removeEventListener("cancel", handleCancel);
+      if (pickerTimeoutRef.current !== null) {
+        window.clearTimeout(pickerTimeoutRef.current);
+        pickerTimeoutRef.current = null;
+      }
     };
   }, [t.noFileReceived, t.pickerCancelled, t.unsupportedFiles]);
 
@@ -582,7 +604,16 @@ export default function MusicPlayer({ language }: { language: Language }) {
                     ref={localFileInputRef}
                     type="file"
                     multiple
-                    onClick={() => setMessage(t.selectingFile)}
+                    onClick={() => {
+                      setMessage(t.selectingFile);
+                      if (pickerTimeoutRef.current !== null) {
+                        window.clearTimeout(pickerTimeoutRef.current);
+                      }
+                      pickerTimeoutRef.current = window.setTimeout(() => {
+                        pickerTimeoutRef.current = null;
+                        setMessage(t.pickerTimeout);
+                      }, 15000);
+                    }}
                   />
                   <span aria-hidden="true">＋</span>
                   {tracks.length > 0 ? t.chooseMore : t.chooseFiles}
