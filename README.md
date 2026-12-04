@@ -19,8 +19,8 @@ A local-first, single-device party-game web app. One shared device presents rand
 | Phase | Scope | Status |
 |---|---|---|
 | R0 | Requirement and architecture revision | Accepted and merged to `main` |
-| R1 | Single-device foundation | In UAT on `feature/v3-phase-r1-single-device-foundation` |
-| R2 | G1 Random Wheel | Planned |
+| R1 | Single-device foundation | Accepted, UAT passed, merged to `main` |
+| R2 | G1 Random Wheel | In development on `feature/v3-phase-r2-g1-random-wheel` |
 | R3 | G2 Never Have I Ever and G3 Most Likely To | Planned |
 | R4 | G4 Truth or Dare | Planned |
 | R5 | G7 Reaction Test | Planned |
@@ -45,7 +45,7 @@ Phase R1 provides:
 - Full Screen is available from both Home and game pages, including before a game is selected, and is attempted from direct button presses and user-initiated Start/Resume actions when the browser permits it. iOS detects Safari versus Home Screen Standalone Mode and warns that Party Session storage may be separated.
 - Visible scrollbar tracks are hidden in normal and Full Screen views. Native scrolling remains available when content exceeds the viewport.
 
-The R1 game screen is a foundation/status view. Game-specific playable interfaces and full content packs are intentionally added in R2–R7.
+R1 provides the shared single-device foundation. R2 delivers G1 Random Wheel as the first playable game with 12 bilingual commands per difficulty, no-repeat selection, saved results, spin/tick/stop effects, and explicit content-cycle exhaustion handling. The remaining game interfaces and content packs continue in R3–R7.
 
 ## Browser media notes
 
