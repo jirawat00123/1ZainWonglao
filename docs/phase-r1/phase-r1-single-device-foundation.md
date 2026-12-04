@@ -26,6 +26,7 @@ Provide the V3 single-device multi-game foundation, with Home as the default lan
 11. Remove Background Music controls and the old in-app BGM IndexedDB file-library feature from the Settings modal. Do not delete or clear any pre-existing browser database as part of this code change.
 12. Mount the approved Music Player as an independent floating player across Home and game pages. It must own its own volume, shuffle and repeat controls and must not share or modify the Sound Effects volume.
 13. The Music Player supports multi-file MP3 selection and folder selection where the browser supports it; it can play selected local files in the current page session only. File Blobs and object URLs remain in memory, are not persisted to localStorage/IndexedDB, are not uploaded, and must be selected again after refresh.
+13a. For local MP3 files with supported embedded ID3 cover art, read APIC frames (ID3v2.3/v2.4) or PIC frames (ID3v2.2) and display the embedded image for the current track and in the track list. Use the music-note fallback when no supported cover is present. Cover image object URLs remain in page memory and are revoked when a track is removed, the list is cleared, or the player unmounts.
 14. The Music Player supports supported YouTube, Spotify and SoundCloud embeds where allowed by the provider; otherwise it offers a safe HTTPS link to the source service. Provider embeds own their playback controls and volume; the app must not claim it can fully control a cross-origin player's volume.
 15. Persist Music Player volume, shuffle and repeat preferences separately from app preferences, using its own localStorage key.
 16. Keep Sound Effects and their volume separate from Music Player. Sound Effects remain available to the V3 audio service and game-specific phases.
@@ -60,6 +61,7 @@ Provide the V3 single-device multi-game foundation, with Home as the default lan
 - The Music Player is a floating control available across Home and game pages.
 - Local file input supports multiple MP3 tracks and a folder input where supported by Chrome/Edge. Folder selection may be unavailable in some browsers; present a clear fallback message.
 - Selecting local MP3 tracks creates temporary object URLs for playback. Do not persist files or URLs; they are cleared on refresh/unmount and the user selects tracks again.
+- Read supported embedded ID3 album art asynchronously after adding each local track. Show the cover beside the current track and in the track list; use the default music-note artwork when the file has no supported embedded cover. Revoke artwork object URLs on removal, clear, and unmount.
 - Keep playback controls inside the player: Play/Pause, previous/next, seek, volume, shuffle and repeat-off/repeat-all/repeat-one.
 - Player volume never changes the Sound Effects volume. Settings' Sound Effects volume never changes player volume.
 - Playlist URL input accepts HTTPS links. Show an embedded player only for providers and URLs that support it; otherwise show an external link. Playback may be subject to provider login, ads, subscription and embed rules. Use provider-owned volume controls for embedded playback.
@@ -95,7 +97,7 @@ Provide the V3 single-device multi-game foundation, with Home as the default lan
 6. Verify Sound Effects On/Off and volume are independent. Change effects volume and verify the Music Player's volume is unchanged.
 7. Verify Haptics On/Off and test behavior. On unsupported browsers, the visual pulse must appear; where the Vibration API exists, wording must not claim physical vibration is confirmed.
 8. Open the Music Player on Home and on a game page. Verify the floating player is available on both.
-9. Select multiple local MP3 files and verify Play/Pause, previous/next, seek, shuffle and repeat modes. Verify selected files disappear after browser refresh and must be reselected.
+9. Select multiple local MP3 files and verify Play/Pause, previous/next, seek, shuffle and repeat modes. For MP3s with embedded cover art, verify the cover appears beside the current track and in the track list; for MP3s without cover art, verify the music-note fallback appears. Verify selected files disappear after browser refresh and must be reselected.
 10. Select a folder in a supported browser and verify MP3s in nested folders are listed; on unsupported browsers, show the folder-selection fallback message.
 11. Add a YouTube, Spotify or SoundCloud URL. Verify the embedded player appears only where supported; verify unsupported links can be opened externally. Confirm provider-owned volume controls are used and the app does not claim to control cross-origin playback volume.
 12. Change Music Player volume and verify Sound Effects volume is unchanged; change Sound Effects volume and verify Music Player volume is unchanged.
