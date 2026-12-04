@@ -1,112 +1,112 @@
-# Phase R1 — Single-device Foundation
+# Phase R1 — Single-device Foundation (V3.1)
 
 - **Project:** 1ZainWonglao
-- **Baseline:** Phase R0 merge commit `43ebd1172de9d8b7a4b67fbfb5ba58e7cd121090`
+- **Approved baseline:** Requirements Baseline V3.1, approved 4 December 2026
 - **Branch:** `feature/v3-phase-r1-single-device-foundation`
-- **Phase type:** V3 application shell, per-game setup, persistence and media services
+- **PR:** #9 (Draft)
+- **Phase type:** V3 application shell, per-game setup, Session persistence and shared media services
 - **Merge policy:** Do not merge until CI passes and the product owner completes manual UAT.
 
 ## 1. Objective
 
-Replace the V2 player/one-game entry flow with the approved V3 single-device, multi-game Party Session foundation. Preserve legacy V2 data and isolate game-specific gameplay implementation into later phases.
+Provide the V3 single-device multi-game foundation, with Home as the default landing page, independent per-game Session state, local preferences, Sound Effects, Haptics, Full Screen, and the independent Music Player. Preserve legacy V2 records and avoid importing behavior that conflicts with V3.
 
 ## 2. Included work
 
-1. Create a typed V3 domain model for the seven active Game IDs.
-2. Create one Party Session containing a map of independent per-game states.
-3. Persist V3 state in a new IndexedDB database named `1zw-v3-party-data`, separate from the V2 database.
-4. Inspect the V2 session database read-only. If a V2 active session exists, retain a backup in the V3 database before writing the migrated V3 state.
-5. Migrate only clearly compatible data: saved difficulty, bilingual current-content snapshot where available, and game-scoped used-content IDs where their meaning remains unambiguous.
-6. Never migrate V2 player/team identities, turn order, scores, vote outcomes, or player-targeted G1 wheel results into active V3 behavior.
-7. Keep a separate state record for each active game: difficulty, current content, used IDs, sub-pool history, cycle, rules acknowledgement, and game-specific interaction state.
-8. Store language, theme, background music/effects settings, and haptics in local preferences. Difficulty is chosen on the selected game's setup page, not in global settings.
-9. Replace the always-visible party-settings panel with a settings gear in the top-right corner and a centered Settings modal.
-10. Use the game-entry flow: select a game → choose its difficulty → start game → acknowledge rules → enter the game screen.
-11. When a game already has a saved state, show **Resume game** or **Start a new game**. Starting a fresh game resets only that game's state and content history.
-12. Place **New Party Session** and **Full Screen** as separate controls on the game page. New Party Session resets the entire V3 session; Full Screen is attempted only when the browser exposes support.
-13. Expose only G1, G2, G3, G4, G7, G8, and G9. G5 and G6 stay hidden from the active catalogue.
-14. Add audio-unlock handling for browser autoplay policies, UI sound tests, per-game sound profiles/previews, and real local audio playback. Users can add multiple local MP3/M4A/AAC/WAV/OGG/OPUS files to a selected genre/collection (Chill Lounge / Party Café, Upbeat Party, or R&B Couples × Thai or International). Store file Blobs in a separate IndexedDB database named `1zw-v3-local-audio`, play the selected collection in order, and loop it when the end is reached. No audio files are committed to GitHub.
-15. Allow one HTTPS playlist URL to be saved per genre/collection and opened in its source service. Do not scrape, extract, proxy, or automatically play audio from arbitrary playlist URLs.
-16. Keep haptics feature-detected and use a subtle visual pulse as the fallback when Vibration API is unavailable.
-17. Show capability feedback when a browser does not support a requested feature. Do not report haptics or fullscreen as available merely because a control is visible.
-18. Detect iOS Safari versus Home Screen Standalone Mode. Show Add to Home Screen instructions in Safari, identify an installed standalone launch correctly, and warn that local Safari and installed-app storage may be separate.
+1. Use the typed V3 domain model for the seven active Game IDs: G1, G2, G3, G4, G7, G8 and G9.
+2. Store one Party Session with independent per-game state, current bilingual content snapshot, used-content history, difficulty, cycle, rules acknowledgement and game-specific interaction state.
+3. Persist V3 state in IndexedDB database `1zw-v3-party-data`, separate from the legacy V2 database.
+4. Inspect the V2 active Session read-only. If a V2 active Session exists, retain a backup before writing any compatible migrated data.
+5. Migrate only clearly compatible data. Do not carry V2 player/team identities, turn order, scores, vote outcomes, Skip counters or player-targeted G1 wheel outcomes into active V3 behavior.
+6. Keep difficulty and game-specific options on each game's setup page. Do not provide Game Defaults or a global difficulty setting in the Settings modal.
+7. Start the app on Home at initial launch and after browser refresh. Restore the saved Party Session without automatically navigating into the last game. Show saved state on the relevant Home game card; selecting that card opens the game's Resume / Start New choice.
+8. Show only G1, G2, G3, G4, G7, G8 and G9 in the active catalogue. Keep G5 Quiz and G6 Charades hidden and inactive.
+9. Show the Settings gear only at the top-right of Home. Open a centered modal overlay. Move language and all six theme choices into that modal; do not show Settings controls on the game page.
+10. Keep Settings limited to language, theme, Sound Effects (On/Off and its own volume), Haptics (On/Off and capability test), sound test and per-game sound preview.
+11. Remove Background Music controls and the old in-app BGM IndexedDB file-library feature from the Settings modal. Do not delete or clear any pre-existing browser database as part of this code change.
+12. Mount the approved Music Player as an independent floating player across Home and game pages. It must own its own volume, shuffle and repeat controls and must not share or modify the Sound Effects volume.
+13. The Music Player supports multi-file MP3 selection and folder selection where the browser supports it; it can play selected local files in the current page session only. File Blobs and object URLs remain in memory, are not persisted to localStorage/IndexedDB, are not uploaded, and must be selected again after refresh.
+14. The Music Player supports supported YouTube, Spotify and SoundCloud embeds where allowed by the provider; otherwise it offers a safe HTTPS link to the source service. Provider embeds own their playback controls and volume; the app must not claim it can fully control a cross-origin player's volume.
+15. Persist Music Player volume, shuffle and repeat preferences separately from app preferences, using its own localStorage key.
+16. Keep Sound Effects and their volume separate from Music Player. Sound Effects remain available to the V3 audio service and game-specific phases.
+17. Keep Haptics feature-detected. Use device vibration only when the browser exposes the Vibration API and the setting is enabled. When unavailable or rejected, use a visual pulse instead; when the API accepts a request, do not claim that physical vibration occurred. The visual cue may accompany an API request because actual hardware cannot be verified.
+18. Provide a Full Screen button on the game page and attempt fullscreen from the user-initiated Start/Resume action where the browser permits. Explain unsupported cases; do not report false success.
+19. Detect iOS Safari tab versus Home Screen Standalone Mode. Show Add to Home Screen guidance in Safari and warn that Party Session storage may be separate. Local files in Music Player are temporary and must be selected again after a page refresh.
+20. Preserve New Party Session as a separate game-page control. Confirming it resets all V3 game states and histories, but must not delete music preferences or any Music Player data in the running page.
+21. Keep the R1 game screen as a foundation/status view. Actual game interactions and full content packs remain in the dedicated R2–R7 phases.
 
 ## 3. Persistence design
 
-- V3 database: `1zw-v3-party-data`.
-- Active record store: `partySessions`, key `active`.
-- Legacy snapshot store: `legacyBackups`.
-- Legacy V2 source: `1zw-v2-party-data/partySessions/active`, read-only.
-- Separate V2 player database: not opened, changed, deleted, or migrated.
-- New Party Session: creates a new session ID and empty game map; it does not delete the V2 database or V3 legacy backup.
-- Starting a new game from its per-game Resume/New choice only resets the selected game's state; it does not reset other games.
-
-Migration is intentionally conservative. G1 player/team outcomes are discarded from the active V3 state because they have no valid V3 command meaning. G4 legacy used IDs are not copied into one shared pool because V3 Truth and Dare pools must remain independent. G5/G6 are not migrated into the active game map.
+- **Party Session:** `1zw-v3-party-data`, IndexedDB, with one active Session and a state map keyed by Game ID.
+- **App preferences:** `localStorage` key `1zw.v3.preferences.v2`, containing language, theme, Sound Effects enabled/volume and Haptics enabled. Obsolete BGM preference fields are ignored.
+- **Music Player preferences:** separate localStorage key `1zw.v3.music-player.settings`, containing volume, shuffle and repeat mode only.
+- **Music Player tracks:** page memory only. File Blobs and object URLs are not written to localStorage, IndexedDB, GitHub or a server. A refresh clears the selected local tracks.
+- **Legacy V2 records:** existing V2 database is read-only during migration. Do not delete or modify it. The obsolete `1zw-v3-local-audio` database, if present from earlier testing, is not opened, changed or deleted by this revision.
 
 ## 4. User experience
 
-- The home screen shows the seven active game cards; no settings panel or global difficulty selector is shown there.
-- Settings opens from a gear icon in the top-right corner as a centered modal containing language, theme, background music, sound effects, and haptics.
-- The settings modal has sound and haptics test controls, plus a game-sound preview selector.
-- Background music is enabled by default and uses real audio files selected by the user from the local device. Each track is assigned to the currently selected genre and collection (three genres × Thai/International). Multiple files play in their added order and automatically advance; after the final file, playback returns to the first track. A single file repeats after it ends.
-- Local audio files are stored as Blobs in a separate IndexedDB database (`1zw-v3-local-audio`), separate from Party Session data and localStorage preferences. They remain in this browser profile only and are never uploaded to GitHub or a server. The app limits each file to 100 MB and relies on browser/device quota for total capacity.
-- The user may save one HTTPS playlist link for each genre/collection. The link opens the user's chosen external music service in a new tab. Do not scrape, proxy, extract, or claim to play the external playlist inside the app.
-- Sound-effect and haptics preferences are enabled by default. Game-specific sound profiles are provided for future game interaction screens to use.
-- Haptics are feature-detected. If the browser lacks `navigator.vibrate`, the app states that physical vibration is unavailable and dispatches a subtle visual pulse. If the browser accepts a vibration request, the app still cannot verify that a physical actuator exists, so it also shows a subtle visual pulse and uses wording that does not claim physical vibration occurred.
-- On first game selection, open that game's setup page with Basic/Medium/High selection. Difficulty is not selected from the global app home screen.
-- Pressing Start game opens the centered rules modal, displaying the selected difficulty description. The single device acknowledgement starts the game and is persisted.
-- If a selected game already has a saved state, show **Resume game** and **Start a new game**. Resume preserves its state; Start a new game resets only that game.
-- The game page has separate **Full Screen** and **New Party Session** controls. New Party Session clears all V3 game states and histories.
-- Fullscreen is feature-detected. On iOS Safari, show Share → Add to Home Screen guidance instead of claiming JavaScript fullscreen succeeded. When launched from the Home Screen, detect `navigator.standalone` and/or `(display-mode: standalone)`, identify Standalone Mode as already active, and do not show an unsupported-fullscreen warning.
-- Warn that Home Screen installed web apps may have separate local storage from Safari. A Party Session saved in Safari may not be visible in the installed app; the user should continue the existing session in Safari if they need that data.
-- Refreshing the browser restores the same Party Session and most recently active game.
-- Changing the interface language does not change a saved content snapshot.
-- G5 Quiz and G6 Charades are absent from the active catalogue.
+### 4.1 Home and game navigation
 
-## 5. Browser media limitations
+- Home is the first view at launch and after refresh.
+- Show the seven active game cards and indicate which games have saved progress.
+- Selecting a saved game opens its per-game Resume / Start New decision. Resume preserves that game's state; Start New resets only that game.
+- Selecting a new game opens that game's setup page with Basic / Medium / High. Rules are shown before entering its foundation/game screen.
+- A saved Session remains intact while the user is on Home. The app must not silently start a game or change the saved active Game ID.
+- Settings gear is visible only on Home, at the top-right. Its centered modal contains Language, Theme, Sound Effects, Haptics, and related tests.
+- No global Game Defaults, difficulty selector, Background Music toggle, or Background Music volume control appears in Settings.
 
-- Browser media playback may require a real user interaction. The app attempts to start the selected local music collection on the first interaction when background music is enabled; explicit Play/Pause controls are also provided. Sound effects use Web Audio and expose a test-sound action.
-- Supported local formats are MP3, M4A, AAC, WAV, OGG, and OPUS. MP3/M4A are recommended for better cross-browser compatibility. Actual codec support remains browser-dependent.
-- iPhone Safari does not implement the standard Vibration API; no web-only implementation can guarantee native iPhone vibration in this app. The UI must state that physical vibration is unsupported and use a visual pulse fallback when feedback is enabled.
-- iPhone Safari does not provide standard fullscreen for arbitrary page elements. In a Safari tab, the app gives Add to Home Screen instructions. When launched from its Home Screen icon, the app detects Standalone Mode and treats the app-like full-area display as already active.
-- The Home Screen web app and Safari may have separate IndexedDB/local storage areas on iOS. The app warns that a Party Session stored in Safari may not appear in the installed app.
-- Windows desktop Chrome may expose the Vibration API without any physical vibration hardware. A successful API call is not proof that a device physically vibrated; manual verification remains necessary.
+### 4.2 Independent Music Player
 
-## 6. Not included in R1
+- The Music Player is a floating control available across Home and game pages.
+- Local file input supports multiple MP3 tracks and a folder input where supported by Chrome/Edge. Folder selection may be unavailable in some browsers; present a clear fallback message.
+- Selecting local MP3 tracks creates temporary object URLs for playback. Do not persist files or URLs; they are cleared on refresh/unmount and the user selects tracks again.
+- Keep playback controls inside the player: Play/Pause, previous/next, seek, volume, shuffle and repeat-off/repeat-all/repeat-one.
+- Player volume never changes the Sound Effects volume. Settings' Sound Effects volume never changes player volume.
+- Playlist URL input accepts HTTPS links. Show an embedded player only for providers and URLs that support it; otherwise show an external link. Playback may be subject to provider login, ads, subscription and embed rules. Use provider-owned volume controls for embedded playback.
+- Music Player keeps its own volume/shuffle/repeat preferences in a distinct localStorage namespace. It does not remember the actual local audio files or a selected folder.
 
-- Actual prompt/card/command gameplay and content packs for G1/G2/G3/G4/G7/G8/G9.
-- Full game-specific SFX timing during gameplay; R1 establishes distinct per-game sound profiles and preview, while each game phase wires its own reveal/action/result events.
-- Content category pickers and 18+ confirmation.
+### 4.3 Sound Effects, Haptics and Full Screen
+
+- Sound Effects has an independent On/Off toggle and volume slider. Game sound events use the shared audio service and their game-specific sound profiles.
+- Haptics has an On/Off toggle. When enabled, send vibration patterns only where supported and use visual feedback when the browser cannot provide vibration. Never use sound as a substitute for vibration.
+- When a browser accepts a vibration request, the web app still cannot prove that a physical actuator exists or that a user felt it. Provide neutral capability wording and a visual companion.
+- Full Screen has a dedicated button on the game page. Attempt it on the Start/Resume user gesture when supported, and report unsupported/failure accurately.
+- iOS Safari tab mode shows Add to Home Screen guidance. Standalone Mode is recognized as already using the app-style display. Warn that Safari and installed-app Session storage may be separate.
+
+## 5. Out of scope for R1
+
+- Actual prompt/card/command gameplay and full content packs for G1/G2/G3/G4/G7/G8/G9.
+- Game-specific audio timing for gameplay reveal/action/result events beyond the shared service and preview.
+- 18+ confirmation and game-specific category/context selectors.
 - G7 live multi-touch round mechanics.
-- G8 card shuffle/draw and the final V3 house-rule mapping.
+- G8 card shuffle/draw and final V3 house-rule mapping.
 - G4 mode-specific gameplay screens.
 - G9 context/depth selectors.
 - G5 Quiz and G6 Charades reactivation.
-- Cloud, account, server, rooms, or cross-device sync.
+- Accounts, cloud, backend, rooms, cross-device sync or online multiplayer.
 
-The game page in R1 is a foundation/status view. It must not be represented as completed gameplay.
+## 6. Manual UAT checklist
 
-## 7. Manual UAT checklist
+1. Open or refresh the app. Verify Home appears; an existing Session is restored without forcing navigation into the last game.
+2. Verify exactly seven active game cards appear. G5 and G6 are absent.
+3. Verify Settings gear appears on Home only and is absent on the game page.
+4. Open Settings. Verify language and all six themes are available; changing them updates the app and persists after refresh.
+5. Verify no global difficulty, Game Defaults, Background Music toggle, Background Music volume, genre picker, or old local audio library exists in Settings.
+6. Verify Sound Effects On/Off and volume are independent. Change effects volume and verify the Music Player's volume is unchanged.
+7. Verify Haptics On/Off and test behavior. On unsupported browsers, the visual pulse must appear; where the Vibration API exists, wording must not claim physical vibration is confirmed.
+8. Open the Music Player on Home and on a game page. Verify the floating player is available on both.
+9. Select multiple local MP3 files and verify Play/Pause, previous/next, seek, shuffle and repeat modes. Verify selected files disappear after browser refresh and must be reselected.
+10. Select a folder in a supported browser and verify MP3s in nested folders are listed; on unsupported browsers, show the folder-selection fallback message.
+11. Add a YouTube, Spotify or SoundCloud URL. Verify the embedded player appears only where supported; verify unsupported links can be opened externally. Confirm provider-owned volume controls are used and the app does not claim to control cross-origin playback volume.
+12. Change Music Player volume and verify Sound Effects volume is unchanged; change Sound Effects volume and verify Music Player volume is unchanged.
+13. Select G1, choose a difficulty, press Start and acknowledge the rules. Verify the app attempts Full Screen from that user action when supported.
+14. Return Home and select a saved game. Verify Resume preserves state and Start New resets only that selected game's state/history.
+15. Refresh with a game active. Verify the app returns to Home and keeps the same saved Party Session and game state.
+16. Verify New Party Session is a separate game-page control and resets all V3 game states only after confirmation. Verify legacy V2 data is not deleted.
 
-1. Open the app and verify exactly seven game cards appear; G5 Quiz and G6 Charades are absent.
-2. Verify global settings and difficulty are not displayed as large panels on the home screen.
-3. Open the gear modal. Verify language, all six themes, background music on/off and volume, all three music genres, Thai/International collection selection, local audio file picker, local track list, Play/Pause controls, external playlist link field, effects volume/toggle, haptics toggle, sound test and game sound preview are available.
-4. Add two or more local audio files to one genre/collection. Verify they appear in the list, play inside the app, advance automatically, loop to the first track, pause/resume, and respect the volume/toggle. Refresh and verify files remain in the same browser. Delete one file and confirm it disappears. Repeat for a second category. Save an HTTPS playlist URL and verify Open playlist launches the source service; confirm the app does not claim to play that link internally.
-5. Verify haptics feedback is reported honestly. On unsupported browsers, the test button should visibly pulse the screen. Where Vibration API exists (including desktop Chrome), the app may send a vibration request but must explain that physical vibration cannot be confirmed; the visual pulse must also appear.
-6. Select G1, choose Basic/Medium/High, press Start game, and verify the rules modal shows the selected difficulty before acknowledgement.
-7. Change a game's difficulty before starting and verify that the selected explanation updates. Verify different games keep independent difficulties.
-8. Start G1, return to the home screen, select G1 again, and verify **Resume game** and **Start a new game** appear.
-9. Verify Resume preserves G1's difficulty/state; Start a new game clears only G1 and leaves the other game states unchanged.
-10. Open G2, G3, and G4. Verify each gets its own setup and saved state.
-11. Refresh while a game is active and verify the same Party Session and last active game return without an unsolicited new prompt.
-12. Change Thai/English and verify the selected game and difficulty remain the same.
-13. Verify Full Screen works in Windows Chrome. In an iPhone Safari tab, verify Add to Home Screen guidance and the local-data warning appear. Launch from the installed Home Screen icon and verify Standalone Mode is recognized without an unsupported warning or a redundant fullscreen prompt. Verify existing Safari data is not claimed to migrate.
-14. Verify New Party Session is a separate button on the game page and that confirming it resets all V3 game states.
-15. Confirm the previous V2 session/player data is not deleted by the V3 flow.
-
-## 8. Technical validation
+## 7. Automated validation
 
 - `npm run typecheck`
 - `npm run build`
-- CI must pass both Typecheck and Production build.
-- No merge or release tag until manual UAT is explicitly accepted.
+- GitHub Actions must pass TypeScript typecheck and production build.
+- No merge or release tag until the product owner completes manual UAT and explicitly accepts R1.

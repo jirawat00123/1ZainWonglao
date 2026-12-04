@@ -79,35 +79,31 @@ Removing a Skip control does not authorize the app to compel real-world particip
 ### 2.7 Language, layout, and preferences
 
 - Every content record carries Thai and English text together.
-- Changing the language changes the display language of the same content item; it must not select a different item.
-- Support portrait and landscape layouts.
-- Support phones, tablets, and desktop browsers. Multi-touch gameplay is optimized for touch-screen devices.
-- Keep six existing personal theme tokens as legacy design options only if they remain useful; V3 game screens may have their own game-specific visual identity within one shared design system.
-- Keep app-wide settings behind a gear button in the top-right corner. Open a centered Settings modal; do not show a large settings panel on the home screen.
-- Store lightweight preferences such as language, theme, background music, sound effects, and haptics locally. Do not include global difficulty in this modal.
-- Full Screen and New Party Session are separate controls on the game page, not items in the Settings modal.
+- Changing language changes the display language of the same content item; it must not select a different item.
+- Support portrait and landscape layouts on phones, tablets and desktop browsers.
+- Keep the six existing theme options within the shared design system where useful; individual games may use their own visual identity.
+- Home is the default landing page on initial launch and after refresh. Restore the saved Party Session but do not automatically navigate into the last game.
+- Show the Settings gear only at the top-right of Home. Open a centered Settings modal; do not display Settings controls on game pages.
+- Move language and theme selection into the Settings modal.
+- Settings contains Sound Effects (On/Off and independent volume), Haptics (On/Off), and relevant sound/haptics test controls.
+- Do not include Game Defaults, global difficulty, Background Music controls, or a global background-music volume in Settings. Difficulty and game-specific options remain on each game's own setup page.
+- Full Screen and New Party Session are separate controls on the game page, not items in Settings.
 
 ### 2.8 Audio, haptics, notifications, and fullscreen
 
-- Provide separate controls for background music, sound effects, and their volume levels.
-- Background music is enabled by default and continues across app pages while enabled. Start audible playback after the first real user interaction when the browser's autoplay policy allows it.
-- Allow the user to choose one of three background-music genres: Chill Lounge / Party Café, Upbeat Party, or R&B Couples.
-- Within each genre, provide a Thai or International collection.
-- Provide a Local Audio Upload control that accepts multiple user-selected audio files (MP3, M4A, AAC, WAV, OGG, OPUS) and assigns them to the currently selected genre/collection. Limit each individual file to 100 MB; total storage is subject to the browser/device quota.
-- Store file Blobs in a separate local IndexedDB database named `1zw-v3-local-audio`. Files are private to the current browser profile/device and must never be uploaded to the GitHub repository, a backend, or a third-party service.
-- Play tracks in their added order, advance automatically after each track, and loop to the first track after the final track. When only one file exists, replay it after it ends. Provide Play/Pause controls and respect the global background music toggle/volume.
-- Keep the local audio library separate from Party Session data; starting a new Party Session must not delete local audio files.
-- Allow one HTTPS external playlist URL per genre/collection, stored in local preferences. An Open Playlist link opens the original provider in a new tab. Do not scrape, extract, proxy, download, or autoplay audio from arbitrary playlist URLs; do not claim an external URL is being played by the app.
-- Sound effects are enabled by default and use a distinct sound identity/profile for each game.
-- Haptics are enabled by default and each game may define its own vibration patterns; the app-wide Settings modal provides a master haptics toggle.
-- Detect Vibration API support before sending a vibration request. When unsupported, state this clearly and use a subtle visual pulse as the equivalent feedback while the master feedback setting is enabled. Never report visual feedback as physical vibration.
-- Provide a centered Settings modal, opened by a gear button, for language, themes, background music, sound effects, and haptics. Include volume sliders for music and effects.
-- Provide a separate Full Screen button on the game page and attempt fullscreen only when the browser exposes support. Explain unsupported cases instead of reporting false success.
-- Detect iOS browser-tab mode versus Home Screen Standalone Mode using `navigator.standalone` and/or `(display-mode: standalone)`. In a Safari tab, show Share → Add to Home Screen guidance; when launched from the Home Screen, recognize Standalone Mode as already active and do not report fullscreen as unsupported.
-- Warn before installation that Safari and an iOS Home Screen web app may use separate local storage. A Party Session stored in Safari may not be visible in the installed app; never imply automatic migration.
+- Music playback is provided by a separate floating Music Player available across Home and game pages. It replaces the former Background Music module; there is no Background Music setting in the Settings modal.
+- The Music Player accepts multiple local MP3 files and folder selection where supported. It provides Play/Pause, previous/next, seek, independent volume, shuffle and repeat controls.
+- Local files and object URLs stay in page memory only. Do not persist audio bytes, object URLs, or selected folders in localStorage or IndexedDB, and do not upload them to GitHub, a backend or any third party. Users must select local tracks again after refresh.
+- The Music Player accepts HTTPS playlist URLs. Embed supported YouTube, Spotify or SoundCloud URLs only where the provider permits; otherwise show a safe external link to the source service. Provider ads, login, subscription and embed restrictions remain controlled by the source service.
+- The Music Player's volume and preferences are independent from Sound Effects. Embedded cross-origin providers control their own volume; the application does not promise to control provider playback volume.
+- Sound Effects have a separate On/Off setting and volume slider. Sound Effects are enabled by default and use game-specific sound identities/profiles.
+- Haptics have an On/Off setting and are enabled by default. Use vibration only when the browser exposes the Vibration API and the preference is enabled. The app cannot confirm that a physical motor exists or that vibration was felt.
+- When vibration is unavailable or a request fails, use a visual pulse as the fallback. A visual cue may accompany supported requests because the browser cannot verify physical vibration. Do not substitute sound for unavailable vibration.
+- Provide a Full Screen button on the game page and attempt fullscreen from a user-initiated Start/Resume action when supported. Explain unsupported and failed cases honestly.
+- Detect iOS browser-tab mode versus Home Screen Standalone Mode using `navigator.standalone` and/or `(display-mode: standalone)`. In Safari tab mode, show Share → Add to Home Screen guidance; recognize Standalone Mode when launched from the Home Screen.
+- Warn that Safari and an iOS Home Screen web app may use separate local Session storage. Do not imply automatic migration between them.
 - Provide a separate New Party Session button on the game page; confirmation resets all V3 game states and histories.
-- Provide one in-app feedback event per triggering event. Do not duplicate the same event through multiple notification channels.
-- Browser/system notifications are not required by default.
+- Provide one in-app feedback event per triggering event. Do not duplicate the same event through multiple notification channels. Browser/system notifications are not required by default.
 - Game events that may produce feedback include wheel stop, new content reveal, timer expiry, content-pool exhaustion, and game exit/end. An event is announced only once.
 
 ## 3. Game requirements

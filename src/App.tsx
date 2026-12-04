@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { GAMES } from "./v3/catalog";
+import MusicPlayer from "./components/MusicPlayer";
 import {
   createDefaultGameState,
   type Difficulty,
@@ -13,8 +14,6 @@ import {
   loadPreferences,
   savePreferences,
   type AppPreferences,
-  type MusicGenre,
-  type MusicPlaylist,
   type Theme
 } from "./v3/preferences";
 import { createNewPartySessionAndSave, loadOrCreatePartySession, savePartySession } from "./v3/sessionRepository";
@@ -28,16 +27,9 @@ import {
   unlockAudio
 } from "./v3/media";
 import { getFullscreenSupport, toggleAppFullscreen } from "./v3/fullscreen";
-import { deleteLocalAudioTrack, listLocalAudioTracks, saveLocalAudioFiles, type StoredLocalAudioTrack } from "./v3/localAudioLibrary";
 
 type StorageState = "loading" | "saved" | "saving" | "error";
 type Page = "home" | "game";
-type LocalAudioEntry = Omit<StoredLocalAudioTrack, "blob"> & { objectUrl: string };
-
-function formatFileSize(size: number): string {
-  if (size < 1024 * 1024) return Math.max(1, Math.round(size / 1024)) + " KB";
-  return (size / (1024 * 1024)).toFixed(1) + " MB";
-}
 
 const THEME_OPTIONS: { id: Theme; label: { th: string; en: string } }[] = [
   { id: "midnight", label: { th: "Midnight · กรมท่า", en: "Midnight" } },
@@ -83,33 +75,18 @@ function App() {
   const [soundPreviewGameId, setSoundPreviewGameId] = useState<GameId>("random-wheel");
   const [hapticsTestMessage, setHapticsTestMessage] = useState<string | null>(null);
   const [soundTestMessage, setSoundTestMessage] = useState<string | null>(null);
-  const [localAudioTracks, setLocalAudioTracks] = useState<LocalAudioEntry[]>([]);
-  const [localAudioCurrentTrackId, setLocalAudioCurrentTrackId] = useState<string | null>(null);
-  const [localAudioPlaying, setLocalAudioPlaying] = useState(false);
-  const [localAudioMessage, setLocalAudioMessage] = useState<string | null>(null);
-  const localAudioElementRef = useRef<HTMLAudioElement | null>(null);
-  const localAudioInputRef = useRef<HTMLInputElement | null>(null);
-  const localAudioObjectUrlsRef = useRef<string[]>([]);
-  const localAudioAutoStartAttemptedRef = useRef(false);
+
+
+  const language = preferences.language;
 
   const language = preferences.language;
   const currentGame = selectedGameId ? GAMES.find((game) => game.id === selectedGameId) ?? null : null;
   const currentGameState = selectedGameId && session ? session.games[selectedGameId] ?? null : null;
   const hapticsSupport = getHapticsSupport();
   const fullscreenSupport = getFullscreenSupport();
-  const currentLocalAudioTracks = useMemo(
-    () => localAudioTracks.filter((track) => track.genre === preferences.backgroundMusicGenre && track.playlist === preferences.backgroundMusicPlaylist),
-    [localAudioTracks, preferences.backgroundMusicGenre, preferences.backgroundMusicPlaylist]
-  );
-  const currentExternalPlaylistUrl = preferences.musicPlaylistLinks[preferences.backgroundMusicGenre][preferences.backgroundMusicPlaylist];
-  const safeExternalPlaylistUrl = (() => {
-    try {
-      const url = new URL(currentExternalPlaylistUrl);
-      return url.protocol === "https:" ? url.toString() : "";
-    } catch {
-      return "";
-    }
-  })();
+
+
+  useEffect(() => {
 
   useEffect(() => {
     let cancelled = false;
@@ -119,15 +96,8 @@ function App() {
         if (cancelled) return;
         setSession(savedSession);
         setStorageState("saved");
-        if (savedSession.activeGameId) {
-          const activeState = savedSession.games[savedSession.activeGameId];
-          setSelectedGameId(savedSession.activeGameId);
-          setPage("game");
-          setResumeChoice(false);
-          if (activeState?.status === "setup" && !activeState.firstEntryAcknowledged) {
-            setRulesOpen(false);
-          }
-        }
+        // Always land on Home after opening or refreshing. The saved Session
+        // remains intact; the user chooses a game card to Resume or Start fresh.
       })
       .catch(() => {
         if (!cancelled) setStorageState("error");
@@ -159,14 +129,6 @@ function App() {
   useEffect(() => {
     const unlockOnInteraction = () => {
       void unlockAudio();
-      if (
-        preferences.backgroundMusicEnabled
-        && !localAudioAutoStartAttemptedRef.current
-        && currentLocalAudioTracks.length > 0
-      ) {
-        localAudioAutoStartAttemptedRef.current = true;
-        playLocalAudioAt(0);
-      }
     };
     document.addEventListener("pointerdown", unlockOnInteraction, true);
     document.addEventListener("keydown", unlockOnInteraction, true);
@@ -174,28 +136,7 @@ function App() {
       document.removeEventListener("pointerdown", unlockOnInteraction, true);
       document.removeEventListener("keydown", unlockOnInteraction, true);
     };
-  }, [preferences.backgroundMusicEnabled, currentLocalAudioTracks]);
-
-  useEffect(() => {
-    let cancelled = false;
-    listLocalAudioTracks()
-      .then((storedTracks) => {
-        if (cancelled) return;
-        const entries = storedTracks.map(({ blob, ...track }) => ({ ...track, objectUrl: URL.createObjectURL(blob) }));
-        localAudioObjectUrlsRef.current = entries.map((track) => track.objectUrl);
-        setLocalAudioTracks(entries);
-      })
-      .catch(() => setLocalAudioMessage(getText(language, "เปิดคลังไฟล์เพลงในเครื่องไม่ได้", "Could not open the local audio library.")));
-    return () => {
-      cancelled = true;
-      localAudioObjectUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
-      localAudioObjectUrlsRef.current = [];
-    };
   }, []);
-
-  useEffect(() => {
-    if (localAudioElementRef.current) localAudioElementRef.current.volume = preferences.backgroundMusicVolume;
-  }, [preferences.backgroundMusicVolume]);
 
   useEffect(() => {
     if (!toast) return;
@@ -281,6 +222,8 @@ function App() {
     });
     setRulesOpen(false);
     setResumeChoice(false);
+    // Attempt fullscreen directly from this user-initiated Start action.
+    void toggleFullscreen();
     notify(getText(language, "บันทึกการรับทราบกติกาแล้ว", "Rules acknowledgement saved."), "confirm");
   }
 
@@ -289,6 +232,8 @@ function App() {
     commitSession({ ...session, activeGameId: selectedGameId });
     setResumeChoice(false);
     setPage("game");
+    // Resume is also a direct user gesture, so try fullscreen here.
+    void toggleFullscreen();
     void playGameSound(selectedGameId, "enter", preferences);
   }
 
@@ -323,146 +268,12 @@ function App() {
     }
   }
 
-  function playLocalAudioAt(
-    index: number,
-    genre: MusicGenre = preferences.backgroundMusicGenre,
-    playlist: MusicPlaylist = preferences.backgroundMusicPlaylist
-  ): void {
-    const playlistTracks = localAudioTracks.filter((track) => track.genre === genre && track.playlist === playlist);
-    const audio = localAudioElementRef.current;
-    if (!audio) return;
-    if (playlistTracks.length === 0) {
-      audio.pause();
-      setLocalAudioPlaying(false);
-      setLocalAudioCurrentTrackId(null);
-      setLocalAudioMessage(getText(language, "ยังไม่มีไฟล์เพลงในรายการนี้ กรุณาเพิ่มไฟล์ MP3 หรือ M4A", "No local tracks in this collection yet. Add MP3 or M4A files first."));
-      return;
-    }
-
-    const safeIndex = ((index % playlistTracks.length) + playlistTracks.length) % playlistTracks.length;
-    const selectedTrack = playlistTracks[safeIndex];
-    audio.pause();
-    audio.src = selectedTrack.objectUrl;
-    audio.volume = preferences.backgroundMusicVolume;
-    audio.loop = false;
-    setLocalAudioCurrentTrackId(selectedTrack.id);
-    setLocalAudioMessage(getText(language, "กำลังเตรียมเพลง: " + selectedTrack.name, "Loading: " + selectedTrack.name));
-
-    void audio.play()
-      .then(() => {
-        setLocalAudioPlaying(true);
-        setLocalAudioMessage(getText(language, "กำลังเล่น: " + selectedTrack.name, "Now playing: " + selectedTrack.name));
-      })
-      .catch(() => {
-        setLocalAudioPlaying(false);
-        setLocalAudioMessage(getText(language, "เบราว์เซอร์ยังไม่อนุญาตให้เล่นเสียง กรุณากดปุ่มเล่นเพลงอีกครั้ง", "The browser blocked playback. Tap Play again to start the local track."));
-      });
-  }
-
-  function handleLocalAudioEnded(): void {
-    if (!preferences.backgroundMusicEnabled || currentLocalAudioTracks.length === 0) return;
-    const currentIndex = currentLocalAudioTracks.findIndex((track) => track.id === localAudioCurrentTrackId);
-    playLocalAudioAt((currentIndex + 1) % currentLocalAudioTracks.length);
-  }
-
-  function toggleLocalAudioPlayback(): void {
-    const audio = localAudioElementRef.current;
-    if (!audio) return;
-    if (!audio.paused) {
-      audio.pause();
-      localAudioAutoStartAttemptedRef.current = true;
-      setLocalAudioPlaying(false);
-      setLocalAudioMessage(getText(language, "หยุดเพลงชั่วคราวแล้ว", "Music paused."));
-      return;
-    }
-    localAudioAutoStartAttemptedRef.current = true;
-    const currentIndex = currentLocalAudioTracks.findIndex((track) => track.id === localAudioCurrentTrackId);
-    if (currentIndex >= 0 && audio.getAttribute("src")) {
-      void audio.play()
-        .then(() => {
-          setLocalAudioPlaying(true);
-          setLocalAudioMessage(getText(language, "เล่นเพลงต่อแล้ว", "Playback resumed."));
-        })
-        .catch(() => setLocalAudioMessage(getText(language, "กดเล่นอีกครั้งเพื่ออนุญาตเสียง", "Tap Play again to allow audio playback.")));
-    } else {
-      playLocalAudioAt(0);
-    }
-  }
-
-  async function refreshLocalAudioLibrary(): Promise<void> {
-    const audio = localAudioElementRef.current;
-    if (audio) {
-      audio.pause();
-      audio.removeAttribute("src");
-      audio.load();
-    }
-    setLocalAudioPlaying(false);
-    setLocalAudioCurrentTrackId(null);
-    localAudioObjectUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
-    localAudioObjectUrlsRef.current = [];
-    const storedTracks = await listLocalAudioTracks();
-    const entries = storedTracks.map(({ blob, ...track }) => ({ ...track, objectUrl: URL.createObjectURL(blob) }));
-    localAudioObjectUrlsRef.current = entries.map((track) => track.objectUrl);
-    setLocalAudioTracks(entries);
-  }
-
-  async function addLocalAudioFiles(files: File[]): Promise<void> {
-    if (files.length === 0) return;
-    try {
-      const count = await saveLocalAudioFiles(files, preferences.backgroundMusicGenre, preferences.backgroundMusicPlaylist);
-      await refreshLocalAudioLibrary();
-      localAudioAutoStartAttemptedRef.current = true;
-      setLocalAudioMessage(getText(language, "เพิ่มไฟล์เพลง " + count + " ไฟล์แล้ว กดเล่นเพื่อเริ่มเพลง", count + " audio file(s) added. Press Play to start."));
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Could not save local audio.";
-      setLocalAudioMessage(message);
-    }
-  }
-
-  async function removeLocalAudioFile(trackId: string): Promise<void> {
-    try {
-      await deleteLocalAudioTrack(trackId);
-      await refreshLocalAudioLibrary();
-      setLocalAudioMessage(getText(language, "ลบไฟล์เพลงออกจากคลังในเครื่องแล้ว", "Local audio file removed."));
-    } catch {
-      setLocalAudioMessage(getText(language, "ลบไฟล์เพลงไม่สำเร็จ", "Could not remove the local audio file."));
-    }
-  }
-
-  function savePlaylistLink(value: string): void {
-    const nextLinks = {
-      ...preferences.musicPlaylistLinks,
-      [preferences.backgroundMusicGenre]: {
-        ...preferences.musicPlaylistLinks[preferences.backgroundMusicGenre],
-        [preferences.backgroundMusicPlaylist]: value
-      }
-    };
-    updatePreference("musicPlaylistLinks", nextLinks);
-  }
-
   function updatePreference<K extends keyof AppPreferences>(key: K, value: AppPreferences[K]): void {
     const next = { ...preferences, [key]: value };
     commitPreferences(next);
-
-    if (key === "backgroundMusicEnabled") {
-      if (value === true) {
-        localAudioAutoStartAttemptedRef.current = true;
-        playLocalAudioAt(0);
-      } else {
-        localAudioElementRef.current?.pause();
-        setLocalAudioPlaying(false);
-        setLocalAudioMessage(getText(language, "ปิดเพลงพื้นหลังแล้ว", "Background music is off."));
-      }
-    }
-    if (key === "backgroundMusicVolume" && localAudioElementRef.current) {
-      localAudioElementRef.current.volume = next.backgroundMusicVolume;
-    }
-    if ((key === "backgroundMusicGenre" || key === "backgroundMusicPlaylist") && next.backgroundMusicEnabled && localAudioPlaying) {
-      playLocalAudioAt(0, next.backgroundMusicGenre, next.backgroundMusicPlaylist);
-    }
   }
 
-  async function testSound(): Promise<void> {
+  async function testSound(): Promise<void> {  async function testSound(): Promise<void> {
     const success = await playUiSoundTest(preferences);
     setSoundTestMessage(
       success
@@ -547,17 +358,21 @@ function App() {
               <span aria-hidden="true">⌂</span> {getText(language, "หน้าแรก", "Home")}
             </button>
           )}
-          <button className="icon-button" onClick={() => setSettingsOpen(true)} title={getText(language, "การตั้งค่า", "Settings")} aria-label={getText(language, "การตั้งค่า", "Settings")}>
-            ⚙
-          </button>
+          {page === "home" && (
+            <button className="icon-button" onClick={() => setSettingsOpen(true)} title={getText(language, "การตั้งค่า", "Settings")} aria-label={getText(language, "การตั้งค่า", "Settings")}>
+              ⚙
+            </button>
+          )}
         </div>
       </header>
+
+      <MusicPlayer language={language} />
 
       {fullscreenSupport.isIOS && !fullscreenSupport.isStandalone && (
         <aside className="install-notice" role="note">
           <strong>{getText(language, "ต้องการเปิดเต็มพื้นที่หน้าจอบน iPhone?", "Want an app-like full-screen view on iPhone?")}</strong>
           <p>{getText(language, "กด Share → Add to Home Screen แล้วเปิด 1ZainWonglao จากไอคอนบนหน้าจอหลัก", "Tap Share → Add to Home Screen, then launch 1ZainWonglao from its Home Screen icon.")}</p>
-          <small>{getText(language, "ข้อควรระวัง: ข้อมูล Party Session และไฟล์เพลงที่เลือกใน Safari อาจไม่ปรากฏในแอปที่ติดตั้ง เพราะพื้นที่จัดเก็บอาจแยกจากกัน หากต้องการใช้ข้อมูลเดิม ให้เปิดต่อใน Safari", "Note: Safari and the installed app may use separate local storage. Your Party Session and imported local music files may not appear in the installed app; keep using Safari to continue with the existing data.")}</small>
+          <small>{getText(language, "ข้อควรระวัง: ข้อมูล Party Session ใน Safari อาจไม่ปรากฏในแอปที่ติดตั้ง เพราะพื้นที่จัดเก็บอาจแยกจากกัน ส่วนไฟล์เพลงใน Music Player เป็นข้อมูลชั่วคราว ต้องเลือกใหม่หลังรีเฟรชหน้าเว็บ", "Note: Safari and the installed app may use separate local storage, so a Party Session saved in Safari may not appear in the installed app. Music Player files are temporary and must be selected again after a page refresh.")}</small>
         </aside>
       )}
 
@@ -708,10 +523,8 @@ function App() {
         )}
       </main>
 
-      <audio ref={localAudioElementRef} preload="metadata" onPlay={() => setLocalAudioPlaying(true)} onPause={() => setLocalAudioPlaying(false)} onEnded={handleLocalAudioEnded} onError={() => setLocalAudioMessage(getText(language, "อ่านไฟล์นี้ไม่ได้ กรุณาลอง MP3 หรือ M4A", "This audio file could not be played. Try MP3 or M4A."))} />
-
       <footer className="site-footer">
-        <span>1ZainWonglao · V3.0</span>
+        <span>1ZainWonglao · V3.1</span>
         <span>{getText(language, "Party Session บนอุปกรณ์นี้", "Local Party Session on this device")}</span>
         <span>{savedGameCount} / 7 {getText(language, "เกมที่ตั้งค่าแล้ว", "games configured")}</span>
       </footer>
@@ -740,95 +553,6 @@ function App() {
                   {THEME_OPTIONS.map((theme) => <option key={theme.id} value={theme.id}>{theme.label[language]}</option>)}
                 </select>
               </label>
-
-              <div className="setting-control media-setting">
-                <span>{getText(language, "เพลงพื้นหลัง", "Background music")}</span>
-                <label className="switch-row">
-                  <input type="checkbox" checked={preferences.backgroundMusicEnabled} onChange={(event) => updatePreference("backgroundMusicEnabled", event.target.checked)} />
-                  <span>{preferences.backgroundMusicEnabled ? getText(language, "เปิด", "On") : getText(language, "ปิด", "Off")}</span>
-                </label>
-                <input aria-label={getText(language, "ระดับเสียงเพลงพื้นหลัง", "Background music volume")} className="range-control" type="range" min="0" max="1" step="0.05" value={preferences.backgroundMusicVolume} onChange={(event) => updatePreference("backgroundMusicVolume", Number(event.target.value))} />
-                <small>{getText(language, "เลือกแนวเพลงและรายการภาษาได้ด้านล่าง เพลงจะเล่นวนเองโดยไม่ต้องเลือกเพลงรายเพลง", "Choose a genre and music collection below. Music plays automatically; individual tracks are not selectable.")}</small>
-              </div>
-
-              <label className="setting-control">
-                <span>{getText(language, "แนวเพลงพื้นหลัง", "Background music genre")}</span>
-                <select value={preferences.backgroundMusicGenre} onChange={(event) => updatePreference("backgroundMusicGenre", event.target.value as MusicGenre)}>
-                  <option value="chill-lounge">Chill Lounge / Party Café</option>
-                  <option value="upbeat-party">Upbeat Party</option>
-                  <option value="rnb-couples">R&B · Couples</option>
-                </select>
-              </label>
-
-              <label className="setting-control">
-                <span>{getText(language, "รายการเพลง", "Music collection")}</span>
-                <select value={preferences.backgroundMusicPlaylist} onChange={(event) => updatePreference("backgroundMusicPlaylist", event.target.value as MusicPlaylist)}>
-                  <option value="thai">{getText(language, "ไทย", "Thai")}</option>
-                  <option value="international">{getText(language, "สากล", "International")}</option>
-                </select>
-                <small>{getText(language, "เลือกคลังเพลงที่ต้องการจัดการ หรือเล่นเพลงจากไฟล์ของคุณเอง", "Choose the collection to manage or play your own audio files.")}</small>
-              </label>
-
-              <section className="setting-control local-audio-library">
-                <span>{getText(language, "ไฟล์เพลงจากเครื่อง", "Local audio files")}</span>
-                <p>{getText(language, "เลือก MP3, M4A, AAC, WAV, OGG หรือ OPUS ได้หลายไฟล์ (ไม่เกิน 100 MB ต่อไฟล์) เพลงจะเล่นต่อกันและวนกลับเพลงแรกเมื่อจบรายการ", "Add multiple MP3, M4A, AAC, WAV, OGG or OPUS files (up to 100 MB each). Tracks play in sequence and loop back to the first when the list ends.")}</p>
-                <small>{getText(language, "รายการปัจจุบัน: ", "Current collection: ") + currentLocalAudioTracks.length + getText(language, " เพลง", " tracks")}</small>
-                <input
-                  ref={localAudioInputRef}
-                  className="visually-hidden-file-input"
-                  type="file"
-                  accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus"
-                  multiple
-                  onChange={(event) => {
-                    const files = Array.from(event.currentTarget.files ?? []);
-                    event.currentTarget.value = "";
-                    void addLocalAudioFiles(files);
-                  }}
-                />
-                <button className="button subtle test-button" onClick={() => localAudioInputRef.current?.click()}>
-                  {getText(language, "เลือกไฟล์เพลงจากเครื่อง", "Choose local audio files")}
-                </button>
-                {currentLocalAudioTracks.length > 0 && (
-                  <div className="local-audio-track-list">
-                    {currentLocalAudioTracks.map((track, index) => (
-                      <div className="local-audio-track" key={track.id}>
-                        <span className="local-audio-track-number">{index + 1}</span>
-                        <div className="local-audio-track-copy">
-                          <strong>{track.name}</strong>
-                          <small>{formatFileSize(track.size)}</small>
-                        </div>
-                        <button className="icon-button local-audio-remove" aria-label={getText(language, "ลบ " + track.name, "Remove " + track.name)} title={getText(language, "ลบไฟล์", "Remove file")} onClick={() => void removeLocalAudioFile(track.id)}>×</button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-                <div className="local-audio-actions">
-                  <button className="button primary test-button" disabled={currentLocalAudioTracks.length === 0 || !preferences.backgroundMusicEnabled} onClick={toggleLocalAudioPlayback}>
-                    {getText(language, localAudioPlaying ? "หยุดชั่วคราว" : "เล่นเพลง", localAudioPlaying ? "Pause" : "Play music")}
-                  </button>
-                  <small>{localAudioMessage ?? getText(language, "ไฟล์เพลงเก็บเฉพาะในเบราว์เซอร์/อุปกรณ์นี้ ไม่ถูกอัปโหลดเข้า GitHub หรือเซิร์ฟเวอร์ และไม่ซิงก์ข้ามเครื่อง", "Audio files stay in this browser/device only. They are not uploaded to GitHub or a server, and do not sync across devices.")}</small>
-                </div>
-                {currentLocalAudioTracks.find((track) => track.id === localAudioCurrentTrackId) && (
-                  <small>{getText(language, "กำลังเลือก: ", "Selected: ") + (currentLocalAudioTracks.find((track) => track.id === localAudioCurrentTrackId)?.name ?? "")}</small>
-                )}
-              </section>
-
-              <section className="setting-control playlist-link-control">
-                <span>{getText(language, "ลิงก์ Playlist ภายนอก", "External playlist link")}</span>
-                <input
-                  type="url"
-                  inputMode="url"
-                  placeholder="https://..."
-                  value={currentExternalPlaylistUrl}
-                  onChange={(event) => savePlaylistLink(event.target.value)}
-                />
-                <small>{getText(language, "ลิงก์จะเปิดไปยังบริการต้นทางเท่านั้น แอปจะไม่ดึงเสียงจาก Playlist อัตโนมัติ หากต้องการเล่นในแอปให้เลือกไฟล์เสียงจากเครื่อง", "This link opens the original music service. The app does not extract or autoplay playlist audio; upload local audio files to play inside the app.")}</small>
-                {safeExternalPlaylistUrl && (
-                  <a className="button subtle test-button external-playlist-link" href={safeExternalPlaylistUrl} target="_blank" rel="noopener noreferrer">
-                    {getText(language, "เปิด Playlist", "Open playlist")} ↗
-                  </a>
-                )}
-              </section>
 
               <div className="setting-control media-setting">
                 <span>{getText(language, "เสียงเอฟเฟกต์", "Sound effects")}</span>
@@ -868,7 +592,7 @@ function App() {
                 </button>
               </div>
             </div>
-            <p className="settings-note">{getText(language, "ไฟล์เพลงที่เลือกจะเก็บใน IndexedDB ของเบราว์เซอร์นี้และเล่นวนได้โดยไม่ส่งขึ้นเซิร์ฟเวอร์หรือ GitHub ส่วนลิงก์ Playlist จะเปิดในบริการต้นทาง", "Selected audio files are stored in this browser's IndexedDB and loop locally without being uploaded. Playlist links open in their original service.")}</p>
+            <p className="settings-note">{getText(language, "เครื่องเล่นเพลงทำงานแยกจากระดับเสียงเอฟเฟกต์ของเกม สามารถปรับ Volume เพลงได้จากตัวเครื่องเล่นโดยตรง ไฟล์เพลงที่เลือกอยู่ในหน่วยความจำของหน้าเว็บและต้องเลือกใหม่หลังรีเฟรช", "The Music Player has its own independent volume, separate from game sound effects. Adjust music volume in the player. Selected local files stay in page memory and must be selected again after refresh.")}</p>
             <button className="button primary modal-confirm" onClick={() => setSettingsOpen(false)}>{getText(language, "เสร็จสิ้น", "Done")}</button>
           </section>
         </div>

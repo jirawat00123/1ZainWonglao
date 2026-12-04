@@ -36,11 +36,13 @@ Phase R1 provides:
 - Read-only inspection and backup of the V2 active session before a safe, limited migration.
 - Per-game difficulty, current bilingual content snapshot, no-repeat history, cycle number, and game-specific interaction state.
 - A per-game setup flow with difficulty selection and a Resume / Start New choice when that game already has saved state.
-- A settings gear with a centered modal for language, themes, music, effects, and haptics; background music, effects, and haptics are enabled by default.
-- An audio unlock service, UI sound test, and per-game sound preview profiles. Background music supports user-selected local audio files (MP3, M4A, AAC, WAV, OGG, OPUS), grouped by Chill Lounge / Party Café, Upbeat Party, or R&B Couples and Thai / International collections. The app stores files in a separate browser IndexedDB library, plays tracks in sequence, and loops the collection. No audio files are committed to GitHub.
-- Users may save an HTTPS playlist link per music genre/collection; it opens the original music service in a new tab. The app does not extract or autoplay audio from external playlist URLs.
-- Haptics are feature-detected. The app cannot verify whether a physical vibration actuator exists even when the browser accepts a Vibration API request, so it also shows a subtle visual pulse and never claims that vibration was physically felt.
-- iOS detects Safari versus Home Screen Standalone Mode, displays Add to Home Screen guidance in Safari, and warns that locally saved Party Session data may be separated from the installed app.
+- The app opens on Home at launch and after refresh. Saved per-game state is restored without automatic navigation into the last game.
+- A Settings gear appears on Home only and opens a centered modal for language, six themes, Sound Effects (On/Off and volume), Haptics (On/Off), and media tests. Difficulty remains in each game's setup page; there is no Game Defaults or global difficulty setting.
+- Sound Effects use an independent audio channel and volume, with game-specific sound profiles.
+- A separate floating Music Player is available across Home and game pages. It supports multi-file MP3 selection, folder selection where supported, playback controls, independent volume, shuffle and repeat. Local files are held in page memory only and must be selected again after refresh; no audio is uploaded or persisted.
+- HTTPS playlist URLs may be embedded for supported YouTube, Spotify and SoundCloud URLs; otherwise the player opens the source service externally. Provider playback controls and volume remain under provider control.
+- Haptics are feature-detected. Unsupported vibration uses a visual pulse; even when the browser accepts a vibration request, physical vibration cannot be confirmed.
+- Full Screen is available from the game page and is attempted after user-initiated Start/Resume actions when the browser permits it. iOS detects Safari versus Home Screen Standalone Mode and warns that Party Session storage may be separated.
 
 The R1 game screen is a foundation/status view. Game-specific playable interfaces and full content packs are intentionally added in R2–R7.
 
