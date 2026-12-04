@@ -1,12 +1,16 @@
 import type { Language } from "./model";
 
 export type Theme = "midnight" | "ember" | "violet" | "paper" | "ocean" | "mint";
+export type MusicGenre = "chill-lounge" | "upbeat-party" | "rnb-couples";
+export type MusicPlaylist = "thai" | "international";
 
 export interface AppPreferences {
   language: Language;
   theme: Theme;
   backgroundMusicEnabled: boolean;
   backgroundMusicVolume: number;
+  backgroundMusicGenre: MusicGenre;
+  backgroundMusicPlaylist: MusicPlaylist;
   soundEffectsEnabled: boolean;
   soundEffectsVolume: number;
   hapticsEnabled: boolean;
@@ -15,12 +19,16 @@ export interface AppPreferences {
 const STORAGE_KEY = "1zw.v3.preferences.v2";
 const PREVIOUS_V3_STORAGE_KEY = "1zw.v3.preferences";
 const THEMES: Theme[] = ["midnight", "ember", "violet", "paper", "ocean", "mint"];
+const MUSIC_GENRES: MusicGenre[] = ["chill-lounge", "upbeat-party", "rnb-couples"];
+const MUSIC_PLAYLISTS: MusicPlaylist[] = ["thai", "international"];
 
 export const DEFAULT_PREFERENCES: AppPreferences = {
   language: "th",
   theme: "midnight",
   backgroundMusicEnabled: true,
   backgroundMusicVolume: 0.32,
+  backgroundMusicGenre: "chill-lounge",
+  backgroundMusicPlaylist: "thai",
   soundEffectsEnabled: true,
   soundEffectsVolume: 0.72,
   hapticsEnabled: true
@@ -44,6 +52,10 @@ function normalizePreferences(value: unknown): AppPreferences | null {
       : "midnight",
     backgroundMusicEnabled: value.backgroundMusicEnabled !== false,
     backgroundMusicVolume: clampVolume(value.backgroundMusicVolume, DEFAULT_PREFERENCES.backgroundMusicVolume),
+    backgroundMusicGenre: typeof value.backgroundMusicGenre === "string" && MUSIC_GENRES.includes(value.backgroundMusicGenre as MusicGenre)
+      ? value.backgroundMusicGenre as MusicGenre
+      : DEFAULT_PREFERENCES.backgroundMusicGenre,
+    backgroundMusicPlaylist: value.backgroundMusicPlaylist === "international" ? "international" : "thai",
     soundEffectsEnabled: value.soundEffectsEnabled !== false,
     soundEffectsVolume: clampVolume(value.soundEffectsVolume, DEFAULT_PREFERENCES.soundEffectsVolume),
     hapticsEnabled: value.hapticsEnabled !== false
@@ -60,9 +72,8 @@ export function loadPreferences(): AppPreferences {
       if (normalized) return normalized;
     }
 
-    // Upgrade the previous V3 preference record. The old R1 default had
-    // background music off, so use the newly approved on-by-default setting
-    // unless the new settings key has already been saved by the user.
+    // Keep legacy language/theme and audio preferences while adding the
+    // newly selectable, locally generated music collection defaults.
     const previousV3 = localStorage.getItem(PREVIOUS_V3_STORAGE_KEY);
     const previous = previousV3 ? normalizePreferences(JSON.parse(previousV3) as unknown) : null;
 
@@ -74,6 +85,8 @@ export function loadPreferences(): AppPreferences {
       theme: previous?.theme ?? (oldTheme && THEMES.includes(oldTheme as Theme) ? oldTheme as Theme : "midnight"),
       backgroundMusicEnabled: true,
       backgroundMusicVolume: previous?.backgroundMusicVolume ?? DEFAULT_PREFERENCES.backgroundMusicVolume,
+      backgroundMusicGenre: previous?.backgroundMusicGenre ?? DEFAULT_PREFERENCES.backgroundMusicGenre,
+      backgroundMusicPlaylist: previous?.backgroundMusicPlaylist ?? DEFAULT_PREFERENCES.backgroundMusicPlaylist,
       soundEffectsEnabled: previous?.soundEffectsEnabled ?? true,
       soundEffectsVolume: previous?.soundEffectsVolume ?? DEFAULT_PREFERENCES.soundEffectsVolume,
       hapticsEnabled: previous?.hapticsEnabled ?? true
