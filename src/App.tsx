@@ -73,8 +73,8 @@ function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [newSessionOpen, setNewSessionOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const [isStandalone, setIsStandalone] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(() => getFullscreenSupport().isStandalone);
+  const [isStandalone, setIsStandalone] = useState(() => getFullscreenSupport().isStandalone);
   const [soundPreviewGameId, setSoundPreviewGameId] = useState<GameId>("random-wheel");
   const [hapticsTestMessage, setHapticsTestMessage] = useState<string | null>(null);
   const [soundTestMessage, setSoundTestMessage] = useState<string | null>(null);
@@ -584,8 +584,8 @@ function App() {
               <label className="setting-control">
                 <span>{getText(language, "รายการเพลง", "Music collection")}</span>
                 <select value={preferences.backgroundMusicPlaylist} onChange={(event) => updatePreference("backgroundMusicPlaylist", event.target.value as MusicPlaylist)}>
-                  <option value="thai">{getText(language, "ไทย", "Thai")}</option>
-                  <option value="international">{getText(language, "สากล", "International")}</option>
+                  <option value="thai">{getText(language, "ไทย · ดนตรีบรรเลง", "Thai instrumental")}</option>
+                  <option value="international">{getText(language, "สากล · ดนตรีบรรเลง", "International instrumental")}</option>
                 </select>
                 <small>{getText(language, "เป็นดนตรีต้นฉบับที่ระบบสร้างอัตโนมัติ ไม่ใช่ไฟล์เพลงต้นฉบับจากศิลปิน", "Original generated instrumentals, not the original recordings by named artists.")}</small>
               </label>
