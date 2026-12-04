@@ -1,39 +1,57 @@
 export interface FullscreenSupport {
   available: boolean;
-  isIPhone: boolean;
+  isIOS: boolean;
+  isStandalone: boolean;
 }
 
 export type FullscreenResult =
   | { status: "entered" }
   | { status: "exited" }
-  | { status: "unsupported"; isIPhone: boolean }
-  | { status: "failed"; isIPhone: boolean };
+  | { status: "standalone" }
+  | { status: "unsupported"; isIOS: boolean; isStandalone: false }
+  | { status: "failed"; isIOS: boolean; isStandalone: false };
+
+function detectIOS(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const userAgentMatch = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const iPadDesktopMode = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  return userAgentMatch || iPadDesktopMode;
+}
+
+function detectStandalone(): boolean {
+  if (typeof window === "undefined" || typeof navigator === "undefined") return false;
+  const iosStandalone = (navigator as Navigator & { standalone?: boolean }).standalone === true;
+  const displayModeStandalone = typeof window.matchMedia === "function"
+    && window.matchMedia("(display-mode: standalone)").matches;
+  return iosStandalone || displayModeStandalone;
+}
 
 export function getFullscreenSupport(): FullscreenSupport {
   if (typeof document === "undefined" || typeof navigator === "undefined") {
-    return { available: false, isIPhone: false };
+    return { available: false, isIOS: false, isStandalone: false };
   }
 
-  const isIPhone = /iPhone|iPod/i.test(navigator.userAgent);
   const root = document.documentElement as HTMLElement & { requestFullscreen?: () => Promise<void> };
   const available = document.fullscreenEnabled === true && typeof root.requestFullscreen === "function";
-
-  return { available, isIPhone };
+  return {
+    available,
+    isIOS: detectIOS(),
+    isStandalone: detectStandalone()
+  };
 }
 
-/**
- * Standard Fullscreen API is not available for arbitrary page elements in
- * iPhone Safari. Return an explicit unsupported result rather than a false
- * success; other browsers are also feature-detected before calling.
- */
+/** Standard Fullscreen API and installed standalone display are detected separately. */
 export async function toggleAppFullscreen(): Promise<FullscreenResult> {
   if (typeof document === "undefined") {
-    return { status: "unsupported", isIPhone: false };
+    return { status: "unsupported", isIOS: false, isStandalone: false };
   }
 
   const support = getFullscreenSupport();
+  if (support.isStandalone) {
+    return { status: "standalone" };
+  }
   if (!support.available) {
-    return { status: "unsupported", isIPhone: support.isIPhone };
+    return { status: "unsupported", isIOS: support.isIOS, isStandalone: false };
   }
 
   try {
@@ -44,12 +62,12 @@ export async function toggleAppFullscreen(): Promise<FullscreenResult> {
 
     const root = document.documentElement as HTMLElement & { requestFullscreen?: () => Promise<void> };
     if (!root.requestFullscreen) {
-      return { status: "unsupported", isIPhone: support.isIPhone };
+      return { status: "unsupported", isIOS: support.isIOS, isStandalone: false };
     }
 
     await root.requestFullscreen();
     return { status: "entered" };
   } catch {
-    return { status: "failed", isIPhone: support.isIPhone };
+    return { status: "failed", isIOS: support.isIOS, isStandalone: false };
   }
 }
