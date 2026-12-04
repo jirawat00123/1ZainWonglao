@@ -450,3 +450,14 @@ button:disabled { cursor: not-allowed; opacity: .45; }
   .music-panel { right:0;bottom:55px;width:calc(100vw - 24px);max-height:78vh;padding:14px; }
   .music-controls { gap:5px; }
 }
+
+
+/* Folder import and remembered playback preferences */
+.music-picker-actions { display:grid;grid-template-columns:1fr 1fr;gap:8px; }
+.music-folder-picker { min-height:43px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 11px;border:1px solid var(--line);border-radius:11px;color:var(--text);background:var(--panel-alt);font-size:10px;font-weight:800;cursor:pointer; }
+.music-folder-picker:hover { border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--accent); }
+.music-folder-input { display:none; }
+.music-folder-help { margin:8px 1px 0;color:var(--muted);font-size:9px;line-height:1.6; }
+@media(max-width:380px) {
+  .music-picker-actions { grid-template-columns:1fr; }
+}
