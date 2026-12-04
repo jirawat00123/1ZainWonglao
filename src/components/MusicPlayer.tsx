@@ -475,7 +475,7 @@ export default function MusicPlayer({ language }: { language: Language }) {
                     <button type="button" className={shuffle ? "active" : ""} onClick={() => setShuffle((value) => !value)} aria-pressed={shuffle} aria-label={t.shuffle} title={t.shuffle}>⤨</button>
                     <button type="button" onClick={playPrevious} disabled={!currentTrack} aria-label={t.previous} title={t.previous}>|◀</button>
                     <button type="button" className="music-play" onClick={togglePlayback} disabled={!currentTrack} aria-label={isPlaying ? t.pause : t.play} title={isPlaying ? t.pause : t.play}>{isPlaying ? "Ⅱ" : "▶"}</button>
-                    <button type="button" onClick={() => playNext(false)} disabled={!currentTrack || tracks.length < 2} aria-label={t.next} title={t.next}>▶|</button>
+                    <button type="button" onClick={() => playNext(isPlaying)} disabled={!currentTrack || tracks.length < 2} aria-label={t.next} title={t.next}>▶|</button>
                     <button
                       type="button"
                       className={repeatMode !== "off" ? "active" : ""}
