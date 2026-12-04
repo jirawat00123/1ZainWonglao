@@ -166,6 +166,24 @@ function isMp3File(file: File): boolean {
   ].includes(mimeType);
 }
 
+let localTrackIdSequence = 0;
+
+function createLocalTrackId(): string {
+  // crypto.randomUUID is unavailable in some non-secure LAN contexts
+  // (for example, an iPhone opening the Vite Network URL over plain HTTP).
+  if (typeof globalThis.crypto?.randomUUID === "function") {
+    return globalThis.crypto.randomUUID();
+  }
+
+  localTrackIdSequence += 1;
+  return [
+    "local",
+    Date.now().toString(36),
+    localTrackIdSequence.toString(36),
+    Math.random().toString(36).slice(2, 10),
+  ].join("-");
+}
+
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
   const minutes = Math.floor(seconds / 60);
@@ -333,13 +351,18 @@ export default function MusicPlayer({ language }: { language: Language }) {
     const acceptedFiles = selectedFiles.filter(isMp3File);
     const rejectedCount = selectedFiles.length - acceptedFiles.length;
 
-    const additions = acceptedFiles.map((file) => {
-      const id = crypto.randomUUID();
-      const sourceUrl = URL.createObjectURL(file);
-      objectUrlsRef.current.set(id, sourceUrl);
-      const relativePath = (file as File & { webkitRelativePath?: string }).webkitRelativePath;
-      return { id, name: relativePath || file.name, sourceUrl };
-    });
+    const additions: LocalTrack[] = [];
+    for (const file of acceptedFiles) {
+      try {
+        const id = createLocalTrackId();
+        const sourceUrl = URL.createObjectURL(file);
+        objectUrlsRef.current.set(id, sourceUrl);
+        const relativePath = (file as File & { webkitRelativePath?: string }).webkitRelativePath;
+        additions.push({ id, name: relativePath || file.name, sourceUrl });
+      } catch {
+        setMessage(t.noFileReceived);
+      }
+    }
 
     if (additions.length > 0) {
       setTracks((current) => [...current, ...additions]);
