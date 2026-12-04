@@ -557,7 +557,7 @@ function App() {
         <aside className="install-notice" role="note">
           <strong>{getText(language, "ต้องการเปิดเต็มพื้นที่หน้าจอบน iPhone?", "Want an app-like full-screen view on iPhone?")}</strong>
           <p>{getText(language, "กด Share → Add to Home Screen แล้วเปิด 1ZainWonglao จากไอคอนบนหน้าจอหลัก", "Tap Share → Add to Home Screen, then launch 1ZainWonglao from its Home Screen icon.")}</p>
-          <small>{getText(language, "ข้อควรระวัง: ข้อมูล Party Session ใน Safari อาจไม่ปรากฏในแอปที่ติดตั้ง เพราะพื้นที่จัดเก็บอาจแยกจากกัน หากต้องการเล่น Session เดิม ให้เปิดต่อใน Safari", "Note: Safari and the installed app may use separate local storage. Your current Party Session may not appear in the installed app; keep using Safari to continue that session.")}</small>
+          <small>{getText(language, "ข้อควรระวัง: ข้อมูล Party Session และไฟล์เพลงที่เลือกใน Safari อาจไม่ปรากฏในแอปที่ติดตั้ง เพราะพื้นที่จัดเก็บอาจแยกจากกัน หากต้องการใช้ข้อมูลเดิม ให้เปิดต่อใน Safari", "Note: Safari and the installed app may use separate local storage. Your Party Session and imported local music files may not appear in the installed app; keep using Safari to continue with the existing data.")}</small>
         </aside>
       )}
 
