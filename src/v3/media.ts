@@ -438,9 +438,9 @@ export function dispatchFeedback(
     void playUiTone(kind, preferences.soundEffectsVolume);
   }
   if (preferences.hapticsEnabled) {
-    if (getHapticsSupport().supported) {
-      triggerHaptic(kind === "warning" ? [35, 45, 35] : kind === "confirm" ? [18, 30, 24] : 16);
-    } else {
+    const vibrationSent = getHapticsSupport().supported
+      && triggerHaptic(kind === "warning" ? [35, 45, 35] : kind === "confirm" ? [18, 30, 24] : 16);
+    if (!vibrationSent) {
       triggerVisualFeedback();
     }
   }
