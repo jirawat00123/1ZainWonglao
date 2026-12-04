@@ -89,7 +89,7 @@ Provide the V3 single-device multi-game foundation, with Home as the default lan
 
 ## 6. Manual UAT checklist
 
-1. Open or refresh the app. Verify Home appears; an existing Session is restored without forcing navigation into the last game. Before selecting a game, verify the Full Screen button is visible and can be tapped from Home.
+1. Open or refresh the app. Verify Home appears; an existing Session is restored without forcing navigation into the last game. Before selecting a game, verify the Full Screen button is visible and can be tapped from Home. Confirm no visible vertical scrollbar appears in normal or Full Screen mode; verify overflowing content can still be reached using wheel, touchpad, swipe or keyboard.
 2. Verify exactly seven active game cards appear. G5 and G6 are absent.
 3. Verify Settings gear appears on Home only and is absent on the game page.
 4. Open Settings. Verify language and all six themes are available; changing them updates the app and persists after refresh.
