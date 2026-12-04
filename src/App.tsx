@@ -305,10 +305,13 @@ function App() {
       return;
     }
     const sent = triggerHaptic([30, 45, 30]);
+    // The browser can accept the API call even when no physical vibration motor exists.
+    // Always show a subtle visual cue so desktop devices are not left without feedback.
+    triggerVisualFeedback();
     setHapticsTestMessage(
       sent
-        ? getText(language, "ส่งคำสั่งสั่นแล้ว หากไม่รู้สึก อุปกรณ์อาจไม่มีมอเตอร์สั่นหรือปิดการสั่นในระบบ", "Vibration command sent. If you felt nothing, the device may lack a vibration motor or have vibration disabled.")
-        : getText(language, "อุปกรณ์ไม่ยอมรับคำสั่งสั่น", "The device did not accept the vibration request.")
+        ? getText(language, "เบราว์เซอร์รับคำสั่งสั่นแล้ว แต่เว็บตรวจสอบแรงสั่นจริงไม่ได้ จึงแสดงเอฟเฟกต์ภาพประกอบด้วย", "The browser accepted the vibration request, but this app cannot verify physical vibration. A visual cue is shown as well.")
+        : getText(language, "คำสั่งสั่นไม่สำเร็จ จึงแสดงเอฟเฟกต์ภาพทดแทน", "The vibration request was not accepted, so visual feedback was shown instead.")
     );
   }
 
