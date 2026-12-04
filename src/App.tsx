@@ -584,7 +584,7 @@ function App() {
               <label className="setting-control">
                 <span>{getText(language, "รายการเพลง", "Music collection")}</span>
                 <select value={preferences.backgroundMusicPlaylist} onChange={(event) => updatePreference("backgroundMusicPlaylist", event.target.value as MusicPlaylist)}>
-                  <option value="thai">{getText(language, "กลิ่นอายไทย", "Thai-inspired")}</option>
+                  <option value="thai">{getText(language, "ไทย", "Thai")}</option>
                   <option value="international">{getText(language, "สากล", "International")}</option>
                 </select>
                 <small>{getText(language, "เป็นดนตรีต้นฉบับที่ระบบสร้างอัตโนมัติ ไม่ใช่ไฟล์เพลงต้นฉบับจากศิลปิน", "Original generated instrumentals, not the original recordings by named artists.")}</small>
