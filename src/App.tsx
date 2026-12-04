@@ -284,7 +284,7 @@ function App() {
       }
     }
     if ((key === "backgroundMusicVolume" || key === "backgroundMusicGenre" || key === "backgroundMusicPlaylist") && next.backgroundMusicEnabled) {
-      void startBackgroundMusic(next.backgroundMusicVolume);
+      void startBackgroundMusic(next.backgroundMusicVolume, next.backgroundMusicGenre, next.backgroundMusicPlaylist);
     }
   }
 
