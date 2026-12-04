@@ -314,6 +314,7 @@ export default function MusicPlayer({ language }: { language: Language }) {
   function playNext(autoplay: boolean) {
     const nextIndex = getNextTrackIndex();
     if (nextIndex === null) {
+      audioRef.current?.pause();
       setIsPlaying(false);
       return;
     }
@@ -547,6 +548,7 @@ export default function MusicPlayer({ language }: { language: Language }) {
                         src={playlist.embedUrl}
                         title={playlist.provider + " music player"}
                         loading="lazy"
+                        height={playlist.provider === "Spotify" ? 352 : playlist.provider === "SoundCloud" ? 250 : 230}
                         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                         allowFullScreen
                         referrerPolicy="strict-origin-when-cross-origin"
