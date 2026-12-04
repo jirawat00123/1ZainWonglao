@@ -91,10 +91,17 @@ Removing a Skip control does not authorize the app to compel real-world particip
 
 - Provide separate controls for background music, sound effects, and their volume levels.
 - Background music is enabled by default and continues across app pages while enabled. Start audible playback after the first real user interaction when the browser's autoplay policy allows it.
+- Allow the user to choose one of three background-music genres: Chill Lounge / Party Café, Upbeat Party, or R&B Couples.
+- Within each genre, provide a Thai-inspired or International music collection. The app automatically rotates its original generated instrumental arrangements in the selected collection; do not expose an individual track picker.
+- Background music must use melodic phrases, short enveloped notes, chord movement, and a rhythm appropriate to the selected genre. Do not use a continuous low-frequency drone that can sound like an engine.
+- Artist/song examples supplied during product review are mood references only; do not copy or stream copyrighted recordings as part of the generated audio.
 - Sound effects are enabled by default and use a distinct sound identity/profile for each game.
 - Haptics are enabled by default and each game may define its own vibration patterns; the app-wide Settings modal provides a master haptics toggle.
+- Detect Vibration API support before sending a vibration request. When unsupported, state this clearly and use a subtle visual pulse as the equivalent feedback while the master feedback setting is enabled. Never report visual feedback as physical vibration.
 - Provide a centered Settings modal, opened by a gear button, for language, themes, background music, sound effects, and haptics. Include volume sliders for music and effects.
 - Provide a separate Full Screen button on the game page and attempt fullscreen only when the browser exposes support. Explain unsupported cases instead of reporting false success.
+- Detect iOS browser-tab mode versus Home Screen Standalone Mode using `navigator.standalone` and/or `(display-mode: standalone)`. In a Safari tab, show Share → Add to Home Screen guidance; when launched from the Home Screen, recognize Standalone Mode as already active and do not report fullscreen as unsupported.
+- Warn before installation that Safari and an iOS Home Screen web app may use separate local storage. A Party Session stored in Safari may not be visible in the installed app; never imply automatic migration.
 - Provide a separate New Party Session button on the game page; confirmation resets all V3 game states and histories.
 - Provide one in-app feedback event per triggering event. Do not duplicate the same event through multiple notification channels.
 - Browser/system notifications are not required by default.
