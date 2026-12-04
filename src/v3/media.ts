@@ -1,4 +1,4 @@
-import type { AppPreferences } from "./preferences";
+import type { AppPreferences, MusicGenre, MusicPlaylist } from "./preferences";
 import type { GameId } from "./model";
 
 export type FeedbackKind = "tap" | "confirm" | "warning" | "new-session";
@@ -30,9 +30,9 @@ const UI_SOUND_PROFILES: Record<FeedbackKind, { frequency: number; duration: num
 
 let audioContext: AudioContext | null = null;
 let backgroundGain: GainNode | null = null;
-let backgroundOscillators: OscillatorNode[] = [];
 let backgroundTimer: number | null = null;
-let backgroundChordIndex = 0;
+let backgroundStepIndex = 0;
+let backgroundConfigKey: string | null = null;
 
 function getAudioContext(): AudioContext | null {
   if (typeof window === "undefined") return null;
@@ -50,10 +50,7 @@ function getAudioContext(): AudioContext | null {
   }
 }
 
-/**
- * Call from a real tap/click/key interaction. Browsers commonly suspend
- * Web Audio until a user gesture explicitly resumes the AudioContext.
- */
+/** Call from a real user interaction to satisfy browser autoplay policies. */
 export async function unlockAudio(): Promise<boolean> {
   const context = getAudioContext();
   if (!context) return false;
@@ -91,7 +88,7 @@ function scheduleTone(
   oscillator.connect(gain);
   gain.connect(context.destination);
   oscillator.start(startAt);
-  oscillator.stop(startAt + duration + 0.02);
+  oscillator.stop(startAt + duration + 0.025);
   oscillator.onended = () => {
     oscillator.disconnect();
     gain.disconnect();
@@ -109,8 +106,8 @@ async function playUiTone(kind: FeedbackKind, volume: number): Promise<boolean> 
     const profile = UI_SOUND_PROFILES[kind];
     const now = context.currentTime + 0.012;
     const peak = Math.max(0.002, Math.min(0.22, volume * 0.15));
-
     scheduleTone(context, profile.frequency, profile.waveform, now, profile.duration, peak);
+
     if (kind === "confirm" || kind === "new-session") {
       scheduleTone(context, profile.frequency * 1.25, "sine", now + profile.duration * 0.62, profile.duration * 0.72, peak * 0.55);
     }
@@ -179,7 +176,161 @@ export async function playUiSoundTest(preferences: AppPreferences): Promise<bool
   return playUiTone("confirm", preferences.soundEffectsVolume);
 }
 
-export async function startBackgroundMusic(volume: number): Promise<boolean> {
+function midiFrequency(midi: number): number {
+  return 440 * Math.pow(2, (midi - 69) / 12);
+}
+
+function scheduleMusicNote(
+  context: AudioContext,
+  destination: AudioNode,
+  midi: number,
+  startAt: number,
+  duration: number,
+  peak: number,
+  waveform: OscillatorType = "sine",
+  brightness = 0.72
+): void {
+  const oscillator = context.createOscillator();
+  const envelope = context.createGain();
+  const filter = context.createBiquadFilter();
+
+  oscillator.type = waveform;
+  oscillator.frequency.setValueAtTime(midiFrequency(midi), startAt);
+  filter.type = "lowpass";
+  filter.frequency.setValueAtTime(900 + brightness * 5200, startAt);
+  filter.Q.value = 0.55;
+
+  envelope.gain.setValueAtTime(0.0001, startAt);
+  envelope.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), startAt + Math.min(0.025, duration / 3));
+  envelope.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+
+  oscillator.connect(filter);
+  filter.connect(envelope);
+  envelope.connect(destination);
+  oscillator.start(startAt);
+  oscillator.stop(startAt + duration + 0.03);
+  oscillator.onended = () => {
+    oscillator.disconnect();
+    filter.disconnect();
+    envelope.disconnect();
+  };
+}
+
+function scheduleKick(context: AudioContext, destination: AudioNode, startAt: number, peak: number): void {
+  const oscillator = context.createOscillator();
+  const envelope = context.createGain();
+  oscillator.type = "sine";
+  oscillator.frequency.setValueAtTime(112, startAt);
+  oscillator.frequency.exponentialRampToValueAtTime(48, startAt + 0.13);
+  envelope.gain.setValueAtTime(0.0001, startAt);
+  envelope.gain.exponentialRampToValueAtTime(peak, startAt + 0.008);
+  envelope.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.17);
+  oscillator.connect(envelope);
+  envelope.connect(destination);
+  oscillator.start(startAt);
+  oscillator.stop(startAt + 0.19);
+  oscillator.onended = () => {
+    oscillator.disconnect();
+    envelope.disconnect();
+  };
+}
+
+function scheduleClick(context: AudioContext, destination: AudioNode, startAt: number, peak: number): void {
+  const oscillator = context.createOscillator();
+  const envelope = context.createGain();
+  oscillator.type = "triangle";
+  oscillator.frequency.setValueAtTime(1450, startAt);
+  envelope.gain.setValueAtTime(0.0001, startAt);
+  envelope.gain.exponentialRampToValueAtTime(peak, startAt + 0.003);
+  envelope.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.045);
+  oscillator.connect(envelope);
+  envelope.connect(destination);
+  oscillator.start(startAt);
+  oscillator.stop(startAt + 0.06);
+  oscillator.onended = () => {
+    oscillator.disconnect();
+    envelope.disconnect();
+  };
+}
+
+function renderMusicStep(
+  context: AudioContext,
+  destination: AudioNode,
+  genre: MusicGenre,
+  playlist: MusicPlaylist,
+  step: number
+): void {
+  const thai = playlist === "thai";
+  const isUpbeat = genre === "upbeat-party";
+  const isRnb = genre === "rnb-couples";
+  const progression = thai
+    ? [0, 5, 7, 5]
+    : isRnb ? [0, 8, 5, 7] : isUpbeat ? [0, 5, 3, 7] : [0, 7, 9, 5];
+  const chordIntervals = isRnb ? [0, 3, 7, 10] : [0, 4, 7, ...(isUpbeat ? [] : [11])];
+  const scale = thai ? [0, 2, 4, 7, 9] : [0, 2, 4, 5, 7, 9, 11];
+  const motifs: Record<MusicGenre, number[]> = {
+    "chill-lounge": [0, -1, 2, -1, 4, 2, -1, 1, -1, 3, 4, -1, 2, -1, 1, -1],
+    "upbeat-party": [0, 2, 4, 2, 5, 4, 2, 4, 3, 5, 4, 2, 1, 3, 2, 4],
+    "rnb-couples": [-1, 0, -1, 2, -1, 4, 2, -1, 1, -1, 3, -1, 4, 2, -1, 0]
+  };
+  const motif = motifs[genre];
+  const bar = Math.floor(step / 16);
+  const stepInBar = step % 16;
+  const chordRoot = 48 + progression[bar % progression.length];
+  const now = context.currentTime + 0.018;
+
+  if (stepInBar === 0 || stepInBar === 8) {
+    const chordStart = now + (stepInBar === 8 ? 0.015 : 0);
+    const chordLength = isUpbeat ? 0.34 : isRnb ? 0.68 : 0.58;
+    chordIntervals.forEach((interval, index) => {
+      scheduleMusicNote(
+        context,
+        destination,
+        chordRoot + interval + (index === 3 && !isRnb ? 12 : 0),
+        chordStart,
+        chordLength,
+        isUpbeat ? 0.028 : 0.034,
+        index === 1 ? "triangle" : "sine",
+        isUpbeat ? 0.82 : 0.56
+      );
+    });
+  }
+
+  const bassSteps = isUpbeat ? [0, 4, 8, 12] : isRnb ? [0, 6, 10] : [0, 8];
+  if (bassSteps.includes(stepInBar)) {
+    scheduleMusicNote(context, destination, chordRoot - 12, now, isUpbeat ? 0.16 : 0.28, isUpbeat ? 0.065 : 0.045, "sine", 0.34);
+  }
+
+  const melodyIndex = motif[stepInBar];
+  if (melodyIndex >= 0 && (stepInBar % 2 === 0 || isUpbeat)) {
+    const scaleIndex = (melodyIndex + bar + (thai ? 0 : 1)) % scale.length;
+    const octave = isUpbeat && stepInBar % 4 === 0 ? 12 : 0;
+    const melodyRoot = 69 + (thai ? 0 : 2);
+    scheduleMusicNote(
+      context,
+      destination,
+      melodyRoot + scale[scaleIndex] + octave,
+      now,
+      isUpbeat ? 0.13 : isRnb ? 0.28 : 0.22,
+      isUpbeat ? 0.048 : 0.036,
+      isRnb ? "sine" : "triangle",
+      isUpbeat ? 0.95 : 0.72
+    );
+  }
+
+  if (isUpbeat) {
+    if (stepInBar === 0 || stepInBar === 8) scheduleKick(context, destination, now, 0.13);
+    if (stepInBar === 4 || stepInBar === 12) scheduleClick(context, destination, now, 0.035);
+  } else if (isRnb && (stepInBar === 4 || stepInBar === 12)) {
+    scheduleClick(context, destination, now, 0.018);
+  }
+}
+
+export async function startBackgroundMusic(
+  volume: number,
+  genre: MusicGenre = "chill-lounge",
+  playlist: MusicPlaylist = "thai"
+): Promise<boolean> {
   if (typeof window === "undefined") return false;
   const context = getAudioContext();
   if (!context) return false;
@@ -188,46 +339,33 @@ export async function startBackgroundMusic(volume: number): Promise<boolean> {
     if (context.state === "suspended") await context.resume();
     if (context.state !== "running") return false;
 
-    if (backgroundGain) {
-      backgroundGain.gain.setTargetAtTime(Math.max(0, volume) * 0.075, context.currentTime, 0.35);
+    const safeVolume = Math.max(0, Math.min(1, volume));
+    const nextKey = genre + ":" + playlist;
+
+    if (backgroundGain && backgroundConfigKey === nextKey) {
+      backgroundGain.gain.setTargetAtTime(safeVolume * 0.42, context.currentTime, 0.3);
       return true;
     }
 
+    stopBackgroundMusic();
     const master = context.createGain();
     master.gain.setValueAtTime(0.0001, context.currentTime);
-    master.gain.setTargetAtTime(Math.max(0, volume) * 0.075, context.currentTime, 0.7);
+    master.gain.setTargetAtTime(safeVolume * 0.42, context.currentTime, 0.45);
     master.connect(context.destination);
 
-    const chordProgression = [
-      [110, 164.81, 220],
-      [98, 146.83, 196],
-      [130.81, 196, 261.63],
-      [87.31, 130.81, 174.61]
-    ];
-
-    backgroundOscillators = chordProgression[0].map((frequency, index) => {
-      const oscillator = context.createOscillator();
-      const voiceGain = context.createGain();
-      oscillator.type = index === 1 ? "triangle" : "sine";
-      oscillator.frequency.value = frequency;
-      voiceGain.gain.value = index === 0 ? 0.36 : 0.2;
-      oscillator.connect(voiceGain);
-      voiceGain.connect(master);
-      oscillator.start();
-      return oscillator;
-    });
-
     backgroundGain = master;
-    backgroundChordIndex = 0;
-    backgroundTimer = window.setInterval(() => {
-      if (!audioContext || audioContext.state !== "running") return;
-      backgroundChordIndex = (backgroundChordIndex + 1) % chordProgression.length;
-      const nextChord = chordProgression[backgroundChordIndex];
-      backgroundOscillators.forEach((oscillator, index) => {
-        oscillator.frequency.setTargetAtTime(nextChord[index], audioContext!.currentTime, 0.9);
-      });
-    }, 7200);
+    backgroundConfigKey = nextKey;
+    backgroundStepIndex = 0;
+    const interval = genre === "upbeat-party" ? 250 : genre === "rnb-couples" ? 375 : 430;
 
+    backgroundTimer = window.setInterval(() => {
+      if (context.state !== "running" || backgroundGain !== master) return;
+      renderMusicStep(context, master, genre, playlist, backgroundStepIndex);
+      backgroundStepIndex += 1;
+    }, interval);
+
+    renderMusicStep(context, master, genre, playlist, backgroundStepIndex);
+    backgroundStepIndex += 1;
     return true;
   } catch {
     return false;
@@ -235,28 +373,20 @@ export async function startBackgroundMusic(volume: number): Promise<boolean> {
 }
 
 export function stopBackgroundMusic(): void {
-  if (!audioContext || !backgroundGain) return;
-
-  const context = audioContext;
-  const gain = backgroundGain;
-  const oscillators = [...backgroundOscillators];
-
-  gain.gain.cancelScheduledValues(context.currentTime);
-  gain.gain.setTargetAtTime(0.0001, context.currentTime, 0.12);
-
   if (backgroundTimer !== null) window.clearInterval(backgroundTimer);
   backgroundTimer = null;
 
+  const previousGain = backgroundGain;
+  const context = audioContext;
+  backgroundGain = null;
+  backgroundConfigKey = null;
+
+  if (!previousGain || !context) return;
+  previousGain.gain.cancelScheduledValues(context.currentTime);
+  previousGain.gain.setTargetAtTime(0.0001, context.currentTime, 0.08);
+
   window.setTimeout(() => {
-    oscillators.forEach((oscillator) => {
-      try { oscillator.stop(); } catch { /* already stopped */ }
-      oscillator.disconnect();
-    });
-    if (backgroundGain === gain) {
-      gain.disconnect();
-      backgroundGain = null;
-      backgroundOscillators = [];
-    }
+    try { previousGain.disconnect(); } catch { /* already disconnected */ }
   }, 650);
 }
 
@@ -267,12 +397,21 @@ export function getHapticsSupport(): { supported: boolean; reason: "supported" |
 
 export function triggerHaptic(pattern: number | number[] = 24): boolean {
   if (typeof navigator === "undefined" || typeof navigator.vibrate !== "function") return false;
-
   try {
     return navigator.vibrate(pattern);
   } catch {
     return false;
   }
+}
+
+/** Subtle visual pulse used when this browser cannot provide physical vibration. */
+export function triggerVisualFeedback(): void {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement;
+  root.classList.remove("visual-feedback-active");
+  void root.offsetWidth;
+  root.classList.add("visual-feedback-active");
+  window.setTimeout(() => root.classList.remove("visual-feedback-active"), 240);
 }
 
 const dispatchedEvents = new Set<string>();
@@ -299,7 +438,11 @@ export function dispatchFeedback(
     void playUiTone(kind, preferences.soundEffectsVolume);
   }
   if (preferences.hapticsEnabled) {
-    triggerHaptic(kind === "warning" ? [35, 45, 35] : kind === "confirm" ? [18, 30, 24] : 16);
+    if (getHapticsSupport().supported) {
+      triggerHaptic(kind === "warning" ? [35, 45, 35] : kind === "confirm" ? [18, 30, 24] : 16);
+    } else {
+      triggerVisualFeedback();
+    }
   }
   return true;
 }
