@@ -57,8 +57,29 @@
         write(label + " / " + eventName + " / files=" + files.length);
         files.forEach((file, index) => {
           write("  #" + (index + 1) + " name=" + file.name + " type=" + (file.type || "(empty)") + " size=" + file.size + " bytes");
+          try {
+            const objectUrl = URL.createObjectURL(file);
+            write("  Blob URL: created successfully");
+            const audio = new Audio();
+            audio.preload = "metadata";
+            audio.addEventListener("loadedmetadata", () => {
+              write("  Audio metadata: loaded / duration=" + audio.duration);
+              URL.revokeObjectURL(objectUrl);
+            }, { once: true });
+            audio.addEventListener("error", () => {
+              write("  Audio metadata: error / mediaErrorCode=" + (audio.error?.code ?? "unknown"));
+              URL.revokeObjectURL(objectUrl);
+            }, { once: true });
+            audio.src = objectUrl;
+            audio.load();
+          } catch (error) {
+            write("  Blob/audio probe exception: " + String(error));
+          }
         });
       };
+      write("Environment / secureContext=" + window.isSecureContext
+        + " / crypto.randomUUID=" + typeof window.crypto?.randomUUID
+        + " / URL.createObjectURL=" + typeof URL.createObjectURL);
 
       inputs.forEach((input, index) => {
         const label = index === 0 ? "Test A" : "Test B";
