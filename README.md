@@ -42,7 +42,7 @@ Phase R1 provides:
 - A separate floating Music Player is available across Home and game pages. It supports multi-file MP3 selection, folder selection where supported, playback controls, independent volume, shuffle and repeat. It reads embedded ID3 album artwork (APIC/PIC) from local MP3 files and shows a music-note fallback when no supported cover is embedded. Local audio and cover object URLs are held in page memory only and must be selected again after refresh; no audio is uploaded or persisted.
 - HTTPS playlist URLs may be embedded for supported YouTube, Spotify and SoundCloud URLs; otherwise the player opens the source service externally. Provider playback controls and volume remain under provider control.
 - Haptics are feature-detected. Unsupported vibration uses a visual pulse; even when the browser accepts a vibration request, physical vibration cannot be confirmed.
-- Full Screen is available from the game page and is attempted after user-initiated Start/Resume actions when the browser permits it. iOS detects Safari versus Home Screen Standalone Mode and warns that Party Session storage may be separated.
+- Full Screen is available from both Home and game pages, including before a game is selected, and is attempted from direct button presses and user-initiated Start/Resume actions when the browser permits it. iOS detects Safari versus Home Screen Standalone Mode and warns that Party Session storage may be separated.
 
 The R1 game screen is a foundation/status view. Game-specific playable interfaces and full content packs are intentionally added in R2–R7.
 
