@@ -92,9 +92,12 @@ Removing a Skip control does not authorize the app to compel real-world particip
 - Provide separate controls for background music, sound effects, and their volume levels.
 - Background music is enabled by default and continues across app pages while enabled. Start audible playback after the first real user interaction when the browser's autoplay policy allows it.
 - Allow the user to choose one of three background-music genres: Chill Lounge / Party Café, Upbeat Party, or R&B Couples.
-- Within each genre, provide a Thai-inspired or International music collection. The app automatically rotates its original generated instrumental arrangements in the selected collection; do not expose an individual track picker.
-- Background music must use melodic phrases, short enveloped notes, chord movement, and a rhythm appropriate to the selected genre. Do not use a continuous low-frequency drone that can sound like an engine.
-- Artist/song examples supplied during product review are mood references only; do not copy or stream copyrighted recordings as part of the generated audio.
+- Within each genre, provide a Thai or International collection.
+- Provide a Local Audio Upload control that accepts multiple user-selected audio files (MP3, M4A, AAC, WAV, OGG, OPUS) and assigns them to the currently selected genre/collection. Limit each individual file to 100 MB; total storage is subject to the browser/device quota.
+- Store file Blobs in a separate local IndexedDB database named `1zw-v3-local-audio`. Files are private to the current browser profile/device and must never be uploaded to the GitHub repository, a backend, or a third-party service.
+- Play tracks in their added order, advance automatically after each track, and loop to the first track after the final track. When only one file exists, replay it after it ends. Provide Play/Pause controls and respect the global background music toggle/volume.
+- Keep the local audio library separate from Party Session data; starting a new Party Session must not delete local audio files.
+- Allow one HTTPS external playlist URL per genre/collection, stored in local preferences. An Open Playlist link opens the original provider in a new tab. Do not scrape, extract, proxy, download, or autoplay audio from arbitrary playlist URLs; do not claim an external URL is being played by the app.
 - Sound effects are enabled by default and use a distinct sound identity/profile for each game.
 - Haptics are enabled by default and each game may define its own vibration patterns; the app-wide Settings modal provides a master haptics toggle.
 - Detect Vibration API support before sending a vibration request. When unsupported, state this clearly and use a subtle visual pulse as the equivalent feedback while the master feedback setting is enabled. Never report visual feedback as physical vibration.
