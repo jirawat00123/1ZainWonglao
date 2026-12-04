@@ -319,3 +319,22 @@ button:focus-visible,input:focus-visible,select:focus-visible { outline:2px soli
   font-size:11px;
 }
 .external-playlist-link { width:max-content; text-decoration:none; }
+
+/* Hide scrollbar chrome in normal and fullscreen display while preserving scrolling. */
+html,
+body,
+.app-shell,
+*:fullscreen {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.app-shell::-webkit-scrollbar,
+*:fullscreen::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
