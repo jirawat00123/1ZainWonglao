@@ -1,0 +1,13 @@
+{
+  "id": "/",
+  "name": "1ZainWonglao",
+  "short_name": "1ZainWonglao",
+  "description": "Local-first party games on one shared device.",
+  "lang": "th",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1020",
+  "theme_color": "#111827"
+}
