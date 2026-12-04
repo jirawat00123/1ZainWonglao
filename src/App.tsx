@@ -78,15 +78,10 @@ function App() {
 
 
   const language = preferences.language;
-
-  const language = preferences.language;
   const currentGame = selectedGameId ? GAMES.find((game) => game.id === selectedGameId) ?? null : null;
   const currentGameState = selectedGameId && session ? session.games[selectedGameId] ?? null : null;
   const hapticsSupport = getHapticsSupport();
   const fullscreenSupport = getFullscreenSupport();
-
-
-  useEffect(() => {
 
   useEffect(() => {
     let cancelled = false;
