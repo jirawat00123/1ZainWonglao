@@ -55,7 +55,9 @@ function normalizePreferences(value: unknown): AppPreferences | null {
     backgroundMusicGenre: typeof value.backgroundMusicGenre === "string" && MUSIC_GENRES.includes(value.backgroundMusicGenre as MusicGenre)
       ? value.backgroundMusicGenre as MusicGenre
       : DEFAULT_PREFERENCES.backgroundMusicGenre,
-    backgroundMusicPlaylist: value.backgroundMusicPlaylist === "international" ? "international" : "thai",
+    backgroundMusicPlaylist: typeof value.backgroundMusicPlaylist === "string" && MUSIC_PLAYLISTS.includes(value.backgroundMusicPlaylist as MusicPlaylist)
+      ? value.backgroundMusicPlaylist as MusicPlaylist
+      : DEFAULT_PREFERENCES.backgroundMusicPlaylist,
     soundEffectsEnabled: value.soundEffectsEnabled !== false,
     soundEffectsVolume: clampVolume(value.soundEffectsVolume, DEFAULT_PREFERENCES.soundEffectsVolume),
     hapticsEnabled: value.hapticsEnabled !== false
