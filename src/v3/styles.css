@@ -338,3 +338,184 @@ body::-webkit-scrollbar,
   width: 0;
   height: 0;
 }
+
+
+/* Phase R2 — G1 Random Wheel */
+.random-wheel-game {
+  margin-top: 24px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--panel);
+  box-shadow: 0 12px 34px rgba(0,0,0,.08);
+}
+.random-wheel-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.wheel-difficulty {
+  padding: 7px 11px;
+  border: 1px solid color-mix(in srgb,var(--game-accent) 38%,var(--line));
+  border-radius: 999px;
+  color: var(--game-accent);
+  background: color-mix(in srgb,var(--game-accent) 10%,transparent);
+  font-weight: 850;
+}
+.random-wheel-layout {
+  display: grid;
+  grid-template-columns: minmax(280px,1.1fr) minmax(230px,.9fr);
+  align-items: center;
+  gap: 26px;
+}
+.random-wheel-stage {
+  width: min(100%,520px);
+  aspect-ratio: 1;
+  position: relative;
+  margin: 0 auto;
+  filter: drop-shadow(0 14px 24px rgba(0,0,0,.2));
+}
+.random-wheel-rotor {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transition: transform 5.4s cubic-bezier(.08,.78,.13,1);
+  will-change: transform;
+}
+.random-wheel-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.wheel-outer-ring {
+  fill: var(--panel-solid);
+  stroke: color-mix(in srgb,var(--game-accent) 55%,var(--line));
+  stroke-width: 7;
+}
+.wheel-segment {
+  stroke: var(--panel-solid);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.wheel-segment-one { fill: #5276ad; }
+.wheel-segment-two { fill: #b36e62; }
+.wheel-segment-three { fill: #6e8e78; }
+.wheel-segment-four { fill: #927ab4; }
+.wheel-segment-five { fill: #b18a54; }
+.wheel-segment-six { fill: #528c91; }
+.wheel-segment-label {
+  fill: #fff;
+  font-size: 9px;
+  font-weight: 850;
+  paint-order: stroke;
+  stroke: rgba(15,20,32,.36);
+  stroke-width: 1.8px;
+  stroke-linejoin: round;
+}
+.wheel-center-ring {
+  fill: var(--panel-solid);
+  stroke: color-mix(in srgb,var(--game-accent) 60%,var(--line));
+  stroke-width: 4;
+}
+.random-wheel-pointer {
+  position: absolute;
+  z-index: 4;
+  top: -2px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-top: 31px solid var(--game-accent);
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.35));
+}
+.random-wheel-center-button {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  width: 23%;
+  min-width: 76px;
+  aspect-ratio: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  padding: 7px;
+  transform: translate(-50%,-50%);
+  border: 3px solid color-mix(in srgb,var(--game-accent) 62%,var(--line));
+  border-radius: 50%;
+  color: var(--game-accent);
+  background: var(--panel-solid);
+  box-shadow: 0 5px 20px rgba(0,0,0,.26),inset 0 0 0 3px color-mix(in srgb,var(--game-accent) 12%,transparent);
+}
+.random-wheel-center-button strong { font-size: clamp(8px,1.1vw,12px); }
+.random-wheel-center-button:disabled { opacity: .78; }
+.wheel-center-icon { font-size: 20px; line-height: 1; }
+.random-wheel-side-panel { display: grid; gap: 17px; }
+.random-wheel-result-card,
+.random-wheel-empty-card {
+  padding: 20px;
+  border: 1px solid color-mix(in srgb,var(--game-accent) 35%,var(--line));
+  border-radius: 17px;
+  background: linear-gradient(145deg,var(--panel-solid),color-mix(in srgb,var(--game-accent) 9%,var(--panel-solid)));
+}
+.random-wheel-result-card h2,
+.random-wheel-empty-card h2 { margin: 9px 0; font-size: 20px; line-height: 1.4; }
+.random-wheel-result-card p,
+.random-wheel-empty-card p { margin: 0; color: var(--text); font-size: 13px; line-height: 1.9; }
+.random-wheel-result-card small { display: block; margin-top: 14px; color: var(--muted); font-size: 9px; }
+.random-wheel-progress { display: grid; gap: 9px; }
+.wheel-progress-heading { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 10px; }
+.wheel-progress-heading strong { color: var(--game-accent); }
+.wheel-progress-track { height: 9px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb,var(--game-accent) 12%,var(--panel-solid)); }
+.wheel-progress-track span { display: block; height: 100%; border-radius: inherit; background: var(--game-accent); transition: width .25s ease; }
+.random-wheel-hint { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.wheel-exhausted-backdrop {
+  position: fixed;
+  z-index: 35;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 20px;
+  background: rgba(3,7,16,.78);
+  backdrop-filter: blur(9px);
+}
+.wheel-exhausted-dialog {
+  width: min(440px,100%);
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel-solid);
+  box-shadow: 0 30px 100px rgba(0,0,0,.42);
+}
+.wheel-exhausted-dialog h2 { margin: 11px 0; font-size: 22px; }
+.wheel-exhausted-dialog p { color: var(--muted); font-size: 11px; line-height: 1.85; }
+.wheel-exhausted-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+.wheel-exhausted-actions .button { flex: 1 1 auto; }
+@media(max-width:760px) {
+  .random-wheel-layout { grid-template-columns: 1fr; }
+  .random-wheel-stage { width: min(100%,460px); }
+  .random-wheel-side-panel { grid-template-columns: 1fr; }
+}
+@media(max-width:640px) {
+  .random-wheel-game { padding: 15px; }
+  .random-wheel-status { font-size: 9px; }
+  .random-wheel-stage { width: min(100%,380px); }
+  .wheel-segment-label { font-size: 8px; }
+  .random-wheel-result-card,.random-wheel-empty-card { padding: 16px; }
+  .random-wheel-result-card h2,.random-wheel-empty-card h2 { font-size: 17px; }
+  .random-wheel-result-card p,.random-wheel-empty-card p { font-size: 12px; }
+  .wheel-exhausted-actions { flex-direction: column; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .random-wheel-rotor,.wheel-progress-track span { transition-duration: 0ms; }
+}
