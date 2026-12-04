@@ -241,6 +241,7 @@ export default function MusicPlayer({ language }: { language: Language }) {
   const objectUrlsRef = useRef<Map<string, string>>(new Map());
   const autoplayOnTrackChangeRef = useRef(false);
   const folderInputRef = useRef<HTMLInputElement | null>(null);
+  const lastHandledSelectionRef = useRef<string | null>(null);
 
   const [isOpen, setIsOpen] = useState(false);
   const [sourceTab, setSourceTab] = useState<SourceTab>("local");
@@ -344,10 +345,31 @@ export default function MusicPlayer({ language }: { language: Language }) {
     if (rejectedCount > 0) setMessage(t.unsupportedFiles);
   }
 
-  function addFiles(event: ChangeEvent<HTMLInputElement>) {
-    const selectedFiles = Array.from(event.currentTarget.files ?? []);
-    event.currentTarget.value = "";
+  function addFiles(event: FormEvent<HTMLInputElement>) {
+    const input = event.currentTarget;
+    const selectedFiles = Array.from(input.files ?? []);
+
+    if (selectedFiles.length === 0) {
+      setMessage(t.noFileReceived);
+      return;
+    }
+
+    // iOS WebKit may dispatch both input and change for one picker result.
+    // Handle that result once, then clear the input so the same MP3 can be
+    // selected again later.
+    const signature = selectedFiles
+      .map((file) => [file.name, file.size, file.lastModified].join(":"))
+      .join("|");
+    if (lastHandledSelectionRef.current === signature) return;
+    lastHandledSelectionRef.current = signature;
+
     addSelectedFiles(selectedFiles);
+    window.setTimeout(() => {
+      input.value = "";
+      if (lastHandledSelectionRef.current === signature) {
+        lastHandledSelectionRef.current = null;
+      }
+    }, 0);
   }
 
   function addFolderFiles(event: ChangeEvent<HTMLInputElement>) {
@@ -543,6 +565,7 @@ export default function MusicPlayer({ language }: { language: Language }) {
                     accept=".mp3"
                     multiple
                     onClick={() => setMessage(t.selectingFile)}
+                    onInput={addFiles}
                     onChange={addFiles}
                   />
                   <span aria-hidden="true">＋</span>
