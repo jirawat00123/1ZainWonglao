@@ -63,6 +63,7 @@ const copy = {
     chooseFiles: "เลือกไฟล์ MP3",
     chooseMore: "เพิ่มเพลง",
     chooseFolder: "เลือกโฟลเดอร์เพลง",
+    pickerHelp: "บน iPhone หากมีเมนูระบบ ให้เลือก “เลือกไฟล์” แล้วเลือก MP3 จากแอป Files",
     selectingFile: "กำลังรอรับไฟล์ MP3 จาก Files...",
     noFileReceived: "เบราว์เซอร์ไม่ได้ส่งไฟล์กลับมา กรุณาลองใหม่อีกครั้ง",
     pickerCancelled: "ตัวเลือกไฟล์ปิดลงโดยไม่ได้ส่งไฟล์กลับมา",
@@ -111,6 +112,7 @@ const copy = {
     chooseFiles: "Choose MP3 files",
     chooseMore: "Add songs",
     chooseFolder: "Choose music folder",
+    pickerHelp: "On iPhone, choose “Choose File” in the system menu, then select the MP3 from Files.",
     selectingFile: "Waiting for an MP3 file from Files...",
     noFileReceived: "The browser did not return a file. Please try again.",
     pickerCancelled: "The file picker closed without returning a file.",
@@ -699,6 +701,7 @@ export default function MusicPlayer({ language }: { language: Language }) {
                   aria-hidden="true"
                 />
               </div>
+              <p className="music-folder-help">{t.pickerHelp}</p>
               <p className="music-folder-help">{t.folderHelp}</p>
               <p className="music-privacy"><span aria-hidden="true">🔒</span> {t.localPrivacy}</p>
 
