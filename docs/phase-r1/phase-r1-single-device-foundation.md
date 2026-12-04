@@ -25,10 +25,11 @@ Replace the V2 player/one-game entry flow with the approved V3 single-device, mu
 11. When a game already has a saved state, show **Resume game** or **Start a new game**. Starting a fresh game resets only that game's state and content history.
 12. Place **New Party Session** and **Full Screen** as separate controls on the game page. New Party Session resets the entire V3 session; Full Screen is attempted only when the browser exposes support.
 13. Expose only G1, G2, G3, G4, G7, G8, and G9. G5 and G6 stay hidden from the active catalogue.
-14. Add audio-unlock handling for browser autoplay policies, UI sound tests, per-game sound profiles/previews, and selectable background music: Chill Lounge / Party Café, Upbeat Party, or R&B Couples, with Thai-inspired or International original instrumental collections. The app rotates generated music automatically; users do not select individual tracks.
-15. Keep haptics feature-detected and use a subtle visual pulse as the fallback when Vibration API is unavailable.
-16. Show capability feedback when a browser does not support a requested feature. Do not report haptics or fullscreen as available merely because a control is visible.
-17. Detect iOS Safari versus Home Screen Standalone Mode. Show Add to Home Screen instructions in Safari, identify an installed standalone launch correctly, and warn that local Safari and installed-app storage may be separate.
+14. Add audio-unlock handling for browser autoplay policies, UI sound tests, per-game sound profiles/previews, and real local audio playback. Users can add multiple local MP3/M4A/AAC/WAV/OGG/OPUS files to a selected genre/collection (Chill Lounge / Party Café, Upbeat Party, or R&B Couples × Thai or International). Store file Blobs in a separate IndexedDB database named `1zw-v3-local-audio`, play the selected collection in order, and loop it when the end is reached. No audio files are committed to GitHub.
+15. Allow one HTTPS playlist URL to be saved per genre/collection and opened in its source service. Do not scrape, extract, proxy, or automatically play audio from arbitrary playlist URLs.
+16. Keep haptics feature-detected and use a subtle visual pulse as the fallback when Vibration API is unavailable.
+17. Show capability feedback when a browser does not support a requested feature. Do not report haptics or fullscreen as available merely because a control is visible.
+18. Detect iOS Safari versus Home Screen Standalone Mode. Show Add to Home Screen instructions in Safari, identify an installed standalone launch correctly, and warn that local Safari and installed-app storage may be separate.
 
 ## 3. Persistence design
 
@@ -47,8 +48,9 @@ Migration is intentionally conservative. G1 player/team outcomes are discarded f
 - The home screen shows the seven active game cards; no settings panel or global difficulty selector is shown there.
 - Settings opens from a gear icon in the top-right corner as a centered modal containing language, theme, background music, sound effects, and haptics.
 - The settings modal has sound and haptics test controls, plus a game-sound preview selector.
-- Background music is enabled by default and is intended to continue across app pages. The user selects one of three genres (Chill Lounge / Party Café, Upbeat Party, R&B Couples) and one collection (Thai-inspired or International); the app automatically cycles original generated instrumental patterns without exposing individual song selection.
-- Music uses short enveloped notes, melodic phrases, chords, and genre-appropriate rhythm. It must not use continuous low-frequency oscillator drones that resemble an engine.
+- Background music is enabled by default and uses real audio files selected by the user from the local device. Each track is assigned to the currently selected genre and collection (three genres × Thai/International). Multiple files play in their added order and automatically advance; after the final file, playback returns to the first track. A single file repeats after it ends.
+- Local audio files are stored as Blobs in a separate IndexedDB database (`1zw-v3-local-audio`), separate from Party Session data and localStorage preferences. They remain in this browser profile only and are never uploaded to GitHub or a server. The app limits each file to 100 MB and relies on browser/device quota for total capacity.
+- The user may save one HTTPS playlist link for each genre/collection. The link opens the user's chosen external music service in a new tab. Do not scrape, proxy, extract, or claim to play the external playlist inside the app.
 - Sound-effect and haptics preferences are enabled by default. Game-specific sound profiles are provided for future game interaction screens to use.
 - Haptics are feature-detected. If the browser lacks `navigator.vibrate`, the app states that physical vibration is unavailable and dispatches a subtle visual pulse. If the browser accepts a vibration request, the app still cannot verify that a physical actuator exists, so it also shows a subtle visual pulse and uses wording that does not claim physical vibration occurred.
 - On first game selection, open that game's setup page with Basic/Medium/High selection. Difficulty is not selected from the global app home screen.
@@ -63,7 +65,8 @@ Migration is intentionally conservative. G1 player/team outcomes are discarded f
 
 ## 5. Browser media limitations
 
-- Web Audio requires a user gesture to create/resume an audible context in browsers that enforce autoplay restrictions. R1 attempts to unlock audio on a real pointer/key interaction and exposes a test-sound action.
+- Browser media playback may require a real user interaction. The app attempts to start the selected local music collection on the first interaction when background music is enabled; explicit Play/Pause controls are also provided. Sound effects use Web Audio and expose a test-sound action.
+- Supported local formats are MP3, M4A, AAC, WAV, OGG, and OPUS. MP3/M4A are recommended for better cross-browser compatibility. Actual codec support remains browser-dependent.
 - iPhone Safari does not implement the standard Vibration API; no web-only implementation can guarantee native iPhone vibration in this app. The UI must state that physical vibration is unsupported and use a visual pulse fallback when feedback is enabled.
 - iPhone Safari does not provide standard fullscreen for arbitrary page elements. In a Safari tab, the app gives Add to Home Screen instructions. When launched from its Home Screen icon, the app detects Standalone Mode and treats the app-like full-area display as already active.
 - The Home Screen web app and Safari may have separate IndexedDB/local storage areas on iOS. The app warns that a Party Session stored in Safari may not appear in the installed app.
@@ -87,8 +90,8 @@ The game page in R1 is a foundation/status view. It must not be represented as c
 
 1. Open the app and verify exactly seven game cards appear; G5 Quiz and G6 Charades are absent.
 2. Verify global settings and difficulty are not displayed as large panels on the home screen.
-3. Open the gear modal. Verify language, all six themes, background music on/off and volume, all three music genres, Thai-inspired/International collection selection, effects volume/toggle, haptics toggle, sound test and game sound preview are available.
-4. Verify the sound test works after a direct tap. Test each music genre and both collections; confirm the generated music contains melody/rhythm and no continuous engine-like low drone. Verify volume and on/off controls take effect; no individual track picker should be shown.
+3. Open the gear modal. Verify language, all six themes, background music on/off and volume, all three music genres, Thai/International collection selection, local audio file picker, local track list, Play/Pause controls, external playlist link field, effects volume/toggle, haptics toggle, sound test and game sound preview are available.
+4. Add two or more local audio files to one genre/collection. Verify they appear in the list, play inside the app, advance automatically, loop to the first track, pause/resume, and respect the volume/toggle. Refresh and verify files remain in the same browser. Delete one file and confirm it disappears. Repeat for a second category. Save an HTTPS playlist URL and verify Open playlist launches the source service; confirm the app does not claim to play that link internally.
 5. Verify haptics feedback is reported honestly. On unsupported browsers, the test button should visibly pulse the screen. Where Vibration API exists (including desktop Chrome), the app may send a vibration request but must explain that physical vibration cannot be confirmed; the visual pulse must also appear.
 6. Select G1, choose Basic/Medium/High, press Start game, and verify the rules modal shows the selected difficulty before acknowledgement.
 7. Change a game's difficulty before starting and verify that the selected explanation updates. Verify different games keep independent difficulties.
