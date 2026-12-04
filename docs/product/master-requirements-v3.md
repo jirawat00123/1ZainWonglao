@@ -87,7 +87,7 @@ Removing a Skip control does not authorize the app to compel real-world particip
 - Move language and theme selection into the Settings modal.
 - Settings contains Sound Effects (On/Off and independent volume), Haptics (On/Off), and relevant sound/haptics test controls.
 - Do not include Game Defaults, global difficulty, Background Music controls, or a global background-music volume in Settings. Difficulty and game-specific options remain on each game's own setup page.
-- Full Screen and New Party Session are separate controls on the game page, not items in Settings.
+- Full Screen is available from both Home and the game page, so it can be activated before selecting a game or while playing. New Party Session remains a separate control on the game page; neither control belongs in Settings.
 
 ### 2.8 Audio, haptics, notifications, and fullscreen
 
@@ -99,7 +99,7 @@ Removing a Skip control does not authorize the app to compel real-world particip
 - Sound Effects have a separate On/Off setting and volume slider. Sound Effects are enabled by default and use game-specific sound identities/profiles.
 - Haptics have an On/Off setting and are enabled by default. Use vibration only when the browser exposes the Vibration API and the preference is enabled. The app cannot confirm that a physical motor exists or that vibration was felt.
 - When vibration is unavailable or a request fails, use a visual pulse as the fallback. A visual cue may accompany supported requests because the browser cannot verify physical vibration. Do not substitute sound for unavailable vibration.
-- Provide a Full Screen button on the game page and attempt fullscreen from a user-initiated Start/Resume action when supported. Explain unsupported and failed cases honestly.
+- Provide a Full Screen button on both Home and the game page. It must be available before a game is selected; attempt fullscreen directly from the user's button press and from user-initiated Start/Resume actions when supported. Explain unsupported and failed cases honestly.
 - Detect iOS browser-tab mode versus Home Screen Standalone Mode using `navigator.standalone` and/or `(display-mode: standalone)`. In Safari tab mode, show Share → Add to Home Screen guidance; recognize Standalone Mode when launched from the Home Screen.
 - Warn that Safari and an iOS Home Screen web app may use separate local Session storage. Do not imply automatic migration between them.
 - Provide a separate New Party Session button on the game page; confirmation resets all V3 game states and histories.
