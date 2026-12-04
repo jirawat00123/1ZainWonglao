@@ -1,0 +1,588 @@
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+
+type Language = "th" | "en";
+type SourceTab = "local" | "link";
+type RepeatMode = "off" | "all" | "one";
+
+type LocalTrack = {
+  id: string;
+  name: string;
+  sourceUrl: string;
+};
+
+type PlaylistLink = {
+  provider: "YouTube" | "Spotify" | "SoundCloud" | "External";
+  originalUrl: string;
+  embedUrl: string | null;
+};
+
+const copy = {
+  th: {
+    title: "เครื่องเล่นเพลง",
+    subtitle: "เพลงประกอบวงของคุณ",
+    localTab: "ไฟล์ในเครื่อง",
+    linkTab: "Playlist URL",
+    chooseFiles: "เลือกไฟล์ MP3",
+    chooseMore: "เพิ่มเพลง",
+    localPrivacy: "เล่นจาก Browser เครื่องนี้เท่านั้น ไม่มีการอัปโหลดไฟล์ไปยังเซิร์ฟเวอร์",
+    emptyTitle: "ยังไม่มีเพลงในรายการ",
+    emptyDescription: "เลือกไฟล์ MP3 จากอุปกรณ์นี้เพื่อเริ่มเล่น",
+    nowPlaying: "กำลังเล่น",
+    noTrack: "ยังไม่ได้เลือกเพลง",
+    play: "เล่น",
+    pause: "หยุดชั่วคราว",
+    previous: "เพลงก่อนหน้า",
+    next: "เพลงถัดไป",
+    shuffle: "สุ่มเพลง",
+    repeatOff: "ไม่วนซ้ำ",
+    repeatAll: "วนทั้งรายการ",
+    repeatOne: "วนเพลงนี้",
+    volume: "ระดับเสียง",
+    progress: "ตำแหน่งเพลง",
+    remove: "นำเพลงออก",
+    clear: "ล้างรายการ",
+    playlistPlaceholder: "วางลิงก์ YouTube / Spotify / SoundCloud",
+    addPlaylist: "เพิ่มลิงก์",
+    linkHelp: "รองรับ YouTube, Spotify และ SoundCloud เมื่อบริการอนุญาตให้ฝัง Player",
+    embedNote: "Player ทำงานผ่านบริการต้นทาง และอาจต้องเชื่อมต่ออินเทอร์เน็ต",
+    externalOnly: "ลิงก์นี้ไม่รองรับการฝัง Player ในเว็บ เปิดฟังจากเว็บไซต์ต้นทางได้",
+    openExternal: "เปิดเว็บไซต์ต้นทาง",
+    invalidUrl: "กรุณาวางลิงก์ HTTPS ที่ถูกต้อง",
+    playbackError: "เล่นไฟล์นี้ไม่ได้ โปรดลองเลือกไฟล์ MP3 อื่น",
+    unsupportedFiles: "ข้ามไฟล์ที่ไม่ใช่ MP3 แล้ว",
+    close: "ปิดเครื่องเล่น",
+    open: "เปิดเครื่องเล่นเพลง",
+    noPlaylist: "ยังไม่มี Playlist URL",
+    clearConfirm: "ล้างเพลงทั้งหมด",
+    trackCount: "เพลง",
+    fileOnly: "เล่นเฉพาะบนอุปกรณ์นี้",
+  },
+  en: {
+    title: "Music Player",
+    subtitle: "Set the soundtrack for your group",
+    localTab: "Local files",
+    linkTab: "Playlist URL",
+    chooseFiles: "Choose MP3 files",
+    chooseMore: "Add songs",
+    localPrivacy: "Played in this browser only. Audio files are never uploaded to a server.",
+    emptyTitle: "Your playlist is empty",
+    emptyDescription: "Choose MP3 files from this device to start listening.",
+    nowPlaying: "Now playing",
+    noTrack: "No track selected",
+    play: "Play",
+    pause: "Pause",
+    previous: "Previous track",
+    next: "Next track",
+    shuffle: "Shuffle",
+    repeatOff: "Repeat off",
+    repeatAll: "Repeat all",
+    repeatOne: "Repeat one",
+    volume: "Volume",
+    progress: "Track position",
+    remove: "Remove track",
+    clear: "Clear list",
+    playlistPlaceholder: "Paste a YouTube / Spotify / SoundCloud link",
+    addPlaylist: "Add link",
+    linkHelp: "YouTube, Spotify and SoundCloud embeds are supported where permitted by each service.",
+    embedNote: "Playback is provided by the source service and may require an internet connection.",
+    externalOnly: "This link cannot be embedded here. Open it on the source website instead.",
+    openExternal: "Open source website",
+    invalidUrl: "Enter a valid HTTPS link.",
+    playbackError: "This file could not be played. Try another MP3 file.",
+    unsupportedFiles: "Non-MP3 files were skipped.",
+    close: "Close player",
+    open: "Open music player",
+    noPlaylist: "No playlist URL added yet",
+    clearConfirm: "Clear all songs",
+    trackCount: "tracks",
+    fileOnly: "Plays on this device only",
+  },
+} as const;
+
+function formatTime(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+  const minutes = Math.floor(seconds / 60);
+  const remaining = Math.floor(seconds % 60);
+  return minutes + ":" + String(remaining).padStart(2, "0");
+}
+
+function resolvePlaylistLink(rawValue: string): PlaylistLink | null {
+  let url: URL;
+  try {
+    url = new URL(rawValue.trim());
+  } catch {
+    return null;
+  }
+
+  if (url.protocol !== "https:") return null;
+
+  const host = url.hostname.toLowerCase().replace(/^www\./, "");
+
+  if (host === "youtube.com" || host === "m.youtube.com" || host === "music.youtube.com" || host === "youtu.be") {
+    const listId = url.searchParams.get("list");
+    if (listId) {
+      return {
+        provider: "YouTube",
+        originalUrl: url.toString(),
+        embedUrl: "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent(listId),
+      };
+    }
+
+    const videoId = host === "youtu.be"
+      ? url.pathname.split("/").filter(Boolean)[0]
+      : url.searchParams.get("v") || url.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/)?.[1];
+
+    if (videoId && /^[A-Za-z0-9_-]{6,}$/.test(videoId)) {
+      return {
+        provider: "YouTube",
+        originalUrl: url.toString(),
+        embedUrl: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId),
+      };
+    }
+  }
+
+  if (host === "open.spotify.com") {
+    const parts = url.pathname.split("/").filter(Boolean);
+    const contentTypeIndex = parts.findIndex((part) => ["playlist", "album", "track"].includes(part));
+    if (contentTypeIndex >= 0) {
+      const contentType = parts[contentTypeIndex];
+      const contentId = parts[contentTypeIndex + 1];
+      if (contentId && /^[A-Za-z0-9]+$/.test(contentId)) {
+        return {
+          provider: "Spotify",
+          originalUrl: url.toString(),
+          embedUrl: "https://open.spotify.com/embed/" + contentType + "/" + encodeURIComponent(contentId),
+        };
+      }
+    }
+  }
+
+  if (host === "soundcloud.com" && url.pathname.split("/").filter(Boolean).length >= 2) {
+    return {
+      provider: "SoundCloud",
+      originalUrl: url.toString(),
+      embedUrl: "https://w.soundcloud.com/player/?url=" + encodeURIComponent(url.toString()) + "&auto_play=false&visual=true",
+    };
+  }
+
+  return {
+    provider: "External",
+    originalUrl: url.toString(),
+    embedUrl: null,
+  };
+}
+
+export default function MusicPlayer({ language }: { language: Language }) {
+  const t = copy[language];
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const objectUrlsRef = useRef<Map<string, string>>(new Map());
+  const autoplayOnTrackChangeRef = useRef(false);
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [sourceTab, setSourceTab] = useState<SourceTab>("local");
+  const [tracks, setTracks] = useState<LocalTrack[]>([]);
+  const [currentTrackId, setCurrentTrackId] = useState<string | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(0.8);
+  const [shuffle, setShuffle] = useState(false);
+  const [repeatMode, setRepeatMode] = useState<RepeatMode>("off");
+  const [playlistInput, setPlaylistInput] = useState("");
+  const [playlist, setPlaylist] = useState<PlaylistLink | null>(null);
+  const [message, setMessage] = useState("");
+
+  const currentTrack = tracks.find((track) => track.id === currentTrackId) ?? null;
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    audio.volume = volume;
+  }, [volume]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (!currentTrack) {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+      setIsPlaying(false);
+      setCurrentTime(0);
+      setDuration(0);
+      return;
+    }
+
+    audio.src = currentTrack.sourceUrl;
+    audio.load();
+    setCurrentTime(0);
+    setDuration(0);
+
+    if (autoplayOnTrackChangeRef.current) {
+      autoplayOnTrackChangeRef.current = false;
+      void audio.play().catch(() => setMessage(t.playbackError));
+    }
+  }, [currentTrack?.id, currentTrack?.sourceUrl, t.playbackError]);
+
+  useEffect(() => {
+    return () => {
+      objectUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
+      objectUrlsRef.current.clear();
+    };
+  }, []);
+
+  function addFiles(event: ChangeEvent<HTMLInputElement>) {
+    const selectedFiles = Array.from(event.currentTarget.files ?? []);
+    event.currentTarget.value = "";
+    if (selectedFiles.length === 0) return;
+
+    const acceptedFiles = selectedFiles.filter((file) =>
+      file.type === "audio/mpeg" || file.name.toLowerCase().endsWith(".mp3")
+    );
+    const rejectedCount = selectedFiles.length - acceptedFiles.length;
+
+    const additions = acceptedFiles.map((file) => {
+      const id = crypto.randomUUID();
+      const sourceUrl = URL.createObjectURL(file);
+      objectUrlsRef.current.set(id, sourceUrl);
+      return { id, name: file.name, sourceUrl };
+    });
+
+    if (additions.length > 0) {
+      setTracks((current) => [...current, ...additions]);
+      setCurrentTrackId((current) => current ?? additions[0].id);
+      setSourceTab("local");
+      setMessage("");
+    }
+
+    if (rejectedCount > 0) setMessage(t.unsupportedFiles);
+  }
+
+  function removeTrack(trackId: string) {
+    const trackIndex = tracks.findIndex((track) => track.id === trackId);
+    const wasCurrent = trackId === currentTrackId;
+    const sourceUrl = objectUrlsRef.current.get(trackId);
+
+    if (sourceUrl) {
+      URL.revokeObjectURL(sourceUrl);
+      objectUrlsRef.current.delete(trackId);
+    }
+
+    const remaining = tracks.filter((track) => track.id !== trackId);
+    setTracks(remaining);
+
+    if (wasCurrent) {
+      audioRef.current?.pause();
+      autoplayOnTrackChangeRef.current = false;
+      setCurrentTrackId(remaining[Math.min(trackIndex, remaining.length - 1)]?.id ?? null);
+    } else if (trackIndex >= 0 && trackIndex < tracks.findIndex((track) => track.id === currentTrackId)) {
+      const newCurrentIndex = tracks.findIndex((track) => track.id === currentTrackId) - 1;
+      setCurrentTrackId(remaining[newCurrentIndex]?.id ?? null);
+    }
+  }
+
+  function clearTracks() {
+    audioRef.current?.pause();
+    autoplayOnTrackChangeRef.current = false;
+    objectUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
+    objectUrlsRef.current.clear();
+    setTracks([]);
+    setCurrentTrackId(null);
+    setIsPlaying(false);
+    setMessage("");
+  }
+
+  function getNextTrackIndex(): number | null {
+    if (tracks.length <= 1) return repeatMode === "all" && tracks.length === 1 ? 0 : null;
+
+    if (shuffle) {
+      const choices = tracks
+        .map((track, index) => ({ track, index }))
+        .filter(({ track }) => track.id !== currentTrackId);
+      return choices[Math.floor(Math.random() * choices.length)]?.index ?? null;
+    }
+
+    const currentIndex = tracks.findIndex((track) => track.id === currentTrackId);
+    if (currentIndex < tracks.length - 1) return currentIndex + 1;
+    return repeatMode === "all" ? 0 : null;
+  }
+
+  function playNext(autoplay: boolean) {
+    const nextIndex = getNextTrackIndex();
+    if (nextIndex === null) {
+      setIsPlaying(false);
+      return;
+    }
+
+    autoplayOnTrackChangeRef.current = autoplay;
+    setCurrentTrackId(tracks[nextIndex].id);
+  }
+
+  function handleEnded() {
+    if (repeatMode === "one" && currentTrack) {
+      const audio = audioRef.current;
+      if (audio) {
+        audio.currentTime = 0;
+        void audio.play().catch(() => setMessage(t.playbackError));
+      }
+      return;
+    }
+    playNext(true);
+  }
+
+  function togglePlayback() {
+    const audio = audioRef.current;
+    if (!audio || !currentTrack) return;
+
+    if (audio.paused) {
+      if (Number.isFinite(audio.duration) && audio.currentTime >= audio.duration) {
+        audio.currentTime = 0;
+      }
+      void audio.play().catch(() => setMessage(t.playbackError));
+    } else {
+      audio.pause();
+    }
+  }
+
+  function playPrevious() {
+    const audio = audioRef.current;
+    if (!audio || !currentTrack) return;
+
+    if (audio.currentTime > 3) {
+      audio.currentTime = 0;
+      return;
+    }
+
+    const currentIndex = tracks.findIndex((track) => track.id === currentTrackId);
+    const previousIndex = currentIndex > 0
+      ? currentIndex - 1
+      : repeatMode === "all" ? tracks.length - 1 : 0;
+
+    if (previousIndex !== currentIndex) {
+      autoplayOnTrackChangeRef.current = isPlaying;
+      setCurrentTrackId(tracks[previousIndex].id);
+    } else {
+      audio.currentTime = 0;
+    }
+  }
+
+  function addPlaylist(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const resolved = resolvePlaylistLink(playlistInput);
+    if (!resolved) {
+      setMessage(t.invalidUrl);
+      return;
+    }
+
+    setPlaylist(resolved);
+    setSourceTab("link");
+    setMessage("");
+    audioRef.current?.pause();
+    setIsPlaying(false);
+  }
+
+  function changeSourceTab(tab: SourceTab) {
+    setSourceTab(tab);
+    setMessage("");
+    if (tab === "link") {
+      audioRef.current?.pause();
+      setIsPlaying(false);
+    }
+  }
+
+  const repeatLabel = repeatMode === "off" ? t.repeatOff : repeatMode === "all" ? t.repeatAll : t.repeatOne;
+
+  return (
+    <div className="music-player">
+      <button
+        type="button"
+        className="music-launcher"
+        onClick={() => setIsOpen((open) => !open)}
+        aria-expanded={isOpen}
+        aria-label={isOpen ? t.close : t.open}
+      >
+        <span aria-hidden="true">♫</span>
+        <span>{t.title}</span>
+        {tracks.length > 0 && <small>{tracks.length}</small>}
+      </button>
+
+      {isOpen && (
+        <section className="music-panel" aria-label={t.title}>
+          <div className="music-panel-heading">
+            <div>
+              <span className="music-eyebrow">1ZAINWONGLAO AUDIO</span>
+              <h2>{t.title}</h2>
+              <p>{t.subtitle}</p>
+            </div>
+            <button type="button" className="music-close" onClick={() => setIsOpen(false)} aria-label={t.close}>×</button>
+          </div>
+
+          <div className="music-tabs" role="group" aria-label={t.title}>
+            <button type="button" className={sourceTab === "local" ? "active" : ""} onClick={() => changeSourceTab("local")} aria-pressed={sourceTab === "local"}>
+              ♫ {t.localTab}
+            </button>
+            <button type="button" className={sourceTab === "link" ? "active" : ""} onClick={() => changeSourceTab("link")} aria-pressed={sourceTab === "link"}>
+              ↗ {t.linkTab}
+            </button>
+          </div>
+
+          {sourceTab === "local" ? (
+            <div className="music-local">
+              <label className="music-file-picker">
+                <input type="file" accept=".mp3,audio/mpeg" multiple onChange={addFiles} />
+                <span aria-hidden="true">＋</span>
+                {tracks.length > 0 ? t.chooseMore : t.chooseFiles}
+              </label>
+              <p className="music-privacy"><span aria-hidden="true">🔒</span> {t.localPrivacy}</p>
+
+              {tracks.length === 0 ? (
+                <div className="music-empty">
+                  <span aria-hidden="true">🎵</span>
+                  <strong>{t.emptyTitle}</strong>
+                  <p>{t.emptyDescription}</p>
+                </div>
+              ) : (
+                <>
+                  <div className="music-current">
+                    <div className="music-disc" aria-hidden="true">♫</div>
+                    <div className="music-current-copy">
+                      <span>{t.nowPlaying}</span>
+                      <strong title={currentTrack?.name ?? ""}>{currentTrack?.name ?? t.noTrack}</strong>
+                    </div>
+                    <span className="music-device-note" title={t.fileOnly}>LOCAL</span>
+                  </div>
+
+                  <div className="music-timeline">
+                    <input
+                      type="range"
+                      min="0"
+                      max={duration || 0}
+                      step="0.1"
+                      value={Math.min(currentTime, duration || 0)}
+                      disabled={!currentTrack || duration <= 0}
+                      onChange={(event) => {
+                        if (audioRef.current) audioRef.current.currentTime = Number(event.target.value);
+                      }}
+                      aria-label={t.progress}
+                    />
+                    <div><span>{formatTime(currentTime)}</span><span>{formatTime(duration)}</span></div>
+                  </div>
+
+                  <div className="music-controls">
+                    <button type="button" className={shuffle ? "active" : ""} onClick={() => setShuffle((value) => !value)} aria-pressed={shuffle} aria-label={t.shuffle} title={t.shuffle}>⤨</button>
+                    <button type="button" onClick={playPrevious} disabled={!currentTrack} aria-label={t.previous} title={t.previous}>|◀</button>
+                    <button type="button" className="music-play" onClick={togglePlayback} disabled={!currentTrack} aria-label={isPlaying ? t.pause : t.play} title={isPlaying ? t.pause : t.play}>{isPlaying ? "Ⅱ" : "▶"}</button>
+                    <button type="button" onClick={() => playNext(false)} disabled={!currentTrack || tracks.length < 2} aria-label={t.next} title={t.next}>▶|</button>
+                    <button
+                      type="button"
+                      className={repeatMode !== "off" ? "active" : ""}
+                      onClick={() => setRepeatMode((mode) => mode === "off" ? "all" : mode === "all" ? "one" : "off")}
+                      aria-label={repeatLabel}
+                      title={repeatLabel}
+                    >{repeatMode === "one" ? "↻¹" : "↻"}</button>
+                  </div>
+
+                  <div className="music-volume">
+                    <label htmlFor="music-volume-control">🔊</label>
+                    <input id="music-volume-control" type="range" min="0" max="1" step="0.01" value={volume} onChange={(event) => setVolume(Number(event.target.value))} aria-label={t.volume} />
+                    <span>{Math.round(volume * 100)}%</span>
+                  </div>
+
+                  <div className="music-track-heading">
+                    <strong>{t.localTab} · {tracks.length} {t.trackCount}</strong>
+                    <button type="button" onClick={clearTracks}>{t.clear}</button>
+                  </div>
+                  <ol className="music-track-list">
+                    {tracks.map((track, index) => (
+                      <li key={track.id} className={track.id === currentTrackId ? "current" : ""}>
+                        <button type="button" className="music-track-select" onClick={() => {
+                          if (track.id !== currentTrackId) {
+                            autoplayOnTrackChangeRef.current = isPlaying;
+                            setCurrentTrackId(track.id);
+                          } else if (!isPlaying) {
+                            togglePlayback();
+                          }
+                        }}>
+                          <span className="music-track-number">{track.id === currentTrackId && isPlaying ? "♫" : String(index + 1).padStart(2, "0")}</span>
+                          <span className="music-track-name" title={track.name}>{track.name}</span>
+                        </button>
+                        <button type="button" className="music-track-remove" onClick={() => removeTrack(track.id)} aria-label={t.remove + ": " + track.name} title={t.remove}>×</button>
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              )}
+            </div>
+          ) : (
+            <div className="music-link">
+              <form className="music-link-form" onSubmit={addPlaylist}>
+                <label htmlFor="music-playlist-url">{t.linkTab}</label>
+                <div>
+                  <input
+                    id="music-playlist-url"
+                    type="url"
+                    value={playlistInput}
+                    onChange={(event) => setPlaylistInput(event.target.value)}
+                    placeholder={t.playlistPlaceholder}
+                    required
+                  />
+                  <button type="submit">{t.addPlaylist}</button>
+                </div>
+              </form>
+              <p className="music-link-help">{t.linkHelp}</p>
+
+              {playlist ? (
+                <div className="music-embed-card">
+                  <div className="music-embed-heading">
+                    <strong>{playlist.provider}</strong>
+                    <a href={playlist.originalUrl} target="_blank" rel="noopener noreferrer">{t.openExternal} ↗</a>
+                  </div>
+                  {playlist.embedUrl ? (
+                    <>
+                      <iframe
+                        key={playlist.embedUrl}
+                        src={playlist.embedUrl}
+                        title={playlist.provider + " music player"}
+                        loading="lazy"
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        allowFullScreen
+                        referrerPolicy="strict-origin-when-cross-origin"
+                      />
+                      <p>{t.embedNote}</p>
+                    </>
+                  ) : (
+                    <div className="music-external-only">
+                      <p>{t.externalOnly}</p>
+                      <a href={playlist.originalUrl} target="_blank" rel="noopener noreferrer">{t.openExternal} ↗</a>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="music-empty compact">
+                  <span aria-hidden="true">🔗</span>
+                  <strong>{t.noPlaylist}</strong>
+                </div>
+              )}
+            </div>
+          )}
+
+          {message && <p className="music-message" role="status">{message}</p>}
+          <audio
+            ref={audioRef}
+            preload="metadata"
+            onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
+            onLoadedMetadata={(event) => setDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)}
+            onEnded={handleEnded}
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+            onError={() => {
+              if (currentTrackId) setMessage(t.playbackError);
+            }}
+          />
+        </section>
+      )}
+    </div>
+  );
+}
