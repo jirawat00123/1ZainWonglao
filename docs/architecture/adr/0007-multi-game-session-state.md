@@ -94,10 +94,12 @@ Use a discriminated union keyed by game ID rather than a generic player-turn obj
 
 ### 5. Difficulty and settings
 
-- Keep a global default difficulty preference separate from each saved game’s chosen difficulty.
-- On a game’s first setup, initialize its difficulty from the global default.
-- After that game has a saved state, its difficulty remains independent.
-- Changes to difficulty are allowed only before that game starts. The rules modal is required when the game is first configured or when its difficulty changes.
+- Do not define a global default-difficulty preference.
+- When the user selects a game card, open that game's setup screen and show Basic, Medium, and High. Basic is selected initially for a new game.
+- Save the selected difficulty only in that game's `GameSessionState`; a change in one game never changes another game's difficulty.
+- The user must press Start game before the rules modal appears. A single device acknowledgement starts the game and is saved with that game's state.
+- If a game has an in-progress saved state, selecting its card offers Resume game or Start a new game. Resume preserves the existing state; Start a new game resets only the selected game's state/history.
+- Changes to difficulty are allowed only before that game starts. The rules modal is required when the selected difficulty changes before starting.
 - Game-specific settings (e.g. G4 mode, G9 context, categories) are persisted in that game's state.
 
 ### 6. Persistence technology
@@ -106,7 +108,7 @@ Use a discriminated union keyed by game ID rather than a generic player-turn obj
 - Keep IndexedDB as the authoritative store for the active Party Session.
 - Add a `schemaVersion` to the session payload and a pure migration/normalization function.
 - A database object-store version bump is required only if the physical IndexedDB stores/indexes change. A record-shape migration alone can be performed in application code within the existing object store; the implementation must document the chosen version.
-- Continue to store language/theme/audio/haptic preferences in localStorage (or a small preference store) rather than duplicating global preferences in every game state.
+- Continue to store language/theme/background-music/sound-effect/haptic preferences in localStorage (or a small preference store) rather than duplicating global preferences in every game state. There is no global difficulty preference.
 
 ### 7. Legacy compatibility and migration
 

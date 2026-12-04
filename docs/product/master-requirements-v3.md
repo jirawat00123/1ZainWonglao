@@ -1,7 +1,7 @@
-# Master Requirements V3.0 — 1ZainWonglao
+# Master Requirements V3.0 with V3.1 Amendment — 1ZainWonglao
 
-- **Product baseline:** Approved on 2026-12-03
-- **Document status:** Approved product direction; detailed implementation contracts are defined in Phase R0
+- **Product baseline:** V3.0 approved on 2026-12-03; V3.1 amendment approved on 2026-12-04
+- **Document status:** Approved baseline and amendment; implementation contracts are defined in Phase R0/R1
 - **Application model:** Local-first, single-device party-game web application
 - **Languages:** Thai and English
 - **Active game scope:** G1, G2, G3, G4, G7, G8, G9
@@ -41,6 +41,7 @@ Removing a Skip control does not authorize the app to compel real-world particip
 - The user can open another game and later return to a previously opened game.
 - Each game has a separate persisted game state within the Party Session.
 - Returning to an existing game restores its exact last displayed prompt/card/outcome and the state needed to continue.
+- When a game has a saved in-progress state and the user selects its card, offer **Resume game** or **Start a new game**. Starting fresh resets only that game's state and history.
 - A game’s used-content history is scoped to that game and lasts for the current Party Session.
 - A new Party Session clears all game states and used-content histories from the previous session.
 - There is no player-facing history page or score summary.
@@ -57,9 +58,11 @@ Removing a Skip control does not authorize the app to compel real-world particip
 ### 2.5 Difficulty and game settings
 
 - Difficulty levels remain Basic, Medium, and High.
-- Difficulty is selected independently for each game.
-- A global default difficulty may be configured and used as the initial value for games; changing one game’s difficulty does not silently change other games that already have a saved setting.
+- Difficulty is selected independently for each game, on that game's setup screen after the user selects its game card.
+- Do not show a global difficulty selector or a global default-difficulty setting on the home screen or in the app settings modal.
+- A newly opened game starts with Basic selected; the user can choose Basic, Medium, or High before pressing Start game.
 - Difficulty may be changed only before starting that game. It cannot be changed during active gameplay.
+- When a game already has a saved in-progress state, selecting its card shows **Resume game** and **Start a new game**. Starting fresh resets only that game's state and content history; other games in the Party Session remain unchanged.
 - Each game has its own Thai/English explanation for Basic, Medium, and High.
 - Difficulty may affect content intensity, task complexity, time rules, game-specific rules, randomization behavior, and presentation effects as appropriate to that game.
 - There is no separate intensity slider.
@@ -76,19 +79,32 @@ Removing a Skip control does not authorize the app to compel real-world particip
 ### 2.7 Language, layout, and preferences
 
 - Every content record carries Thai and English text together.
-- Changing the language changes the display language of the same content item; it must not select a different item.
-- Support portrait and landscape layouts.
-- Support phones, tablets, and desktop browsers. Multi-touch gameplay is optimized for touch-screen devices.
-- Keep six existing personal theme tokens as legacy design options only if they remain useful; V3 game screens may have their own game-specific visual identity within one shared design system.
-- Store lightweight preferences such as language, theme, sound, haptics, and fullscreen preference locally.
+- Changing language changes the display language of the same content item; it must not select a different item.
+- Support portrait and landscape layouts on phones, tablets and desktop browsers.
+- Hide visible native scrollbar tracks on the page in normal and Full Screen modes while preserving scrolling through mouse wheel, touchpad, touch gestures, and keyboard when content exceeds the viewport.
+- Keep the six existing theme options within the shared design system where useful; individual games may use their own visual identity.
+- Home is the default landing page on initial launch and after refresh. Restore the saved Party Session but do not automatically navigate into the last game.
+- Show the Settings gear only at the top-right of Home. Open a centered Settings modal; do not display Settings controls on game pages.
+- Move language and theme selection into the Settings modal.
+- Settings contains Sound Effects (On/Off and independent volume), Haptics (On/Off), and relevant sound/haptics test controls.
+- Do not include Game Defaults, global difficulty, Background Music controls, or a global background-music volume in Settings. Difficulty and game-specific options remain on each game's own setup page.
+- Full Screen is available from both Home and the game page, so it can be activated before selecting a game or while playing. New Party Session remains a separate control on the game page; neither control belongs in Settings.
 
 ### 2.8 Audio, haptics, notifications, and fullscreen
 
-- Provide separate controls for background music, sound effects, and their volume levels.
-- Provide an enable/disable setting for device vibration/haptics.
-- Provide a Full Screen button and attempt fullscreen at a user-initiated game-start interaction where the browser permits it.
-- Provide one in-app feedback event per triggering event. Do not duplicate the same event through multiple notification channels.
-- Default feedback is visual/in-app. Audio and haptics are optional preferences. Browser/system notifications are not required by default.
+- Music playback is provided by a separate floating Music Player available across Home and game pages. It replaces the former Background Music module; there is no Background Music setting in the Settings modal.
+- The Music Player accepts multiple local MP3 files and folder selection where supported. It provides Play/Pause, previous/next, seek, independent volume, shuffle and repeat controls.
+- Local files and object URLs stay in page memory only. Do not persist audio bytes, object URLs, or selected folders in localStorage or IndexedDB, and do not upload them to GitHub, a backend or any third party. Users must select local tracks again after refresh.
+- The Music Player accepts HTTPS playlist URLs. Embed supported YouTube, Spotify or SoundCloud URLs only where the provider permits; otherwise show a safe external link to the source service. Provider ads, login, subscription and embed restrictions remain controlled by the source service.
+- The Music Player's volume and preferences are independent from Sound Effects. Embedded cross-origin providers control their own volume; the application does not promise to control provider playback volume.
+- Sound Effects have a separate On/Off setting and volume slider. Sound Effects are enabled by default and use game-specific sound identities/profiles.
+- Haptics have an On/Off setting and are enabled by default. Use vibration only when the browser exposes the Vibration API and the preference is enabled. The app cannot confirm that a physical motor exists or that vibration was felt.
+- When vibration is unavailable or a request fails, use a visual pulse as the fallback. A visual cue may accompany supported requests because the browser cannot verify physical vibration. Do not substitute sound for unavailable vibration.
+- Provide a Full Screen button on both Home and the game page. It must be available before a game is selected; attempt fullscreen directly from the user's button press and from user-initiated Start/Resume actions when supported. Explain unsupported and failed cases honestly.
+- Detect iOS browser-tab mode versus Home Screen Standalone Mode using `navigator.standalone` and/or `(display-mode: standalone)`. In Safari tab mode, show Share → Add to Home Screen guidance; recognize Standalone Mode when launched from the Home Screen.
+- Warn that Safari and an iOS Home Screen web app may use separate local Session storage. Do not imply automatic migration between them.
+- Provide a separate New Party Session button on the game page; confirmation resets all V3 game states and histories.
+- Provide one in-app feedback event per triggering event. Do not duplicate the same event through multiple notification channels. Browser/system notifications are not required by default.
 - Game events that may produce feedback include wheel stop, new content reveal, timer expiry, content-pool exhaustion, and game exit/end. An event is announced only once.
 
 ## 3. Game requirements
@@ -220,7 +236,7 @@ Removing a Skip control does not authorize the app to compel real-world particip
 
 ## 7. Product decisions intentionally deferred
 
-- The exact home/entry-page composition is deferred to a later UI design decision.
+- The exact visual styling of the home page and Settings modal remains subject to iterative UI review; the required navigation and settings entry points are defined in Product Scope V3.0.
 - The final G8 house-rule text mapping is to be fixed in the G8 implementation specification before content authoring.
 - Detailed G7 false-start, simultaneous-release tie, touch-cancel, and round-timeout presentation is to be finalized in the G7 implementation specification and UAT.
 - Final per-game category enablement beyond the proposed lists is to be reviewed with each game's content pack before a category is exposed.

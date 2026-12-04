@@ -1,41 +1,60 @@
 # 1ZainWonglao
 
-**Product baseline: Product Scope V3.0 — approved 2026-12-03**
+**Product baseline: Product Scope V3.0 with V3.1 amendment — approved 2026-12-04**
 
 A local-first, single-device party-game web app. One shared device presents randomized prompts, commands, cards, and timed interactions while people coordinate and participate in person.
 
 ## V3 active product scope
 
 - Active games: G1 Random Wheel, G2 Never Have I Ever, G3 Most Likely To, G4 Truth or Dare, G7 Reaction Test, G8 King's Cup, and G9 Deep Talk.
-- Temporarily disabled: G5 Quiz and G6 Charades.
-- One Party Session can contain multiple games. Each game retains its own difficulty, current displayed content, interaction state, and no-repeat history.
-- No player roster, player/team turns, team mode, in-app voting, scores, rankings, Skip controls, or player-specific results.
+- Temporarily disabled: G5 Quiz and G6 Charades. Disabled games are not included in the V3 playable catalogue.
+- One Party Session can contain multiple games. Each game retains independent difficulty, current content, interaction state, and no-repeat history.
+- No accounts, login, rooms, backend, cloud sync, cross-device multiplayer, player roster, player/team turns, in-app voting, scores, rankings, Skip controls, or player-specific results.
 - Thai and English content are stored together on every content item.
-- Local-first persistence on the same browser profile/device. No accounts, backend, rooms, or cross-device synchronization.
-- Content ships in versioned repository-owned packs. No Admin Dashboard or user-created content editor is included.
-- A new Party Session clears per-game states and used-content history. An exhausted game pool is reset only after an explicit choice for that game.
+- Local-first persistence on the same browser profile/device. Legacy V2 records are preserved and are not deleted by the V3 migration.
+- Content ships in versioned repository-owned packs. No Admin dashboard or user-generated content is included.
 
-## V3 active game list
+## Phase status
 
-| ID | Game | Status |
+| Phase | Scope | Status |
 |---|---|---|
-| G1 | Random Wheel | Active |
-| G2 | Never Have I Ever | Active |
-| G3 | Most Likely To | Active |
-| G4 | Truth or Dare | Active |
-| G5 | Quiz | Temporarily disabled |
-| G6 | Charades | Temporarily disabled |
-| G7 | Reaction Test | Active |
-| G8 | King's Cup | Active |
-| G9 | Deep Talk | Active |
+| R0 | Requirement and architecture revision | Accepted and merged to `main` |
+| R1 | Single-device foundation | In UAT on `feature/v3-phase-r1-single-device-foundation` |
+| R2 | G1 Random Wheel | Planned |
+| R3 | G2 Never Have I Ever and G3 Most Likely To | Planned |
+| R4 | G4 Truth or Dare | Planned |
+| R5 | G7 Reaction Test | Planned |
+| R6 | G8 King's Cup | Planned |
+| R7 | G9 Deep Talk | Planned |
+| R8 | Content completion and integration | Planned |
 
-## Repository and delivery status
+## V3 implementation baseline
 
-- `main` is the last V2 implementation baseline (current main snapshot was audited in Phase R0).
-- Phase R0 architecture revision is being documented on `feature/v3-phase-r0-architecture-revision`.
-- Legacy PR #7 (V2 shared skip/quota/scoring rules) remains Draft and must not be merged as-is because its behavior conflicts with V3.
-- V3 implementation starts only after the Phase R0 architecture/scope review is accepted.
-- The V2 source code is retained during architecture review; no legacy player/session data is deleted by R0.
+Phase R1 provides:
+- A versioned V3 Party Session with an independent state map for each active game.
+- A V3 IndexedDB database separate from the V2 database.
+- Read-only inspection and backup of the V2 active session before a safe, limited migration.
+- Per-game difficulty, current bilingual content snapshot, no-repeat history, cycle number, and game-specific interaction state.
+- A per-game setup flow with difficulty selection and a Resume / Start New choice when that game already has saved state.
+- The app opens on Home at launch and after refresh. Saved per-game state is restored without automatic navigation into the last game.
+- A Settings gear appears on Home only and opens a centered modal for language, six themes, Sound Effects (On/Off and volume), Haptics (On/Off), and media tests. Difficulty remains in each game's setup page; there is no Game Defaults or global difficulty setting.
+- Sound Effects use an independent audio channel and volume, with game-specific sound profiles.
+- A separate floating Music Player is available across Home and game pages. It supports multi-file MP3 selection, folder selection where supported, playback controls, independent volume, shuffle and repeat. It reads embedded ID3 album artwork (APIC/PIC) from local MP3 files and shows a music-note fallback when no supported cover is embedded. Local audio and cover object URLs are held in page memory only and must be selected again after refresh; no audio is uploaded or persisted.
+- HTTPS playlist URLs may be embedded for supported YouTube, Spotify and SoundCloud URLs; otherwise the player opens the source service externally. Provider playback controls and volume remain under provider control.
+- Haptics are feature-detected. Unsupported vibration uses a visual pulse; even when the browser accepts a vibration request, physical vibration cannot be confirmed.
+- Full Screen is available from both Home and game pages, including before a game is selected, and is attempted from direct button presses and user-initiated Start/Resume actions when the browser permits it. iOS detects Safari versus Home Screen Standalone Mode and warns that Party Session storage may be separated.
+- Visible scrollbar tracks are hidden in normal and Full Screen views. Native scrolling remains available when content exceeds the viewport.
+
+The R1 game screen is a foundation/status view. Game-specific playable interfaces and full content packs are intentionally added in R2–R7.
+
+## Browser media notes
+
+- Browsers may require a real user interaction before Web Audio can play.
+- iPhone Safari does not support the standard Vibration API or arbitrary-element Fullscreen API. The app reports these capabilities instead of displaying false success.
+- Windows Chrome may expose a vibration method even when no vibration motor is present.
+- An iOS Home Screen web app uses Standalone display when launched from its icon. Safari and the installed web app may have separate local storage, so a saved Party Session may not carry across.
+- Local audio files remain in the browser profile where they were imported. They do not sync to GitHub, other browsers, other devices, or a newly installed iOS Home Screen app whose storage is separate.
+- Each selected local audio file is limited to 100 MB; actual storage capacity depends on the browser/device. MP3 and M4A are the recommended formats for cross-browser playback.
 
 ## Development environment
 
@@ -52,13 +71,4 @@ A local-first, single-device party-game web app. One shared device presents rand
     npm run typecheck
     npm run build
 
-## Current implementation notes
-
-The existing `main` branch still contains V2 player/team/GameRun implementation. V3 requirements are not yet implemented in runtime code. See:
-
-- `docs/product/master-requirements-v3.md`
-- `docs/architecture/adr/0007-multi-game-session-state.md`
-- `docs/architecture/adr/0008-game-specific-content-and-interactions.md`
-- `docs/phase-r0/phase-r0-architecture-revision.md`
-
-The product owner performs browser UAT. Each implementation Phase is merged only after manual acceptance and successful CI.
+The product owner performs browser UAT. Each implementation Phase uses its own feature branch and PR, and is merged only after successful CI and explicit manual acceptance.

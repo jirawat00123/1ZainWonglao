@@ -1,0 +1,84 @@
+import type { Language } from "./model";
+
+export type Theme = "midnight" | "ember" | "violet" | "paper" | "ocean" | "mint";
+
+export interface AppPreferences {
+  language: Language;
+  theme: Theme;
+  soundEffectsEnabled: boolean;
+  soundEffectsVolume: number;
+  hapticsEnabled: boolean;
+}
+
+const STORAGE_KEY = "1zw.v3.preferences.v2";
+const PREVIOUS_V3_STORAGE_KEY = "1zw.v3.preferences";
+const THEMES: Theme[] = ["midnight", "ember", "violet", "paper", "ocean", "mint"];
+
+export const DEFAULT_PREFERENCES: AppPreferences = {
+  language: "th",
+  theme: "midnight",
+  soundEffectsEnabled: true,
+  soundEffectsVolume: 0.72,
+  hapticsEnabled: true
+};
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function clampVolume(value: unknown, fallback: number): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) return fallback;
+  return Math.max(0, Math.min(1, value));
+}
+
+function normalizePreferences(value: unknown): AppPreferences | null {
+  if (!isRecord(value)) return null;
+  return {
+    language: value.language === "en" ? "en" : "th",
+    theme: typeof value.theme === "string" && THEMES.includes(value.theme as Theme)
+      ? value.theme as Theme
+      : "midnight",
+    soundEffectsEnabled: value.soundEffectsEnabled !== false,
+    soundEffectsVolume: clampVolume(value.soundEffectsVolume, DEFAULT_PREFERENCES.soundEffectsVolume),
+    hapticsEnabled: value.hapticsEnabled !== false
+  };
+}
+
+export function loadPreferences(): AppPreferences {
+  if (typeof localStorage === "undefined") return DEFAULT_PREFERENCES;
+
+  try {
+    const current = localStorage.getItem(STORAGE_KEY);
+    if (current) {
+      const normalized = normalizePreferences(JSON.parse(current) as unknown);
+      if (normalized) return normalized;
+    }
+
+    // Preserve compatible language, theme, effects and haptics preferences
+    // from the previous V3 schema. Obsolete background-music fields are ignored.
+    const previousV3 = localStorage.getItem(PREVIOUS_V3_STORAGE_KEY);
+    const previous = previousV3 ? normalizePreferences(JSON.parse(previousV3) as unknown) : null;
+    const oldLanguage = localStorage.getItem("1zw.v2.language");
+    const oldTheme = localStorage.getItem("1zw.v2.theme");
+
+    return {
+      ...DEFAULT_PREFERENCES,
+      language: previous?.language ?? (oldLanguage === "en" ? "en" : "th"),
+      theme: previous?.theme ?? (oldTheme && THEMES.includes(oldTheme as Theme) ? oldTheme as Theme : "midnight"),
+      soundEffectsEnabled: previous?.soundEffectsEnabled ?? true,
+      soundEffectsVolume: previous?.soundEffectsVolume ?? DEFAULT_PREFERENCES.soundEffectsVolume,
+      hapticsEnabled: previous?.hapticsEnabled ?? true
+    };
+  } catch {
+    return DEFAULT_PREFERENCES;
+  }
+}
+
+export function savePreferences(preferences: AppPreferences): void {
+  if (typeof localStorage === "undefined") return;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
+  } catch {
+    // Preference storage is optional; Party Session persistence remains independent.
+  }
+}

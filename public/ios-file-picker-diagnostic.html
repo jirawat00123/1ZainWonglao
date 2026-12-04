@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <title>iPhone File Picker Diagnostic</title>
+  <style>
+    :root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { max-width: 680px; margin: 0 auto; padding: 22px 16px calc(32px + env(safe-area-inset-bottom)); line-height: 1.5; }
+    h1 { font-size: 23px; margin: 8px 0; }
+    p { opacity: .8; }
+    .test { border: 1px solid #8886; border-radius: 14px; padding: 14px; margin: 16px 0; }
+    label { display: block; font-weight: 700; margin: 0 0 8px; }
+    input[type=file] { display: block; width: 100%; min-height: 48px; font-size: 16px; }
+    button { min-height: 42px; padding: 0 14px; margin-top: 8px; font-size: 15px; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #8882; padding: 12px; border-radius: 10px; min-height: 160px; font-size: 12px; }
+    .note { font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>iPhone MP3 File Picker Test</h1>
+  <p>This diagnostic page does not upload, save, or play files. It only checks whether the browser returns a selected file to the page.</p>
+
+  <section class="test">
+    <label for="plain-picker">Test A — Native file picker (no accept filter)</label>
+    <input id="plain-picker" type="file" multiple>
+    <p class="note">Choose the same MP3 from Files, then tap Open.</p>
+  </section>
+
+  <section class="test">
+    <label for="mp3-picker">Test B — MP3 extension filter</label>
+    <input id="mp3-picker" type="file" accept=".mp3" multiple>
+    <p class="note">Choose the same MP3 again, then tap Open.</p>
+  </section>
+
+  <section class="test">
+    <strong>Event log</strong>
+    <button id="clear-log" type="button">Clear log</button>
+    <pre id="log" aria-live="polite">Page ready. Select a file in Test A first.</pre>
+  </section>
+
+  <script>
+    (() => {
+      const output = document.getElementById("log");
+      const inputs = [
+        document.getElementById("plain-picker"),
+        document.getElementById("mp3-picker")
+      ];
+      const stamp = () => new Date().toLocaleTimeString();
+      const write = (message) => {
+        output.textContent += "\n[" + stamp() + "] " + message;
+        output.scrollTop = output.scrollHeight;
+      };
+      const inspect = (input, label, eventName) => {
+        const files = Array.from(input.files || []);
+        write(label + " / " + eventName + " / files=" + files.length);
+        files.forEach((file, index) => {
+          write("  #" + (index + 1) + " name=" + file.name + " type=" + (file.type || "(empty)") + " size=" + file.size + " bytes");
+          try {
+            const objectUrl = URL.createObjectURL(file);
+            write("  Blob URL: created successfully");
+            const audio = new Audio();
+            audio.preload = "metadata";
+            audio.addEventListener("loadedmetadata", () => {
+              write("  Audio metadata: loaded / duration=" + audio.duration);
+              URL.revokeObjectURL(objectUrl);
+            }, { once: true });
+            audio.addEventListener("error", () => {
+              write("  Audio metadata: error / mediaErrorCode=" + (audio.error?.code ?? "unknown"));
+              URL.revokeObjectURL(objectUrl);
+            }, { once: true });
+            audio.src = objectUrl;
+            audio.load();
+          } catch (error) {
+            write("  Blob/audio probe exception: " + String(error));
+          }
+        });
+      };
+      write("Environment / secureContext=" + window.isSecureContext
+        + " / crypto.randomUUID=" + typeof window.crypto?.randomUUID
+        + " / URL.createObjectURL=" + typeof URL.createObjectURL);
+
+      inputs.forEach((input, index) => {
+        const label = index === 0 ? "Test A" : "Test B";
+        ["input", "change", "cancel"].forEach((eventName) => {
+          input.addEventListener(eventName, () => inspect(input, label, eventName));
+        });
+        input.addEventListener("click", () => write(label + " / click"));
+      });
+
+      window.addEventListener("focus", () => {
+        write("window / focus / visibility=" + document.visibilityState);
+        inputs.forEach((input, index) => {
+          window.setTimeout(() => inspect(input, index === 0 ? "Test A" : "Test B", "focus-check"), 500);
+        });
+      });
+      window.addEventListener("pageshow", () => write("window / pageshow / visibility=" + document.visibilityState));
+      document.addEventListener("visibilitychange", () => write("document / visibilitychange / " + document.visibilityState));
+      document.getElementById("clear-log").addEventListener("click", () => {
+        output.textContent = "Log cleared. Select a file in Test A first.";
+      });
+    })();
+  </script>
+</body>
+</html>
