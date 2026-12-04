@@ -43,6 +43,7 @@ Phase R1 provides:
 - HTTPS playlist URLs may be embedded for supported YouTube, Spotify and SoundCloud URLs; otherwise the player opens the source service externally. Provider playback controls and volume remain under provider control.
 - Haptics are feature-detected. Unsupported vibration uses a visual pulse; even when the browser accepts a vibration request, physical vibration cannot be confirmed.
 - Full Screen is available from both Home and game pages, including before a game is selected, and is attempted from direct button presses and user-initiated Start/Resume actions when the browser permits it. iOS detects Safari versus Home Screen Standalone Mode and warns that Party Session storage may be separated.
+- Visible scrollbar tracks are hidden in normal and Full Screen views. Native scrolling remains available when content exceeds the viewport.
 
 The R1 game screen is a foundation/status view. Game-specific playable interfaces and full content packs are intentionally added in R2–R7.
 
