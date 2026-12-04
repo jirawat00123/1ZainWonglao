@@ -78,7 +78,7 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
     [difficulty, currentContentId, interaction.currentOutcomeId]
   );
   const resultText = currentOutcomeText(savedOutcome, currentContentSnapshot, language);
-  const exhausted = availableOutcomes.length === 0 && usedContentIds.length > 0;
+  const exhausted = !isSpinning && availableOutcomes.length === 0 && usedContentIds.length > 0;
   const totalOutcomes = getAvailableRandomWheelOutcomes(difficulty, []).length;
   const usedForDifficulty = totalOutcomes - availableOutcomes.length;
 
