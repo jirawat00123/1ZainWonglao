@@ -1,4 +1,4 @@
-import type { AppPreferences, MusicGenre, MusicPlaylist } from "./preferences";
+import type { AppPreferences } from "./preferences";
 import type { GameId } from "./model";
 
 export type FeedbackKind = "tap" | "confirm" | "warning" | "new-session";
@@ -29,10 +29,6 @@ const UI_SOUND_PROFILES: Record<FeedbackKind, { frequency: number; duration: num
 };
 
 let audioContext: AudioContext | null = null;
-let backgroundGain: GainNode | null = null;
-let backgroundTimer: number | null = null;
-let backgroundStepIndex = 0;
-let backgroundConfigKey: string | null = null;
 
 function getAudioContext(): AudioContext | null {
   if (typeof window === "undefined") return null;
