@@ -37,7 +37,9 @@ Phase R1 provides:
 - Per-game difficulty, current bilingual content snapshot, no-repeat history, cycle number, and game-specific interaction state.
 - A per-game setup flow with difficulty selection and a Resume / Start New choice when that game already has saved state.
 - A settings gear with a centered modal for language, themes, music, effects, and haptics; background music, effects, and haptics are enabled by default.
-- An audio unlock service, UI sound test, per-game sound preview profiles, guarded haptics test, and fullscreen capability feedback.
+- An audio unlock service, UI sound test, per-game sound preview profiles, and background music with Chill Lounge / Party Café, Upbeat Party, or R&B Couples plus Thai-inspired / International collections. Music is generated original instrumental audio and rotates automatically; individual tracks are not selectable.
+- Haptics are feature-detected. When Vibration API is unavailable, the same feedback setting uses a subtle visual pulse instead of claiming the device vibrated.
+- iOS detects Safari versus Home Screen Standalone Mode, displays Add to Home Screen guidance in Safari, and warns that locally saved Party Session data may be separated from the installed app.
 
 The R1 game screen is a foundation/status view. Game-specific playable interfaces and full content packs are intentionally added in R2–R7.
 
@@ -46,6 +48,8 @@ The R1 game screen is a foundation/status view. Game-specific playable interface
 - Browsers may require a real user interaction before Web Audio can play.
 - iPhone Safari does not support the standard Vibration API or arbitrary-element Fullscreen API. The app reports these capabilities instead of displaying false success.
 - Windows Chrome may expose a vibration method even when no vibration motor is present.
+- An iOS Home Screen web app uses Standalone display when launched from its icon. Safari and the installed web app may have separate local storage, so a saved Party Session may not carry across.
+- Music styles are original generated instrumentals, not streamed recordings of the example artists/tracks; the browser does not need a third-party music account.
 
 ## Development environment
 
