@@ -16,6 +16,41 @@ type PlaylistLink = {
   embedUrl: string | null;
 };
 
+const MUSIC_SETTINGS_KEY = "1zw.v2.music-player.settings";
+
+type MusicSettings = {
+  volume: number;
+  shuffle: boolean;
+  repeatMode: RepeatMode;
+};
+
+function readMusicSettings(): MusicSettings {
+  const fallback: MusicSettings = { volume: 0.8, shuffle: false, repeatMode: "off" };
+  try {
+    const raw = window.localStorage.getItem(MUSIC_SETTINGS_KEY);
+    if (!raw) return fallback;
+
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed !== "object" || parsed === null) return fallback;
+
+    const saved = parsed as Record<string, unknown>;
+    const savedVolume = typeof saved.volume === "number" && Number.isFinite(saved.volume)
+      ? Math.min(1, Math.max(0, saved.volume))
+      : fallback.volume;
+    const savedRepeat = saved.repeatMode === "all" || saved.repeatMode === "one" || saved.repeatMode === "off"
+      ? saved.repeatMode
+      : fallback.repeatMode;
+
+    return {
+      volume: savedVolume,
+      shuffle: typeof saved.shuffle === "boolean" ? saved.shuffle : fallback.shuffle,
+      repeatMode: savedRepeat,
+    };
+  } catch {
+    return fallback;
+  }
+}
+
 const copy = {
   th: {
     title: "เครื่องเล่นเพลง",
@@ -24,6 +59,10 @@ const copy = {
     linkTab: "Playlist URL",
     chooseFiles: "เลือกไฟล์ MP3",
     chooseMore: "เพิ่มเพลง",
+    chooseFolder: "เลือกโฟลเดอร์เพลง",
+    folderHelp: "ระบบจะค้นหาไฟล์ MP3 ในโฟลเดอร์และโฟลเดอร์ย่อย",
+    folderUnsupported: "เบราว์เซอร์นี้ไม่รองรับการเลือกโฟลเดอร์ กรุณาใช้ Chrome หรือ Edge รุ่นปัจจุบัน",
+
     localPrivacy: "เล่นจาก Browser เครื่องนี้เท่านั้น ไม่มีการอัปโหลดไฟล์ไปยังเซิร์ฟเวอร์",
     emptyTitle: "ยังไม่มีเพลงในรายการ",
     emptyDescription: "เลือกไฟล์ MP3 จากอุปกรณ์นี้เพื่อเริ่มเล่น",
@@ -64,6 +103,10 @@ const copy = {
     linkTab: "Playlist URL",
     chooseFiles: "Choose MP3 files",
     chooseMore: "Add songs",
+    chooseFolder: "Choose music folder",
+    folderHelp: "MP3 files in this folder and its subfolders will be added.",
+    folderUnsupported: "Folder selection is not supported in this browser. Please use a current version of Chrome or Edge.",
+
     localPrivacy: "Played in this browser only. Audio files are never uploaded to a server.",
     emptyTitle: "Your playlist is empty",
     emptyDescription: "Choose MP3 files from this device to start listening.",
@@ -177,6 +220,7 @@ export default function MusicPlayer({ language }: { language: Language }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const objectUrlsRef = useRef<Map<string, string>>(new Map());
   const autoplayOnTrackChangeRef = useRef(false);
+  const folderInputRef = useRef<HTMLInputElement | null>(null);
 
   const [isOpen, setIsOpen] = useState(false);
   const [sourceTab, setSourceTab] = useState<SourceTab>("local");
@@ -185,9 +229,10 @@ export default function MusicPlayer({ language }: { language: Language }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [volume, setVolume] = useState(0.8);
-  const [shuffle, setShuffle] = useState(false);
-  const [repeatMode, setRepeatMode] = useState<RepeatMode>("off");
+  const [initialSettings] = useState<MusicSettings>(() => readMusicSettings());
+  const [volume, setVolume] = useState(initialSettings.volume);
+  const [shuffle, setShuffle] = useState(initialSettings.shuffle);
+  const [repeatMode, setRepeatMode] = useState<RepeatMode>(initialSettings.repeatMode);
   const [playlistInput, setPlaylistInput] = useState("");
   const [playlist, setPlaylist] = useState<PlaylistLink | null>(null);
   const [message, setMessage] = useState("");
@@ -195,6 +240,23 @@ export default function MusicPlayer({ language }: { language: Language }) {
   const currentTrack = tracks.find((track) => track.id === currentTrackId) ?? null;
   const playbackErrorRef = useRef(t.playbackError);
   playbackErrorRef.current = t.playbackError;
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(MUSIC_SETTINGS_KEY, JSON.stringify({
+        volume,
+        shuffle,
+        repeatMode,
+      } satisfies MusicSettings));
+    } catch {
+      // Keep playback controls usable when browser storage is unavailable.
+    }
+  }, [volume, shuffle, repeatMode]);
+
+  useEffect(() => {
+    folderInputRef.current?.setAttribute("webkitdirectory", "");
+    folderInputRef.current?.setAttribute("directory", "");
+  }, []);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -235,9 +297,7 @@ export default function MusicPlayer({ language }: { language: Language }) {
     };
   }, []);
 
-  function addFiles(event: ChangeEvent<HTMLInputElement>) {
-    const selectedFiles = Array.from(event.currentTarget.files ?? []);
-    event.currentTarget.value = "";
+  function addSelectedFiles(selectedFiles: File[]) {
     if (selectedFiles.length === 0) return;
 
     const acceptedFiles = selectedFiles.filter((file) =>
@@ -249,7 +309,8 @@ export default function MusicPlayer({ language }: { language: Language }) {
       const id = crypto.randomUUID();
       const sourceUrl = URL.createObjectURL(file);
       objectUrlsRef.current.set(id, sourceUrl);
-      return { id, name: file.name, sourceUrl };
+      const relativePath = (file as File & { webkitRelativePath?: string }).webkitRelativePath;
+      return { id, name: relativePath || file.name, sourceUrl };
     });
 
     if (additions.length > 0) {
@@ -260,6 +321,28 @@ export default function MusicPlayer({ language }: { language: Language }) {
     }
 
     if (rejectedCount > 0) setMessage(t.unsupportedFiles);
+  }
+
+  function addFiles(event: ChangeEvent<HTMLInputElement>) {
+    const selectedFiles = Array.from(event.currentTarget.files ?? []);
+    event.currentTarget.value = "";
+    addSelectedFiles(selectedFiles);
+  }
+
+  function addFolderFiles(event: ChangeEvent<HTMLInputElement>) {
+    const selectedFiles = Array.from(event.currentTarget.files ?? []);
+    event.currentTarget.value = "";
+    if (selectedFiles.length === 0) return;
+
+    const includesRelativePaths = selectedFiles.some((file) =>
+      Boolean((file as File & { webkitRelativePath?: string }).webkitRelativePath)
+    );
+    if (!includesRelativePaths) {
+      setMessage(t.folderUnsupported);
+      return;
+    }
+
+    addSelectedFiles(selectedFiles);
   }
 
   function removeTrack(trackId: string) {
@@ -432,11 +515,32 @@ export default function MusicPlayer({ language }: { language: Language }) {
 
           {sourceTab === "local" ? (
             <div className="music-local">
-              <label className="music-file-picker">
-                <input type="file" accept=".mp3,audio/mpeg" multiple onChange={addFiles} />
-                <span aria-hidden="true">＋</span>
-                {tracks.length > 0 ? t.chooseMore : t.chooseFiles}
-              </label>
+              <div className="music-picker-actions">
+                <label className="music-file-picker">
+                  <input type="file" accept=".mp3,audio/mpeg" multiple onChange={addFiles} />
+                  <span aria-hidden="true">＋</span>
+                  {tracks.length > 0 ? t.chooseMore : t.chooseFiles}
+                </label>
+                <button
+                  type="button"
+                  className="music-folder-picker"
+                  onClick={() => folderInputRef.current?.click()}
+                >
+                  <span aria-hidden="true">📁</span>
+                  {t.chooseFolder}
+                </button>
+                <input
+                  ref={folderInputRef}
+                  className="music-folder-input"
+                  type="file"
+                  accept=".mp3,audio/mpeg"
+                  multiple
+                  onChange={addFolderFiles}
+                  tabIndex={-1}
+                  aria-hidden="true"
+                />
+              </div>
+              <p className="music-folder-help">{t.folderHelp}</p>
               <p className="music-privacy"><span aria-hidden="true">🔒</span> {t.localPrivacy}</p>
 
               {tracks.length === 0 ? (
