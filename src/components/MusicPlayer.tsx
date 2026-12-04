@@ -61,6 +61,8 @@ const copy = {
     chooseFiles: "เลือกไฟล์ MP3",
     chooseMore: "เพิ่มเพลง",
     chooseFolder: "เลือกโฟลเดอร์เพลง",
+    selectingFile: "กำลังรอรับไฟล์ MP3 จาก Files...",
+    noFileReceived: "ไม่ได้รับไฟล์กลับจากตัวเลือกไฟล์ กรุณาลองเลือก MP3 อีกครั้ง",
     folderHelp: "ระบบจะค้นหาไฟล์ MP3 ในโฟลเดอร์และโฟลเดอร์ย่อย",
     folderUnsupported: "เบราว์เซอร์นี้ไม่รองรับการเลือกโฟลเดอร์ กรุณาใช้ Chrome หรือ Edge รุ่นปัจจุบัน",
 
@@ -105,6 +107,8 @@ const copy = {
     chooseFiles: "Choose MP3 files",
     chooseMore: "Add songs",
     chooseFolder: "Choose music folder",
+    selectingFile: "Waiting for an MP3 file from Files...",
+    noFileReceived: "The file picker did not return a file. Please try selecting the MP3 again.",
     folderHelp: "MP3 files in this folder and its subfolders will be added.",
     folderUnsupported: "Folder selection is not supported in this browser. Please use a current version of Chrome or Edge.",
 
@@ -142,6 +146,21 @@ const copy = {
     fileOnly: "Plays on this device only",
   },
 } as const;
+
+function isMp3File(file: File): boolean {
+  const filename = file.name.toLowerCase();
+  const mimeType = file.type.toLowerCase();
+
+  // iOS may report different valid MP3 MIME aliases. The extension is the
+  // primary picker filter so WebKit does not misclassify audio MIME filters.
+  return filename.endsWith(".mp3") || [
+    "audio/mpeg",
+    "audio/mp3",
+    "audio/mpeg3",
+    "audio/x-mp3",
+    "audio/x-mpeg3",
+  ].includes(mimeType);
+}
 
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -299,11 +318,12 @@ export default function MusicPlayer({ language }: { language: Language }) {
   }, []);
 
   function addSelectedFiles(selectedFiles: File[]) {
-    if (selectedFiles.length === 0) return;
+    if (selectedFiles.length === 0) {
+      setMessage(t.noFileReceived);
+      return;
+    }
 
-    const acceptedFiles = selectedFiles.filter((file) =>
-      file.type === "audio/mpeg" || file.name.toLowerCase().endsWith(".mp3")
-    );
+    const acceptedFiles = selectedFiles.filter(isMp3File);
     const rejectedCount = selectedFiles.length - acceptedFiles.length;
 
     const additions = acceptedFiles.map((file) => {
@@ -518,7 +538,13 @@ export default function MusicPlayer({ language }: { language: Language }) {
             <div className="music-local">
               <div className="music-picker-actions">
                 <label className="music-file-picker">
-                  <input type="file" accept=".mp3,audio/mpeg" multiple onChange={addFiles} />
+                  <input
+                    type="file"
+                    accept=".mp3"
+                    multiple
+                    onClick={() => setMessage(t.selectingFile)}
+                    onChange={addFiles}
+                  />
                   <span aria-hidden="true">＋</span>
                   {tracks.length > 0 ? t.chooseMore : t.chooseFiles}
                 </label>
@@ -534,7 +560,7 @@ export default function MusicPlayer({ language }: { language: Language }) {
                   ref={folderInputRef}
                   className="music-folder-input"
                   type="file"
-                  accept=".mp3,audio/mpeg"
+                  accept=".mp3"
                   multiple
                   onChange={addFolderFiles}
                   tabIndex={-1}
