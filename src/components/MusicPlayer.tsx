@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { readMp3CoverArt } from "../utils/mp3CoverArt";
 import "./MusicPlayer.css";
 
 type Language = "th" | "en";
@@ -9,6 +10,7 @@ type LocalTrack = {
   id: string;
   name: string;
   sourceUrl: string;
+  coverUrl: string | null;
 };
 
 type PlaylistLink = {
@@ -261,6 +263,8 @@ export default function MusicPlayer({ language }: { language: Language }) {
   const t = copy[language];
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const objectUrlsRef = useRef<Map<string, string>>(new Map());
+  const coverObjectUrlsRef = useRef<Map<string, string>>(new Map());
+  const activeTrackIdsRef = useRef<Set<string>>(new Set());
   const autoplayOnTrackChangeRef = useRef(false);
   const folderInputRef = useRef<HTMLInputElement | null>(null);
   const localFileInputRef = useRef<HTMLInputElement | null>(null);
@@ -339,6 +343,9 @@ export default function MusicPlayer({ language }: { language: Language }) {
     return () => {
       objectUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
       objectUrlsRef.current.clear();
+      coverObjectUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
+      coverObjectUrlsRef.current.clear();
+      activeTrackIdsRef.current.clear();
     };
   }, []);
 
@@ -352,13 +359,17 @@ export default function MusicPlayer({ language }: { language: Language }) {
     const rejectedCount = selectedFiles.length - acceptedFiles.length;
 
     const additions: LocalTrack[] = [];
+    const coverReadTasks: Array<{ trackId: string; file: File }> = [];
+
     for (const file of acceptedFiles) {
       try {
         const id = createLocalTrackId();
         const sourceUrl = URL.createObjectURL(file);
         objectUrlsRef.current.set(id, sourceUrl);
+        activeTrackIdsRef.current.add(id);
         const relativePath = (file as File & { webkitRelativePath?: string }).webkitRelativePath;
-        additions.push({ id, name: relativePath || file.name, sourceUrl });
+        additions.push({ id, name: relativePath || file.name, sourceUrl, coverUrl: null });
+        coverReadTasks.push({ trackId: id, file });
       } catch {
         setMessage(t.noFileReceived);
       }
@@ -369,6 +380,24 @@ export default function MusicPlayer({ language }: { language: Language }) {
       setCurrentTrackId((current) => current ?? additions[0].id);
       setSourceTab("local");
       setMessage("");
+
+      // Read artwork asynchronously so a large ID3 tag never delays adding
+      // the track or starting playback.
+      coverReadTasks.forEach(({ trackId, file }) => {
+        void readMp3CoverArt(file).then((coverArt) => {
+          if (!coverArt || !activeTrackIdsRef.current.has(trackId)) return;
+
+          try {
+            const coverUrl = URL.createObjectURL(coverArt.blob);
+            coverObjectUrlsRef.current.set(trackId, coverUrl);
+            setTracks((current) => current.map((track) =>
+              track.id === trackId ? { ...track, coverUrl } : track
+            ));
+          } catch {
+            // Album art is optional; playback must continue if image URLs fail.
+          }
+        });
+      });
     }
 
     if (rejectedCount > 0) setMessage(t.unsupportedFiles);
@@ -460,6 +489,12 @@ export default function MusicPlayer({ language }: { language: Language }) {
       URL.revokeObjectURL(sourceUrl);
       objectUrlsRef.current.delete(trackId);
     }
+    activeTrackIdsRef.current.delete(trackId);
+    const coverUrl = coverObjectUrlsRef.current.get(trackId);
+    if (coverUrl) {
+      URL.revokeObjectURL(coverUrl);
+      coverObjectUrlsRef.current.delete(trackId);
+    }
 
     const remaining = tracks.filter((track) => track.id !== trackId);
     setTracks(remaining);
@@ -479,6 +514,9 @@ export default function MusicPlayer({ language }: { language: Language }) {
     autoplayOnTrackChangeRef.current = false;
     objectUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
     objectUrlsRef.current.clear();
+    coverObjectUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
+    coverObjectUrlsRef.current.clear();
+    activeTrackIdsRef.current.clear();
     setTracks([]);
     setCurrentTrackId(null);
     setIsPlaying(false);
@@ -672,7 +710,11 @@ export default function MusicPlayer({ language }: { language: Language }) {
               ) : (
                 <>
                   <div className="music-current">
-                    <div className="music-disc" aria-hidden="true">♫</div>
+                    <div className="music-disc" aria-hidden="true">
+                      {currentTrack?.coverUrl
+                        ? <img src={currentTrack.coverUrl} alt="" />
+                        : <span>♫</span>}
+                    </div>
                     <div className="music-current-copy">
                       <span>{t.nowPlaying}</span>
                       <strong title={currentTrack?.name ?? ""}>{currentTrack?.name ?? t.noTrack}</strong>
@@ -731,6 +773,9 @@ export default function MusicPlayer({ language }: { language: Language }) {
                             togglePlayback();
                           }
                         }}>
+                          <span className="music-track-art" aria-hidden="true">
+                            {track.coverUrl ? <img src={track.coverUrl} alt="" /> : <span>♫</span>}
+                          </span>
                           <span className="music-track-number">{track.id === currentTrackId && isPlaying ? "♫" : String(index + 1).padStart(2, "0")}</span>
                           <span className="music-track-name" title={track.name}>{track.name}</span>
                         </button>
