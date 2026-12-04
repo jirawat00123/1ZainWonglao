@@ -81,6 +81,7 @@ Removing a Skip control does not authorize the app to compel real-world particip
 - Every content record carries Thai and English text together.
 - Changing language changes the display language of the same content item; it must not select a different item.
 - Support portrait and landscape layouts on phones, tablets and desktop browsers.
+- Hide visible native scrollbar tracks on the page in normal and Full Screen modes while preserving scrolling through mouse wheel, touchpad, touch gestures, and keyboard when content exceeds the viewport.
 - Keep the six existing theme options within the shared design system where useful; individual games may use their own visual identity.
 - Home is the default landing page on initial launch and after refresh. Restore the saved Party Session but do not automatically navigate into the last game.
 - Show the Settings gear only at the top-right of Home. Open a centered Settings modal; do not display Settings controls on game pages.
