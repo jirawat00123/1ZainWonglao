@@ -664,6 +664,7 @@ export default function MusicPlayer({ language }: { language: Language }) {
                   <input
                     ref={localFileInputRef}
                     type="file"
+                    accept=".mp3"
                     multiple
                     onClick={() => {
                       setMessage(t.selectingFile);
