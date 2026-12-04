@@ -760,15 +760,15 @@ function App() {
               <label className="setting-control">
                 <span>{getText(language, "รายการเพลง", "Music collection")}</span>
                 <select value={preferences.backgroundMusicPlaylist} onChange={(event) => updatePreference("backgroundMusicPlaylist", event.target.value as MusicPlaylist)}>
-                  <option value="thai">{getText(language, "ไทย · ดนตรีบรรเลง", "Thai instrumental")}</option>
-                  <option value="international">{getText(language, "สากล · ดนตรีบรรเลง", "International instrumental")}</option>
+                  <option value="thai">{getText(language, "ไทย", "Thai")}</option>
+                  <option value="international">{getText(language, "สากล", "International")}</option>
                 </select>
                 <small>{getText(language, "เลือกคลังเพลงที่ต้องการจัดการ หรือเล่นเพลงจากไฟล์ของคุณเอง", "Choose the collection to manage or play your own audio files.")}</small>
               </label>
 
               <section className="setting-control local-audio-library">
                 <span>{getText(language, "ไฟล์เพลงจากเครื่อง", "Local audio files")}</span>
-                <p>{getText(language, "เลือก MP3, M4A, AAC, WAV, OGG หรือ OPUS ได้หลายไฟล์ เพลงจะเล่นต่อกันและวนกลับเพลงแรกเมื่อจบรายการ", "Add multiple MP3, M4A, AAC, WAV, OGG or OPUS files. Tracks play in sequence and loop back to the first when the list ends.")}</p>
+                <p>{getText(language, "เลือก MP3, M4A, AAC, WAV, OGG หรือ OPUS ได้หลายไฟล์ (ไม่เกิน 100 MB ต่อไฟล์) เพลงจะเล่นต่อกันและวนกลับเพลงแรกเมื่อจบรายการ", "Add multiple MP3, M4A, AAC, WAV, OGG or OPUS files (up to 100 MB each). Tracks play in sequence and loop back to the first when the list ends.")}</p>
                 <small>{getText(language, "รายการปัจจุบัน: ", "Current collection: ") + currentLocalAudioTracks.length + getText(language, " เพลง", " tracks")}</small>
                 <input
                   ref={localAudioInputRef}
@@ -803,7 +803,7 @@ function App() {
                   <button className="button primary test-button" disabled={currentLocalAudioTracks.length === 0 || !preferences.backgroundMusicEnabled} onClick={toggleLocalAudioPlayback}>
                     {getText(language, localAudioPlaying ? "หยุดชั่วคราว" : "เล่นเพลง", localAudioPlaying ? "Pause" : "Play music")}
                   </button>
-                  <small>{localAudioMessage ?? getText(language, "ไฟล์เพลงจะเก็บเฉพาะในเบราว์เซอร์นี้ ไม่ถูกอัปโหลดเข้า GitHub หรือเซิร์ฟเวอร์", "Audio files stay in this browser only. They are not uploaded to GitHub or a server.")}</small>
+                  <small>{localAudioMessage ?? getText(language, "ไฟล์เพลงเก็บเฉพาะในเบราว์เซอร์/อุปกรณ์นี้ ไม่ถูกอัปโหลดเข้า GitHub หรือเซิร์ฟเวอร์ และไม่ซิงก์ข้ามเครื่อง", "Audio files stay in this browser/device only. They are not uploaded to GitHub or a server, and do not sync across devices.")}</small>
                 </div>
                 {currentLocalAudioTracks.find((track) => track.id === localAudioCurrentTrackId) && (
                   <small>{getText(language, "กำลังเลือก: ", "Selected: ") + (currentLocalAudioTracks.find((track) => track.id === localAudioCurrentTrackId)?.name ?? "")}</small>
