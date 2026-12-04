@@ -6,6 +6,7 @@ import {
 import { loadPlayers, savePlayers, createPlayer, type Player } from "./data/playerRepository";
 import GameSessionFlow from "./components/GameSessionFlow";
 import ResumeSessionBanner from "./components/ResumeSessionBanner";
+import MusicPlayer from "./components/MusicPlayer";
 
 type Language = "th" | "en";
 type Theme = "midnight" | "ember" | "violet" | "paper" | "ocean" | "mint";
@@ -555,6 +556,7 @@ export default function App() {
         </nav>
       </header>
       {pageContent}
+      <MusicPlayer language={language} />
       <footer className="site-footer"><span>© 2026 1ZainWonglao</span><span>{t.footer}</span></footer>
     </div>
   );
