@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { GAMES } from "./v3/catalog";
 import {
   createDefaultGameState,
@@ -23,16 +23,21 @@ import {
   getHapticsSupport,
   playGameSound,
   playUiSoundTest,
-  startBackgroundMusic,
-  stopBackgroundMusic,
   triggerHaptic,
   triggerVisualFeedback,
   unlockAudio
 } from "./v3/media";
 import { getFullscreenSupport, toggleAppFullscreen } from "./v3/fullscreen";
+import { deleteLocalAudioTrack, listLocalAudioTracks, saveLocalAudioFiles, type StoredLocalAudioTrack } from "./v3/localAudioLibrary";
 
 type StorageState = "loading" | "saved" | "saving" | "error";
 type Page = "home" | "game";
+type LocalAudioEntry = Omit<StoredLocalAudioTrack, "blob"> & { objectUrl: string };
+
+function formatFileSize(size: number): string {
+  if (size < 1024 * 1024) return Math.max(1, Math.round(size / 1024)) + " KB";
+  return (size / (1024 * 1024)).toFixed(1) + " MB";
+}
 
 const THEME_OPTIONS: { id: Theme; label: { th: string; en: string } }[] = [
   { id: "midnight", label: { th: "Midnight · กรมท่า", en: "Midnight" } },
@@ -78,12 +83,33 @@ function App() {
   const [soundPreviewGameId, setSoundPreviewGameId] = useState<GameId>("random-wheel");
   const [hapticsTestMessage, setHapticsTestMessage] = useState<string | null>(null);
   const [soundTestMessage, setSoundTestMessage] = useState<string | null>(null);
+  const [localAudioTracks, setLocalAudioTracks] = useState<LocalAudioEntry[]>([]);
+  const [localAudioCurrentTrackId, setLocalAudioCurrentTrackId] = useState<string | null>(null);
+  const [localAudioPlaying, setLocalAudioPlaying] = useState(false);
+  const [localAudioMessage, setLocalAudioMessage] = useState<string | null>(null);
+  const localAudioElementRef = useRef<HTMLAudioElement | null>(null);
+  const localAudioInputRef = useRef<HTMLInputElement | null>(null);
+  const localAudioObjectUrlsRef = useRef<string[]>([]);
+  const localAudioAutoStartAttemptedRef = useRef(false);
 
   const language = preferences.language;
   const currentGame = selectedGameId ? GAMES.find((game) => game.id === selectedGameId) ?? null : null;
   const currentGameState = selectedGameId && session ? session.games[selectedGameId] ?? null : null;
   const hapticsSupport = getHapticsSupport();
   const fullscreenSupport = getFullscreenSupport();
+  const currentLocalAudioTracks = useMemo(
+    () => localAudioTracks.filter((track) => track.genre === preferences.backgroundMusicGenre && track.playlist === preferences.backgroundMusicPlaylist),
+    [localAudioTracks, preferences.backgroundMusicGenre, preferences.backgroundMusicPlaylist]
+  );
+  const currentExternalPlaylistUrl = preferences.musicPlaylistLinks[preferences.backgroundMusicGenre][preferences.backgroundMusicPlaylist];
+  const safeExternalPlaylistUrl = (() => {
+    try {
+      const url = new URL(currentExternalPlaylistUrl);
+      return url.protocol === "https:" ? url.toString() : "";
+    } catch {
+      return "";
+    }
+  })();
 
   useEffect(() => {
     let cancelled = false;
