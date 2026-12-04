@@ -74,8 +74,8 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
   );
   const displayedOutcomes = isSpinning && spinOutcomes ? spinOutcomes : availableOutcomes;
   const savedOutcome = useMemo(
-    () => getAvailableRandomWheelOutcomes(difficulty, []).find((item) => item.id === interaction.currentOutcomeId),
-    [difficulty, interaction.currentOutcomeId]
+    () => getAvailableRandomWheelOutcomes(difficulty, []).find((item) => item.id === (currentContentId ?? interaction.currentOutcomeId)),
+    [difficulty, currentContentId, interaction.currentOutcomeId]
   );
   const resultText = currentOutcomeText(savedOutcome, currentContentSnapshot, language);
   const exhausted = availableOutcomes.length === 0 && usedContentIds.length > 0;
@@ -196,7 +196,13 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
         </div>
 
         <aside className="random-wheel-side-panel">
-          {resultText ? (
+          {isSpinning ? (
+            <div className="random-wheel-empty-card" role="status" aria-live="polite">
+              <span className="eyebrow">{language === "th" ? "กำลังหมุนวงล้อ" : "WHEEL SPINNING"}</span>
+              <h2>{language === "th" ? "ลุ้นคำสั่งถัดไป..." : "The next command is coming..."}</h2>
+              <p>{language === "th" ? "วงล้อกำลังชะลอความเร็ว" : "The wheel is slowing down."}</p>
+            </div>
+          ) : resultText ? (
             <div className="random-wheel-result-card" aria-live="polite">
               <span className="eyebrow">{language === "th" ? "ผลลัพธ์ล่าสุด" : "LATEST RESULT"}</span>
               <h2>{language === "th" ? "คำสั่งของคุณ" : "Your command"}</h2>
