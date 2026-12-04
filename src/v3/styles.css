@@ -211,3 +211,44 @@ button:focus-visible,input:focus-visible,select:focus-visible { outline:2px soli
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; }
 }
+
+
+/* Browser capability fallback and iOS Home Screen guidance */
+.install-notice {
+  width: min(1160px, calc(100% - 48px));
+  display: grid;
+  gap: 6px;
+  margin: 14px auto 0;
+  padding: 15px 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--line));
+  border-radius: 15px;
+  color: var(--text);
+  background: var(--accent-soft);
+}
+.install-notice strong { font-size: 11px; }
+.install-notice p { margin: 0; color: var(--text); font-size: 10px; line-height: 1.7; }
+.install-notice small { color: var(--muted); font-size: 9px; line-height: 1.7; }
+.setting-control small { line-height: 1.7; }
+:root::after {
+  content: "";
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 18%, transparent), transparent 72%);
+}
+:root.visual-feedback-active::after {
+  animation: visualFeedbackPulse 220ms ease-out;
+}
+@keyframes visualFeedbackPulse {
+  0% { opacity: 0; }
+  22% { opacity: .78; }
+  100% { opacity: 0; }
+}
+@media(max-width:640px) {
+  .install-notice { width: calc(100% - 30px); margin-top: 10px; padding: 13px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  :root.visual-feedback-active::after { animation: none; }
+}
