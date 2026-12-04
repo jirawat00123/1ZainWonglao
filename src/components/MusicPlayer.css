@@ -87,3 +87,11 @@
 @media(max-width:380px) {
   .music-picker-actions { grid-template-columns:1fr; }
 }
+
+
+/* Embedded MP3 album artwork */
+.music-disc { overflow:hidden; }
+.music-disc img { width:100%;height:100%;display:block;object-fit:cover; }
+.music-disc>span { display:block; }
+.music-track-art { width:30px;height:30px;flex:0 0 auto;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);border-radius:7px;color:var(--accent);background:var(--panel);font-size:15px; }
+.music-track-art img { width:100%;height:100%;display:block;object-fit:cover; }
