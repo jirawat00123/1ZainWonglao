@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { GAMES } from "./v3/catalog";
 import MusicPlayer from "./components/MusicPlayer";
+import RandomWheelGame from "./components/games/RandomWheelGame";
+import type { RandomWheelOutcome } from "./v3/games/randomWheelContent";
 import {
   createDefaultGameState,
   type Difficulty,
@@ -244,6 +246,78 @@ function App() {
     setResumeChoice(false);
     setRulesOpen(false);
     notify(getText(language, "เตรียมเกมใหม่แล้ว เลือกระดับความยากก่อนเริ่ม", "A fresh game is ready. Choose a difficulty before starting."), "confirm");
+  }
+
+  function handleRandomWheelSpinStart(): void {
+    void playGameSound("random-wheel", "action", preferences);
+  }
+
+  function recordRandomWheelResult(outcome: RandomWheelOutcome, rotation: number): void {
+    if (!session || selectedGameId !== "random-wheel") return;
+    const current = session.games["random-wheel"];
+    if (!current || current.interaction.kind !== "random-wheel") return;
+    if (current.usedContentIds.includes(outcome.id)) return;
+
+    const nextState: GameSessionState = {
+      ...current,
+      currentContentId: outcome.id,
+      currentContentSnapshot: outcome.prompt,
+      usedContentIds: [...current.usedContentIds, outcome.id],
+      interaction: {
+        kind: "random-wheel",
+        phase: "result",
+        currentOutcomeId: outcome.id,
+        rotation
+      },
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({
+      ...session,
+      activeGameId: "random-wheel",
+      games: { ...session.games, "random-wheel": nextState }
+    });
+  }
+
+  function handleRandomWheelSpinStop(): void {
+    void playGameSound("random-wheel", "success", preferences);
+    if (preferences.hapticsEnabled) {
+      if (hapticsSupport.supported) triggerHaptic([18, 35, 24]);
+      triggerVisualFeedback();
+    }
+  }
+
+  function resetRandomWheelCycle(): void {
+    if (!session || selectedGameId !== "random-wheel") return;
+    const current = session.games["random-wheel"];
+    if (!current || current.interaction.kind !== "random-wheel") return;
+
+    const nextState: GameSessionState = {
+      ...current,
+      currentContentId: null,
+      currentContentSnapshot: null,
+      usedContentIds: [],
+      cycleNumber: current.cycleNumber + 1,
+      interaction: {
+        kind: "random-wheel",
+        phase: "idle",
+        currentOutcomeId: null,
+        rotation: 0
+      },
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({
+      ...session,
+      activeGameId: "random-wheel",
+      games: { ...session.games, "random-wheel": nextState }
+    });
+    notify(getText(language, "เริ่มรอบคำสั่งใหม่แล้ว", "A new command cycle has started."), "confirm");
+  }
+
+  function exitCurrentGame(): void {
+    setPage("home");
+    setSelectedGameId(null);
+    setResumeChoice(false);
+    setRulesOpen(false);
   }
 
   async function startNewSession(): Promise<void> {
@@ -491,16 +565,34 @@ function App() {
                   <p className="difficulty-description">{currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</p>
                 </div>
 
-                <div className="foundation-card">
-                  <span className="foundation-icon">✦</span>
-                  <h2>{getText(language, "บันทึกสถานะเกมเรียบร้อย", "Game state is saved")}</h2>
-                  <p>{getText(language, "โครงสร้าง Session ของเกมนี้พร้อมแล้ว หน้าการเล่นและเนื้อหาจริงจะถูกเพิ่มใน Phase เฉพาะของเกม", "This game's Session foundation is ready. Its playable interface and content will arrive in its dedicated implementation phase.")}</p>
-                  <div className="state-summary">
-                    <div><small>{getText(language, "ระดับความยาก", "Difficulty")}</small><strong>{difficultyLabel(currentGameState.difficulty, language)}</strong></div>
-                    <div><small>{getText(language, "รอบเนื้อหา", "Content cycle")}</small><strong>#{currentGameState.cycleNumber}</strong></div>
-                    <div><small>{getText(language, "รายการที่ใช้แล้ว", "Used content")}</small><strong>{currentGameState.usedContentIds.length}</strong></div>
+                {currentGame.id === "random-wheel" && currentGameState.interaction.kind === "random-wheel" ? (
+                  <RandomWheelGame
+                    language={language}
+                    difficulty={currentGameState.difficulty}
+                    interaction={currentGameState.interaction}
+                    usedContentIds={currentGameState.usedContentIds}
+                    currentContentId={currentGameState.currentContentId}
+                    currentContentSnapshot={currentGameState.currentContentSnapshot}
+                    cycleNumber={currentGameState.cycleNumber}
+                    soundPreferences={preferences}
+                    onSpinStart={handleRandomWheelSpinStart}
+                    onRecordResult={recordRandomWheelResult}
+                    onSpinStop={handleRandomWheelSpinStop}
+                    onResetCycle={resetRandomWheelCycle}
+                    onExitGame={exitCurrentGame}
+                  />
+                ) : (
+                  <div className="foundation-card">
+                    <span className="foundation-icon">✦</span>
+                    <h2>{getText(language, "บันทึกสถานะเกมเรียบร้อย", "Game state is saved")}</h2>
+                    <p>{getText(language, "โครงสร้าง Session ของเกมนี้พร้อมแล้ว หน้าการเล่นและเนื้อหาจริงจะถูกเพิ่มใน Phase เฉพาะของเกม", "This game's playable interface and content will arrive in its dedicated implementation phase.")}</p>
+                    <div className="state-summary">
+                      <div><small>{getText(language, "ระดับความยาก", "Difficulty")}</small><strong>{difficultyLabel(currentGameState.difficulty, language)}</strong></div>
+                      <div><small>{getText(language, "รอบเนื้อหา", "Content cycle")}</small><strong>#{currentGameState.cycleNumber}</strong></div>
+                      <div><small>{getText(language, "รายการที่ใช้แล้ว", "Used content")}</small><strong>{currentGameState.usedContentIds.length}</strong></div>
+                    </div>
                   </div>
-                </div>
+                )}
               </>
             )}
 

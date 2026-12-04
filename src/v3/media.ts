@@ -113,6 +113,24 @@ async function playUiTone(kind: FeedbackKind, volume: number): Promise<boolean> 
   }
 }
 
+/** Short mechanical tick used while the Random Wheel is rotating. */
+export function playWheelTickSound(preferences: AppPreferences): boolean {
+  if (!preferences.soundEffectsEnabled || preferences.soundEffectsVolume <= 0) return false;
+  const context = getAudioContext();
+  if (!context) return false;
+
+  if (context.state === "suspended") {
+    void context.resume().catch(() => undefined);
+    return false;
+  }
+  if (context.state !== "running") return false;
+
+  const frequency = 760 + Math.random() * 220;
+  const peak = Math.max(0.001, Math.min(0.095, preferences.soundEffectsVolume * 0.052));
+  scheduleTone(context, frequency, "square", context.currentTime + 0.002, 0.032, peak);
+  return true;
+}
+
 export async function playGameSound(
   gameId: GameId,
   event: GameSoundEvent,
