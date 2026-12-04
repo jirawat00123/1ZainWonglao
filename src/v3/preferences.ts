@@ -3,6 +3,7 @@ import type { Language } from "./model";
 export type Theme = "midnight" | "ember" | "violet" | "paper" | "ocean" | "mint";
 export type MusicGenre = "chill-lounge" | "upbeat-party" | "rnb-couples";
 export type MusicPlaylist = "thai" | "international";
+export type MusicPlaylistLinks = Record<MusicGenre, Record<MusicPlaylist, string>>;
 
 export interface AppPreferences {
   language: Language;
@@ -11,6 +12,7 @@ export interface AppPreferences {
   backgroundMusicVolume: number;
   backgroundMusicGenre: MusicGenre;
   backgroundMusicPlaylist: MusicPlaylist;
+  musicPlaylistLinks: MusicPlaylistLinks;
   soundEffectsEnabled: boolean;
   soundEffectsVolume: number;
   hapticsEnabled: boolean;
@@ -22,6 +24,38 @@ const THEMES: Theme[] = ["midnight", "ember", "violet", "paper", "ocean", "mint"
 const MUSIC_GENRES: MusicGenre[] = ["chill-lounge", "upbeat-party", "rnb-couples"];
 const MUSIC_PLAYLISTS: MusicPlaylist[] = ["thai", "international"];
 
+const EMPTY_PLAYLIST_LINKS: MusicPlaylistLinks = {
+  "chill-lounge": { thai: "", international: "" },
+  "upbeat-party": { thai: "", international: "" },
+  "rnb-couples": { thai: "", international: "" }
+};
+
+function normalizePlaylistLink(value: unknown): string {
+  if (typeof value !== "string" || !value.trim()) return "";
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === "https:" ? url.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
+function normalizePlaylistLinks(value: unknown): MusicPlaylistLinks {
+  const record = isRecord(value) ? value : {};
+  const result: MusicPlaylistLinks = {
+    "chill-lounge": { ...EMPTY_PLAYLIST_LINKS["chill-lounge"] },
+    "upbeat-party": { ...EMPTY_PLAYLIST_LINKS["upbeat-party"] },
+    "rnb-couples": { ...EMPTY_PLAYLIST_LINKS["rnb-couples"] }
+  };
+  for (const genre of MUSIC_GENRES) {
+    const group = isRecord(record[genre]) ? record[genre] as Record<string, unknown> : {};
+    for (const playlist of MUSIC_PLAYLISTS) {
+      result[genre][playlist] = normalizePlaylistLink(group[playlist]);
+    }
+  }
+  return result;
+}
+
 export const DEFAULT_PREFERENCES: AppPreferences = {
   language: "th",
   theme: "midnight",
@@ -29,6 +63,7 @@ export const DEFAULT_PREFERENCES: AppPreferences = {
   backgroundMusicVolume: 0.32,
   backgroundMusicGenre: "chill-lounge",
   backgroundMusicPlaylist: "thai",
+  musicPlaylistLinks: EMPTY_PLAYLIST_LINKS,
   soundEffectsEnabled: true,
   soundEffectsVolume: 0.72,
   hapticsEnabled: true
@@ -58,6 +93,7 @@ function normalizePreferences(value: unknown): AppPreferences | null {
     backgroundMusicPlaylist: typeof value.backgroundMusicPlaylist === "string" && MUSIC_PLAYLISTS.includes(value.backgroundMusicPlaylist as MusicPlaylist)
       ? value.backgroundMusicPlaylist as MusicPlaylist
       : DEFAULT_PREFERENCES.backgroundMusicPlaylist,
+    musicPlaylistLinks: normalizePlaylistLinks(value.musicPlaylistLinks),
     soundEffectsEnabled: value.soundEffectsEnabled !== false,
     soundEffectsVolume: clampVolume(value.soundEffectsVolume, DEFAULT_PREFERENCES.soundEffectsVolume),
     hapticsEnabled: value.hapticsEnabled !== false
@@ -89,6 +125,7 @@ export function loadPreferences(): AppPreferences {
       backgroundMusicVolume: previous?.backgroundMusicVolume ?? DEFAULT_PREFERENCES.backgroundMusicVolume,
       backgroundMusicGenre: previous?.backgroundMusicGenre ?? DEFAULT_PREFERENCES.backgroundMusicGenre,
       backgroundMusicPlaylist: previous?.backgroundMusicPlaylist ?? DEFAULT_PREFERENCES.backgroundMusicPlaylist,
+      musicPlaylistLinks: previous?.musicPlaylistLinks ?? DEFAULT_PREFERENCES.musicPlaylistLinks,
       soundEffectsEnabled: previous?.soundEffectsEnabled ?? true,
       soundEffectsVolume: previous?.soundEffectsVolume ?? DEFAULT_PREFERENCES.soundEffectsVolume,
       hapticsEnabled: previous?.hapticsEnabled ?? true
