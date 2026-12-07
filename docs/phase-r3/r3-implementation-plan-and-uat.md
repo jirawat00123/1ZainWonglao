@@ -2,7 +2,7 @@
 
 - Branch: `feature/v3-phase-r3-g2-g3-gameplay`
 - Scope: G2 Never Have I Ever + G3 Most Likely To
-- Status: Requirements approved; implementation pending
+- Status: Requirements approved; initial G2/G3 model, registry and gameplay components delivered on the feature branch; final validation and UAT pending
 
 ## 1. Implementation sequence
 
@@ -14,42 +14,42 @@
 - [ ] Open the Phase R3 Draft PR.
 
 ### R3-B — Content model and session migration
-- [ ] Add typed General / Adult mode metadata for G2 and G3.
-- [ ] Extend G2 interaction state to persist ready / transition / displayed card state.
-- [ ] Extend G3 interaction state with entering / reading / countdown / point phases and timestamps.
-- [ ] Preserve existing V3 game states and add backward-compatible defaulting / migration.
-- [ ] Add tests for mode isolation, multi-category pool composition and independent game histories.
+- [x] Add typed General / Adult mode metadata for G2 and G3.
+- [x] Extend G2 interaction state to persist ready / transition / displayed card state.
+- [x] Extend G3 interaction state with entering / reading / countdown / point phases and timestamps.
+- [x] Add backward-compatible normalization for existing G2/G3 interaction states and missing adult acknowledgement; regression tests still pending.
+- [ ] Add automated tests for mode isolation, multi-category pool composition and independent game histories.
 
 ### R3-C — Content pack authoring and validation
-- [ ] Author six G2 packs (General / Adult × Basic / Medium / High), 60 records per pack.
-- [ ] Author six G3 packs (General / Adult × Basic / Medium / High), 70 records per pack.
-- [ ] Complete Thai and native-sounding English editorial review.
-- [ ] Add registry validators for totals, metadata, uniqueness, bilingual fields and category balance.
-- [ ] Complete safety review of all adult and drink-related content.
+- [x] Generate six G2 seed packs (General / Adult × Basic / Medium / High), 60 records per pack; editorial review pending.
+- [x] Generate six G3 seed packs (General / Adult × Basic / Medium / High), 70 records per pack; editorial review pending.
+- [ ] Complete Thai and native-sounding English editorial review of all 780 seed records.
+- [x] Add runtime registry validators for totals, metadata, uniqueness, bilingual fields and category balance.
+- [ ] Complete editorial safety review of all adult and drink-related content.
 
 ### R3-D — G2 gameplay
-- [ ] Build the G2 setup for mode, difficulty and multi-category selection.
-- [ ] Implement the 20+ adult mode acknowledgement gate.
-- [ ] Implement card-back, card reveal, tap-to-next and no-progress-counter behavior.
-- [ ] Integrate persistence, Resume / Start New, content exhaustion and shared media feedback.
+- [x] Build G2 setup for mode, difficulty and multi-category selection.
+- [x] Implement the 20+ adult-mode acknowledgement gate for setup, start and resume paths.
+- [x] Implement card-back, card reveal, tap-to-next and no-progress-counter behavior.
+- [x] Integrate prompt persistence, Resume / Start New state contract, exhaustion choices and shared media feedback; browser UAT pending.
 - [ ] Run G2-specific automated and manual checks.
 
 ### R3-E — G3 gameplay
-- [ ] Build the G3 setup for mode, difficulty and multi-category selection.
-- [ ] Implement the 20+ adult mode acknowledgement gate.
-- [ ] Implement prompt entry, 5-second reading phase, 3–2–1 countdown and persistent POINT phase.
-- [ ] Implement timestamp-based timer restoration on refresh / Resume.
-- [ ] Integrate persistence, no-repeat, content exhaustion and shared media feedback.
+- [x] Build G3 setup for mode, difficulty and multi-category selection.
+- [x] Implement the 20+ adult-mode acknowledgement gate for setup, start and resume paths.
+- [x] Implement prompt entry, 5-second reading phase, 3–2–1 countdown and persistent POINT phase.
+- [x] Implement timestamp-based timer restoration on refresh / Resume.
+- [x] Integrate prompt persistence, no-repeat history, exhaustion choices and shared media feedback; browser UAT pending.
 - [ ] Run G3-specific automated and manual checks.
 
 ### R3-F — Integration and acceptance
 - [ ] Verify both games independently and in alternating order within one Party Session.
 - [ ] Verify G1 / G4 / G7 / G8 / G9 session state remains intact.
-- [ ] Run Typecheck and Production Build on the latest PR head.
+- [x] GitHub Actions Typecheck and Production Build passed on branch head `cb5ca1bbe2ab819abf5914fba8be8146b71fdb4a`; rerun after subsequent exhaustion-dialog changes.
 - [ ] Complete G2 and G3 Windows Chrome UAT.
 - [ ] Complete G2 and G3 iPhone Safari UAT in portrait and landscape.
 - [ ] Fix findings and retest.
-- [ ] Obtain explicit owner acceptance before merge.
+- [ ] Obtain explicit owner acceptance for G2 and G3 before merge.
 - [ ] Merge PR and create `v3.0-r3` only after acceptance.
 
 ## 2. Source files expected to change
