@@ -52,8 +52,9 @@ export default function MostLikelyToGame({
 
   useEffect(() => {
     if (interaction.phase !== "reading" && interaction.phase !== "countdown") return;
+    const activeTimedPhase = interaction.phase;
     const sync = () => {
-      const snapshot = resolveG3TimedPhase(interaction.phase, interaction.phaseStartedAt, Date.now());
+      const snapshot = resolveG3TimedPhase(activeTimedPhase, interaction.phaseStartedAt, Date.now());
       setNow(Date.now());
       if (
         snapshot.phase !== interaction.phase
