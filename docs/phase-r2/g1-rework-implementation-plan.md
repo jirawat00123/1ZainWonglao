@@ -36,7 +36,7 @@ Target pack matrix:
 | Adult (20+) | 60 | 60 | 60 | 180 |
 | **Total** | **120** | **120** | **120** | **360** |
 
-Each pack contains exactly ten records per category. General Basic, General Medium and General High are approved and stored in their respective approved-content-pack files. The three Adult packs remain pending content review and must not be fabricated or marked approved.
+Each pack contains exactly ten records per category. General Basic, General Medium, General High and Adult Basic are approved and stored in their respective approved-content-pack files. Adult Medium and Adult High remain pending content review and must not be fabricated or marked approved.
 
 Suggested TypeScript model:
 
@@ -234,5 +234,5 @@ Wheel category positions, RNG mapping, timing, and task data must remain identic
 
 - Implementing new gameplay/content for G2–G9.
 - Creating a player roster, player database, team system, turns, voting, scores or rankings.
-- Finishing the remaining five content packs without owner review.
+- Drafting or approving Adult Medium / Adult High without owner review.
 - Merging the PR or marking it ready before Windows/iPhone UAT passes.
