@@ -1,4 +1,4 @@
-# G1 Random Wheel — ชุดคำสั่งทั้งหมดที่อนุมัติแล้ว
+# Legacy G1 Random Wheel — ชุดคำสั่งจากแผนเดิมที่ถูกแทนที่
 
 > **LEGACY / SUPERSEDED — revised 2026-12-07.** This file belongs to the former G1 model (50 General + 20 mixed-pool 18+ per difficulty, with the old six-family taxonomy). It is retained only as historical reference. Do not use these records in the new G1 production catalog. The new approved source for General Basic is `general-basic-approved-content-pack.md`; the other five new 60-item packs are pending owner review.
 
