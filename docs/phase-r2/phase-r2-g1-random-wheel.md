@@ -56,9 +56,9 @@ The wheel always contains exactly six equal slices (60 degrees each). A slice re
 ### 2.2 Data / RNG layer — two independent draws
 
 1. Category RNG independently selects one of the six categories.
-2. Animate the wheel to the slice corresponding to that category.
-3. Task RNG selects one record from the ten records in the chosen mode + difficulty + category pool.
-4. Reveal the task in the result card after the wheel stops.
+2. Task RNG selects one record from the ten records in the chosen mode + difficulty + category pool. Lock the category/task pair before animation begins.
+3. Animate the wheel to the slice corresponding to the locked category. Keep the task hidden during the spin.
+4. Reveal the preselected task in the result card only after the wheel visibly stops and the reveal delay completes.
 
 Repeat behavior is explicitly unrestricted:
 - The same category may be selected consecutively.
