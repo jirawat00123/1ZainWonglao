@@ -1,109 +1,150 @@
-# G1 Random Wheel — Content Creation and QA Plan
+# G1 Random Wheel — Revised Content Creation and QA Plan
 
-## Status
+## Status and approval record
 
-- G1 Specification approved by product owner on 2026-12-07.
-- **Quantity approved:** 50 General + 20 18+ per difficulty (70 total when Include 18+ is enabled).
-- **Wheel representation approved:** symbols + colors only; no long text on segments.
-- **iPhone overlay behavior approved:** tap to dismiss with strict event isolation; a second tap is required to spin again.
-- **Basic General 50 + Basic 18+ 20 approved by product owner on 2026-12-07.**
-- Basic, Medium and High prompt text are approved by the product owner on 2026-12-07.
+- Revised G1 direction approved on 2026-12-07.
+- Six fixed wheel categories and two-layer randomization approved.
+- Category repetition and task repetition are allowed; no no-repeat logic.
+- General and Adult are separate modes. Each has Basic / Medium / High.
+- Target: six content packs × 60 records = **360 bilingual records**, exactly ten records per category in every pack.
+- **General Basic: 60 records approved on 2026-12-07.**
+- General Medium, General High, Adult Basic, Adult Medium and Adult High: pending proposal and explicit owner approval.
+- Previous 210 records (50 General + 20 Adult/18+ per difficulty) are legacy content and are superseded. They are not approved for the new G1 production catalog.
 
-The product owner requires each difficulty pack to be proposed and approved before implementation. All three difficulty packs (Basic, Medium and High) are approved. G1 implementation and integration are in progress; manual UAT remains outstanding. Do not copy the old 36 generated samples into production data.
+## 1. Six category definitions
 
-## 1. Quantity
+| Category ID | Name | Symbol | Color | Intent |
+|---|---|---|---|---|
+| duel | Duel | ⚔️ | Blue | Short individual 1v1 competitions |
+| quick-reflex | Quick Reflex | ⚡ | Yellow | Fast recall, timed answers and reactions |
+| chaos-rule | Chaos Rule | 🚫 | Purple | Temporary group behavior/speech constraints |
+| neighbor-challenge | Neighbor Challenge | 👉 | Green | Immediate challenge assigned by spinner to left/right neighbor |
+| shot-penalty | Shot Penalty | 🥃 | Orange | Direct shot outcomes with a clearly defined recipient |
+| luck-wildcard | Luck / Wildcard | 🎲 | Pink | Lucky escape, group outcomes, extra spin, shield, dealer's choice and re-spin |
 
-- The product owner approved 50 General commands + 20 18+ commands per difficulty on 2026-12-07.
-- When Include 18+ is off, the General pool has 50 items. When on, the combined eligible pool has 70 items.
-- Apply the same approved counts to Basic, Medium and High.
+Every pack contains exactly ten items in each category. The wheel uses the six symbols/colors only; tasks remain in the data layer.
 
-## 2. Content families
+## 2. Six-pack content matrix
 
-Every proposal should be assigned one primary family and optional authoring tags:
+| Mode | Difficulty | General / Adult | Quantity | Status |
+|---|---|---|---:|---|
+| General | Basic | General Basic | 60 | **Approved** |
+| General | Medium | General Medium | 60 | Pending review |
+| General | High | General High | 60 | Pending review |
+| Adult (20+) | Basic | Adult Basic | 60 | Pending review |
+| Adult (20+) | Medium | Adult Medium | 60 | Pending review |
+| Adult (20+) | High | Adult High | 60 | Pending review |
+| **Total** |  |  | **360** | One pack approved |
 
-| Code | Family | Content intent |
-|---|---|---|
-| A | Challenge / Action | Immediate, easy-to-understand action or reaction |
-| B | Performance / Creativity | Singing, dancing, improvisation, entertaining or creating |
-| C | Question | Personal stories, conversation starters and questions |
-| D | Humour | Funny behaviour, impressions, voices and playful moments |
-| E | Friends / Relationships | Compliments and friendly interactions |
-| F | Special / Random Events | Safe chance-based events, special rules, reroll or escape outcomes |
+Source of truth:
+- Approved: `general-basic-approved-content-pack.md`
+- Engineering/spec: `phase-r2-g1-random-wheel.md`, `g1-rework-implementation-plan.md`
 
-These are internal authoring tags only. G1 has no category picker.
+Do not use the previous Basic / Medium / High proposal files or the previous 210-record combined file as the new production catalog. They are archived/superseded reference material only.
 
-## 3. Difficulty matrix
+## 3. G1 voice and gameplay
 
-| Level | Desired experience |
-|---|---|
-| Basic | Easy, relaxed, low embarrassment |
-| Medium | More thought/action and a stronger challenge |
-| High | More expressive, bold and entertaining, while remaining voluntary and safe |
+G1 must emphasize:
+- Quick 5–10 second mini-games and duels.
+- Fast reflex / quick-thinking actions.
+- Immediate challenges to one neighboring person.
+- Temporary rules with both speech-based and behavior-based constraints.
+- Chance-based outcomes, including safe escape, dealer choice, double spin and group outcomes.
+- Clear and immediate shot penalty when a task calls for one.
 
-Difficulty describes challenge/intensity, not permission to cross safety boundaries.
+Avoid:
+- Long personal storytelling and reflective conversation (G2 / G9 territory).
+- Whole-group voting or "who is most likely" judgments (G3 territory).
+- Generic broad Truth-or-Dare prompts (G4 territory).
+- Teams, team names, team scoring or assigning a participant through an app roster.
 
-## 4. 18+ pool
+Thai should sound natural, direct, playful and energetic. English should be idiomatic party-game language with equivalent meaning and timing.
 
-- Keep 18+ as a separate content flag/pool, not a difficulty.
-- It is off by default and is included only after the setup warning/confirmation.
-- When enabled, it is mixed into the regular difficulty pool; there is no 18+-only game mode.
-- The exact number of 18+ records is TBD.
-- 18+ consent is not blanket consent to every prompt.
+## 4. Mode and difficulty
 
-## 5. Required content record fields
+General and Adult are completely separate content pools. Adult is not a toggle that adds records into General.
 
-Each proposed record should carry:
+Both modes have Basic / Medium / High:
+- Basic: immediate, easy-to-understand mini-games, one-shot penalty where specified.
+- Medium: more demanding timing / performance / competition; one or two shots according to the individual task.
+- High: strongest intensity; maximum two shots per affected person per result.
+- Adult (20+): maximum two shots per affected person per result at every Adult difficulty. Adult content may contain consensual light intimacy / physical closeness, but never assume consent.
+
+## 5. Shot and consent rules
+
+- Agree on one standard shot size before the session.
+- Drinking is never compulsory. Any participant may decline, choose the permitted alternative, or pause at any time.
+- Never instruct chugging, finishing a whole glass/bottle, waterfall drinking or rapid/forced consumption.
+- Basic: one shot where a task specifies a shot penalty.
+- Medium: one or two shots according to the task.
+- High and all Adult packs: never more than two shots per affected person per result.
+- Group-wide outcome: one shot per person.
+- No teams.
+- No result may exceed the global two-shot cap per affected person.
+
+Required setup message:
+- TH: "ตกลงขนาดช็อตมาตรฐานร่วมกันก่อนเริ่ม และสามารถปฏิเสธหรือหยุดพักได้ทุกเมื่อ"
+- EN: "Agree on a standard shot size before starting. Anyone may decline or take a break at any time."
+
+Adult pack mandatory per-record text:
+- TH: "ทุกฝ่ายต้องยินยอม หากไม่สะดวกสามารถเลือกรับช็อตแทนได้ทันที"
+- EN: "Everyone involved must consent. Anyone who is uncomfortable may choose the shot alternative immediately."
+
+The Adult line must be included in every Adult record's Thai and English prompt, even though the setup page also shows a mode-level consent warning. Consent may be withdrawn at any time.
+
+## 6. Adult content boundaries
+
+Adult mode is intended for players aged 20+ and may include light consensual closeness such as linking arms, close eye contact, whispering near an ear, feeding a snack/drink, or playful preference/weak-spot guessing.
+
+Do not:
+- Treat Adult mode selection as blanket consent.
+- Require contact or proximity without every involved person's active consent.
+- Make private disclosures, phone access, account access, messages or public posts a condition of success.
+- Use pressure, humiliation or retaliation when someone refuses.
+- Exceed two shots per affected person per result.
+
+Reduce repetitive "say a pick-up line" prompts. Prefer blush-inducing, playful, flustering and heart-racing interactions with explicit consent and the immediate shot alternative.
+
+## 7. Required record structure
+
+Each content record should include:
 
 - Stable unique ID.
 - Game ID = G1.
+- Mode = General / Adult.
 - Difficulty = Basic / Medium / High.
-- Content family A–F (internal tag).
-- Content maturity flag = General or 18+.
-- Thai short title / Thai full instruction.
-- English short title / English full instruction.
-- Wheel symbol key and family color key. The approved approach is symbol + color only, with no long text label on the wedge. Add an 18+ marker layered over the family symbol for 18+ items.
-- Safety/editorial notes for reviewer.
-- Content-pack version.
+- Category ID = one of six approved IDs.
+- Thai title and full instruction.
+- English title and full instruction.
+- Optional time limit in seconds.
+- Penalty shot count (0, 1 or 2) and clear recipient/condition.
+- Adult-only per-task consent and shot-alternative clause.
+- Pack version.
 
-## 6. Content review workflow
+Validation must enforce:
+1. Exactly 60 records in each completed pack.
+2. Exactly ten records per category.
+3. Unique IDs across all six packs.
+4. Thai and English title/prompt present.
+5. Mode, difficulty and category match pack metadata.
+6. Shot limits are valid.
+7. Every Adult task contains required consent language in both languages.
+8. No team-based tasks or in-app player roster dependency.
 
-1. Prepare a complete proposal for one difficulty at a time, including its General and separately marked 18+ candidates where appropriate.
-2. Present the full Thai/English text in a review table.
-3. Check for semantic duplicates and overly similar prompts.
-4. Check that every task is individual-targeted; no team/participant assignment is required by the app.
-5. Review language for natural Thai party tone and idiomatic English.
-6. Review difficulty consistency and the balance across families A–F.
-7. Review safety, privacy and consent requirements.
-8. Receive explicit product-owner approval before adding any record to the production code/content pack.
-9. Update content version and automated QA tests only after approval.
+## 8. Approval workflow
 
-## 7. Non-negotiable editorial guardrails from V3.0
+1. Present one complete 60-record pack at a time.
+2. Keep 10 records per category.
+3. Review Thai tone and idiomatic English together.
+4. Check task clarity, duration, repeatability and distinction from G2/G3/G4/G9.
+5. Check shot amount, recipient, per-result cap and consent language.
+6. Check duplicates within and across previously approved packs.
+7. Receive explicit owner approval before adding the pack to production code or marking it approved.
+8. Run the pack validation before implementation.
 
-Reject or rewrite proposals that:
+## 9. Files
 
-- Require finishing a drink, multiple shots, chugging, waterfall or continued drinking.
-- Pressure or compel someone to drink alcohol or specify an unsafe quantity.
-- Require physical contact without everyone involved consenting.
-- Require access to another person's private data, phone contents, account, messages or social posts without permission.
-- Make sharing private material or posting publicly a condition of success.
-- Present 18+ selection as consent to every subsequent individual activity.
+- `general-basic-approved-content-pack.md` — new approved General Basic 60-item source of truth.
+- `basic-content-pack-proposal.md`, `medium-content-pack-proposal.md`, `high-content-pack-proposal.md`, and `all-g1-approved-content-packs.md` — legacy / superseded records from the former 210-item mixed-pool plan. Do not use as the new production catalog.
+- `g1-rework-implementation-plan.md` — technical implementation plan.
 
-Prefer a safe alternative or simulated version while retaining the party-game tone.
-
-## 8. Content proposals
-
-- `basic-content-pack-proposal.md` contains 50 General + 20 18+ bilingual Basic prompts; **approved by owner on 2026-12-07**.
-- `medium-content-pack-proposal.md` contains 50 General + 20 18+ bilingual Medium prompts; **approved by owner on 2026-12-07**.
-- `high-content-pack-proposal.md` contains 50 General + 20 18+ bilingual High prompts; **approved by owner on 2026-12-07**.
-- The Basic proposal includes a proposed symbol/color mapping for the six authoring families.
-
-## 9. Approval record
-
-| Pack | Proposed count | Owner decision | Status |
-|---|---:|---|---|
-| Basic General | 50 | Approved 2026-12-07 | Approved content document |
-| Basic 18+ | 20 | Approved 2026-12-07 | Approved content document |
-| Medium General | 50 | Approved 2026-12-07 | Approved content document |
-| Medium 18+ | 20 | Approved 2026-12-07 | Approved content document |
-| High General | 50 | Approved 2026-12-07 | Approved content document |
-| High 18+ | 20 | Approved 2026-12-07 | Approved content document |
