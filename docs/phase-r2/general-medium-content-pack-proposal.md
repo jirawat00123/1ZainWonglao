@@ -1,10 +1,10 @@
-# G1 Random Wheel — General Medium Content Pack Proposal
+# G1 General Medium — Review Draft (Approved; superseded by final pack)
 
 - Project: 1ZainWonglao
 - Game: G1 Random Wheel
 - Mode: **General**
 - Difficulty: **Medium**
-- Status: **Draft for product-owner review — not approved**
+- Status: **Historical review draft — approved and promoted to the source-of-truth file**
 - Pack size: **60 records — 10 per category**
 - Language: Thai and English
 - Category structure: same six fixed wheel categories as General Basic
@@ -151,4 +151,4 @@ Please review:
 5. Is the Thai natural and playful, and is the English idiomatic with the same intent?
 6. Are any tasks unclear, impractical in a seated group, or likely to cause accidental contact / spill risk?
 
-**Approval gate:** This is a proposal only. Do not mark General Medium approved or add it to production source until the product owner explicitly approves it.
+**Approval record:** The product owner approved this reviewed text on 2026-12-07. The canonical approved copy is `general-medium-approved-content-pack.md`.
