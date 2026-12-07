@@ -280,19 +280,18 @@ Style selection is cosmetic only. Changing style during a spin or after a result
 - [ ] Exit confirmation, resume, refresh and Start New all preserve/reset only the specified G1 state.
 - [ ] Other game sessions remain unchanged.
 
-## 11. Deliberately open decisions — do not assume
+## 11. Decisions confirmed on 2026-12-07
 
-1. Final number of General commands per difficulty.
-2. Final number of 18+ commands per difficulty.
-3. Exact segment label strategy (short text, symbol/icon, numbered/symbolic labels, or hybrid).
-4. Final detail of the iPhone overlay's dismiss/continue interaction; it must be prototyped to preserve the intended tap-centre-to-spin experience.
-5. Final approved prompt wording and content QA. No previous sample prompt is automatically approved.
+1. **Quantity:** 50 General + 20 18+ items per difficulty (70 total when Include 18+ is enabled).
+2. **Wheel wedges:** symbol + color only; no long text labels. Use a distinct symbol/color treatment per authoring family, with an additional 18+ marker layered over the family symbol where applicable.
+3. **iPhone result overlay:** tap the result card to dismiss it. The dismissal tap must not pass through to the wheel; a separate second tap on the centre starts the next spin.
+4. **Content wording:** the Basic pack is proposed separately for owner review. No prompt is approved for production until the owner explicitly approves it.
 
 ## 12. Implementation gate
 
 Do not change G1 application code, replace content data or claim R2 gameplay is accepted until:
 1. Product owner approves this specification. **Completed on 2026-12-07.**
-2. Product owner approves the content-count target and segment-label design.
-3. Assistant submits a complete proposed Content Pack for review.
+2. Product owner approves the content quantity and symbol/color representation. **Quantity and symbol-only direction confirmed on 2026-12-07; family mapping is proposed for review.**
+3. Assistant submits a complete proposed Content Pack for review. **Basic pack submitted for review on 2026-12-07.**
 4. Product owner approves the Content Pack.
 5. Only then may implementation work resume on the R2 branch.
