@@ -3,17 +3,19 @@
 ## Status
 
 - G1 Specification approved by product owner on 2026-12-07.
-- Content quantity and wheel segment-label strategy remain pending owner decision.
+- **Quantity approved:** 50 General + 20 18+ per difficulty (70 total when Include 18+ is enabled).
+- **Wheel representation approved:** symbols + colors only; no long text on segments.
+- **iPhone overlay behavior approved:** tap to dismiss with strict event isolation; a second tap is required to spin again.
+- Basic General/18+ prompt proposal is submitted separately for owner approval.
 - No proposed prompt text is approved for production.
 
 The product owner asked the assistant to propose a new G1 content collection and submit it for approval before implementation. No content in this plan is approved prompt text. Do not copy the old 36 generated samples into production data.
 
 ## 1. Quantity
 
-- Final target count is deferred by the product owner.
-- V3.0 Master Requirements currently specify at least 50 G1 commands per difficulty. Keep this as the provisional floor until the product owner explicitly approves a change.
-- The count of 18+ commands is not yet specified.
-- Do not generate/commit a production pack against an assumed count.
+- The product owner approved 50 General commands + 20 18+ commands per difficulty on 2026-12-07.
+- When Include 18+ is off, the General pool has 50 items. When on, the combined eligible pool has 70 items.
+- Apply the same approved counts to Basic, Medium and High.
 
 ## 2. Content families
 
@@ -59,7 +61,7 @@ Each proposed record should carry:
 - Content maturity flag = General or 18+.
 - Thai short title / Thai full instruction.
 - English short title / English full instruction.
-- Optional compact wheel label or icon key (pending segment-label decision).
+- Wheel symbol key and family color key. The approved approach is symbol + color only, with no long text label on the wedge. Add an 18+ marker layered over the family symbol for 18+ items.
 - Safety/editorial notes for reviewer.
 - Content-pack version.
 
@@ -88,13 +90,19 @@ Reject or rewrite proposals that:
 
 Prefer a safe alternative or simulated version while retaining the party-game tone.
 
-## 8. Approval record
+## 8. Basic proposal submitted for review
+
+- `basic-content-pack-proposal.md` contains 50 General and 20 18+ bilingual candidate prompts.
+- All rows are proposals, not approved production content.
+- The proposal includes a suggested symbol/color mapping for the six authoring families.
+
+## 9. Approval record
 
 | Pack | Proposed count | Owner decision | Status |
 |---|---:|---|---|
-| Basic General | TBD | Pending | Not authored |
-| Basic 18+ | TBD | Pending | Not authored |
-| Medium General | TBD | Pending | Not authored |
-| Medium 18+ | TBD | Pending | Not authored |
-| High General | TBD | Pending | Not authored |
-| High 18+ | TBD | Pending | Not authored |
+| Basic General | 50 | Pending | Proposal submitted |
+| Basic 18+ | 20 | Pending | Proposal submitted |
+| Medium General | 50 | Pending | Not authored |
+| Medium 18+ | 20 | Pending | Not authored |
+| High General | 50 | Pending | Not authored |
+| High 18+ | 20 | Pending | Not authored |
