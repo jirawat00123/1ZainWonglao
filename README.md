@@ -20,7 +20,7 @@ A local-first, single-device party-game web app. One shared device presents rand
 |---|---|---|
 | R0 | Requirement and architecture revision | Accepted and merged to `main` |
 | R1 | Single-device foundation | Accepted, UAT passed, merged to `main` |
-| R2 | G1 Random Wheel | Revised six-slice/two-layer spec approved; all three General packs and Adult Basic (60 each) approved; Adult Medium and Adult High pending; implementation rework not yet applied |
+| R2 | G1 Random Wheel | Revised six-slice/two-layer spec approved; all three General packs plus Adult Basic and Adult Medium (60 each) approved; Adult High pending; implementation rework not yet applied |
 | R3 | G2 Never Have I Ever and G3 Most Likely To | Planned |
 | R4 | G4 Truth or Dare | Planned |
 | R5 | G7 Reaction Test | Planned |
@@ -45,7 +45,7 @@ Phase R1 provides:
 - Full Screen is available from Home only, next to Settings, and is attempted from the user's direct Home control. It is not shown on game pages. iOS detects Safari versus Home Screen Standalone Mode and warns that Party Session storage may be separated.
 - Visible scrollbar tracks are hidden in normal and Full Screen views. Native scrolling remains available when content exceeds the viewport.
 
-R1 provides the shared single-device foundation. G1 R2 has a revised owner-approved specification: six fixed category slices, independent category and task RNG, repeat-allowed draws, and fully separate General / Adult modes. The General Basic, General Medium, General High and Adult Basic 60-item packs are approved; Adult Medium and Adult High remain pending. The former 210-item mixed-pool content and the old G1 implementation are superseded and must not be treated as the new G1 production behavior. See `docs/phase-r2/phase-r2-g1-random-wheel.md`, `g1-random-wheel-ui-flow.md`, `g1-random-wheel-content-plan.md`, and `g1-rework-implementation-plan.md`, `general-basic-approved-content-pack.md`, and `general-medium-approved-content-pack.md`, and `general-high-approved-content-pack.md`, and `adult-basic-approved-content-pack.md`. Other game interfaces and content packs continue in R3–R7.
+R1 provides the shared single-device foundation. G1 R2 has a revised owner-approved specification: six fixed category slices, independent category and task RNG, repeat-allowed draws, and fully separate General / Adult modes. The General Basic, General Medium, General High, Adult Basic and Adult Medium 60-item packs are approved; Adult High remains pending. The former 210-item mixed-pool content and the old G1 implementation are superseded and must not be treated as the new G1 production behavior. See `docs/phase-r2/phase-r2-g1-random-wheel.md`, `g1-random-wheel-ui-flow.md`, `g1-random-wheel-content-plan.md`, and `g1-rework-implementation-plan.md`, `general-basic-approved-content-pack.md`, and `general-medium-approved-content-pack.md`, and `general-high-approved-content-pack.md`, and `adult-basic-approved-content-pack.md`, and `adult-medium-approved-content-pack.md`. Other game interfaces and content packs continue in R3–R7.
 
 ## Browser media notes
 
