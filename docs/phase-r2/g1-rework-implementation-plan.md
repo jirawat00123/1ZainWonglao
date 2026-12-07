@@ -4,7 +4,7 @@
 - Game: G1 Random Wheel
 - Branch: `feature/v3-phase-r2-g1-random-wheel`
 - Decision baseline: product-owner approvals on 2026-12-07
-- Status: **G1 source reimplementation applied on the feature branch; latest-commit CI and manual Windows/iPhone UAT remain pending**
+- Status: **G1 source reimplementation applied; latest-head typecheck and production build passed; manual Windows/iPhone UAT pending**
 - Scope: G1 only. The no-team / shot-penalty policy is recorded as a V3-wide standard for future game phases, but this change set must not refactor G2–G9.
 
 ## 1. Target architecture
@@ -227,7 +227,7 @@ Wheel category positions, RNG mapping, timing, and task data must remain identic
 - [ ] Unit test category selection, task selection, allowed repeats and category-to-slice alignment.
 - [ ] Unit test all six pack metadata and penalty constraints.
 - [ ] Unit test old G1 migration without losing other games.
-- [ ] Run typecheck and production build on the latest branch head after the most recent source and documentation commits.
+- [x] Run typecheck and production build on the latest branch head (`b2d88aa40ce3be7715833cc877779397f0743faa`); both GitHub Actions steps passed.
 - [ ] Product owner manually tests Windows Chrome and iPhone Safari, including normal spin, accelerated spin, reveal timing, mode isolation, themes, result card, audio/haptics, exit/resume and Home/Full Screen behavior.
 - [ ] Fix and retest every UAT finding.
 - [ ] Keep PR Draft until the owner explicitly accepts UAT. Do not merge before that approval.
