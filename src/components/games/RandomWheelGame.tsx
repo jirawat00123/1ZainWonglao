@@ -106,7 +106,6 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
     interaction,
     usedContentIds,
     currentContentId,
-    currentContentSnapshot,
     soundPreferences,
     onSpinStart,
     onRecordResult,
