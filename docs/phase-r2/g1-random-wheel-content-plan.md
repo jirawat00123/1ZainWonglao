@@ -10,7 +10,8 @@
 - **General Basic: 60 records approved on 2026-12-07.**
 - **General Medium: 60 records approved on 2026-12-07.**
 - **General High: 60 records approved on 2026-12-07.**
-- **Adult Basic: 60 records explicitly approved on 2026-12-07**; source: `adult-basic-approved-content-pack.md`.\n- Adult Medium and Adult High: pending proposal and explicit owner approval.
+- **Adult Basic: 60 records explicitly approved on 2026-12-07**; source: `adult-basic-approved-content-pack.md`.
+- Adult Medium and Adult High: pending proposal and explicit owner approval.
 - Previous 210 records (50 General + 20 Adult/18+ per difficulty) are legacy content and are superseded. They are not approved for the new G1 production catalog.
 
 ## 1. Six category definitions
@@ -59,6 +60,13 @@ Avoid:
 - Whole-group voting or "who is most likely" judgments (G3 territory).
 - Generic broad Truth-or-Dare prompts (G4 territory).
 - Teams, team names, team scoring or assigning a participant through an app roster.
+
+Adult tone by difficulty:
+- Adult Basic: light teasing, eye contact, compliments, linking arms and gentle party-style interaction.
+- Adult Medium: increase blush-inducing pressure through romance, light bedroom-themed questions, sensitive preferences, whispering and feeding a snack/drink.
+- Adult High: stronger nerve-testing tasks and more daring consensual closeness; every activity still requires specific consent.
+- Keep task instructions short, natural and energetic. Put mandatory consent wording only in the dedicated footer at the end of each card, not inside the task instruction.
+- Do not add bonus challenges to increase a penalty. State the full shot amount immediately in the prompt.
 
 Thai should sound natural, direct, playful and energetic. English should be idiomatic party-game language with equivalent meaning and timing.
 
@@ -149,7 +157,8 @@ Validation must enforce:
 - `general-basic-approved-content-pack.md` — new approved General Basic 60-item source of truth.
 - `general-medium-approved-content-pack.md` — approved General Medium 60-item bilingual source of truth.
 - `general-medium-content-pack-proposal.md` — historical owner-review draft, retained as approval history.
-- `general-high-approved-content-pack.md` — approved General High 60-item bilingual source of truth.\n- `adult-basic-approved-content-pack.md` — approved Adult Basic 60-item bilingual source of truth.
+- `general-high-approved-content-pack.md` — approved General High 60-item bilingual source of truth.
+- `adult-basic-approved-content-pack.md` — approved Adult Basic 60-item bilingual source of truth.
 - `general-high-content-pack-proposal.md` — historical review draft, retained as approval history.
 - `basic-content-pack-proposal.md`, `medium-content-pack-proposal.md`, `high-content-pack-proposal.md`, and `all-g1-approved-content-packs.md` — legacy / superseded records from the former 210-item mixed-pool plan. Do not use as the new production catalog.
 - `g1-rework-implementation-plan.md` — technical implementation plan.
