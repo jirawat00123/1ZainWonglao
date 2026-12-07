@@ -4,7 +4,7 @@
 - Game: G1 Random Wheel
 - Branch: `feature/v3-phase-r2-g1-random-wheel`
 - Decision baseline: product-owner approvals on 2026-12-07
-- Status: **G1 source reimplementation applied; latest-head typecheck and production build passed; manual Windows/iPhone UAT pending**
+- Status: **G1 source reimplementation applied; latest-head Typecheck and Production Build passed; product owner confirmed manual UAT passed on 2026-12-07; ready for merge**
 - Scope: G1 only. The no-team / shot-penalty policy is recorded as a V3-wide standard for future game phases, but this change set must not refactor G2–G9.
 
 ## 1. Target architecture
@@ -221,16 +221,16 @@ Wheel category positions, RNG mapping, timing, and task data must remain identic
 - [x] Refactor to a requestAnimationFrame elapsed-time animation controller.
 - [x] Implement 10,000 ms normal spin, 1,500 ms acceleration and 1,000 ms reveal delay from animation completion.
 - [x] Redesign Carnival, Casino Premium and Mobile Party Game as separate wheel-frame compositions.
-- [x] Implement desktop side-by-side and iPhone overlay result layouts; preserve existing SFX/Haptics preference integration. Await manual device UAT.
+- [x] Implement desktop side-by-side and iPhone overlay result layouts; preserve existing SFX/Haptics preference integration. Product owner confirmed Phase R2 manual UAT passed on 2026-12-07.
 
 ### R2-E — Validation and owner UAT
 - [ ] Unit test category selection, task selection, allowed repeats and category-to-slice alignment.
 - [ ] Unit test all six pack metadata and penalty constraints.
 - [ ] Unit test old G1 migration without losing other games.
-- [x] Run typecheck and production build on the latest branch head (`b2d88aa40ce3be7715833cc877779397f0743faa`); both GitHub Actions steps passed.
-- [ ] Product owner manually tests Windows Chrome and iPhone Safari, including normal spin, accelerated spin, reveal timing, mode isolation, themes, result card, audio/haptics, exit/resume and Home/Full Screen behavior.
+- [x] Run Typecheck and Production Build on the latest branch head (`ce0db58250da14009286cf8d8a9e052e071cbab2`); GitHub Actions passed.
+- [x] Product owner confirmed Phase R2 manual UAT passed on 2026-12-07.
 - [ ] Fix and retest every UAT finding.
-- [ ] Keep PR Draft until the owner explicitly accepts UAT. Do not merge before that approval.
+- [x] Owner UAT acceptance received on 2026-12-07; PR may be marked ready and merged after latest-head CI verification.
 
 ## 7. Out of scope for this change set
 
