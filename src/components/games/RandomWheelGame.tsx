@@ -3,6 +3,7 @@ import type {
   Difficulty,
   GameInteractionState,
   Language,
+  RandomWheelCategory,
   RandomWheelTheme
 } from "../../v3/model";
 import type { AppPreferences } from "../../v3/preferences";
@@ -12,7 +13,7 @@ import {
 } from "../../v3/games/randomWheel";
 import {
   getRandomWheelPool,
-  type RandomWheelFamily,
+  RANDOM_WHEEL_CATEGORIES,
   type RandomWheelOutcome
 } from "../../v3/games/randomWheelContent";
 import {
@@ -28,33 +29,37 @@ interface RandomWheelGameProps {
   language: Language;
   difficulty: Difficulty;
   interaction: RandomWheelInteraction;
-  usedContentIds: string[];
   currentContentId: string | null;
   soundPreferences: AppPreferences;
   onSpinStart: () => void;
-  onRecordResult: (outcome: RandomWheelOutcome, rotation: number, cycleReset: boolean) => void;
+  onRecordResult: (
+    outcome: RandomWheelOutcome,
+    category: RandomWheelCategory,
+    fromRotation: number,
+    targetRotation: number,
+    spinStartedAt: string,
+    spinDurationMs: number
+  ) => void;
+  onSpinAcceleration: (
+    fromRotation: number,
+    targetRotation: number,
+    spinStartedAt: string,
+    spinDurationMs: number
+  ) => void;
   onSpinStop: () => void;
+  onRevealResult: () => void;
   onWheelThemeChange: (theme: RandomWheelTheme) => void;
 }
 
 const NORMAL_SPIN_MS = 10_000;
 const ACCELERATED_STOP_MS = 1_500;
 const REVEAL_DELAY_MS = 1_000;
-const SPIN_EASING = "cubic-bezier(0.08, 0.78, 0.13, 1)";
-
-const FAMILY_VISUALS: Record<RandomWheelFamily, { symbol: string; className: string }> = {
-  A: { symbol: "⚡", className: "family-a" },
-  B: { symbol: "⭐", className: "family-b" },
-  C: { symbol: "💬", className: "family-c" },
-  D: { symbol: "😂", className: "family-d" },
-  E: { symbol: "❤️", className: "family-e" },
-  F: { symbol: "🎲", className: "family-f" }
-};
+const WHEEL_SLICE_COUNT = 6;
 
 const WHEEL_THEMES: { id: RandomWheelTheme; label: Record<Language, string> }[] = [
-  { id: "carnival", label: { th: "คาร์นิวัล", en: "Carnival" } },
-  { id: "casino", label: { th: "คาสิโนพรีเมียม", en: "Casino Premium" } },
-  { id: "party", label: { th: "ปาร์ตี้เกม", en: "Party Game" } }
+  { id: "carnival", label: { th: "Carnival · เกมโชว์", en: "Carnival" } },
+  { id: "casino", label: { th: "Casino Premium", en: "Casino Premium" } },
+  { id: "party", label: { th: "Mobile Party Game", en: "Mobile Party Game" } }
 ];
 
 function normalizeAngle(angle: number): number {
@@ -69,33 +74,33 @@ function polarPoint(angleDegrees: number, radius: number): { x: number; y: numbe
   };
 }
 
-function createSegmentPath(index: number, count: number): string {
-  const start = -90 + (index * 360) / count;
-  const end = -90 + ((index + 1) * 360) / count;
-  const first = polarPoint(start, 188);
-  const second = polarPoint(end, 188);
-  const largeArc = end - start > 180 ? 1 : 0;
-  return `M 200 200 L ${first.x} ${first.y} A 188 188 0 ${largeArc} 1 ${second.x} ${second.y} Z`;
+function createSegmentPath(index: number): string {
+  const start = -90 + (index * 360) / WHEEL_SLICE_COUNT;
+  const end = -90 + ((index + 1) * 360) / WHEEL_SLICE_COUNT;
+  const first = polarPoint(start, 181);
+  const second = polarPoint(end, 181);
+  return `M 200 200 L ${first.x} ${first.y} A 181 181 0 0 1 ${second.x} ${second.y} Z`;
 }
 
-function readRenderedAngle(element: HTMLElement): number {
-  const transform = window.getComputedStyle(element).transform;
-  if (!transform || transform === "none") return 0;
+function easeOutCubic(progress: number): number {
+  return 1 - Math.pow(1 - progress, 3);
+}
 
-  const values = transform.slice(transform.indexOf("(") + 1, -1).split(",").map(Number);
-  if (values.length < 2 || !Number.isFinite(values[0]) || !Number.isFinite(values[1])) return 0;
-  return normalizeAngle((Math.atan2(values[1], values[0]) * 180) / Math.PI);
+function categoryLabel(mode: "general" | "adult", language: Language): string {
+  return mode === "adult"
+    ? (language === "th" ? "ADULT · 20+" : "ADULT · 20+")
+    : (language === "th" ? "GENERAL" : "GENERAL");
 }
 
 function resultCopy(
   outcome: RandomWheelOutcome | undefined,
   language: Language
-): { title: string; prompt: string; isAdult: boolean } | null {
+): { title: string; prompt: string; penaltyShots: number } | null {
   if (!outcome) return null;
   return {
     title: outcome.label[language],
     prompt: outcome.prompt[language],
-    isAdult: outcome.isAdult
+    penaltyShots: outcome.penaltyShots
   };
 }
 
@@ -104,217 +109,219 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
     language,
     difficulty,
     interaction,
-    usedContentIds,
     currentContentId,
     soundPreferences,
     onSpinStart,
     onRecordResult,
+    onSpinAcceleration,
     onSpinStop,
+    onRevealResult,
     onWheelThemeChange
   } = props;
 
   const wheelTheme = interaction.wheelTheme ?? "carnival";
-  const include18Plus = interaction.include18Plus ?? false;
+  const mode = interaction.mode;
   const fullPool = useMemo(
-    () => getRandomWheelPool(difficulty, include18Plus),
-    [difficulty, include18Plus]
+    () => getRandomWheelPool(mode, difficulty),
+    [mode, difficulty]
   );
   const selectedOutcome = useMemo(
     () => fullPool.find((item) => item.id === (currentContentId ?? interaction.currentOutcomeId)),
     [fullPool, currentContentId, interaction.currentOutcomeId]
   );
+  const selectedCategory = useMemo(
+    () => RANDOM_WHEEL_CATEGORIES.find((item) => item.id === interaction.currentCategoryId),
+    [interaction.currentCategoryId]
+  );
   const result = resultCopy(selectedOutcome, language);
 
   const rotorRef = useRef<HTMLDivElement>(null);
-  const onSpinStopRef = useRef(onSpinStop);
-  onSpinStopRef.current = onSpinStop;
-  const finishTimerRef = useRef<number | null>(null);
-  const revealTimerRef = useRef<number | null>(null);
   const animationFrameRef = useRef<number | null>(null);
+  const revealTimerRef = useRef<number | null>(null);
   const spinningRef = useRef(false);
   const acceleratedRef = useRef(false);
-  const targetRotationRef = useRef(interaction.rotation);
-  const absoluteRotationRef = useRef(interaction.rotation);
-  const lastNormalizedRotationRef = useRef(normalizeAngle(interaction.rotation));
-  const pendingRevealRef = useRef(false);
-  const displayRotationRef = useRef(interaction.rotation);
+  const animationStartTimeRef = useRef(0);
+  const animationDurationRef = useRef(NORMAL_SPIN_MS);
+  const animationFromRotationRef = useRef(interaction.phase === "spinning"
+    ? (interaction.spinFromRotation ?? interaction.rotation)
+    : interaction.rotation);
+  const animationTargetRotationRef = useRef(interaction.rotation);
+  const displayRotationRef = useRef(animationFromRotationRef.current);
+  const lastTickRotationRef = useRef(animationFromRotationRef.current);
+  const pendingRevealRef = useRef(interaction.phase === "revealing");
+  const onSpinStopRef = useRef(onSpinStop);
+  const onRevealResultRef = useRef(onRevealResult);
+  const didResumeRef = useRef(false);
 
-  const [isSpinning, setIsSpinning] = useState(false);
+  onSpinStopRef.current = onSpinStop;
+  onRevealResultRef.current = onRevealResult;
+
+  const [isSpinning, setIsSpinning] = useState(interaction.phase === "spinning");
   const [isAccelerating, setIsAccelerating] = useState(false);
-  const [isRevealPending, setIsRevealPending] = useState(false);
-  const [isResultVisible, setIsResultVisible] = useState(
-    () => Boolean(currentContentId) && interaction.phase !== "idle"
-  );
+  const [isRevealPending, setIsRevealPending] = useState(interaction.phase === "revealing");
+  const [isResultVisible, setIsResultVisible] = useState(interaction.phase === "result");
   const [isResultDismissed, setIsResultDismissed] = useState(false);
   const [pointerTick, setPointerTick] = useState(0);
   const [revealSequence, setRevealSequence] = useState(0);
 
-  useEffect(() => {
-    if (spinningRef.current) return;
-    displayRotationRef.current = interaction.rotation;
-    absoluteRotationRef.current = interaction.rotation;
-    lastNormalizedRotationRef.current = normalizeAngle(interaction.rotation);
-    const rotor = rotorRef.current;
-    if (rotor) {
-      rotor.style.transition = "none";
-      rotor.style.transform = `rotate(${interaction.rotation}deg)`;
-    }
-  }, [interaction.rotation]);
-
-  function clearSpinTimers(): void {
-    if (finishTimerRef.current !== null) {
-      window.clearTimeout(finishTimerRef.current);
-      finishTimerRef.current = null;
-    }
-    if (revealTimerRef.current !== null) {
-      window.clearTimeout(revealTimerRef.current);
-      revealTimerRef.current = null;
-    }
+  function clearAnimationFrame(): void {
     if (animationFrameRef.current !== null) {
       window.cancelAnimationFrame(animationFrameRef.current);
       animationFrameRef.current = null;
     }
   }
 
-  function trackPointerPassages(): void {
-    if (!spinningRef.current) return;
+  function applyRotation(rotation: number, playTicks: boolean): void {
+    const previous = lastTickRotationRef.current;
+    const current = Math.max(previous, rotation);
+    const crossings = Math.max(
+      0,
+      Math.floor((current + 0.0001) / 60) - Math.floor((previous + 0.0001) / 60)
+    );
+
+    displayRotationRef.current = rotation;
     const rotor = rotorRef.current;
-    if (!rotor) return;
+    if (rotor) rotor.style.transform = `rotate(${rotation}deg)`;
 
-    const currentNormalized = readRenderedAngle(rotor);
-    let delta = (currentNormalized - lastNormalizedRotationRef.current + 360) % 360;
-    if (delta > 180) delta -= 360;
-
-    if (delta > 0) {
-      const previousAbsolute = absoluteRotationRef.current;
-      const currentAbsolute = previousAbsolute + delta;
-      const segmentAngle = 360 / Math.max(1, fullPool.length);
-      const previousBoundary = Math.floor((previousAbsolute + 0.0001) / segmentAngle);
-      const currentBoundary = Math.floor((currentAbsolute + 0.0001) / segmentAngle);
-      const crossings = Math.max(0, currentBoundary - previousBoundary);
-
-      if (crossings > 0) {
-        for (let index = 0; index < crossings; index += 1) {
-          playWheelTickSound(soundPreferences);
-          if (soundPreferences.hapticsEnabled && getHapticsSupport().supported) {
-            triggerHaptic(7);
-          }
+    if (playTicks && crossings > 0) {
+      for (let index = 0; index < crossings; index += 1) {
+        playWheelTickSound(soundPreferences);
+        if (soundPreferences.hapticsEnabled && getHapticsSupport().supported) {
+          triggerHaptic(7);
         }
-        setPointerTick((value) => value + crossings);
       }
-      absoluteRotationRef.current = currentAbsolute;
+      setPointerTick((value) => value + crossings);
     }
-
-    lastNormalizedRotationRef.current = currentNormalized;
-    animationFrameRef.current = window.requestAnimationFrame(trackPointerPassages);
+    lastTickRotationRef.current = current;
   }
 
-  function finishSpin(): void {
-    if (!spinningRef.current) return;
-    spinningRef.current = false;
-    clearSpinTimers();
-
-    const finalRotation = targetRotationRef.current;
-    const rotor = rotorRef.current;
-    if (rotor) {
-      rotor.style.transition = "none";
-      rotor.style.transform = `rotate(${finalRotation}deg)`;
-    }
-
-    displayRotationRef.current = finalRotation;
-    absoluteRotationRef.current = finalRotation;
-    lastNormalizedRotationRef.current = normalizeAngle(finalRotation);
-    setIsSpinning(false);
-    setIsAccelerating(false);
-    setIsRevealPending(true);
+  function scheduleReveal(remainingMs: number): void {
+    if (revealTimerRef.current !== null) return;
     pendingRevealRef.current = true;
-    onSpinStopRef.current();
-
+    setIsRevealPending(true);
     revealTimerRef.current = window.setTimeout(() => {
+      revealTimerRef.current = null;
       pendingRevealRef.current = false;
       setIsRevealPending(false);
       setIsResultVisible(true);
       setIsResultDismissed(false);
       setRevealSequence((value) => value + 1);
+      onRevealResultRef.current();
       void playGameSound("random-wheel", "reveal", soundPreferences);
-    }, REVEAL_DELAY_MS);
+    }, Math.max(0, remainingMs));
   }
 
-  useEffect(() => () => {
-    clearSpinTimers();
+  function finishSpin(): void {
+    if (!spinningRef.current) return;
     spinningRef.current = false;
-  }, []);
+    clearAnimationFrame();
 
-  function accelerateSpin(): void {
-    if (!spinningRef.current || acceleratedRef.current) return;
-    const rotor = rotorRef.current;
-    if (!rotor) return;
+    const finalRotation = animationTargetRotationRef.current;
+    applyRotation(finalRotation, false);
+    setIsSpinning(false);
+    setIsAccelerating(false);
+    setIsRevealPending(true);
+    pendingRevealRef.current = true;
+    onSpinStopRef.current();
+    scheduleReveal(REVEAL_DELAY_MS);
+  }
 
-    acceleratedRef.current = true;
-    setIsAccelerating(true);
-    const currentRotation = absoluteRotationRef.current;
-    const targetRotation = targetRotationRef.current;
+  function runElapsedAnimation(
+    fromRotation: number,
+    targetRotation: number,
+    durationMs: number,
+    elapsedMs = 0
+  ): void {
+    clearAnimationFrame();
+    animationFromRotationRef.current = fromRotation;
+    animationTargetRotationRef.current = targetRotation;
+    animationDurationRef.current = durationMs;
+    animationStartTimeRef.current = performance.now() - Math.max(0, elapsedMs);
+    spinningRef.current = true;
+    setIsSpinning(true);
+    setIsAccelerating(durationMs === ACCELERATED_STOP_MS);
 
-    rotor.style.transition = "none";
-    rotor.style.transform = `rotate(${currentRotation}deg)`;
-    void rotor.offsetWidth;
-    rotor.style.transition = `transform ${ACCELERATED_STOP_MS}ms ${SPIN_EASING}`;
+    const initialProgress = Math.min(1, Math.max(0, elapsedMs / durationMs));
+    const initialRotation = fromRotation
+      + (targetRotation - fromRotation) * easeOutCubic(initialProgress);
+    displayRotationRef.current = initialRotation;
+    lastTickRotationRef.current = initialRotation;
+    applyRotation(initialRotation, false);
 
-    window.requestAnimationFrame(() => {
+    const animate = (now: number): void => {
       if (!spinningRef.current) return;
-      rotor.style.transform = `rotate(${targetRotation}deg)`;
-    });
+      const elapsed = Math.max(0, now - animationStartTimeRef.current);
+      const progress = Math.min(1, elapsed / animationDurationRef.current);
+      const eased = easeOutCubic(progress);
+      const rotation = animationFromRotationRef.current
+        + (animationTargetRotationRef.current - animationFromRotationRef.current) * eased;
+      applyRotation(rotation, true);
 
-    if (finishTimerRef.current !== null) window.clearTimeout(finishTimerRef.current);
-    finishTimerRef.current = window.setTimeout(finishSpin, ACCELERATED_STOP_MS + 220);
+      if (progress >= 1) {
+        finishSpin();
+        return;
+      }
+      animationFrameRef.current = window.requestAnimationFrame(animate);
+    };
+
+    if (elapsedMs >= durationMs) {
+      finishSpin();
+      return;
+    }
+    animationFrameRef.current = window.requestAnimationFrame(animate);
   }
 
   function spinWheel(): void {
-    if (spinningRef.current || pendingRevealRef.current || fullPool.length === 0) return;
+    if (spinningRef.current || pendingRevealRef.current || interaction.phase === "revealing") return;
 
-    const selection = selectNextRandomWheelOutcome(
-      difficulty,
-      include18Plus,
-      usedContentIds,
-      currentContentId ?? interaction.currentOutcomeId
-    );
+    const selection = selectNextRandomWheelOutcome(mode, difficulty);
     if (!selection) return;
 
-    const selectedIndex = fullPool.findIndex((item) => item.id === selection.outcome.id);
+    const selectedIndex = RANDOM_WHEEL_CATEGORIES.findIndex((item) => item.id === selection.category);
     if (selectedIndex < 0) return;
 
-    const startRotation = displayRotationRef.current;
+    const fromRotation = displayRotationRef.current;
     const targetRotation = calculateWheelRotation(
-      startRotation,
+      fromRotation,
       selectedIndex,
-      fullPool.length,
+      WHEEL_SLICE_COUNT,
       8
     );
+    const spinStartedAt = new Date().toISOString();
 
-    spinningRef.current = true;
     acceleratedRef.current = false;
-    pendingRevealRef.current = false;
-    targetRotationRef.current = targetRotation;
-    absoluteRotationRef.current = startRotation;
-    lastNormalizedRotationRef.current = normalizeAngle(startRotation);
-    setIsSpinning(true);
-    setIsAccelerating(false);
-    setIsRevealPending(false);
     setIsResultVisible(false);
     setIsResultDismissed(false);
+    setIsRevealPending(false);
+    pendingRevealRef.current = false;
 
     onSpinStart();
-    onRecordResult(selection.outcome, targetRotation, selection.cycleReset);
+    onRecordResult(
+      selection.outcome,
+      selection.category,
+      fromRotation,
+      targetRotation,
+      spinStartedAt,
+      NORMAL_SPIN_MS
+    );
+    runElapsedAnimation(fromRotation, targetRotation, NORMAL_SPIN_MS);
+  }
 
-    window.requestAnimationFrame(() => {
-      const rotor = rotorRef.current;
-      if (!rotor || !spinningRef.current) return;
-      rotor.style.transition = `transform ${NORMAL_SPIN_MS}ms ${SPIN_EASING}`;
-      void rotor.offsetWidth;
-      rotor.style.transform = `rotate(${targetRotation}deg)`;
-      finishTimerRef.current = window.setTimeout(finishSpin, NORMAL_SPIN_MS + 260);
-      animationFrameRef.current = window.requestAnimationFrame(trackPointerPassages);
-    });
+  function accelerateSpin(): void {
+    if (!spinningRef.current || acceleratedRef.current) return;
+
+    acceleratedRef.current = true;
+    const fromRotation = displayRotationRef.current;
+    const targetRotation = animationTargetRotationRef.current;
+    const spinStartedAt = new Date().toISOString();
+
+    onSpinAcceleration(
+      fromRotation,
+      targetRotation,
+      spinStartedAt,
+      ACCELERATED_STOP_MS
+    );
+    runElapsedAnimation(fromRotation, targetRotation, ACCELERATED_STOP_MS);
   }
 
   function handleWheelSurfaceTap(event: MouseEvent<HTMLDivElement>): void {
@@ -328,13 +335,75 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
     setIsResultDismissed(true);
   }
 
+  useEffect(() => {
+    if (!spinningRef.current) {
+      const baseRotation = interaction.phase === "spinning"
+        ? (interaction.spinFromRotation ?? interaction.rotation)
+        : interaction.rotation;
+      displayRotationRef.current = baseRotation;
+      lastTickRotationRef.current = baseRotation;
+      const rotor = rotorRef.current;
+      if (rotor && interaction.phase !== "spinning") {
+        rotor.style.transform = `rotate(${interaction.rotation}deg)`;
+      }
+    }
+
+    if (interaction.phase === "result") {
+      setIsResultVisible(true);
+      setIsRevealPending(false);
+      pendingRevealRef.current = false;
+      return;
+    }
+
+    if (interaction.phase === "revealing") {
+      const startedAt = interaction.revealStartedAt
+        ? Date.parse(interaction.revealStartedAt)
+        : Date.now();
+      const elapsed = Math.max(0, Date.now() - startedAt);
+      scheduleReveal(REVEAL_DELAY_MS - elapsed);
+      return;
+    }
+
+    if (interaction.phase === "spinning" && !spinningRef.current && !didResumeRef.current) {
+      didResumeRef.current = true;
+      const startedAt = interaction.spinStartedAt ? Date.parse(interaction.spinStartedAt) : Date.now();
+      const elapsed = Math.max(0, Date.now() - startedAt);
+      runElapsedAnimation(
+        interaction.spinFromRotation ?? interaction.rotation,
+        interaction.rotation,
+        interaction.spinDurationMs ?? NORMAL_SPIN_MS,
+        elapsed
+      );
+    }
+  }, [
+    interaction.phase,
+    interaction.rotation,
+    interaction.spinFromRotation,
+    interaction.spinStartedAt,
+    interaction.spinDurationMs,
+    interaction.revealStartedAt
+  ]);
+
+  useEffect(() => () => {
+    spinningRef.current = false;
+    clearAnimationFrame();
+    if (revealTimerRef.current !== null) {
+      window.clearTimeout(revealTimerRef.current);
+      revealTimerRef.current = null;
+    }
+  }, []);
+
   const centerLabel = isSpinning
     ? isAccelerating
-      ? (language === "th" ? "กำลังหยุด..." : "SLOWING...")
-      : (language === "th" ? "แตะเพื่อเร่งหยุด" : "TAP TO SLOW")
+      ? (language === "th" ? "กำลังหยุด..." : "STOPPING...")
+      : (language === "th" ? "แตะเพื่อเร่งหยุด" : "TAP TO STOP")
     : isRevealPending
       ? (language === "th" ? "กำลังเปิดผล..." : "REVEALING...")
       : (language === "th" ? "หมุนวงล้อ" : "SPIN");
+
+  const resultCategory = selectedCategory
+    ? selectedCategory.label[language]
+    : (language === "th" ? "ผลลัพธ์" : "RESULT");
 
   return (
     <section
@@ -347,7 +416,9 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
             ? `ระดับ${difficulty === "basic" ? "พื้นฐาน" : difficulty === "medium" ? "ปานกลาง" : "สูง"}`
             : difficulty[0].toUpperCase() + difficulty.slice(1)}
         </span>
-        {include18Plus && <span className="wheel-adult-enabled">🔞 18+</span>}
+        <span className={`wheel-mode-badge ${mode === "adult" ? "adult" : "general"}`}>
+          {categoryLabel(mode, language)}
+        </span>
         <label className="wheel-theme-control">
           <span>{language === "th" ? "รูปแบบวงล้อ" : "Wheel style"}</span>
           <select
@@ -366,43 +437,34 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
         <div
           className="random-wheel-stage"
           onClick={handleWheelSurfaceTap}
-          aria-label={language === "th" ? "พื้นที่วงล้อ" : "Wheel interaction area"}
+          aria-label={language === "th" ? "พื้นที่วงล้อ 6 หมวด" : "Six-category wheel"}
         >
           <div className="random-wheel-pointer-wrap" aria-hidden="true">
             <div key={pointerTick} className="random-wheel-pointer wheel-pointer-tick" />
           </div>
-          <div
-            ref={rotorRef}
-            className="random-wheel-rotor"
-            onTransitionEnd={(event) => {
-              if (
-                event.target === event.currentTarget
-                && event.propertyName === "transform"
-                && spinningRef.current
-              ) {
-                finishSpin();
-              }
-            }}
-          >
+          <div ref={rotorRef} className="random-wheel-rotor">
             <svg
               className="random-wheel-svg"
               viewBox="0 0 400 400"
               role="img"
-              aria-label={language === "th" ? "วงล้อคำสั่งทั้งหมดที่เข้าเงื่อนไข" : "All eligible command segments"}
+              aria-label={language === "th" ? "วงล้อ 6 หมวด" : "Six fixed category slices"}
             >
-              <circle cx="200" cy="200" r="193" className="wheel-outer-ring" />
-              {fullPool.map((outcome, index) => {
-                const count = fullPool.length;
-                const midAngle = -90 + ((index + 0.5) * 360) / count;
-                const iconPoint = polarPoint(midAngle, 145);
-                const adultPoint = polarPoint(midAngle, 168);
-                const family = FAMILY_VISUALS[outcome.family];
-                const isWinner = !isSpinning && (isRevealPending || isResultVisible) && outcome.id === currentContentId;
+              <circle cx="200" cy="200" r="191" className="wheel-outer-ring" />
+              {RANDOM_WHEEL_CATEGORIES.map((category, index) => {
+                const midAngle = -90 + ((index + 0.5) * 360) / WHEEL_SLICE_COUNT;
+                const iconPoint = polarPoint(midAngle, 124);
+                const labelPoint = polarPoint(midAngle, 160);
+                let labelRotation = midAngle + 90;
+                if (labelRotation > 90 && labelRotation < 270) labelRotation += 180;
+                const isWinner = !isSpinning
+                  && (isRevealPending || isResultVisible)
+                  && category.id === interaction.currentCategoryId;
                 return (
-                  <g key={outcome.id}>
+                  <g key={category.id}>
                     <path
-                      d={createSegmentPath(index, count)}
-                      className={`wheel-segment wheel-segment-${family.className}${isWinner ? " is-winner" : ""}`}
+                      d={createSegmentPath(index)}
+                      className={`wheel-segment wheel-segment-${category.id}${isWinner ? " is-winner" : ""}`}
+                      style={{ fill: category.color }}
                     />
                     <text
                       x={iconPoint.x}
@@ -411,23 +473,22 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
                       textAnchor="middle"
                       dominantBaseline="middle"
                     >
-                      {family.symbol}
+                      {category.symbol}
                     </text>
-                    {outcome.isAdult && (
-                      <text
-                        x={adultPoint.x}
-                        y={adultPoint.y}
-                        className="wheel-segment-adult-icon"
-                        textAnchor="middle"
-                        dominantBaseline="middle"
-                      >
-                        🔞
-                      </text>
-                    )}
+                    <text
+                      x={labelPoint.x}
+                      y={labelPoint.y}
+                      transform={`rotate(${labelRotation} ${labelPoint.x} ${labelPoint.y})`}
+                      className="wheel-segment-label"
+                      textAnchor="middle"
+                      dominantBaseline="middle"
+                    >
+                      {category.shortLabel[language]}
+                    </text>
                   </g>
                 );
               })}
-              <circle cx="200" cy="200" r="48" className="wheel-center-ring" />
+              <circle cx="200" cy="200" r="49" className="wheel-center-ring" />
             </svg>
           </div>
           <button
@@ -440,8 +501,8 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
             disabled={isAccelerating || isRevealPending}
             aria-label={
               language === "th"
-                ? isSpinning ? "แตะเพื่อเร่งให้วงล้อหยุด" : "แตะเพื่อหมุนวงล้อ"
-                : isSpinning ? "Tap once to accelerate the stop" : "Tap to spin the wheel"
+                ? isSpinning ? "แตะหนึ่งครั้งเพื่อเร่งหยุดหมวดเดิม" : "แตะเพื่อหมุนวงล้อ"
+                : isSpinning ? "Tap once to accelerate the same category" : "Tap to spin the wheel"
             }
           >
             <span className="wheel-center-icon" aria-hidden="true">✦</span>
@@ -453,31 +514,38 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
           {isSpinning ? (
             <div className="random-wheel-empty-card" role="status" aria-live="polite">
               <span className="eyebrow">{language === "th" ? "กำลังหมุนวงล้อ" : "WHEEL SPINNING"}</span>
-              <h2>{language === "th" ? "ลุ้นคำสั่งถัดไป..." : "The next command is coming..."}</h2>
-              <p>{language === "th" ? "แตะวงล้อหนึ่งครั้งเพื่อเร่งให้หยุด" : "Tap the wheel once to accelerate the stop."}</p>
+              <h2>{language === "th" ? "ลุ้นหมวดถัดไป..." : "The next category is coming..."}</h2>
+              <p>{language === "th" ? "วงล้อมี 6 หมวด แตะหนึ่งครั้งเพื่อเร่งหยุด" : "Six fixed categories. Tap once to accelerate the stop."}</p>
             </div>
-          ) : isResultVisible && result ? (
+          ) : isResultVisible && result && selectedCategory ? (
             <div className="random-wheel-result-card" aria-live="polite">
               <div className="wheel-confetti" key={revealSequence} aria-hidden="true">
                 {Array.from({ length: 12 }, (_, index) => <span key={index} />)}
               </div>
-              <span className="eyebrow">{language === "th" ? "ผลลัพธ์ของคุณ" : "YOUR RESULT"}</span>
-              {result.isAdult && <span className="wheel-result-adult-tag">🔞 18+</span>}
+              <span className="eyebrow">{resultCategory}</span>
+              <span className="wheel-result-category-symbol" aria-hidden="true">{selectedCategory.symbol}</span>
+              {mode === "adult" && <span className="wheel-result-adult-tag">ADULT · 20+</span>}
               <h2>{result.title}</h2>
               <p>{result.prompt}</p>
-              <small>{language === "th" ? "กิจกรรมเป็นความสมัครใจ และเคารพขอบเขตของทุกคน" : "Participation is voluntary and everyone's boundaries matter."}</small>
+              {result.penaltyShots > 0 && (
+                <span className="wheel-penalty-label">
+                  {language === "th"
+                    ? `โทษตามการ์ด: สูงสุด ${result.penaltyShots} ช็อตต่อคน`
+                    : `Card penalty: up to ${result.penaltyShots} shot(s) per person`}
+                </span>
+              )}
             </div>
           ) : (
             <div className="random-wheel-empty-card">
               <span className="eyebrow">{language === "th" ? "พร้อมเริ่มแล้ว" : "READY WHEN YOU ARE"}</span>
               <h2>{language === "th" ? "แตะปุ่มกลางวงล้อเพื่อเริ่ม" : "Tap the centre to spin"}</h2>
-              <p>{language === "th" ? "ทุกคำสั่งจะมีโอกาสออกก่อนเริ่มรอบสุ่มใหม่" : "Every eligible command gets a turn before a new cycle begins."}</p>
+              <p>{language === "th" ? "ระบบสุ่มหมวดก่อน แล้วจึงสุ่มภารกิจในหมวดนั้น" : "The game draws a category first, then a task from that category."}</p>
             </div>
           )}
         </aside>
       </div>
 
-      {isResultVisible && result && !isResultDismissed && (
+      {isResultVisible && result && selectedCategory && !isResultDismissed && (
         <div className="wheel-result-overlay" role="presentation">
           <section
             className="wheel-mobile-result-card"
@@ -493,13 +561,16 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
               }
             }}
           >
-            <div className="wheel-confetti" key={revealSequence} aria-hidden="true">
-              {Array.from({ length: 12 }, (_, index) => <span key={index} />)}
-            </div>
-            <span className="eyebrow">{language === "th" ? "ผลลัพธ์ของคุณ" : "YOUR RESULT"}</span>
-            {result.isAdult && <span className="wheel-result-adult-tag">🔞 18+</span>}
+            <span className="eyebrow">{resultCategory}</span>
+            <span className="wheel-result-category-symbol" aria-hidden="true">{selectedCategory.symbol}</span>
+            {mode === "adult" && <span className="wheel-result-adult-tag">ADULT · 20+</span>}
             <h2>{result.title}</h2>
             <p>{result.prompt}</p>
+            {result.penaltyShots > 0 && (
+              <span className="wheel-penalty-label">
+                {language === "th" ? `โทษตามการ์ด: ${result.penaltyShots} ช็อต` : `Card penalty: ${result.penaltyShots} shot(s)`}
+              </span>
+            )}
             <small>{language === "th" ? "แตะการ์ดนี้เพื่อกลับสู่วงล้อ" : "Tap this card to return to the wheel."}</small>
           </section>
         </div>
