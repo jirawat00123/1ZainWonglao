@@ -2,6 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import { GAMES } from "./v3/catalog";
 import MusicPlayer from "./components/MusicPlayer";
 import RandomWheelGame from "./components/games/RandomWheelGame";
+import NeverHaveIeverGame from "./components/games/NeverHaveIeverGame";
+import MostLikelyToGame from "./components/games/MostLikelyToGame";
+import { getR3Categories } from "./v3/games/r3PromptContent";
+import { drawNextR3Prompt as selectNextR3Prompt } from "./v3/games/r3PromptEngine";
 import type { RandomWheelOutcome } from "./v3/games/randomWheelContent";
 import {
   createDefaultGameState,
@@ -12,7 +16,8 @@ import {
   type PartySessionV3,
   type RandomWheelCategory,
   type RandomWheelMode,
-  type RandomWheelTheme
+  type RandomWheelTheme,
+  type PromptContentMode
 } from "./v3/model";
 import {
   DEFAULT_PREFERENCES,
@@ -75,6 +80,7 @@ function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [newSessionOpen, setNewSessionOpen] = useState(false);
   const [adultConsentOpen, setAdultConsentOpen] = useState(false);
+  const [adultConsentTarget, setAdultConsentTarget] = useState<GameId | null>(null);
   const [exitConfirmationOpen, setExitConfirmationOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(() => getFullscreenSupport().isStandalone);
@@ -220,6 +226,16 @@ function App() {
 
   function startGame(): void {
     if (!currentGameState) return;
+    if (
+      (currentGameState.gameId === "never-have-i-ever" || currentGameState.gameId === "most-likely-to")
+      && (currentGameState.interaction.kind === "never-have-i-ever" || currentGameState.interaction.kind === "most-likely-to")
+      && currentGameState.interaction.mode === "adult"
+      && !currentGameState.adultModeAcknowledged
+    ) {
+      setAdultConsentTarget(currentGameState.gameId);
+      setAdultConsentOpen(true);
+      return;
+    }
     setRulesOpen(true);
     void playGameSound(currentGameState.gameId, "reveal", preferences);
   }
@@ -400,15 +416,170 @@ function App() {
     if (mode === "adult") {
       const current = session?.games["random-wheel"];
       if (current?.interaction.kind === "random-wheel" && current.interaction.mode === "adult") return;
+      setAdultConsentTarget("random-wheel");
       setAdultConsentOpen(true);
       return;
     }
     updateRandomWheelSetup({ mode: "general" });
   }
 
+  function updateR3Setup(patch: {
+    mode?: PromptContentMode;
+    selectedCategories?: string[];
+    adultModeAcknowledged?: boolean;
+  }): void {
+    if (!session || !selectedGameId) return;
+    if (selectedGameId !== "never-have-i-ever" && selectedGameId !== "most-likely-to") return;
+    const current = session.games[selectedGameId];
+    if (!current || (current.interaction.kind !== "never-have-i-ever" && current.interaction.kind !== "most-likely-to")) return;
+    const nextInteraction = patch.mode
+      ? { ...current.interaction, mode: patch.mode }
+      : current.interaction;
+    const nextState: GameSessionState = {
+      ...current,
+      selectedCategories: patch.selectedCategories ?? current.selectedCategories,
+      adultModeAcknowledged: patch.adultModeAcknowledged ?? current.adultModeAcknowledged,
+      interaction: nextInteraction,
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({
+      ...session,
+      games: { ...session.games, [selectedGameId]: nextState }
+    });
+  }
+
+  function requestR3PromptMode(mode: PromptContentMode): void {
+    if (!selectedGameId || (selectedGameId !== "never-have-i-ever" && selectedGameId !== "most-likely-to")) return;
+    const current = session?.games[selectedGameId];
+    if (!current || (current.interaction.kind !== "never-have-i-ever" && current.interaction.kind !== "most-likely-to")) return;
+    if (mode === "adult" && !current.adultModeAcknowledged) {
+      setAdultConsentTarget(selectedGameId);
+      setAdultConsentOpen(true);
+      return;
+    }
+    updateR3Setup({ mode });
+  }
+
   function confirmAdultRandomWheelMode(): void {
-    updateRandomWheelSetup({ mode: "adult" });
+    if (adultConsentTarget === "random-wheel") {
+      updateRandomWheelSetup({ mode: "adult" });
+    } else if (adultConsentTarget === "never-have-i-ever" || adultConsentTarget === "most-likely-to") {
+      updateR3Setup({ mode: "adult", adultModeAcknowledged: true });
+    }
     setAdultConsentOpen(false);
+    setAdultConsentTarget(null);
+  }
+
+  function toggleR3Category(categoryId: string): void {
+    if (!selectedGameId || (selectedGameId !== "never-have-i-ever" && selectedGameId !== "most-likely-to")) return;
+    const current = session?.games[selectedGameId];
+    if (!current) return;
+    const next = current.selectedCategories.includes(categoryId)
+      ? current.selectedCategories.filter((value) => value !== categoryId)
+      : [...current.selectedCategories, categoryId];
+    if (next.length === 0) {
+      notify(getText(language, "ต้องเลือกอย่างน้อย 1 หมวด", "Choose at least one category."), "warning");
+      return;
+    }
+    updateR3Setup({ selectedCategories: next });
+  }
+
+  function selectAllR3Categories(): void {
+    if (!selectedGameId || (selectedGameId !== "never-have-i-ever" && selectedGameId !== "most-likely-to")) return;
+    updateR3Setup({ selectedCategories: getR3Categories(selectedGameId).map((category) => category.id) });
+  }
+
+  function buildNextR3Session(
+    baseSession: PartySessionV3,
+    gameId: "never-have-i-ever" | "most-likely-to",
+    resetCycle = false
+  ): PartySessionV3 | null {
+    const current = baseSession.games[gameId];
+    if (!current || (current.interaction.kind !== "never-have-i-ever" && current.interaction.kind !== "most-likely-to")) return null;
+    const usedIds = resetCycle ? [] : current.usedContentIds;
+    const selected = selectNextR3Prompt(
+      gameId,
+      current.interaction.mode,
+      current.difficulty,
+      current.selectedCategories,
+      usedIds
+    );
+    if (!selected) return null;
+    const now = new Date().toISOString();
+    const interaction = current.interaction.kind === "never-have-i-ever"
+      ? { ...current.interaction, phase: "transitioning" as const, transitionStartedAt: now }
+      : { ...current.interaction, phase: "entering" as const, countdownValue: null, promptStartedAt: now, phaseStartedAt: now };
+    const nextState: GameSessionState = {
+      ...current,
+      currentContentId: selected.id,
+      currentContentSnapshot: selected.text,
+      usedContentIds: [...usedIds, selected.id],
+      cycleNumber: resetCycle ? current.cycleNumber + 1 : current.cycleNumber,
+      interaction,
+      updatedAt: now
+    };
+    return {
+      ...baseSession,
+      activeGameId: gameId,
+      games: { ...baseSession.games, [gameId]: nextState }
+    };
+  }
+
+  function drawNextR3Prompt(): boolean {
+    if (!session || (selectedGameId !== "never-have-i-ever" && selectedGameId !== "most-likely-to")) return false;
+    const next = buildNextR3Session(session, selectedGameId);
+    if (!next) return false;
+    commitSession(next);
+    return true;
+  }
+
+  function restartR3CycleAndDraw(): boolean {
+    if (!session || (selectedGameId !== "never-have-i-ever" && selectedGameId !== "most-likely-to")) return false;
+    const next = buildNextR3Session(session, selectedGameId, true);
+    if (!next) return false;
+    commitSession(next);
+    return true;
+  }
+
+  function completeG2CardTransition(): void {
+    if (!session || selectedGameId !== "never-have-i-ever") return;
+    const current = session.games["never-have-i-ever"];
+    if (!current || current.interaction.kind !== "never-have-i-ever" || current.interaction.phase !== "transitioning") return;
+    const nextState: GameSessionState = {
+      ...current,
+      interaction: { ...current.interaction, phase: "displayed", transitionStartedAt: null },
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({ ...session, games: { ...session.games, "never-have-i-ever": nextState } });
+  }
+
+  function completeG3Entry(): void {
+    if (!session || selectedGameId !== "most-likely-to") return;
+    const current = session.games["most-likely-to"];
+    if (!current || current.interaction.kind !== "most-likely-to" || current.interaction.phase !== "entering") return;
+    const now = new Date().toISOString();
+    const nextState: GameSessionState = {
+      ...current,
+      interaction: { ...current.interaction, phase: "reading", countdownValue: null, phaseStartedAt: now },
+      updatedAt: now
+    };
+    commitSession({ ...session, games: { ...session.games, "most-likely-to": nextState } });
+  }
+
+  function updateG3TimedPhase(
+    phase: "reading" | "countdown" | "point",
+    countdownValue: 3 | 2 | 1 | null,
+    phaseStartedAt: string | null
+  ): void {
+    if (!session || selectedGameId !== "most-likely-to") return;
+    const current = session.games["most-likely-to"];
+    if (!current || current.interaction.kind !== "most-likely-to") return;
+    const nextState: GameSessionState = {
+      ...current,
+      interaction: { ...current.interaction, phase, countdownValue, phaseStartedAt },
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({ ...session, games: { ...session.games, "most-likely-to": nextState } });
   }
 
   function changeRandomWheelTheme(theme: RandomWheelTheme): void {
@@ -441,6 +612,7 @@ function App() {
       setRulesOpen(false);
       setNewSessionOpen(false);
       setAdultConsentOpen(false);
+      setAdultConsentTarget(null);
       setExitConfirmationOpen(false);
       setStorageState("saved");
       notify(getText(language, "เริ่ม Party Session ใหม่แล้ว", "A new Party Session has started."), "new-session");
@@ -724,6 +896,56 @@ function App() {
                     </div>
                   </div>
                 )}
+                {(currentGame.id === "never-have-i-ever" || currentGame.id === "most-likely-to")
+                  && (currentGameState.interaction.kind === "never-have-i-ever" || currentGameState.interaction.kind === "most-likely-to") && (
+                  <div className="r3-setup-controls">
+                    <div className="r3-setup-section">
+                      <strong>{getText(language, "เลือกโหมดเนื้อหา", "Choose content mode")}</strong>
+                      <div className="wheel-mode-picker" role="group" aria-label={getText(language, "เลือกโหมดเนื้อหา", "Choose content mode")}>
+                        <button type="button" className={`wheel-mode-option ${currentGameState.interaction.mode === "general" ? "selected" : ""}`}
+                          aria-pressed={currentGameState.interaction.mode === "general"}
+                          onClick={() => requestR3PromptMode("general")}>
+                          <strong>General</strong>
+                          <small>{getText(language, "เนื้อหาทั่วไป", "General content")}</small>
+                        </button>
+                        <button type="button" className={`wheel-mode-option ${currentGameState.interaction.mode === "adult" ? "selected" : ""}`}
+                          aria-pressed={currentGameState.interaction.mode === "adult"}
+                          onClick={() => requestR3PromptMode("adult")}>
+                          <strong>Exclusive 18+ · 20+</strong>
+                          <small>{getText(language, "ชุดเนื้อหาแยกสำหรับผู้ใหญ่", "Separate adult-only content pool")}</small>
+                        </button>
+                      </div>
+                    </div>
+                    <div className="r3-setup-section">
+                      <div className="section-heading compact-heading">
+                        <strong>{getText(language, "เลือกหมวดหมู่ (เลือกได้หลายหมวด)", "Choose categories (multi-select)")}</strong>
+                        <button type="button" className="button subtle test-button" onClick={selectAllR3Categories}>
+                          {getText(language, "เลือกทั้งหมด", "Select all")}
+                        </button>
+                      </div>
+                      <div className="r3-category-grid">
+                        {getR3Categories(currentGame.id).map((category) => {
+                          const selected = currentGameState.selectedCategories.includes(category.id);
+                          return (
+                            <button key={category.id} type="button"
+                              className={`r3-category-option ${selected ? "selected" : ""}`}
+                              aria-pressed={selected}
+                              onClick={() => toggleR3Category(category.id)}>
+                              <span>{category.icon}</span>
+                              <strong>{category.label[language]}</strong>
+                              <small>{selected ? "✓" : "+"}</small>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                    <p className="difficulty-description">
+                      {currentGameState.interaction.mode === "adult"
+                        ? getText(language, "โหมด 18+ แยกจาก General ต้องยืนยันว่าผู้ร่วมเล่นทุกคนอายุ 20 ปีขึ้นไปก่อนเริ่ม", "Exclusive 18+ is separate from General. Everyone must confirm they are 20+ before play.")
+                        : getText(language, "เลือกหนึ่งหมวดหรือหลายหมวดเพื่อรวมเป็นชุดสุ่มเดียว", "Choose one or more categories to combine them into one prompt pool.")}
+                    </p>
+                  </div>
+                )}
                 <button className="button primary start-game-button" onClick={startGame}>
                   {getText(language, "เริ่มเกม", "Start game")} →
                 </button>
@@ -754,6 +976,33 @@ function App() {
                     onSpinStop={handleRandomWheelSpinStop}
                     onRevealResult={handleRandomWheelReveal}
                     onWheelThemeChange={changeRandomWheelTheme}
+                  />
+                ) : currentGame.id === "never-have-i-ever" && currentGameState.interaction.kind === "never-have-i-ever" ? (
+                  <NeverHaveIeverGame
+                    language={language}
+                    difficulty={currentGameState.difficulty}
+                    mode={currentGameState.interaction.mode}
+                    interaction={currentGameState.interaction}
+                    currentContentId={currentGameState.currentContentId}
+                    currentContentSnapshot={currentGameState.currentContentSnapshot}
+                    soundPreferences={preferences}
+                    onDrawNext={drawNextR3Prompt}
+                    onTransitionComplete={completeG2CardTransition}
+                    onRestartCycle={restartR3CycleAndDraw}
+                  />
+                ) : currentGame.id === "most-likely-to" && currentGameState.interaction.kind === "most-likely-to" ? (
+                  <MostLikelyToGame
+                    language={language}
+                    difficulty={currentGameState.difficulty}
+                    mode={currentGameState.interaction.mode}
+                    interaction={currentGameState.interaction}
+                    currentContentId={currentGameState.currentContentId}
+                    currentContentSnapshot={currentGameState.currentContentSnapshot}
+                    soundPreferences={preferences}
+                    onDrawNext={drawNextR3Prompt}
+                    onEntryComplete={completeG3Entry}
+                    onPhaseChange={updateG3TimedPhase}
+                    onRestartCycle={restartR3CycleAndDraw}
                   />
                 ) : (
                   <div className="foundation-card">
@@ -877,6 +1126,25 @@ function App() {
                 )}
               </>
             )}
+            {(currentGameState.gameId === "never-have-i-ever" || currentGameState.gameId === "most-likely-to")
+              && (currentGameState.interaction.kind === "never-have-i-ever" || currentGameState.interaction.kind === "most-likely-to") && (
+              <>
+                {currentGameState.gameId === "never-have-i-ever" ? (
+                  <p className="modal-voluntary">{getText(language,
+                    "ใครที่เคยทำอาจจิบหรือรับ 1 ช็อตตามข้อตกลงของวง ไม่มีการบันทึกคำตอบ และทุกคนปฏิเสธได้",
+                    "Anyone who has done it may take a sip or one agreed shot under the group's rules. No answers are recorded; anyone can pass.")}</p>
+                ) : (
+                  <p className="modal-voluntary">{getText(language,
+                    "ทุกคนชี้พร้อมกัน คนที่ถูกชี้มากที่สุดอาจรับ 1 ช็อตตามข้อตกลงของวง หากเสมอให้กลุ่มตัดสินกันเอง แอปไม่เก็บผลโหวต",
+                    "Everyone points at once. The person with the most votes may take one agreed shot under your group's rules. The group settles ties; the app records no votes.")}</p>
+                )}
+                {currentGameState.interaction.mode === "adult" && (
+                  <p className="modal-voluntary adult-mode-warning">{getText(language,
+                    "โหมด Exclusive 18+ สำหรับผู้ร่วมเล่นอายุ 20 ปีขึ้นไป ทุกคำถามเป็นทางเลือกส่วนบุคคล สามารถไม่ตอบได้",
+                    "Exclusive 18+ is for participants aged 20 and above. Every prompt is optional; anyone may pass.")}</p>
+                )}
+              </>
+            )}
             <p className="modal-voluntary">{getText(language, "ทุกกิจกรรมในชีวิตจริงเป็นความสมัครใจ ผู้ร่วมวงสามารถเลือกไม่ทำกิจกรรมใดก็ได้โดยไม่มีการลงโทษจากแอป", "All real-world activities are voluntary. Anyone may decline an activity without an in-app penalty.")}</p>
             <button className="button primary modal-confirm" onClick={acknowledgeRules}>
               {getText(language, "รับทราบ — เข้าสู่เกม", "I understand — Start game")}
@@ -893,7 +1161,7 @@ function App() {
             <p>{getText(language, "โปรดยืนยันว่าผู้ร่วมเล่นทุกคนมีอายุ 20 ปีขึ้นไป โหมด Adult ใช้ชุดเนื้อหาแยกจาก General และการยืนยันนี้ไม่ใช่ความยินยอมล่วงหน้าต่อทุกกิจกรรม แต่ละภารกิจที่มีความใกล้ชิดต้องยินยอมเป็นรายครั้ง ทุกคนปฏิเสธหรือหยุดพักได้", "Confirm that everyone participating is at least 20 years old. Adult uses a separate content pack from General. This is not blanket consent: every intimate activity requires separate consent, and anyone may decline or pause.")}</p>
             <div className="modal-actions">
               <button className="button subtle" onClick={() => setAdultConsentOpen(false)}>{getText(language, "ไม่เปิด / ยกเลิก", "Keep off / Cancel")}</button>
-              <button className="button primary" onClick={confirmAdultRandomWheelMode}>{getText(language, "ยืนยันและเลือก Adult", "Confirm and select Adult")}</button>
+              <button className="button primary" onClick={confirmAdultRandomWheelMode}>{getText(language, "ยืนยันอายุ 20+ และเลือกโหมด", "Confirm 20+ and select mode")}</button>
             </div>
           </section>
         </div>
