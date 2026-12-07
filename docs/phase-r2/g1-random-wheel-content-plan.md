@@ -6,7 +6,7 @@
 - **Quantity approved:** 50 General + 20 18+ per difficulty (70 total when Include 18+ is enabled).
 - **Wheel representation approved:** symbols + colors only; no long text on segments.
 - **iPhone overlay behavior approved:** tap to dismiss with strict event isolation; a second tap is required to spin again.
-- Basic General/18+ prompt proposal is submitted separately for owner approval.
+- **Basic General 50 + Basic 18+ 20 approved by product owner on 2026-12-07.**
 - No proposed prompt text is approved for production.
 
 The product owner asked the assistant to propose a new G1 content collection and submit it for approval before implementation. No content in this plan is approved prompt text. Do not copy the old 36 generated samples into production data.
@@ -100,8 +100,8 @@ Prefer a safe alternative or simulated version while retaining the party-game to
 
 | Pack | Proposed count | Owner decision | Status |
 |---|---:|---|---|
-| Basic General | 50 | Pending | Proposal submitted |
-| Basic 18+ | 20 | Pending | Proposal submitted |
+| Basic General | 50 | Approved 2026-12-07 | Approved content document |
+| Basic 18+ | 20 | Approved 2026-12-07 | Approved content document |
 | Medium General | 50 | Pending | Not authored |
 | Medium 18+ | 20 | Pending | Not authored |
 | High General | 50 | Pending | Not authored |
