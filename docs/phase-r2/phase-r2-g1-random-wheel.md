@@ -285,13 +285,13 @@ Style selection is cosmetic only. Changing style during a spin or after a result
 1. **Quantity:** 50 General + 20 18+ items per difficulty (70 total when Include 18+ is enabled).
 2. **Wheel wedges:** symbol + color only; no long text labels. Use a distinct symbol/color treatment per authoring family, with an additional 18+ marker layered over the family symbol where applicable.
 3. **iPhone result overlay:** tap the result card to dismiss it. The dismissal tap must not pass through to the wheel; a separate second tap on the centre starts the next spin.
-4. **Content wording:** the Basic pack is proposed separately for owner review. No prompt is approved for production until the owner explicitly approves it.
+4. **Content wording:** the Basic pack of 50 General + 20 18+ bilingual records was approved by the product owner on 2026-12-07. Medium and High remain unapproved.
 
 ## 12. Implementation gate
 
 Do not change G1 application code, replace content data or claim R2 gameplay is accepted until:
 1. Product owner approves this specification. **Completed on 2026-12-07.**
 2. Product owner approves the content quantity and symbol/color representation. **Quantity and symbol-only direction confirmed on 2026-12-07; family mapping is proposed for review.**
-3. Assistant submits a complete proposed Content Pack for review. **Basic pack submitted for review on 2026-12-07.**
+3. Assistant submits a complete proposed Content Pack for review. **Basic pack submitted and approved on 2026-12-07; Medium and High submissions remain pending.**
 4. Product owner approves the Content Pack.
 5. Only then may implementation work resume on the R2 branch.
