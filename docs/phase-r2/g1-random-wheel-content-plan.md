@@ -7,9 +7,9 @@
 - **Wheel representation approved:** symbols + colors only; no long text on segments.
 - **iPhone overlay behavior approved:** tap to dismiss with strict event isolation; a second tap is required to spin again.
 - **Basic General 50 + Basic 18+ 20 approved by product owner on 2026-12-07.**
-- No proposed prompt text is approved for production.
+- Basic prompt text is approved. Medium and High prompt text are not yet approved for production.
 
-The product owner asked the assistant to propose a new G1 content collection and submit it for approval before implementation. No content in this plan is approved prompt text. Do not copy the old 36 generated samples into production data.
+The product owner requires each difficulty pack to be proposed and approved before implementation. The Basic pack is approved; the Medium pack is proposed and pending review; High has not yet been authored. Do not copy the old 36 generated samples into production data.
 
 ## 1. Quantity
 
