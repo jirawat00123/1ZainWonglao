@@ -20,7 +20,7 @@ A local-first, single-device party-game web app. One shared device presents rand
 |---|---|---|
 | R0 | Requirement and architecture revision | Accepted and merged to `main` |
 | R1 | Single-device foundation | Accepted, UAT passed, merged to `main` |
-| R2 | G1 Random Wheel | Requirement/content revision in progress; gameplay code not approved |
+| R2 | G1 Random Wheel | Specification and all Basic/Medium/High content packs approved; gameplay implementation and UAT pending |
 | R3 | G2 Never Have I Ever and G3 Most Likely To | Planned |
 | R4 | G4 Truth or Dare | Planned |
 | R5 | G7 Reaction Test | Planned |
