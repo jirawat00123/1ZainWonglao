@@ -655,7 +655,6 @@ function App() {
                     interaction={currentGameState.interaction}
                     usedContentIds={currentGameState.usedContentIds}
                     currentContentId={currentGameState.currentContentId}
-                    currentContentSnapshot={currentGameState.currentContentSnapshot}
                     soundPreferences={preferences}
                     onSpinStart={handleRandomWheelSpinStart}
                     onRecordResult={recordRandomWheelResult}
