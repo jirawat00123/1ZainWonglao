@@ -27,13 +27,13 @@ flowchart TD
     M --> N[Gameplay]
     N --> O[Tap wheel centre]
     O --> P[Category RNG: six fixed categories]
-    P --> Q[10-second spin]
+    P --> T[Task RNG: lock one task from selected mode / difficulty / category]
+    T --> Q[10-second spin; keep task hidden]
     Q -->|One tap during spin| R[Accelerated stop about 1.5 seconds]
     Q --> S[Wheel stops on chosen category]
     R --> S
-    S --> T[Task RNG: one task in selected mode / difficulty / category]
-    T --> U[Wait 1 second]
-    U --> V[Reveal result card]
+    S --> U[Wait 1 second]
+    U --> V[Reveal locked result card]
     V --> W[Complete / agree / decline / pause]
     W --> O
     N --> X[Change visual theme]
@@ -61,7 +61,7 @@ There is no Include 18+ toggle, no mixed General + Adult pool, no category picke
 - Order: Duel → Quick Reflex → Chaos Rule → Neighbor Challenge → Shot Penalty → Luck / Wildcard.
 - Category RNG picks a category independently. A category may repeat on consecutive spins.
 - The selected category is fixed before the animation starts.
-- When the wheel visibly stops on the selected category, Task RNG picks one record from only the selected mode + difficulty + category pool.
+- Once the category is selected, Task RNG locks one record from only the selected mode + difficulty + category pool before animation begins. Keep the task hidden until the reveal.
 - A task may repeat, including immediately.
 - No shuffle bag, no used IDs, no no-repeat filter, no content cycle, no remaining/used counter, and no pool-exhausted modal.
 - Changing a theme never changes the selected/pending category or task.
