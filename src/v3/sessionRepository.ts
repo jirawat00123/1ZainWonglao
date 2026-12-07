@@ -57,6 +57,73 @@ function openDatabase(): Promise<IDBDatabase> {
   return databasePromise;
 }
 
+function normalizeR3GameState(game: GameSessionState): GameSessionState {
+  if (game.gameId === "never-have-i-ever") {
+    const legacy = game.interaction as GameInteractionState & { cardState?: "front" | "revealed"; mode?: "general" | "adult"; phase?: string; transitionStartedAt?: string | null };
+    const selectedCategories = game.selectedCategories?.length
+      ? game.selectedCategories
+      : ["life-experiences", "love-relationships", "friends-social", "party-lifestyle", "funny-embarrassing", "secrets-personal-stories"];
+    return {
+      ...game,
+      selectedCategories,
+      adultModeAcknowledged: game.adultModeAcknowledged ?? false,
+      interaction: {
+        kind: "never-have-i-ever",
+        mode: legacy.mode === "adult" ? "adult" : "general",
+        phase: legacy.phase === "displayed" || legacy.cardState === "revealed" ? "displayed" : "ready",
+        transitionStartedAt: legacy.transitionStartedAt ?? null
+      }
+    };
+  }
+  if (game.gameId === "most-likely-to") {
+    const legacy = game.interaction as GameInteractionState & {
+      mode?: "general" | "adult";
+      phase?: string;
+      countdownValue?: number | null;
+      promptStartedAt?: string | null;
+      phaseStartedAt?: string | null;
+    };
+    const selectedCategories = game.selectedCategories?.length
+      ? game.selectedCategories
+      : ["personality", "everyday-behavior", "friends-social", "love-crushes", "funny-situations", "hypotheticals", "party"];
+    const legacyPhase = legacy.phase ?? "idle";
+    const phase = legacyPhase === "complete" || legacyPhase === "point"
+      ? "point"
+      : legacyPhase === "countdown"
+        ? "countdown"
+        : legacyPhase === "prompt" || legacyPhase === "reading"
+          ? "reading"
+          : legacyPhase === "entering"
+            ? "entering"
+            : "idle";
+    return {
+      ...game,
+      selectedCategories,
+      adultModeAcknowledged: game.adultModeAcknowledged ?? false,
+      interaction: {
+        kind: "most-likely-to",
+        mode: legacy.mode === "adult" ? "adult" : "general",
+        phase,
+        countdownValue: phase === "countdown"
+          ? (legacy.countdownValue === 1 || legacy.countdownValue === 2 ? legacy.countdownValue : 3)
+          : null,
+        promptStartedAt: legacy.promptStartedAt ?? null,
+        phaseStartedAt: legacy.phaseStartedAt ?? (phase === "reading" || phase === "countdown" ? legacy.promptStartedAt ?? null : null)
+      }
+    };
+  }
+  return game;
+}
+
+function normalizeR3Session(session: PartySessionV3): PartySessionV3 {
+  const games = { ...session.games };
+  for (const gameId of ["never-have-i-ever", "most-likely-to"] as const) {
+    const game = games[gameId];
+    if (game) games[gameId] = normalizeR3GameState(game);
+  }
+  return { ...session, games };
+}
+
 async function readStoredSession(): Promise<PartySessionV3 | null> {
   const database = await openDatabase();
   return new Promise((resolve, reject) => {
@@ -69,7 +136,7 @@ async function readStoredSession(): Promise<PartySessionV3 | null> {
         return;
       }
       const { key: _key, ...session } = record;
-      resolve(session);
+      resolve(normalizeR3Session(session));
     };
     request.onerror = () => reject(request.error ?? new Error("Could not read the saved V3 session."));
     transaction.onabort = () => reject(transaction.error ?? new Error("The V3 session read was aborted."));
