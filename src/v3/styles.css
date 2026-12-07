@@ -559,6 +559,7 @@ body::-webkit-scrollbar,
   border-top: 35px solid var(--wheel-accent);
   transform-origin: 50% 0;
 }
+ .wheel-pointer-tick { animation: wheel-pointer-tick .16s ease-out; }
 .random-wheel-center-button {
   position: absolute;
   z-index: 5;
