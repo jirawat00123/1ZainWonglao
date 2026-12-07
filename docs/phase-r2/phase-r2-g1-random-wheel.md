@@ -92,7 +92,7 @@ Follow the V3.0 master requirements:
 - Wheel segments show **family symbol + color only**; no long text labels are displayed on the wheel. The selected content title and instruction are shown only in the result card.
 - General items are eligible by default. When Include 18+ is confirmed, eligible 18+ items are added to the same wheel and visually mixed with General items.
 - No player, team or selectable content-category control is shown.
-- The approved first-pass family symbol mapping is A ⚡, B ⭐, C 💬, D 😂, E ❤️ and F 🎲. 18+ records add a 🔞 marker while retaining the family symbol/color. Final visual contrast and appearance remain part of UAT.
+- The implementation's **first-pass** family mapping is A ⚡, B ⭐, C 💬, D 😂, E ❤️ and F 🎲. It is a visual proposal for UAT, not a separately approved icon-to-family mapping. The implementation also adds a 🔞 marker to 18+ segments; confirm its readability and placement during UAT.
 
 ### 3.2 Fair-use cycle / shuffle-bag rule
 
@@ -288,7 +288,7 @@ Style selection is cosmetic only. Changing style during a spin or after a result
 ## 11. Decisions confirmed on 2026-12-07
 
 1. **Quantity:** 50 General + 20 18+ items per difficulty (70 total when Include 18+ is enabled).
-2. **Wheel wedges:** symbol + color only; no long text labels. Use a distinct symbol/color treatment per authoring family, with an additional 18+ marker layered over the family symbol where applicable.
+2. **Wheel wedges:** symbol + color only; no long text labels. Exact family icon/color pairing and the 18+ marker treatment are first-pass implementation choices to validate during UAT.
 3. **iPhone result overlay:** tap the result card to dismiss it. The dismissal tap must not pass through to the wheel; a separate second tap on the centre starts the next spin.
 4. **Content wording:** Basic, Medium and High packs were all approved by the product owner on 2026-12-07; each contains 50 General + 20 18+ bilingual records.
 
