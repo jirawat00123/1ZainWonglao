@@ -6,7 +6,7 @@
 - Phase: R2
 - Implementation branch: `feature/v3-phase-r2-g1-random-wheel`
 - Status: **Revised product specification approved; reimplementation and remaining content packs pending**
-- Content approval: **General Basic 60 and General Medium 60 records approved 2026-12-07**. General High and the three Adult packs remain pending.
+- Content approval: **General Basic, General Medium and General High (60 records each) approved 2026-12-07**. The three Adult packs remain pending.
 - Supersedes: The previous G1 design with 50 General + 20 mixed-pool 18+ records per difficulty, 210 total, many wheel slices, and no-repeat draw cycles. Those records and behaviors are legacy and must not be used as the new G1 production source.
 
 ## 1. Product intent and boundaries
@@ -106,6 +106,7 @@ Each of the six packs contains 60 records, exactly ten per category.
 Sources of truth for the approved General packs:
 - `docs/phase-r2/general-basic-approved-content-pack.md`
 - `docs/phase-r2/general-medium-approved-content-pack.md`
+- `docs/phase-r2/general-high-approved-content-pack.md`
 
 Do not promote legacy content into the new packs without fresh review. Approval of one pack does not approve any other pack.
 
@@ -240,7 +241,8 @@ This R2 change set implements G1 only. Do not rewrite G2–G9 code or content du
 - [x] Six packs, 60 records each and ten per category, approved as the content target.
 - [x] General Basic 60-record bilingual content pack approved and documented.
 - [x] General Medium 60-record bilingual content pack approved and documented.
-- [ ] Remaining four 60-record packs written and explicitly approved.
+- [x] General High 60-record bilingual content pack approved and documented.
+- [ ] Remaining three Adult 60-record packs written and explicitly approved.
 - [ ] All Adult records contain explicit per-task consent and shot alternative wording.
 
 ### Wheel / RNG
@@ -279,4 +281,4 @@ This R2 change set implements G1 only. Do not rewrite G2–G9 code or content du
 9. Adult 20+ mode may include consensual light intimate/physical tasks; every task must say all parties consent and an uncomfortable person may choose the shot alternative immediately.
 10. Three existing theme names retained but wheel geometry and visual design must be distinctly redesigned.
 11. No teams and shot penalties approved as V3-wide standards. R2 code/content changes remain G1-only.
-12. General Basic 60 and General Medium 60 records explicitly approved. General High and the three Adult packs remain pending.
+12. General Basic, General Medium and General High (60 records each) explicitly approved. The three Adult packs remain pending.
