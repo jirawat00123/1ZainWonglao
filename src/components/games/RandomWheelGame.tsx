@@ -127,6 +127,8 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
   const result = resultCopy(selectedOutcome, language);
 
   const rotorRef = useRef<HTMLDivElement>(null);
+  const onSpinStopRef = useRef(onSpinStop);
+  onSpinStopRef.current = onSpinStop;
   const finishTimerRef = useRef<number | null>(null);
   const revealTimerRef = useRef<number | null>(null);
   const animationFrameRef = useRef<number | null>(null);
@@ -227,7 +229,7 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
     setIsAccelerating(false);
     setIsRevealPending(true);
     pendingRevealRef.current = true;
-    onSpinStop();
+    onSpinStopRef.current();
 
     revealTimerRef.current = window.setTimeout(() => {
       pendingRevealRef.current = false;
