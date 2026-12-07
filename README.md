@@ -21,7 +21,7 @@ A local-first, single-device party-game web app. One shared device presents rand
 | R0 | Requirement and architecture revision | Accepted and merged to `main` |
 | R1 | Single-device foundation | Accepted, UAT passed, merged to `main` |
 | R2 | G1 Random Wheel | Accepted; owner manual UAT passed; CI passed; merged to `main` via PR #11 on 2026-12-07 (`32115875…`) |
-| R3 | G2 Never Have I Ever and G3 Most Likely To | Requirements approved; six R3 specification / flow / data / UAT documents added on `feature/v3-phase-r3-g2-g3-gameplay`; implementation and 780 bilingual content records pending |
+| R3 | G2 Never Have I Ever and G3 Most Likely To | G2/G3 V3 components, separate General/18+ pools, setup, card/countdown flows, and 780-record bilingual seed registry implemented on feature branch; latest CI passed before final exhaustion-dialog adjustment; editorial review and manual UAT pending |
 | R4 | G4 Truth or Dare | Planned |
 | R5 | G7 Reaction Test | Planned |
 | R6 | G8 King's Cup | Planned |
@@ -41,7 +41,7 @@ The Phase R3 product decisions were confirmed on 2026-12-07. G2 and G3 are devel
 - Data model / persistence contract: `docs/phase-r3/r3-data-model-and-persistence.md`
 - Implementation plan / UAT: `docs/phase-r3/r3-implementation-plan-and-uat.md`
 
-The Phase R3 feature branch currently contains approved documentation only. No G2/G3 gameplay implementation or R3 content records have been delivered yet.
+The Phase R3 feature branch now includes the first implementation slice: typed G2/G3 modes and interaction phases, backward-compatible Session normalization, a 780-record bilingual seed registry with startup validation, no-repeat pool selection helpers, dedicated G2 card and G3 timer components, Setup integration for 20+ confirmation and multi-category selection, and Session persistence callbacks. Initial generated content is a draft seed pack and still requires editorial review. Cross-browser manual UAT, edge-case regression, and final-head CI remain pending.
 
 ## V3 implementation baseline
 
