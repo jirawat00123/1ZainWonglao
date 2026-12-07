@@ -201,7 +201,8 @@ Wheel category positions, RNG mapping, timing, and task data must remain identic
 - [x] Owner-approved General Basic content pack (60).
 - [x] Owner-approved General Medium content pack (60).
 - [x] Owner-approved General High content pack (60).
-- [ ] Owner review of the remaining three Adult content packs.
+- [x] Owner-approved Adult Basic content pack (60).
+- [ ] Owner review of the remaining two Adult content packs.
 
 ### R2-B — Content registry and validation
 - [ ] Replace legacy 210-item source data with the six-pack registry after all packs are approved.
