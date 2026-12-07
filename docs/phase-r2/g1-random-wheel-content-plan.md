@@ -145,6 +145,7 @@ Validation must enforce:
 ## 9. Files
 
 - `general-basic-approved-content-pack.md` — new approved General Basic 60-item source of truth.
+- `general-medium-content-pack-proposal.md` — General Medium 60-item bilingual proposal; **draft for owner review, not approved**.
 - `basic-content-pack-proposal.md`, `medium-content-pack-proposal.md`, `high-content-pack-proposal.md`, and `all-g1-approved-content-packs.md` — legacy / superseded records from the former 210-item mixed-pool plan. Do not use as the new production catalog.
 - `g1-rework-implementation-plan.md` — technical implementation plan.
 
