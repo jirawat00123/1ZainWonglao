@@ -36,7 +36,7 @@ Target pack matrix:
 | Adult (20+) | 60 | 60 | 60 | 180 |
 | **Total** | **120** | **120** | **120** | **360** |
 
-Each pack contains exactly ten records per category. General Basic is approved and stored in `general-basic-approved-content-pack.md`. The other five packs remain pending content review and must not be fabricated or marked approved.
+Each pack contains exactly ten records per category. General Basic and General Medium are approved and stored in their respective approved-content-pack files. General High and the three Adult packs remain pending content review and must not be fabricated or marked approved.
 
 Suggested TypeScript model:
 
@@ -199,7 +199,8 @@ Wheel category positions, RNG mapping, timing, and task data must remain identic
 - [x] Owner-approved General / Adult separation and three difficulties each.
 - [x] Owner-approved 60 records per pack and ten per category.
 - [x] Owner-approved General Basic content pack (60).
-- [ ] Owner review of the remaining five content packs.
+- [x] Owner-approved General Medium content pack (60).
+- [ ] Owner review of the remaining four content packs.
 
 ### R2-B — Content registry and validation
 - [ ] Replace legacy 210-item source data with the six-pack registry after all packs are approved.
