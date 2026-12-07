@@ -308,13 +308,15 @@ export function getR3PromptPool(
   difficulty: Difficulty,
   selectedCategories: string[]
 ): R3PromptRecord[] {
-  if (selectedCategories.length === 0) return [];
+  // Exclusive 18+ is one dedicated pool across every category. General alone
+  // respects the category selection made in Setup.
+  if (mode === "general" && selectedCategories.length === 0) return [];
   const selected = new Set(selectedCategories);
   return R3_PROMPTS.filter((item) =>
     item.gameId === gameId
     && item.mode === mode
     && item.difficulty === difficulty
-    && selected.has(item.category)
+    && (mode === "adult" || selected.has(item.category))
   );
 }
 

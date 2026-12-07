@@ -3,7 +3,7 @@ import type { Difficulty, GameInteractionState, Language, LocalizedText, PromptC
 import { getR3Categories, R3_PROMPTS } from "../../v3/games/r3PromptContent";
 import { resolveG3TimedPhase } from "../../v3/games/r3PromptEngine";
 import type { AppPreferences } from "../../v3/preferences";
-import { playGameSound, triggerHaptic, triggerVisualFeedback } from "../../v3/media";
+import { playGameSound, playR3PromptCue, triggerHaptic, triggerVisualFeedback } from "../../v3/media";
 import "./R3PromptGames.css";
 
 type G3Interaction = Extract<GameInteractionState, { kind: "most-likely-to" }>;
@@ -68,7 +68,7 @@ export default function MostLikelyToGame({
       ) {
         onPhaseChange(snapshot.phase, snapshot.countdownValue, snapshot.phaseStartedAt);
         if (snapshot.phase === "point") {
-          void playGameSound("most-likely-to", "success", soundPreferences);
+          void playR3PromptCue("g3-point", soundPreferences);
           if (soundPreferences.hapticsEnabled) {
             triggerHaptic([20, 35, 20]);
             triggerVisualFeedback();
@@ -80,6 +80,53 @@ export default function MostLikelyToGame({
     const timer = window.setInterval(sync, 100);
     return () => window.clearInterval(timer);
   }, [interaction.phase, interaction.phaseStartedAt, interaction.countdownValue, onPhaseChange, soundPreferences]);
+
+  // Five soft ticks are anchored to the persisted reading start time. On Resume,
+  // elapsed ticks are skipped instead of being replayed in a burst.
+  useEffect(() => {
+    if (interaction.phase !== "reading" || !interaction.phaseStartedAt) return;
+    const startedAt = Date.parse(interaction.phaseStartedAt);
+    if (!Number.isFinite(startedAt)) return;
+    const elapsed = Math.max(0, Date.now() - startedAt);
+    const timers: number[] = [];
+    for (let tick = 0; tick < 5; tick += 1) {
+      const offset = tick * 1_000;
+      if (elapsed >= offset + 850) continue;
+      const delay = Math.max(0, offset - elapsed);
+      timers.push(window.setTimeout(() => {
+        const actualElapsed = Date.now() - startedAt;
+        if (actualElapsed >= offset && actualElapsed < offset + 850) {
+          void playR3PromptCue("g3-reading-tick", soundPreferences);
+        }
+      }, delay));
+    }
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [interaction.phase, interaction.phaseStartedAt, soundPreferences]);
+
+  // Countdown tones are a separate cue family: 3, 2, then a stronger 1.
+  useEffect(() => {
+    if (interaction.phase !== "countdown" || !interaction.phaseStartedAt) return;
+    const startedAt = Date.parse(interaction.phaseStartedAt);
+    if (!Number.isFinite(startedAt)) return;
+    const elapsed = Math.max(0, Date.now() - startedAt);
+    const cues = [
+      { offset: 0, cue: "g3-countdown-3" as const },
+      { offset: 1_000, cue: "g3-countdown-2" as const },
+      { offset: 2_000, cue: "g3-countdown-1" as const }
+    ];
+    const timers: number[] = [];
+    for (const item of cues) {
+      if (elapsed >= item.offset + 850) continue;
+      const delay = Math.max(0, item.offset - elapsed);
+      timers.push(window.setTimeout(() => {
+        const actualElapsed = Date.now() - startedAt;
+        if (actualElapsed >= item.offset && actualElapsed < item.offset + 850) {
+          void playR3PromptCue(item.cue, soundPreferences);
+        }
+      }, delay));
+    }
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [interaction.phase, interaction.phaseStartedAt, soundPreferences]);
 
   function advance(): void {
     if (interaction.phase !== "idle" && interaction.phase !== "point") return;
@@ -96,17 +143,10 @@ export default function MostLikelyToGame({
   }
 
   const isPoint = interaction.phase === "point";
-  const isReading = interaction.phase === "reading";
   const isCountdown = interaction.phase === "countdown";
-  const readingSnapshot = isReading
-    ? resolveG3TimedPhase("reading", interaction.phaseStartedAt, now)
-    : null;
   const countdownSnapshot = isCountdown
     ? resolveG3TimedPhase("countdown", interaction.phaseStartedAt, now)
     : null;
-  const readingProgress = readingSnapshot
-    ? Math.max(0, Math.min(100, 100 - (readingSnapshot.remainingMs / 5_000) * 100))
-    : isCountdown || isPoint ? 100 : 0;
   const displayCountdown = countdownSnapshot?.countdownValue ?? interaction.countdownValue;
 
   return (
@@ -130,12 +170,6 @@ export default function MostLikelyToGame({
         )}
         {interaction.phase === "entering" && (
           <div className="r3-g3-reading-label">{copy(language, "อ่านคำถามให้พร้อม...", "Get ready to read...")}</div>
-        )}
-        {isReading && (
-          <div className="r3-g3-timer">
-            <div className="r3-g3-timer-track"><span style={{ width: `${readingProgress}%` }} /></div>
-            <small>{copy(language, "อ่านให้ทัน อีก 5 วินาที", "Read it — 5 seconds")}</small>
-          </div>
         )}
         {isCountdown && (
           <div className="r3-g3-countdown" aria-live="assertive" key={displayCountdown ?? "countdown"}>

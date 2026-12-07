@@ -3,7 +3,7 @@ import type { Difficulty, Language, LocalizedText, PromptContentMode } from "../
 import { getR3Categories, R3_PROMPTS } from "../../v3/games/r3PromptContent";
 import type { AppPreferences } from "../../v3/preferences";
 import type { GameInteractionState } from "../../v3/model";
-import { playGameSound, triggerHaptic, triggerVisualFeedback } from "../../v3/media";
+import { playR3PromptCue, triggerHaptic, triggerVisualFeedback } from "../../v3/media";
 import "./R3PromptGames.css";
 
 type G2Interaction = Extract<GameInteractionState, { kind: "never-have-i-ever" }>;
@@ -41,7 +41,8 @@ export default function NeverHaveIeverGame({
 
   useEffect(() => {
     if (interaction.phase !== "transitioning") return;
-    const timer = window.setTimeout(onTransitionComplete, 420);
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const timer = window.setTimeout(onTransitionComplete, reducedMotion ? 160 : 1380);
     return () => window.clearTimeout(timer);
   }, [interaction.phase, interaction.transitionStartedAt, onTransitionComplete]);
 
@@ -50,9 +51,9 @@ export default function NeverHaveIeverGame({
     const started = onDrawNext();
     if (!started) setExhaustedOpen(true);
     else {
-      void playGameSound("never-have-i-ever", "reveal", soundPreferences);
+      void playR3PromptCue("g2-card", soundPreferences);
       if (soundPreferences.hapticsEnabled) {
-        triggerHaptic(12);
+        triggerHaptic([10, 26, 10, 32, 16]);
         triggerVisualFeedback();
       }
     }
@@ -61,7 +62,13 @@ export default function NeverHaveIeverGame({
   function restartCycle(): void {
     setExhaustedOpen(false);
     const started = onRestartCycle();
-    if (started) void playGameSound("never-have-i-ever", "reveal", soundPreferences);
+    if (started) {
+      void playR3PromptCue("g2-card", soundPreferences);
+      if (soundPreferences.hapticsEnabled) {
+        triggerHaptic([10, 26, 10, 32, 16]);
+        triggerVisualFeedback();
+      }
+    }
     else setExhaustedOpen(true);
   }
 
@@ -79,9 +86,10 @@ export default function NeverHaveIeverGame({
 
       <button
         type="button"
-        className={`r3-g2-card ${ready ? "is-ready" : ""} ${transitioning ? "is-flipping" : ""}`}
+        className={`r3-g2-card ${ready ? "is-ready" : ""} ${transitioning ? "is-transitioning" : ""}`}
         onClick={advance}
         disabled={transitioning}
+        aria-busy={transitioning}
         aria-label={ready
           ? copy(language, "แตะเพื่อเปิดการ์ด", "Tap to reveal")
           : copy(language, "แตะการ์ดเพื่อดูข้อความถัดไป", "Tap for the next statement")}
@@ -113,10 +121,6 @@ export default function NeverHaveIeverGame({
           "ใครที่เคยทำอาจจิบหรือรับ 1 ช็อตตามข้อตกลงของวง ใครไม่สะดวกข้ามได้",
           "If you’ve done it, you may take a sip or one agreed shot. Anyone can pass.")}
       </p>
-      <button type="button" className="button primary r3-next-button" onClick={advance} disabled={transitioning}>
-        {ready ? copy(language, "เปิดการ์ด", "Reveal card") : copy(language, "ข้อความถัดไป", "Next statement")}
-      </button>
-
       {exhaustedOpen && (
         <div className="r3-exhaustion-backdrop" role="presentation">
           <section className="r3-exhaustion-dialog" role="dialog" aria-modal="true" aria-labelledby="g2-exhausted-title">

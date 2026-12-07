@@ -152,3 +152,31 @@ Do not use the legacy V2 `src/components/GamePlayBoard.tsx` as the V3 gameplay s
 - [ ] G1, G4, G7, G8 and G9 session data remain intact.
 - [ ] Music Player volume remains independent from Sound Effects.
 - [ ] Home-after-refresh and Resume / Start New remain consistent with R1.
+
+
+## 9. Owner-approved refinement UAT — 2026-12-07
+
+### Setup / General / Exclusive 18+
+- [ ] Select All selects every category when at least one category is not selected.
+- [ ] Select All changes to Deselect All when all categories are selected.
+- [ ] Pressing Deselect All clears every selected category.
+- [ ] General cannot start with zero selected categories; the start control is disabled and the UI explains why.
+- [ ] Select one or more General categories, switch to Exclusive 18+, and verify all category controls are greyed out and disabled.
+- [ ] Exclusive 18+ displays “18+ ใช้คลังเนื้อหาทั้งหมด” and draws from all adult categories for the selected game/difficulty.
+- [ ] Switch back to General and verify the exact prior category selection is restored.
+- [ ] Confirm General prompts never appear in Exclusive 18+ and vice versa.
+
+### G2 card-only reveal
+- [ ] The card is the only draw/next interaction; the duplicate Next statement button is absent.
+- [ ] Verify shuffle motion, a suspense pause/shake, then the flip/reveal.
+- [ ] Verify shuffle/reveal SFX follows the shared SFX toggle and volume.
+- [ ] Verify gentle haptics on supported mobile devices and graceful fallback elsewhere.
+- [ ] Rapid repeated taps during animation cannot skip multiple records.
+
+### G3 sound sequence
+- [ ] During the five-second reading window, the question remains visible without a numeric counter or progress meter.
+- [ ] Hear five soft, one-second ticks during a normal reading phase.
+- [ ] Hear separate cues for 3, 2 and 1; the final 1 cue is stronger.
+- [ ] Hear the distinct POINT cue exactly when POINT appears.
+- [ ] Disabling SFX silences every G2/G3 cue; music remains independently audible and adjustable.
+- [ ] Refresh/background/resume does not replay elapsed cues in a burst or restart the phase timer.

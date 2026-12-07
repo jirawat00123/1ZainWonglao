@@ -224,8 +224,24 @@ function App() {
     void playGameSound(selectedGameId, "action", preferences);
   }
 
+  function hasValidR3CategorySelection(): boolean {
+    if (selectedGameId !== "never-have-i-ever" && selectedGameId !== "most-likely-to") return true;
+    const state = session?.games[selectedGameId];
+    if (!state) return true;
+    const interaction = state.interaction;
+    return !(
+      (interaction.kind === "never-have-i-ever" || interaction.kind === "most-likely-to")
+      && interaction.mode === "general"
+      && state.selectedCategories.length === 0
+    );
+  }
+
   function startGame(): void {
     if (!currentGameState) return;
+    if (!hasValidR3CategorySelection()) {
+      notify(getText(language, "กรุณาเลือกอย่างน้อย 1 หมวดหมู่ก่อนเริ่มเกม", "Choose at least one category before starting."), "warning");
+      return;
+    }
     if (
       (currentGameState.gameId === "never-have-i-ever" || currentGameState.gameId === "most-likely-to")
       && (currentGameState.interaction.kind === "never-have-i-ever" || currentGameState.interaction.kind === "most-likely-to")
@@ -485,6 +501,10 @@ function App() {
     if (!selectedGameId || (selectedGameId !== "never-have-i-ever" && selectedGameId !== "most-likely-to")) return;
     const current = session?.games[selectedGameId];
     if (!current) return;
+    if (
+      (current.interaction.kind !== "never-have-i-ever" && current.interaction.kind !== "most-likely-to")
+      || current.interaction.mode === "adult"
+    ) return;
     const next = current.selectedCategories.includes(categoryId)
       ? current.selectedCategories.filter((value) => value !== categoryId)
       : [...current.selectedCategories, categoryId];
@@ -497,7 +517,12 @@ function App() {
 
   function selectAllR3Categories(): void {
     if (!selectedGameId || (selectedGameId !== "never-have-i-ever" && selectedGameId !== "most-likely-to")) return;
-    updateR3Setup({ selectedCategories: getR3Categories(selectedGameId).map((category) => category.id) });
+    const current = session?.games[selectedGameId];
+    if (!current || (current.interaction.kind !== "never-have-i-ever" && current.interaction.kind !== "most-likely-to")) return;
+    if (current.interaction.mode === "adult") return;
+    const categoryIds = getR3Categories(selectedGameId).map((category) => category.id);
+    const allSelected = categoryIds.every((categoryId) => current.selectedCategories.includes(categoryId));
+    updateR3Setup({ selectedCategories: allSelected ? [] : categoryIds });
   }
 
   function buildNextR3Session(
@@ -927,20 +952,24 @@ function App() {
                         </button>
                       </div>
                     </div>
-                    <div className="r3-setup-section">
+                    <div className={`r3-setup-section r3-category-selection ${currentGameState.interaction.mode === "adult" ? "is-disabled" : ""}`}>
                       <div className="section-heading compact-heading">
                         <strong>{getText(language, "เลือกหมวดหมู่ (เลือกได้หลายหมวด)", "Choose categories (multi-select)")}</strong>
-                        <button type="button" className="button subtle test-button" onClick={selectAllR3Categories}>
-                          {getText(language, "เลือกทั้งหมด", "Select all")}
+                        <button type="button" className="button subtle test-button" onClick={selectAllR3Categories}
+                          disabled={currentGameState.interaction.mode === "adult"}>
+                          {getR3Categories(currentGame.id).every((category) => currentGameState.selectedCategories.includes(category.id))
+                            ? getText(language, "ยกเลิกทั้งหมด", "Deselect all")
+                            : getText(language, "เลือกทั้งหมด", "Select all")}
                         </button>
                       </div>
-                      <div className="r3-category-grid">
+                      <div className="r3-category-grid" aria-disabled={currentGameState.interaction.mode === "adult"}>
                         {getR3Categories(currentGame.id).map((category) => {
                           const selected = currentGameState.selectedCategories.includes(category.id);
                           return (
                             <button key={category.id} type="button"
                               className={`r3-category-option ${selected ? "selected" : ""}`}
                               aria-pressed={selected}
+                              disabled={currentGameState.interaction.mode === "adult"}
                               onClick={() => toggleR3Category(category.id)}>
                               <span>{category.icon}</span>
                               <strong>{category.label[language]}</strong>
@@ -949,6 +978,15 @@ function App() {
                           );
                         })}
                       </div>
+                      {currentGameState.interaction.mode === "adult" ? (
+                        <p className="r3-category-selection-note" role="status">
+                          {getText(language, "18+ ใช้คลังเนื้อหาทั้งหมด", "18+ uses the full adult content pool.")}
+                        </p>
+                      ) : currentGameState.selectedCategories.length === 0 ? (
+                        <p className="r3-category-selection-note is-warning" role="status">
+                          {getText(language, "กรุณาเลือกอย่างน้อย 1 หมวดหมู่เพื่อเริ่มเกม", "Select at least one category to start the game.")}
+                        </p>
+                      ) : null}
                     </div>
                     <p className="difficulty-description">
                       {currentGameState.interaction.mode === "adult"
@@ -957,8 +995,8 @@ function App() {
                     </p>
                   </div>
                 )}
-                <button className="button primary start-game-button" onClick={startGame}>
-                  {getText(language, "เริ่มเกม", "Start game")} →
+                <button className="button primary start-game-button" onClick={startGame} disabled={!hasValidR3CategorySelection()}>
+                  {getText(language, hasValidR3CategorySelection() ? "เริ่มเกม" : "เลือกอย่างน้อย 1 หมวด", hasValidR3CategorySelection() ? "Start game" : "Select at least one category")} →
                 </button>
               </div>
             ) : (

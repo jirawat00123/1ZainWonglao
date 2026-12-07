@@ -210,3 +210,25 @@ Technical timing rules:
 - G1, G4, G7, G8 and G9 state remains intact.
 - Typecheck and Production Build pass on the latest PR head.
 - Product owner completes separate G2 and G3 UAT and explicitly accepts Phase R3 before merge.
+
+
+## 12. Owner-approved refinement — category behavior and timed feedback (2026-12-07)
+
+### Setup and content pools
+- General category selection has a toggle-all action: it selects all when not all are selected and clears all when all are selected.
+- Clearing all is allowed temporarily in Setup, but General cannot start until at least one category is selected.
+- The last General selection is retained while Exclusive 18+ is selected and restored when switching back to General.
+- In Exclusive 18+, category controls remain visible, greyed out and disabled, with the message **“18+ ใช้คลังเนื้อหาทั้งหมด”**. Individual category controls and Select All are disabled.
+- Exclusive 18+ ignores General category selection and samples from one combined pool of every adult category for the selected game and difficulty. Adult and General records remain isolated.
+
+### G2 card reveal feedback
+- The card is the only interaction surface for drawing the first and subsequent statements; remove the duplicate Next / “ข้อความถัดไป” button.
+- Reveal sequence: shuffle motion, brief suspense pause with subtle shake, then card-flip reveal.
+- A short dedicated shuffle/reveal sound and gentle haptic feedback accompany the animation when enabled and supported.
+
+### G3 timed audio feedback
+- The five-second reading period keeps the question visible without a displayed numeric countdown or progress meter. Play five soft ticks, one per second.
+- The visible 3–2–1 countdown uses a separate sound cue set. The cue for 1 is stronger than 3 and 2.
+- Play a distinct confirmation effect when POINT / ชี้เลย! appears. POINT remains until Next.
+- All cues use the shared Sound Effects switch and volume; they do not affect the Music Player's independent volume.
+- Timed cues use the persisted phase timestamp. On Resume, expired cues are not replayed in a burst.
