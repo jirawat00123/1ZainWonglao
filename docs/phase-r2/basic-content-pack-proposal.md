@@ -1,6 +1,6 @@
 # G1 Basic Content Pack — Proposal for Owner Review
 
-> **PROPOSED — NOT APPROVED FOR PRODUCTION.** This document is for review only. Do not copy any prompt into application content code until the product owner explicitly approves the Basic General and Basic 18+ pools.
+> **APPROVED CONTENT — 2026-12-07.** The product owner approved all 50 Basic General and 20 Basic 18+ records in this document as the Basic G1 content pack.
 
 - Game: G1 Random Wheel
 - Difficulty: Basic
@@ -118,7 +118,7 @@ The owner approved symbol + color with no long text on wheel segments. The mappi
 
 | Pool | Proposed | Approved | Status |
 |---|---:|---:|---|
-| Basic General | 50 | — | Pending owner review |
-| Basic 18+ | 20 | — | Pending owner review |
+| Basic General | 50 | 50 | **APPROVED — 2026-12-07** |
+| Basic 18+ | 20 | 20 | **APPROVED — 2026-12-07** |
 
-No application code or production content data is changed by this proposal.
+Approval applies to the 70 prompt records and their Thai/English wording. It does not approve Medium/High content or authorize release/merge of R2. The approved records remain in this specification document until the complete game implementation/content integration gate is reached.
