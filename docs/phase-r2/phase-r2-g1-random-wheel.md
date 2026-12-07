@@ -6,7 +6,7 @@
 - Phase: R2
 - Implementation branch: `feature/v3-phase-r2-g1-random-wheel`
 - Status: **Revised product specification approved; reimplementation and remaining content packs pending**
-- Content approval: **General Basic, General Medium and General High (60 records each) approved 2026-12-07**. The three Adult packs remain pending.
+- Content approval: **General Basic, General Medium, General High and Adult Basic (60 records each) approved 2026-12-07**. Adult Medium and Adult High remain pending.
 - Supersedes: The previous G1 design with 50 General + 20 mixed-pool 18+ records per difficulty, 210 total, many wheel slices, and no-repeat draw cycles. Those records and behaviors are legacy and must not be used as the new G1 production source.
 
 ## 1. Product intent and boundaries
@@ -98,7 +98,7 @@ Each of the six packs contains 60 records, exactly ten per category.
 | General | Basic | 10 | 60 | **Approved 2026-12-07** |
 | General | Medium | 10 | 60 | Pending owner review |
 | General | High | 10 | 60 | Pending owner review |
-| Adult (20+) | Basic | 10 | 60 | Pending owner review |
+| Adult (20+) | Basic | 10 | 60 | **Approved 2026-12-07** |
 | Adult (20+) | Medium | 10 | 60 | Pending owner review |
 | Adult (20+) | High | 10 | 60 | Pending owner review |
 | **Total planned** |  |  | **360** | One of six packs approved |
@@ -106,7 +106,7 @@ Each of the six packs contains 60 records, exactly ten per category.
 Sources of truth for the approved General packs:
 - `docs/phase-r2/general-basic-approved-content-pack.md`
 - `docs/phase-r2/general-medium-approved-content-pack.md`
-- `docs/phase-r2/general-high-approved-content-pack.md`
+- `docs/phase-r2/general-high-approved-content-pack.md`\n- `docs/phase-r2/adult-basic-approved-content-pack.md`
 
 Do not promote legacy content into the new packs without fresh review. Approval of one pack does not approve any other pack.
 
@@ -242,7 +242,7 @@ This R2 change set implements G1 only. Do not rewrite G2–G9 code or content du
 - [x] General Basic 60-record bilingual content pack approved and documented.
 - [x] General Medium 60-record bilingual content pack approved and documented.
 - [x] General High 60-record bilingual content pack approved and documented.
-- [ ] Remaining three Adult 60-record packs written and explicitly approved.
+- [x] Adult Basic 60-record bilingual content pack approved and documented.\n- [ ] Remaining two Adult 60-record packs written and explicitly approved.
 - [ ] All Adult records contain explicit per-task consent and shot alternative wording.
 
 ### Wheel / RNG
