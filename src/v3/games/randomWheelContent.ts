@@ -1,4 +1,4 @@
-import type { Difficulty, LocalizedText, RandomWheelTheme } from "../model";
+import type { Difficulty, LocalizedText } from "../model";
 
 export type RandomWheelFamily = "A" | "B" | "C" | "D" | "E" | "F";
 
