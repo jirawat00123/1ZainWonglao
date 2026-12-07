@@ -383,7 +383,7 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
           aria-label={language === "th" ? "พื้นที่วงล้อ" : "Wheel interaction area"}
         >
           <div className="random-wheel-pointer-wrap" aria-hidden="true">
-            <div key={pointerTick} className="random-wheel-pointer" />
+            <div key={pointerTick} className="random-wheel-pointer wheel-pointer-tick" />
           </div>
           <div
             ref={rotorRef}
