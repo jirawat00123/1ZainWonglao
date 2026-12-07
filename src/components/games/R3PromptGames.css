@@ -41,3 +41,15 @@
  .r3-g2-card.is-flipping { transform:none; }
  .r3-g3-timer-track span { transition:none; }
 }
+
+
+.r3-setup-controls { display:grid; gap:20px; margin:22px 0; padding:18px; border:1px solid var(--line); border-radius:16px; background:color-mix(in srgb,var(--panel-raised) 72%,transparent); }
+.r3-setup-section { display:grid; gap:12px; }
+.r3-setup-section>strong,.r3-setup-section .section-heading>strong { color:var(--text); font-size:12px; }
+.r3-category-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.r3-category-option { min-width:0; display:flex; align-items:center; gap:9px; padding:11px; border:1px solid var(--line); border-radius:12px; color:var(--muted); background:var(--panel-solid); text-align:left; }
+.r3-category-option.selected { border-color:var(--accent); color:var(--text); background:var(--accent-soft); }
+.r3-category-option>span { font-size:19px; }
+.r3-category-option strong { flex:1; font-size:10px; line-height:1.4; }
+.r3-category-option small { color:var(--accent); font-size:12px; font-weight:900; }
+@media(max-width:640px) { .r3-setup-controls { padding:13px; } .r3-category-grid { grid-template-columns:1fr; } }
