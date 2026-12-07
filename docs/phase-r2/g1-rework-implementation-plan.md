@@ -4,7 +4,7 @@
 - Game: G1 Random Wheel
 - Branch: `feature/v3-phase-r2-g1-random-wheel`
 - Decision baseline: product-owner approvals on 2026-12-07
-- Status: **Plan approved; implementation rework not yet applied**
+- Status: **G1 source reimplementation applied on the feature branch; latest-commit CI and manual Windows/iPhone UAT remain pending**
 - Scope: G1 only. The no-team / shot-penalty policy is recorded as a V3-wide standard for future game phases, but this change set must not refactor G2–G9.
 
 ## 1. Target architecture
@@ -206,28 +206,28 @@ Wheel category positions, RNG mapping, timing, and task data must remain identic
 - [x] Owner-approved Adult High content pack (60).
 
 ### R2-B — Content registry and validation
-- [ ] Replace legacy 210-item source data with the six-pack registry after all packs are approved.
-- [ ] Add pack completeness, uniqueness, bilingual-field, category-balance, mode-separation and penalty validation.
-- [ ] Add Adult consent-line validation.
+- [x] Replace legacy 210-item source data with the six-pack registry; the registry loads all 360 approved records.
+- [x] Add registry validation for total size, unique IDs, bilingual fields, six-pack/category balance, and allowed penaltyShots values.
+- [x] Add per-record Adult consent-line validation at registry load.
 
 ### R2-C — Two-layer wheel and session-state refactor
-- [ ] Replace content-sized wheel slices with six fixed category slices.
-- [ ] Add category RNG then task RNG.
-- [ ] Remove all G1 no-repeat and cycle logic.
-- [ ] Replace Include 18+ with separate General / Adult mode selection.
-- [ ] Add G1-only legacy-state migration/reset and preserve other games.
+- [x] Replace content-sized wheel slices with six fixed category slices.
+- [x] Add independent category RNG followed by task RNG restricted to the chosen category pool.
+- [x] Remove G1 no-repeat selection and cycle-reset logic; repeats are allowed.
+- [x] Replace Include 18+ with separate General / Adult (20+) mode selection.
+- [x] Add G1-only legacy-state migration/reset while retaining the Party Session and G2–G9 state.
 
 ### R2-D — Animation and visual themes
-- [ ] Refactor to a single elapsed-time animation controller.
-- [ ] Implement exact normal/accelerated/reveal timings.
-- [ ] Redesign Carnival, Casino Premium and Mobile Party Game as separate compositions.
-- [ ] Keep responsive desktop / iPhone layouts and existing audio/haptics preference integration.
+- [x] Refactor to a requestAnimationFrame elapsed-time animation controller.
+- [x] Implement 10,000 ms normal spin, 1,500 ms acceleration and 1,000 ms reveal delay from animation completion.
+- [x] Redesign Carnival, Casino Premium and Mobile Party Game as separate wheel-frame compositions.
+- [x] Implement desktop side-by-side and iPhone overlay result layouts; preserve existing SFX/Haptics preference integration. Await manual device UAT.
 
 ### R2-E — Validation and owner UAT
 - [ ] Unit test category selection, task selection, allowed repeats and category-to-slice alignment.
 - [ ] Unit test all six pack metadata and penalty constraints.
 - [ ] Unit test old G1 migration without losing other games.
-- [ ] Run typecheck and production build on the latest branch head.
+- [ ] Run typecheck and production build on the latest branch head after the most recent source and documentation commits.
 - [ ] Product owner manually tests Windows Chrome and iPhone Safari, including normal spin, accelerated spin, reveal timing, mode isolation, themes, result card, audio/haptics, exit/resume and Home/Full Screen behavior.
 - [ ] Fix and retest every UAT finding.
 - [ ] Keep PR Draft until the owner explicitly accepts UAT. Do not merge before that approval.
@@ -236,5 +236,5 @@ Wheel category positions, RNG mapping, timing, and task data must remain identic
 
 - Implementing new gameplay/content for G2–G9.
 - Creating a player roster, player database, team system, turns, voting, scores or rankings.
-- Drafting or approving additional content beyond the six planned packs without owner review.
+- Changing G2–G9 or introducing new G1 content beyond the six approved packs.
 - Merging the PR or marking it ready before Windows/iPhone UAT passes.
