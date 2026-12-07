@@ -45,9 +45,9 @@ export const GAMES: GameDefinition[] = [
     description: { th: "เปิดสถานการณ์ให้ทุกคนอ่าน นับถอยหลัง แล้วชี้เลือกกันในวง", en: "Read a scenario, count down, then point at someone in the group." },
     rules: { th: "แสดงสถานการณ์ให้อ่าน 5 วินาที แล้วนับ 3–2–1 ก่อนขึ้นคำว่า ชี้เลย! คนที่ถูกชี้มากที่สุดอาจรับ 1 ช็อตตามข้อตกลงของวง หากเสมอให้กลุ่มตัดสินกันเอง แอปไม่เก็บผลโหวต", en: "Show each scenario for five seconds, then count down 3–2–1 before POINT. The person pointed to most may take one agreed shot under the group's rules. The group settles ties; no votes are stored." },
     difficultyDescriptions: {
-      basic: { th: "สถานการณ์สบาย ๆ ในชีวิตประจำวัน", en: "Light, everyday scenarios." },
-      medium: { th: "สถานการณ์ที่สะท้อนนิสัยและความสัมพันธ์", en: "Scenarios about personality and relationships." },
-      high: { th: "สถานการณ์สมมติที่ชวนคิดและคาดเดามากขึ้น", en: "More thought-provoking hypothetical scenarios." }
+      basic: { th: "สถานการณ์ปั่น ๆ ฮา ๆ ในชีวิตประจำวันและพฤติกรรมตอนปาร์ตี้", en: "Funny everyday chaos and party behavior." },
+      medium: { th: "สถานการณ์ส่วนตัว ความลับ ความสัมพันธ์ และวีรกรรมแสบ ๆ", en: "Personal scenarios, secrets, relationships and cheeky stories." },
+      high: { th: "สถานการณ์วัดใจที่เปิดเผยความจริงและชวนให้เพื่อนแซว", en: "Daring scenarios that reveal bold truths and give the group plenty to tease about." }
     }
   },
   {
