@@ -103,10 +103,11 @@ Each of the six packs contains 60 records, exactly ten per category.
 | Adult (20+) | High | 10 | 60 | Pending owner review |
 | **Total planned** |  |  | **360** | One of six packs approved |
 
-Sources of truth for the approved General packs:
+Sources of truth for the approved General and Adult packs:
 - `docs/phase-r2/general-basic-approved-content-pack.md`
 - `docs/phase-r2/general-medium-approved-content-pack.md`
-- `docs/phase-r2/general-high-approved-content-pack.md`\n- `docs/phase-r2/adult-basic-approved-content-pack.md`
+- `docs/phase-r2/general-high-approved-content-pack.md`
+- `docs/phase-r2/adult-basic-approved-content-pack.md`
 
 Do not promote legacy content into the new packs without fresh review. Approval of one pack does not approve any other pack.
 
@@ -242,7 +243,8 @@ This R2 change set implements G1 only. Do not rewrite G2–G9 code or content du
 - [x] General Basic 60-record bilingual content pack approved and documented.
 - [x] General Medium 60-record bilingual content pack approved and documented.
 - [x] General High 60-record bilingual content pack approved and documented.
-- [x] Adult Basic 60-record bilingual content pack approved and documented.\n- [ ] Remaining two Adult 60-record packs written and explicitly approved.
+- [x] Adult Basic 60-record bilingual content pack approved and documented.
+- [ ] Remaining two Adult 60-record packs written and explicitly approved.
 - [ ] All Adult records contain explicit per-task consent and shot alternative wording.
 
 ### Wheel / RNG
@@ -281,4 +283,5 @@ This R2 change set implements G1 only. Do not rewrite G2–G9 code or content du
 9. Adult 20+ mode may include consensual light intimate/physical tasks; every task must say all parties consent and an uncomfortable person may choose the shot alternative immediately.
 10. Three existing theme names retained but wheel geometry and visual design must be distinctly redesigned.
 11. No teams and shot penalties approved as V3-wide standards. R2 code/content changes remain G1-only.
-12. General Basic, General Medium and General High (60 records each) explicitly approved. The three Adult packs remain pending.
+12. General Basic, General Medium and General High (60 records each) explicitly approved.
+13. Adult Basic (60 bilingual records, ten per category) explicitly approved on 2026-12-07. Adult Medium and Adult High remain pending.
