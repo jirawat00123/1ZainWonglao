@@ -10,6 +10,8 @@ import {
   type GameSessionState,
   type Language,
   type PartySessionV3,
+  type RandomWheelCategory,
+  type RandomWheelMode,
   type RandomWheelTheme
 } from "./v3/model";
 import {
@@ -189,7 +191,12 @@ function App() {
           ...current.interaction,
           phase: "idle" as const,
           currentOutcomeId: null,
-          rotation: 0
+          currentCategoryId: null,
+          rotation: 0,
+          spinFromRotation: null,
+          spinStartedAt: null,
+          spinDurationMs: null,
+          revealStartedAt: null
         }
       : current.interaction;
     const nextState: GameSessionState = {
@@ -266,25 +273,59 @@ function App() {
 
   function recordRandomWheelResult(
     outcome: RandomWheelOutcome,
-    rotation: number,
-    cycleReset: boolean
+    category: RandomWheelCategory,
+    fromRotation: number,
+    targetRotation: number,
+    spinStartedAt: string,
+    spinDurationMs: number
   ): void {
     if (!session || selectedGameId !== "random-wheel") return;
     const current = session.games["random-wheel"];
     if (!current || current.interaction.kind !== "random-wheel") return;
-    if (!cycleReset && current.usedContentIds.includes(outcome.id)) return;
 
     const nextState: GameSessionState = {
       ...current,
       currentContentId: outcome.id,
       currentContentSnapshot: outcome.prompt,
-      usedContentIds: cycleReset ? [outcome.id] : [...current.usedContentIds, outcome.id],
-      cycleNumber: cycleReset ? current.cycleNumber + 1 : current.cycleNumber,
+      usedContentIds: [],
+      cycleNumber: 1,
       interaction: {
         ...current.interaction,
         phase: "spinning",
         currentOutcomeId: outcome.id,
-        rotation
+        currentCategoryId: category,
+        spinFromRotation: fromRotation,
+        rotation: targetRotation,
+        spinStartedAt,
+        spinDurationMs,
+        revealStartedAt: null
+      },
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({
+      ...session,
+      activeGameId: "random-wheel",
+      games: { ...session.games, "random-wheel": nextState }
+    });
+  }
+
+  function recordRandomWheelAcceleration(
+    fromRotation: number,
+    targetRotation: number,
+    spinStartedAt: string,
+    spinDurationMs: number
+  ): void {
+    if (!session || selectedGameId !== "random-wheel") return;
+    const current = session.games["random-wheel"];
+    if (!current || current.interaction.kind !== "random-wheel" || current.interaction.phase !== "spinning") return;
+    const nextState: GameSessionState = {
+      ...current,
+      interaction: {
+        ...current.interaction,
+        spinFromRotation: fromRotation,
+        rotation: targetRotation,
+        spinStartedAt,
+        spinDurationMs
       },
       updatedAt: new Date().toISOString()
     };
@@ -301,7 +342,11 @@ function App() {
       if (current?.interaction.kind === "random-wheel") {
         const nextState: GameSessionState = {
           ...current,
-          interaction: { ...current.interaction, phase: "result" },
+          interaction: {
+            ...current.interaction,
+            phase: "revealing",
+            revealStartedAt: new Date().toISOString()
+          },
           updatedAt: new Date().toISOString()
         };
         commitSession({
@@ -318,8 +363,24 @@ function App() {
     }
   }
 
+  function handleRandomWheelReveal(): void {
+    if (!session || selectedGameId !== "random-wheel") return;
+    const current = session.games["random-wheel"];
+    if (!current || current.interaction.kind !== "random-wheel") return;
+    const nextState: GameSessionState = {
+      ...current,
+      interaction: { ...current.interaction, phase: "result" },
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({
+      ...session,
+      activeGameId: "random-wheel",
+      games: { ...session.games, "random-wheel": nextState }
+    });
+  }
+
   function updateRandomWheelSetup(
-    patch: Partial<Pick<Extract<GameSessionState["interaction"], { kind: "random-wheel" }>, "include18Plus" | "wheelTheme">>
+    patch: Partial<Pick<Extract<GameSessionState["interaction"], { kind: "random-wheel" }>, "mode" | "wheelTheme">>
   ): void {
     if (!session || selectedGameId !== "random-wheel") return;
     const current = session.games["random-wheel"];
@@ -335,16 +396,18 @@ function App() {
     });
   }
 
-  function requestInclude18Plus(enabled: boolean): void {
-    if (enabled) {
+  function requestRandomWheelMode(mode: RandomWheelMode): void {
+    if (mode === "adult") {
+      const current = session?.games["random-wheel"];
+      if (current?.interaction.kind === "random-wheel" && current.interaction.mode === "adult") return;
       setAdultConsentOpen(true);
       return;
     }
-    updateRandomWheelSetup({ include18Plus: false });
+    updateRandomWheelSetup({ mode: "general" });
   }
 
-  function confirmInclude18Plus(): void {
-    updateRandomWheelSetup({ include18Plus: true });
+  function confirmAdultRandomWheelMode(): void {
+    updateRandomWheelSetup({ mode: "adult" });
     setAdultConsentOpen(false);
   }
 
@@ -607,17 +670,26 @@ function App() {
                 <p className="difficulty-description">{currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</p>
                 {currentGame.id === "random-wheel" && currentGameState.interaction.kind === "random-wheel" && (
                   <div className="random-wheel-setup-controls">
-                    <label className="wheel-setup-toggle">
-                      <span>
-                        <strong>{getText(language, "รวมเนื้อหา 18+", "Include 18+ content")}</strong>
-                        <small>{getText(language, "ปิดไว้เป็นค่าเริ่มต้น และต้องยืนยันก่อนเปิด", "Off by default; confirmation is required before enabling.")}</small>
-                      </span>
-                      <input
-                        type="checkbox"
-                        checked={currentGameState.interaction.include18Plus ?? false}
-                        onChange={(event) => requestInclude18Plus(event.target.checked)}
-                      />
-                    </label>
+                    <div className="wheel-mode-picker" role="group" aria-label={getText(language, "เลือกโหมดเนื้อหา", "Choose content mode")}>
+                      <button
+                        type="button"
+                        className={`wheel-mode-option ${currentGameState.interaction.mode === "general" ? "selected" : ""}`}
+                        aria-pressed={currentGameState.interaction.mode === "general"}
+                        onClick={() => requestRandomWheelMode("general")}
+                      >
+                        <strong>{getText(language, "General", "General")}</strong>
+                        <small>{getText(language, "เนื้อหาทั่วไป", "General content")}</small>
+                      </button>
+                      <button
+                        type="button"
+                        className={`wheel-mode-option ${currentGameState.interaction.mode === "adult" ? "selected" : ""}`}
+                        aria-pressed={currentGameState.interaction.mode === "adult"}
+                        onClick={() => requestRandomWheelMode("adult")}
+                      >
+                        <strong>Adult · 20+</strong>
+                        <small>{getText(language, "เนื้อหาสำหรับผู้ใหญ่ แยกจาก General", "Separate adult content pool")}</small>
+                      </button>
+                    </div>
                     <div className="wheel-theme-picker">
                       <strong>{getText(language, "เลือกรูปแบบวงล้อ", "Choose a wheel style")}</strong>
                       <div className="wheel-theme-options" role="group" aria-label={getText(language, "ตัวอย่างรูปแบบวงล้อ", "Wheel style previews")}>
@@ -674,12 +746,13 @@ function App() {
                     language={language}
                     difficulty={currentGameState.difficulty}
                     interaction={currentGameState.interaction}
-                    usedContentIds={currentGameState.usedContentIds}
                     currentContentId={currentGameState.currentContentId}
                     soundPreferences={preferences}
                     onSpinStart={handleRandomWheelSpinStart}
                     onRecordResult={recordRandomWheelResult}
+                    onSpinAcceleration={recordRandomWheelAcceleration}
                     onSpinStop={handleRandomWheelSpinStop}
+                    onRevealResult={handleRandomWheelReveal}
                     onWheelThemeChange={changeRandomWheelTheme}
                   />
                 ) : (
@@ -796,6 +869,14 @@ function App() {
               <strong>{getText(language, "ระดับความยาก", "Selected difficulty")}: {difficultyLabel(currentGameState.difficulty, language)}</strong>
               <span>{currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</span>
             </div>
+            {currentGameState.gameId === "random-wheel" && currentGameState.interaction.kind === "random-wheel" && (
+              <>
+                <p className="modal-voluntary">{getText(language, "ตกลงขนาดช็อตมาตรฐานร่วมกันก่อนเริ่ม และสามารถปฏิเสธหรือหยุดพักได้ทุกเมื่อ", "Agree on a standard shot size before starting. Anyone may decline or take a break at any time.")}</p>
+                {currentGameState.interaction.mode === "adult" && (
+                  <p className="modal-voluntary adult-mode-warning">{getText(language, "โหมด Adult สำหรับผู้เล่นอายุ 20 ปีขึ้นไป เนื้อหา General และ Adult แยกจากกัน ทุกภารกิจใกล้ชิดต้องยินยอมเป็นรายครั้ง", "Adult Mode is for participants aged 20 and above. General and Adult content pools are separate. Consent is required for each intimate activity.")}</p>
+                )}
+              </>
+            )}
             <p className="modal-voluntary">{getText(language, "ทุกกิจกรรมในชีวิตจริงเป็นความสมัครใจ ผู้ร่วมวงสามารถเลือกไม่ทำกิจกรรมใดก็ได้โดยไม่มีการลงโทษจากแอป", "All real-world activities are voluntary. Anyone may decline an activity without an in-app penalty.")}</p>
             <button className="button primary modal-confirm" onClick={acknowledgeRules}>
               {getText(language, "รับทราบ — เข้าสู่เกม", "I understand — Start game")}
@@ -808,11 +889,11 @@ function App() {
         <div className="modal-backdrop" role="presentation">
           <section className="modal-card compact-modal" role="dialog" aria-modal="true" aria-labelledby="adult-consent-title">
             <span className="eyebrow">{getText(language, "ยืนยันเนื้อหาสำหรับผู้ใหญ่", "ADULT CONTENT CONFIRMATION")}</span>
-            <h2 id="adult-consent-title">{getText(language, "เปิดเนื้อหา 18+ หรือไม่?", "Enable 18+ content?")}</h2>
-            <p>{getText(language, "โปรดยืนยันว่าผู้ร่วมเล่นทุกคนมีอายุ 18 ปีขึ้นไป และยินยอมให้สุ่มเนื้อหาแนวผู้ใหญ่ในวงล้อ เนื้อหา 18+ จะถูกรวมกับ General ในวงล้อเดียวกัน การยืนยันนี้ไม่ใช่ความยินยอมล่วงหน้าต่อทุกกิจกรรม แต่ละคนยังมีสิทธิ์กำหนดขอบเขตของตนเอง", "Confirm that everyone participating is 18 or older and agrees to include adult-themed prompts in the wheel. 18+ items are mixed into the same wheel as General content. This is not blanket consent to every activity; each person still controls their own boundaries.")}</p>
+            <h2 id="adult-consent-title">{getText(language, "ยืนยันโหมด Adult (20+)", "Confirm Adult Mode (20+)")}</h2>
+            <p>{getText(language, "โปรดยืนยันว่าผู้ร่วมเล่นทุกคนมีอายุ 20 ปีขึ้นไป โหมด Adult ใช้ชุดเนื้อหาแยกจาก General และการยืนยันนี้ไม่ใช่ความยินยอมล่วงหน้าต่อทุกกิจกรรม แต่ละภารกิจที่มีความใกล้ชิดต้องยินยอมเป็นรายครั้ง ทุกคนปฏิเสธหรือหยุดพักได้", "Confirm that everyone participating is at least 20 years old. Adult uses a separate content pack from General. This is not blanket consent: every intimate activity requires separate consent, and anyone may decline or pause.")}
             <div className="modal-actions">
               <button className="button subtle" onClick={() => setAdultConsentOpen(false)}>{getText(language, "ไม่เปิด / ยกเลิก", "Keep off / Cancel")}</button>
-              <button className="button primary" onClick={confirmInclude18Plus}>{getText(language, "ยืนยันและเปิด 18+", "Confirm and enable 18+")}</button>
+              <button className="button primary" onClick={confirmAdultRandomWheelMode}>{getText(language, "ยืนยันและเลือก Adult", "Confirm and select Adult")}</button>
             </div>
           </section>
         </div>
