@@ -38,7 +38,7 @@ Every pack contains exactly ten items in each category. The wheel uses the six s
 | Adult (20+) | Basic | Adult Basic | 60 | **Approved 2026-12-07** |
 | Adult (20+) | Medium | Adult Medium | 60 | **Approved 2026-12-07** |
 | Adult (20+) | High | Adult High | 60 | Pending review |
-| **Total** |  |  | **360** | One pack approved |
+| **Total** |  |  | **360** | **Five of six packs approved** |
 
 Source of truth:
 - Approved: `general-basic-approved-content-pack.md`, `general-medium-approved-content-pack.md`, `general-high-approved-content-pack.md`, `adult-basic-approved-content-pack.md`, `adult-medium-approved-content-pack.md`
