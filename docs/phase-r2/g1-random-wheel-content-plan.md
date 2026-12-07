@@ -7,9 +7,9 @@
 - **Wheel representation approved:** symbols + colors only; no long text on segments.
 - **iPhone overlay behavior approved:** tap to dismiss with strict event isolation; a second tap is required to spin again.
 - **Basic General 50 + Basic 18+ 20 approved by product owner on 2026-12-07.**
-- Basic prompt text is approved. Medium and High prompt text are not yet approved for production.
+- Basic and Medium prompt text are approved. High prompt text is proposed and awaiting owner review.
 
-The product owner requires each difficulty pack to be proposed and approved before implementation. The Basic pack is approved; the Medium pack is proposed and pending review; High has not yet been authored. Do not copy the old 36 generated samples into production data.
+The product owner requires each difficulty pack to be proposed and approved before implementation. The Basic and Medium packs are approved; the High pack is proposed and pending review. Do not copy the old 36 generated samples into production data.
 
 ## 1. Quantity
 
@@ -93,7 +93,8 @@ Prefer a safe alternative or simulated version while retaining the party-game to
 ## 8. Content proposals
 
 - `basic-content-pack-proposal.md` contains 50 General + 20 18+ bilingual Basic prompts; **approved by owner on 2026-12-07**.
-- `medium-content-pack-proposal.md` contains 50 General + 20 18+ bilingual Medium prompts; **pending owner review**.
+- `medium-content-pack-proposal.md` contains 50 General + 20 18+ bilingual Medium prompts; **approved by owner on 2026-12-07**.
+- `high-content-pack-proposal.md` contains 50 General + 20 18+ bilingual High prompts; **pending owner review**.
 - The Basic proposal includes a proposed symbol/color mapping for the six authoring families.
 
 ## 9. Approval record
@@ -102,7 +103,7 @@ Prefer a safe alternative or simulated version while retaining the party-game to
 |---|---:|---|---|
 | Basic General | 50 | Approved 2026-12-07 | Approved content document |
 | Basic 18+ | 20 | Approved 2026-12-07 | Approved content document |
-| Medium General | 50 | Pending | Proposal submitted |
-| Medium 18+ | 20 | Pending | Proposal submitted |
-| High General | 50 | Pending | Not authored |
-| High 18+ | 20 | Pending | Not authored |
+| Medium General | 50 | Approved 2026-12-07 | Approved content document |
+| Medium 18+ | 20 | Approved 2026-12-07 | Approved content document |
+| High General | 50 | Pending | Proposal submitted |
+| High 18+ | 20 | Pending | Proposal submitted |
