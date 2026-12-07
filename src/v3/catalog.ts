@@ -16,12 +16,12 @@ export const GAMES: GameDefinition[] = [
     emoji: "🎡",
     accent: "blue",
     name: { th: "วงล้อสุ่มคำสั่ง", en: "Random Wheel" },
-    description: { th: "หมุนวงล้อเพื่อสุ่มคำสั่งหรือกิจกรรมจากรายการที่ยังไม่เคยออก", en: "Spin a wheel of unused commands and activities." },
-    rules: { th: "วงล้อจะสุ่มผลลัพธ์จากคำสั่งที่ยังไม่เคยออกในรอบปัจจุบัน ไม่มีการสุ่มชื่อคนหรือทีม", en: "The wheel selects from unused individual-target outcomes. It never selects people or teams." },
+    description: { th: "หมุนวงล้อ 6 หมวด แล้วสุ่มภารกิจจากหมวดที่เลือก", en: "Spin across six fixed categories, then draw a task from the selected category." },
+    rules: { th: "ระบบสุ่มหมวดก่อนแล้วสุ่มภารกิจในหมวดนั้น หมวดและภารกิจเดิมสามารถออกซ้ำได้ เลือก General หรือ Adult (20+) ซึ่งเป็นชุดเนื้อหาแยกจากกัน ไม่มีทีมและไม่มีการสุ่มชื่อผู้เล่น", en: "The game draws a category first, then a task from that category. Categories and tasks may repeat. General and Adult (20+) use separate content packs. There are no teams or app-selected players." },
     difficultyDescriptions: {
-      basic: { th: "คำสั่งเบา ๆ เข้าใจง่าย", en: "Light, easy-to-follow commands." },
-      medium: { th: "คำสั่งที่ต้องมีส่วนร่วมมากขึ้น", en: "Commands that invite more participation." },
-      high: { th: "คำสั่งที่ท้าทายและสร้างสีสันมากขึ้น", en: "More challenging and expressive commands." }
+      basic: { th: "ภารกิจสั้น ๆ เข้าใจง่าย โทษ 1 ช็อตเมื่อการ์ดกำหนด", en: "Quick, easy-to-follow tasks with a one-shot penalty when specified." },
+      medium: { th: "ภารกิจที่ต้องตอบสนองไวขึ้น โทษ 1–2 ช็อตตามการ์ด", en: "More demanding tasks with one- or two-shot penalties as specified." },
+      high: { th: "ภารกิจท้าทายที่สุด โทษไม่เกิน 2 ช็อตต่อคนต่อผลลัพธ์", en: "The most intense tasks, capped at two shots per person per result." }
     }
   },
   {

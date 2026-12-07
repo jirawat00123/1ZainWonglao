@@ -8,7 +8,7 @@ A local-first, single-device party-game web app. One shared device presents rand
 
 - Active games: G1 Random Wheel, G2 Never Have I Ever, G3 Most Likely To, G4 Truth or Dare, G7 Reaction Test, G8 King's Cup, and G9 Deep Talk.
 - Temporarily disabled: G5 Quiz and G6 Charades. Disabled games are not included in the V3 playable catalogue.
-- One Party Session can contain multiple games. Each game retains independent difficulty, current content, interaction state, and no-repeat history.
+- One Party Session can contain multiple games. Each game retains independent difficulty, current content and interaction state. G1 uses independent category/task random draws and allows repeats; it does not use no-repeat history.
 - No accounts, login, rooms, backend, cloud sync, cross-device multiplayer, player roster, player/team turns, in-app voting, scores, rankings, Skip controls, or player-specific results.
 - Thai and English content are stored together on every content item.
 - Local-first persistence on the same browser profile/device. Legacy V2 records are preserved and are not deleted by the V3 migration.
@@ -19,8 +19,8 @@ A local-first, single-device party-game web app. One shared device presents rand
 | Phase | Scope | Status |
 |---|---|---|
 | R0 | Requirement and architecture revision | Accepted and merged to `main` |
-| R1 | Single-device foundation | In UAT on `feature/v3-phase-r1-single-device-foundation` |
-| R2 | G1 Random Wheel | Planned |
+| R1 | Single-device foundation | Accepted, UAT passed, merged to `main` |
+| R2 | G1 Random Wheel | Owner manual UAT passed 2026-12-07; latest-head Typecheck and Production Build passed; ready for merge |
 | R3 | G2 Never Have I Ever and G3 Most Likely To | Planned |
 | R4 | G4 Truth or Dare | Planned |
 | R5 | G7 Reaction Test | Planned |
@@ -42,10 +42,10 @@ Phase R1 provides:
 - A separate floating Music Player is available across Home and game pages. It supports multi-file MP3 selection, folder selection where supported, playback controls, independent volume, shuffle and repeat. It reads embedded ID3 album artwork (APIC/PIC) from local MP3 files and shows a music-note fallback when no supported cover is embedded. Local audio and cover object URLs are held in page memory only and must be selected again after refresh; no audio is uploaded or persisted.
 - HTTPS playlist URLs may be embedded for supported YouTube, Spotify and SoundCloud URLs; otherwise the player opens the source service externally. Provider playback controls and volume remain under provider control.
 - Haptics are feature-detected. Unsupported vibration uses a visual pulse; even when the browser accepts a vibration request, physical vibration cannot be confirmed.
-- Full Screen is available from both Home and game pages, including before a game is selected, and is attempted from direct button presses and user-initiated Start/Resume actions when the browser permits it. iOS detects Safari versus Home Screen Standalone Mode and warns that Party Session storage may be separated.
+- Full Screen is available from Home only, next to Settings, and is attempted from the user's direct Home control. It is not shown on game pages. iOS detects Safari versus Home Screen Standalone Mode and warns that Party Session storage may be separated.
 - Visible scrollbar tracks are hidden in normal and Full Screen views. Native scrolling remains available when content exceeds the viewport.
 
-The R1 game screen is a foundation/status view. Game-specific playable interfaces and full content packs are intentionally added in R2–R7.
+R1 provides the shared single-device foundation. G1 R2 has a revised owner-approved specification: six fixed category slices, independent category and task RNG, repeat-allowed draws, and fully separate General / Adult modes. All six G1 content packs—General Basic, General Medium, General High, Adult Basic, Adult Medium and Adult High—are approved (60 bilingual records each). The R2 branch includes the fixed six-slice wheel, independent category/task RNG with repeats allowed, separate General / Adult modes, registry validation, and G1-only legacy-state reset. GitHub Actions Typecheck and Production Build passed on branch head `ce0db58250da14009286cf8d8a9e052e071cbab2`; the product owner confirmed Phase R2 manual UAT passed on 2026-12-07. The former 210-item mixed-pool content and old G1 implementation are superseded and must not be treated as the new G1 production behavior. See `docs/phase-r2/phase-r2-g1-random-wheel.md`, `g1-random-wheel-ui-flow.md`, `g1-random-wheel-content-plan.md`, and `g1-rework-implementation-plan.md`, `general-basic-approved-content-pack.md`, and `general-medium-approved-content-pack.md`, and `general-high-approved-content-pack.md`, and `adult-basic-approved-content-pack.md`, and `adult-medium-approved-content-pack.md`, and `adult-high-approved-content-pack.md`. Other game interfaces and content packs continue in R3–R7.
 
 ## Browser media notes
 
@@ -72,3 +72,10 @@ The R1 game screen is a foundation/status view. Game-specific playable interface
     npm run build
 
 The product owner performs browser UAT. Each implementation Phase uses its own feature branch and PR, and is merged only after successful CI and explicit manual acceptance.
+
+
+## V3-wide gameplay standards
+
+- No teams in any V3 game.
+- Drinking-related penalties use shots only, subject to each game's explicit limits, participant consent, and the right to decline or pause.
+- R2 applies the revised implementation to G1 only. G2–G9 must not be changed as part of this G1 rework.

@@ -1,13 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
 import { GAMES } from "./v3/catalog";
 import MusicPlayer from "./components/MusicPlayer";
+import RandomWheelGame from "./components/games/RandomWheelGame";
+import type { RandomWheelOutcome } from "./v3/games/randomWheelContent";
 import {
   createDefaultGameState,
   type Difficulty,
   type GameId,
   type GameSessionState,
   type Language,
-  type PartySessionV3
+  type PartySessionV3,
+  type RandomWheelCategory,
+  type RandomWheelMode,
+  type RandomWheelTheme
 } from "./v3/model";
 import {
   DEFAULT_PREFERENCES,
@@ -69,6 +74,8 @@ function App() {
   const [rulesOpen, setRulesOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [newSessionOpen, setNewSessionOpen] = useState(false);
+  const [adultConsentOpen, setAdultConsentOpen] = useState(false);
+  const [exitConfirmationOpen, setExitConfirmationOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(() => getFullscreenSupport().isStandalone);
   const [isStandalone, setIsStandalone] = useState(() => getFullscreenSupport().isStandalone);
@@ -179,9 +186,27 @@ function App() {
     if (!session || !selectedGameId) return;
     const current = session.games[selectedGameId];
     if (!current || current.status === "playing" || current.difficulty === difficulty) return;
+    const nextInteraction = current.interaction.kind === "random-wheel"
+      ? {
+          ...current.interaction,
+          phase: "idle" as const,
+          currentOutcomeId: null,
+          currentCategoryId: null,
+          rotation: 0,
+          spinFromRotation: null,
+          spinStartedAt: null,
+          spinDurationMs: null,
+          revealStartedAt: null
+        }
+      : current.interaction;
     const nextState: GameSessionState = {
       ...current,
       difficulty,
+      currentContentId: current.gameId === "random-wheel" ? null : current.currentContentId,
+      currentContentSnapshot: current.gameId === "random-wheel" ? null : current.currentContentSnapshot,
+      usedContentIds: current.gameId === "random-wheel" ? [] : current.usedContentIds,
+      cycleNumber: current.gameId === "random-wheel" ? 1 : current.cycleNumber,
+      interaction: nextInteraction,
       firstEntryAcknowledged: false,
       acknowledgedDifficulty: null,
       updatedAt: new Date().toISOString()
@@ -217,8 +242,6 @@ function App() {
     });
     setRulesOpen(false);
     setResumeChoice(false);
-    // Attempt fullscreen directly from this user-initiated Start action.
-    void toggleFullscreen();
     notify(getText(language, "บันทึกการรับทราบกติกาแล้ว", "Rules acknowledgement saved."), "confirm");
   }
 
@@ -227,8 +250,6 @@ function App() {
     commitSession({ ...session, activeGameId: selectedGameId });
     setResumeChoice(false);
     setPage("game");
-    // Resume is also a direct user gesture, so try fullscreen here.
-    void toggleFullscreen();
     void playGameSound(selectedGameId, "enter", preferences);
   }
 
@@ -246,6 +267,170 @@ function App() {
     notify(getText(language, "เตรียมเกมใหม่แล้ว เลือกระดับความยากก่อนเริ่ม", "A fresh game is ready. Choose a difficulty before starting."), "confirm");
   }
 
+  function handleRandomWheelSpinStart(): void {
+    void playGameSound("random-wheel", "enter", preferences);
+  }
+
+  function recordRandomWheelResult(
+    outcome: RandomWheelOutcome,
+    category: RandomWheelCategory,
+    fromRotation: number,
+    targetRotation: number,
+    spinStartedAt: string,
+    spinDurationMs: number
+  ): void {
+    if (!session || selectedGameId !== "random-wheel") return;
+    const current = session.games["random-wheel"];
+    if (!current || current.interaction.kind !== "random-wheel") return;
+
+    const nextState: GameSessionState = {
+      ...current,
+      currentContentId: outcome.id,
+      currentContentSnapshot: outcome.prompt,
+      usedContentIds: [],
+      cycleNumber: 1,
+      interaction: {
+        ...current.interaction,
+        phase: "spinning",
+        currentOutcomeId: outcome.id,
+        currentCategoryId: category,
+        spinFromRotation: fromRotation,
+        rotation: targetRotation,
+        spinStartedAt,
+        spinDurationMs,
+        revealStartedAt: null
+      },
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({
+      ...session,
+      activeGameId: "random-wheel",
+      games: { ...session.games, "random-wheel": nextState }
+    });
+  }
+
+  function recordRandomWheelAcceleration(
+    fromRotation: number,
+    targetRotation: number,
+    spinStartedAt: string,
+    spinDurationMs: number
+  ): void {
+    if (!session || selectedGameId !== "random-wheel") return;
+    const current = session.games["random-wheel"];
+    if (!current || current.interaction.kind !== "random-wheel" || current.interaction.phase !== "spinning") return;
+    const nextState: GameSessionState = {
+      ...current,
+      interaction: {
+        ...current.interaction,
+        spinFromRotation: fromRotation,
+        rotation: targetRotation,
+        spinStartedAt,
+        spinDurationMs
+      },
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({
+      ...session,
+      activeGameId: "random-wheel",
+      games: { ...session.games, "random-wheel": nextState }
+    });
+  }
+
+  function handleRandomWheelSpinStop(): void {
+    if (session && selectedGameId === "random-wheel") {
+      const current = session.games["random-wheel"];
+      if (current?.interaction.kind === "random-wheel") {
+        const nextState: GameSessionState = {
+          ...current,
+          interaction: {
+            ...current.interaction,
+            phase: "revealing",
+            revealStartedAt: new Date().toISOString()
+          },
+          updatedAt: new Date().toISOString()
+        };
+        commitSession({
+          ...session,
+          activeGameId: "random-wheel",
+          games: { ...session.games, "random-wheel": nextState }
+        });
+      }
+    }
+    void playGameSound("random-wheel", "success", preferences);
+    if (preferences.hapticsEnabled) {
+      if (hapticsSupport.supported) triggerHaptic([24, 40, 32]);
+      triggerVisualFeedback();
+    }
+  }
+
+  function handleRandomWheelReveal(): void {
+    if (!session || selectedGameId !== "random-wheel") return;
+    const current = session.games["random-wheel"];
+    if (!current || current.interaction.kind !== "random-wheel") return;
+    const nextState: GameSessionState = {
+      ...current,
+      interaction: { ...current.interaction, phase: "result" },
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({
+      ...session,
+      activeGameId: "random-wheel",
+      games: { ...session.games, "random-wheel": nextState }
+    });
+  }
+
+  function updateRandomWheelSetup(
+    patch: Partial<Pick<Extract<GameSessionState["interaction"], { kind: "random-wheel" }>, "mode" | "wheelTheme">>
+  ): void {
+    if (!session || selectedGameId !== "random-wheel") return;
+    const current = session.games["random-wheel"];
+    if (!current || current.interaction.kind !== "random-wheel") return;
+    const nextState: GameSessionState = {
+      ...current,
+      interaction: { ...current.interaction, ...patch },
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({
+      ...session,
+      games: { ...session.games, "random-wheel": nextState }
+    });
+  }
+
+  function requestRandomWheelMode(mode: RandomWheelMode): void {
+    if (mode === "adult") {
+      const current = session?.games["random-wheel"];
+      if (current?.interaction.kind === "random-wheel" && current.interaction.mode === "adult") return;
+      setAdultConsentOpen(true);
+      return;
+    }
+    updateRandomWheelSetup({ mode: "general" });
+  }
+
+  function confirmAdultRandomWheelMode(): void {
+    updateRandomWheelSetup({ mode: "adult" });
+    setAdultConsentOpen(false);
+  }
+
+  function changeRandomWheelTheme(theme: RandomWheelTheme): void {
+    updateRandomWheelSetup({ wheelTheme: theme });
+  }
+
+  function exitCurrentGame(): void {
+    setExitConfirmationOpen(false);
+    setPage("home");
+    setSelectedGameId(null);
+    setResumeChoice(false);
+    setRulesOpen(false);
+  }
+
+  function requestExitCurrentGame(): void {
+    if (selectedGameId === "random-wheel" && currentGameState?.status === "playing") {
+      setExitConfirmationOpen(true);
+      return;
+    }
+    exitCurrentGame();
+  }
+
   async function startNewSession(): Promise<void> {
     try {
       const fresh = await createNewPartySessionAndSave();
@@ -255,6 +440,8 @@ function App() {
       setResumeChoice(false);
       setRulesOpen(false);
       setNewSessionOpen(false);
+      setAdultConsentOpen(false);
+      setExitConfirmationOpen(false);
       setStorageState("saved");
       notify(getText(language, "เริ่ม Party Session ใหม่แล้ว", "A new Party Session has started."), "new-session");
     } catch {
@@ -340,7 +527,7 @@ function App() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <button className="brand-button" onClick={() => { setPage("home"); setResumeChoice(false); }} aria-label="1ZainWonglao Home">
+        <button className="brand-button" onClick={() => { if (page === "game") requestExitCurrentGame(); else setResumeChoice(false); }} aria-label="1ZainWonglao Home">
           <span className="brand-mark">1Z</span>
           <span className="brand-copy">
             <strong>1ZainWonglao</strong>
@@ -349,14 +536,24 @@ function App() {
         </button>
         <div className="topbar-actions">
           {page === "game" && (
-            <button className="button subtle" onClick={() => { setPage("home"); setResumeChoice(false); }}>
+            <button className="button subtle" onClick={requestExitCurrentGame}>
               <span aria-hidden="true">⌂</span> {getText(language, "หน้าแรก", "Home")}
             </button>
           )}
           {page === "home" && (
-            <button className="icon-button" onClick={() => setSettingsOpen(true)} title={getText(language, "การตั้งค่า", "Settings")} aria-label={getText(language, "การตั้งค่า", "Settings")}>
-              ⚙
-            </button>
+            <>
+              <button
+                className="button secondary fullscreen-control topbar-fullscreen-control"
+                onClick={() => void toggleFullscreen()}
+                disabled={isStandalone}
+                title={isStandalone ? getText(language, "เปิดอยู่ใน Standalone Mode แล้ว", "Already running in Standalone Mode") : fullscreenSupport.available ? getText(language, "เต็มหน้าจอ", "Full Screen") : fullscreenSupport.isIOS ? getText(language, "บน iPhone ใช้ Add to Home Screen เพื่อเปิดแบบ Standalone", "Use Add to Home Screen on iPhone for Standalone display") : getText(language, "เบราว์เซอร์นี้ไม่รองรับ Full Screen", "Fullscreen is not supported")}
+              >
+                {isStandalone ? "✓" : isFullscreen ? "⤢" : "⛶"} {getText(language, isStandalone ? "Standalone Mode" : "เต็มหน้าจอ", isStandalone ? "Standalone Mode" : "Full Screen")}
+              </button>
+              <button className="icon-button" onClick={() => setSettingsOpen(true)} title={getText(language, "การตั้งค่า", "Settings")} aria-label={getText(language, "การตั้งค่า", "Settings")}>
+                ⚙
+              </button>
+            </>
           )}
         </div>
       </header>
@@ -380,9 +577,6 @@ function App() {
                 <h1>{getText(language, "คืนนี้เล่นเกมอะไรกันดี?", "What are we playing tonight?")}</h1>
                 <p>{getText(language, "เลือกเกมที่ใช่ เปิดกติกา แล้วสนุกไปด้วยกัน", "Choose a game, review its rules, and enjoy the moment together.")}</p>
                 <div className="hero-actions">
-                  <button className="button secondary fullscreen-control" onClick={() => void toggleFullscreen()} disabled={isStandalone} title={isStandalone ? getText(language, "เปิดอยู่ใน Standalone Mode แล้ว", "Already running in Standalone Mode") : fullscreenSupport.available ? getText(language, "เต็มหน้าจอ", "Full Screen") : fullscreenSupport.isIOS ? getText(language, "บน iPhone ใช้ Add to Home Screen เพื่อเปิดแบบ Standalone", "Use Add to Home Screen on iPhone for Standalone display") : getText(language, "เบราว์เซอร์นี้ไม่รองรับ Full Screen", "Fullscreen is not supported")}>
-                    {isStandalone ? "✓" : isFullscreen ? "⤢" : "⛶"} {getText(language, isStandalone ? "Standalone Mode" : "เต็มหน้าจอ", isStandalone ? "Standalone Mode" : "Full Screen")}
-                  </button>
                   <span className="hero-hint">{getText(language, "เลือกจาก 7 เกมที่พร้อมใช้งาน", "Choose from seven active games")}</span>
                 </div>
               </div>
@@ -432,7 +626,7 @@ function App() {
           </>
         ) : currentGame && currentGameState ? (
           <section className={`game-page accent-${currentGame.accent}`}>
-            <button className="back-link" onClick={() => { setPage("home"); setResumeChoice(false); }}>← {getText(language, "กลับหน้ารวมเกม", "Back to games")}</button>
+            <button className="back-link" onClick={requestExitCurrentGame}>← {getText(language, "กลับหน้ารวมเกม", "Back to games")}</button>
             <div className="game-hero-card">
               <span className="game-emoji large">{currentGame.emoji}</span>
               <div>
@@ -474,6 +668,62 @@ function App() {
                   ))}
                 </div>
                 <p className="difficulty-description">{currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</p>
+                {currentGame.id === "random-wheel" && currentGameState.interaction.kind === "random-wheel" && (
+                  <div className="random-wheel-setup-controls">
+                    <div className="wheel-mode-picker" role="group" aria-label={getText(language, "เลือกโหมดเนื้อหา", "Choose content mode")}>
+                      <button
+                        type="button"
+                        className={`wheel-mode-option ${currentGameState.interaction.mode === "general" ? "selected" : ""}`}
+                        aria-pressed={currentGameState.interaction.mode === "general"}
+                        onClick={() => requestRandomWheelMode("general")}
+                      >
+                        <strong>{getText(language, "General", "General")}</strong>
+                        <small>{getText(language, "เนื้อหาทั่วไป", "General content")}</small>
+                      </button>
+                      <button
+                        type="button"
+                        className={`wheel-mode-option ${currentGameState.interaction.mode === "adult" ? "selected" : ""}`}
+                        aria-pressed={currentGameState.interaction.mode === "adult"}
+                        onClick={() => requestRandomWheelMode("adult")}
+                      >
+                        <strong>Adult · 20+</strong>
+                        <small>{getText(language, "เนื้อหาสำหรับผู้ใหญ่ แยกจาก General", "Separate adult content pool")}</small>
+                      </button>
+                    </div>
+                    <div className="wheel-theme-picker">
+                      <strong>{getText(language, "เลือกรูปแบบวงล้อ", "Choose a wheel style")}</strong>
+                      <div className="wheel-theme-options" role="group" aria-label={getText(language, "ตัวอย่างรูปแบบวงล้อ", "Wheel style previews")}>
+                        {([
+                          ["carnival", getText(language, "คาร์นิวัล / เกมโชว์", "Carnival / Game Show"), getText(language, "สีสดและไฟงานเกม", "Bright colours and game-show lights")],
+                          ["casino", getText(language, "คาสิโนพรีเมียม", "Casino Premium"), getText(language, "โทนเข้มและประกายทอง", "Dark tones with refined gold")],
+                          ["party", getText(language, "ปาร์ตี้เกมมือถือ", "Mobile Party Game"), getText(language, "นีออนและสีไล่ระดับ", "Neon accents and gradients")]
+                        ] as [RandomWheelTheme, string, string][]).map(([theme, label, description]) => (
+                          <button
+                            key={theme}
+                            type="button"
+                            className={`wheel-theme-option wheel-theme-option-${theme}${(currentGameState.interaction.kind === "random-wheel" ? (currentGameState.interaction.wheelTheme ?? "carnival") === theme : false) ? " selected" : ""}`}
+                            aria-pressed={currentGameState.interaction.kind === "random-wheel" && (currentGameState.interaction.wheelTheme ?? "carnival") === theme}
+                            onClick={() => changeRandomWheelTheme(theme)}
+                          >
+                            <span className={`wheel-theme-preview wheel-theme-preview-${theme}`} aria-hidden="true">
+                              <i />
+                              <i />
+                              <i />
+                              <b>✦</b>
+                            </span>
+                            <span className="wheel-theme-option-copy">
+                              <strong>{label}</strong>
+                              <small>{description}</small>
+                            </span>
+                            <span className="wheel-theme-selected" aria-hidden="true">
+                              {currentGameState.interaction.kind === "random-wheel" && (currentGameState.interaction.wheelTheme ?? "carnival") === theme ? "✓" : ""}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
                 <button className="button primary start-game-button" onClick={startGame}>
                   {getText(language, "เริ่มเกม", "Start game")} →
                 </button>
@@ -491,23 +741,36 @@ function App() {
                   <p className="difficulty-description">{currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</p>
                 </div>
 
-                <div className="foundation-card">
-                  <span className="foundation-icon">✦</span>
-                  <h2>{getText(language, "บันทึกสถานะเกมเรียบร้อย", "Game state is saved")}</h2>
-                  <p>{getText(language, "โครงสร้าง Session ของเกมนี้พร้อมแล้ว หน้าการเล่นและเนื้อหาจริงจะถูกเพิ่มใน Phase เฉพาะของเกม", "This game's Session foundation is ready. Its playable interface and content will arrive in its dedicated implementation phase.")}</p>
-                  <div className="state-summary">
-                    <div><small>{getText(language, "ระดับความยาก", "Difficulty")}</small><strong>{difficultyLabel(currentGameState.difficulty, language)}</strong></div>
-                    <div><small>{getText(language, "รอบเนื้อหา", "Content cycle")}</small><strong>#{currentGameState.cycleNumber}</strong></div>
-                    <div><small>{getText(language, "รายการที่ใช้แล้ว", "Used content")}</small><strong>{currentGameState.usedContentIds.length}</strong></div>
+                {currentGame.id === "random-wheel" && currentGameState.interaction.kind === "random-wheel" ? (
+                  <RandomWheelGame
+                    language={language}
+                    difficulty={currentGameState.difficulty}
+                    interaction={currentGameState.interaction}
+                    currentContentId={currentGameState.currentContentId}
+                    soundPreferences={preferences}
+                    onSpinStart={handleRandomWheelSpinStart}
+                    onRecordResult={recordRandomWheelResult}
+                    onSpinAcceleration={recordRandomWheelAcceleration}
+                    onSpinStop={handleRandomWheelSpinStop}
+                    onRevealResult={handleRandomWheelReveal}
+                    onWheelThemeChange={changeRandomWheelTheme}
+                  />
+                ) : (
+                  <div className="foundation-card">
+                    <span className="foundation-icon">✦</span>
+                    <h2>{getText(language, "บันทึกสถานะเกมเรียบร้อย", "Game state is saved")}</h2>
+                    <p>{getText(language, "โครงสร้าง Session ของเกมนี้พร้อมแล้ว หน้าการเล่นและเนื้อหาจริงจะถูกเพิ่มใน Phase เฉพาะของเกม", "This game's playable interface and content will arrive in its dedicated implementation phase.")}</p>
+                    <div className="state-summary">
+                      <div><small>{getText(language, "ระดับความยาก", "Difficulty")}</small><strong>{difficultyLabel(currentGameState.difficulty, language)}</strong></div>
+                      <div><small>{getText(language, "รอบเนื้อหา", "Content cycle")}</small><strong>#{currentGameState.cycleNumber}</strong></div>
+                      <div><small>{getText(language, "รายการที่ใช้แล้ว", "Used content")}</small><strong>{currentGameState.usedContentIds.length}</strong></div>
+                    </div>
                   </div>
-                </div>
+                )}
               </>
             )}
 
             <div className="game-footer-actions">
-              <button className="button secondary fullscreen-control" onClick={() => void toggleFullscreen()} disabled={isStandalone} title={isStandalone ? getText(language, "เปิดอยู่ใน Standalone Mode แล้ว", "Already running in Standalone Mode") : fullscreenSupport.available ? getText(language, "เต็มหน้าจอ", "Full Screen") : fullscreenSupport.isIOS ? getText(language, "บน iPhone ใช้ Add to Home Screen เพื่อเปิดแบบ Standalone", "Use Add to Home Screen on iPhone for Standalone display") : getText(language, "เบราว์เซอร์นี้ไม่รองรับ Full Screen", "Fullscreen is not supported")}>
-                {isStandalone ? "✓" : isFullscreen ? "⤢" : "⛶"} {getText(language, isStandalone ? "Standalone Mode" : "เต็มหน้าจอ", isStandalone ? "Standalone Mode" : "Full Screen")}
-              </button>
               <button className="button subtle" onClick={() => setNewSessionOpen(true)}>
                 {getText(language, "เริ่ม Party Session ใหม่", "New Party Session")}
               </button>
@@ -606,10 +869,46 @@ function App() {
               <strong>{getText(language, "ระดับความยาก", "Selected difficulty")}: {difficultyLabel(currentGameState.difficulty, language)}</strong>
               <span>{currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</span>
             </div>
+            {currentGameState.gameId === "random-wheel" && currentGameState.interaction.kind === "random-wheel" && (
+              <>
+                <p className="modal-voluntary">{getText(language, "ตกลงขนาดช็อตมาตรฐานร่วมกันก่อนเริ่ม และสามารถปฏิเสธหรือหยุดพักได้ทุกเมื่อ", "Agree on a standard shot size before starting. Anyone may decline or take a break at any time.")}</p>
+                {currentGameState.interaction.mode === "adult" && (
+                  <p className="modal-voluntary adult-mode-warning">{getText(language, "โหมด Adult สำหรับผู้เล่นอายุ 20 ปีขึ้นไป เนื้อหา General และ Adult แยกจากกัน ทุกภารกิจใกล้ชิดต้องยินยอมเป็นรายครั้ง", "Adult Mode is for participants aged 20 and above. General and Adult content pools are separate. Consent is required for each intimate activity.")}</p>
+                )}
+              </>
+            )}
             <p className="modal-voluntary">{getText(language, "ทุกกิจกรรมในชีวิตจริงเป็นความสมัครใจ ผู้ร่วมวงสามารถเลือกไม่ทำกิจกรรมใดก็ได้โดยไม่มีการลงโทษจากแอป", "All real-world activities are voluntary. Anyone may decline an activity without an in-app penalty.")}</p>
             <button className="button primary modal-confirm" onClick={acknowledgeRules}>
               {getText(language, "รับทราบ — เข้าสู่เกม", "I understand — Start game")}
             </button>
+          </section>
+        </div>
+      )}
+
+      {adultConsentOpen && (
+        <div className="modal-backdrop" role="presentation">
+          <section className="modal-card compact-modal" role="dialog" aria-modal="true" aria-labelledby="adult-consent-title">
+            <span className="eyebrow">{getText(language, "ยืนยันเนื้อหาสำหรับผู้ใหญ่", "ADULT CONTENT CONFIRMATION")}</span>
+            <h2 id="adult-consent-title">{getText(language, "ยืนยันโหมด Adult (20+)", "Confirm Adult Mode (20+)")}</h2>
+            <p>{getText(language, "โปรดยืนยันว่าผู้ร่วมเล่นทุกคนมีอายุ 20 ปีขึ้นไป โหมด Adult ใช้ชุดเนื้อหาแยกจาก General และการยืนยันนี้ไม่ใช่ความยินยอมล่วงหน้าต่อทุกกิจกรรม แต่ละภารกิจที่มีความใกล้ชิดต้องยินยอมเป็นรายครั้ง ทุกคนปฏิเสธหรือหยุดพักได้", "Confirm that everyone participating is at least 20 years old. Adult uses a separate content pack from General. This is not blanket consent: every intimate activity requires separate consent, and anyone may decline or pause.")}</p>
+            <div className="modal-actions">
+              <button className="button subtle" onClick={() => setAdultConsentOpen(false)}>{getText(language, "ไม่เปิด / ยกเลิก", "Keep off / Cancel")}</button>
+              <button className="button primary" onClick={confirmAdultRandomWheelMode}>{getText(language, "ยืนยันและเลือก Adult", "Confirm and select Adult")}</button>
+            </div>
+          </section>
+        </div>
+      )}
+
+      {exitConfirmationOpen && (
+        <div className="modal-backdrop" role="presentation">
+          <section className="modal-card compact-modal" role="dialog" aria-modal="true" aria-labelledby="exit-g1-title">
+            <span className="eyebrow">{getText(language, "ออกจากเกม", "LEAVE GAME")}</span>
+            <h2 id="exit-g1-title">{getText(language, "ออกจากวงล้อสุ่มคำสั่งหรือไม่?", "Leave Random Wheel?")}</h2>
+            <p>{getText(language, "สถานะเกม ผลลัพธ์ล่าสุด และประวัติคำสั่งจะถูกบันทึกไว้ คุณสามารถกลับมาเลือกเล่นต่อหรือเริ่มเกมใหม่ได้จากหน้าแรก", "Your game state, latest result and command history will be saved. You can resume this game or start fresh from Home.")}</p>
+            <div className="modal-actions">
+              <button className="button subtle" onClick={() => setExitConfirmationOpen(false)}>{getText(language, "เล่นต่อ", "Stay in game")}</button>
+              <button className="button primary" onClick={exitCurrentGame}>{getText(language, "ออกไปหน้าแรก", "Leave for Home")}</button>
+            </div>
           </section>
         </div>
       )}

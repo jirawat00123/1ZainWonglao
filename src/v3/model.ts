@@ -13,9 +13,33 @@ export type Difficulty = "basic" | "medium" | "high";
 export type Language = "th" | "en";
 export type LocalizedText = { th: string; en: string };
 export type GameStatus = "setup" | "playing";
+export type RandomWheelTheme = "carnival" | "casino" | "party";
+export type RandomWheelMode = "general" | "adult";
+export type RandomWheelCategory =
+  | "duel"
+  | "quick-reflex"
+  | "chaos-rule"
+  | "neighbor-challenge"
+  | "shot-penalty"
+  | "luck-wildcard";
+
+export interface RandomWheelInteraction {
+  kind: "random-wheel";
+  contentModelVersion: 2;
+  phase: "idle" | "spinning" | "revealing" | "result";
+  mode: RandomWheelMode;
+  currentOutcomeId: string | null;
+  currentCategoryId: RandomWheelCategory | null;
+  rotation: number;
+  spinFromRotation: number | null;
+  spinStartedAt: string | null;
+  spinDurationMs: number | null;
+  revealStartedAt: string | null;
+  wheelTheme: RandomWheelTheme;
+}
 
 export type GameInteractionState =
-  | { kind: "random-wheel"; phase: "idle" | "spinning" | "result"; currentOutcomeId: string | null; rotation: number }
+  | RandomWheelInteraction
   | { kind: "never-have-i-ever"; cardState: "front" | "revealed" }
   | { kind: "most-likely-to"; phase: "idle" | "prompt" | "countdown" | "complete"; countdownValue: 3; promptStartedAt: string | null }
   | { kind: "truth-or-dare"; mode: "truth-only" | "dare-only" | "random-mix"; activePool: "truth" | "dare" | null; revealState: "hidden" | "revealed" }
@@ -71,7 +95,20 @@ export function createNewPartySession(): PartySessionV3 {
 export function createDefaultInteraction(gameId: GameId): GameInteractionState {
   switch (gameId) {
     case "random-wheel":
-      return { kind: "random-wheel", phase: "idle", currentOutcomeId: null, rotation: 0 };
+      return {
+        kind: "random-wheel",
+        contentModelVersion: 2,
+        phase: "idle",
+        mode: "general",
+        currentOutcomeId: null,
+        currentCategoryId: null,
+        rotation: 0,
+        spinFromRotation: null,
+        spinStartedAt: null,
+        spinDurationMs: null,
+        revealStartedAt: null,
+        wheelTheme: "carnival"
+      };
     case "never-have-i-ever":
       return { kind: "never-have-i-ever", cardState: "front" };
     case "most-likely-to":
