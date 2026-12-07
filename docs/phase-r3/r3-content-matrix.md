@@ -1,7 +1,7 @@
 # Phase R3 — G2 / G3 Bilingual Content Matrix
 
 - Baseline: Phase R3 decisions confirmed 2026-12-07
-- Status: Approved structure; content authoring and QA pending
+- Status: Approved structure; initial 780-record bilingual seed registry is implemented; editorial QA and final content acceptance pending
 - Target: 780 unique records, each containing Thai and English copy
 
 ## 1. Quantity formula
@@ -116,15 +116,19 @@ At content-registry load / CI, verify:
 
 ## 7. QA tracking checklist
 
-- [ ] G2 General Basic — 60
-- [ ] G2 General Medium — 60
-- [ ] G2 General High — 60
-- [ ] G2 Exclusive 18+ Basic — 60
-- [ ] G2 Exclusive 18+ Medium — 60
-- [ ] G2 Exclusive 18+ High — 60
-- [ ] G3 General Basic — 70
-- [ ] G3 General Medium — 70
-- [ ] G3 General High — 70
-- [ ] G3 Exclusive 18+ Basic — 70
-- [ ] G3 Exclusive 18+ Medium — 70
-- [ ] G3 Exclusive 18+ High — 70
+- [x] G2 General Basic — 60 (initial seed draft; editorial review pending)
+- [x] G2 General Medium — 60 (initial seed draft; editorial review pending)
+- [x] G2 General High — 60 (initial seed draft; editorial review pending)
+- [x] G2 Exclusive 18+ Basic — 60 (initial seed draft; editorial review pending)
+- [x] G2 Exclusive 18+ Medium — 60 (initial seed draft; editorial review pending)
+- [x] G2 Exclusive 18+ High — 60 (initial seed draft; editorial review pending)
+- [x] G3 General Basic — 70 (initial seed draft; editorial review pending)
+- [x] G3 General Medium — 70 (initial seed draft; editorial review pending)
+- [x] G3 General High — 70 (initial seed draft; editorial review pending)
+- [x] G3 Exclusive 18+ Basic — 70 (initial seed draft; editorial review pending)
+- [x] G3 Exclusive 18+ Medium — 70 (initial seed draft; editorial review pending)
+- [x] G3 Exclusive 18+ High — 70 (initial seed draft; editorial review pending)
+
+## 8. Implementation note — initial seed registry
+
+The feature branch contains `src/v3/games/r3PromptContent.ts`, which generates the target 780 bilingual records from per-game / mode / difficulty phrase banks and category-specific wording. It validates counts, metadata combinations, unique IDs, non-empty Thai/English text and exact duplicate text at module load. This is an initial seed dataset, not final editorial sign-off: category fit, phrasing variety, native-English tone, maturity balance and safety wording still require manual content review before acceptance.
