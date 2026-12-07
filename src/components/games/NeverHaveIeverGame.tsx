@@ -19,6 +19,7 @@ interface Props {
   onDrawNext: () => boolean;
   onTransitionComplete: () => void;
   onRestartCycle: () => boolean;
+  onExit: () => void;
 }
 
 function copy(language: Language, th: string, en: string): string {
@@ -28,7 +29,7 @@ function copy(language: Language, th: string, en: string): string {
 export default function NeverHaveIeverGame({
   language, difficulty, mode, interaction, currentContentId,
   currentContentSnapshot, soundPreferences, onDrawNext,
-  onTransitionComplete, onRestartCycle
+  onTransitionComplete, onRestartCycle, onExit
 }: Props) {
   const [exhaustedOpen, setExhaustedOpen] = useState(false);
   const currentRecord = R3_PROMPTS.find((item) =>
@@ -122,7 +123,7 @@ export default function NeverHaveIeverGame({
             <h2 id="g2-exhausted-title">{copy(language, "การ์ดในชุดนี้หมดแล้ว", "You've reached the end of this set")}</h2>
             <p>{copy(language, "เริ่มรอบเนื้อหาใหม่เพื่อสุ่มการ์ดทั้งหมดอีกครั้ง หรือออกจากเกม", "Start a fresh content cycle or leave this game.")}</p>
             <button className="button primary" onClick={restartCycle}>{copy(language, "เริ่มชุดคำถามใหม่", "Start a fresh cycle")}</button>
-            <button className="button subtle" onClick={() => setExhaustedOpen(false)}>{copy(language, "ปิด", "Close")}</button>
+            <button className="button subtle" onClick={onExit}>{copy(language, "ออกจากเกม", "Exit game")}</button>
           </section>
         </div>
       )}
