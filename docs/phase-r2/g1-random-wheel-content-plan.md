@@ -11,7 +11,8 @@
 - **General Medium: 60 records approved on 2026-12-07.**
 - **General High: 60 records approved on 2026-12-07.**
 - **Adult Basic: 60 records explicitly approved on 2026-12-07**; source: `adult-basic-approved-content-pack.md`.
-- Adult Medium and Adult High: pending proposal and explicit owner approval.
+- **Adult Medium: 60 records explicitly approved on 2026-12-07**; source: `adult-medium-approved-content-pack.md`.
+- Adult High: pending proposal and explicit owner approval.
 - Previous 210 records (50 General + 20 Adult/18+ per difficulty) are legacy content and are superseded. They are not approved for the new G1 production catalog.
 
 ## 1. Six category definitions
@@ -35,12 +36,12 @@ Every pack contains exactly ten items in each category. The wheel uses the six s
 | General | Medium | General Medium | 60 | **Approved** |
 | General | High | General High | 60 | **Approved** |
 | Adult (20+) | Basic | Adult Basic | 60 | **Approved 2026-12-07** |
-| Adult (20+) | Medium | Adult Medium | 60 | Pending review |
+| Adult (20+) | Medium | Adult Medium | 60 | **Approved 2026-12-07** |
 | Adult (20+) | High | Adult High | 60 | Pending review |
 | **Total** |  |  | **360** | One pack approved |
 
 Source of truth:
-- Approved: `general-basic-approved-content-pack.md`, `general-medium-approved-content-pack.md`, `general-high-approved-content-pack.md`, `adult-basic-approved-content-pack.md`
+- Approved: `general-basic-approved-content-pack.md`, `general-medium-approved-content-pack.md`, `general-high-approved-content-pack.md`, `adult-basic-approved-content-pack.md`, `adult-medium-approved-content-pack.md`
 - Engineering/spec: `phase-r2-g1-random-wheel.md`, `g1-rework-implementation-plan.md`
 
 Do not use the previous Basic / Medium / High proposal files or the previous 210-record combined file as the new production catalog. They are archived/superseded reference material only.
@@ -63,7 +64,7 @@ Avoid:
 
 Adult tone by difficulty:
 - Adult Basic: light teasing, eye contact, compliments, linking arms and gentle party-style interaction.
-- Adult Medium: increase blush-inducing pressure through romance, light bedroom-themed questions, sensitive preferences, whispering and feeding a snack/drink.
+- Adult Medium: **approved** — increase blush-inducing pressure through romance, light bedroom-themed questions, sensitive preferences, whispering and feeding a snack/drink.
 - Adult High: stronger nerve-testing tasks and more daring consensual closeness; every activity still requires specific consent.
 - Keep task instructions short, natural and energetic. Put mandatory consent wording only in the dedicated footer at the end of each card, not inside the task instruction.
 - Do not add bonus challenges to increase a penalty. State the full shot amount immediately in the prompt.
@@ -159,6 +160,7 @@ Validation must enforce:
 - `general-medium-content-pack-proposal.md` — historical owner-review draft, retained as approval history.
 - `general-high-approved-content-pack.md` — approved General High 60-item bilingual source of truth.
 - `adult-basic-approved-content-pack.md` — approved Adult Basic 60-item bilingual source of truth.
+- `adult-medium-approved-content-pack.md` — approved Adult Medium 60-item bilingual source of truth.
 - `general-high-content-pack-proposal.md` — historical review draft, retained as approval history.
 - `basic-content-pack-proposal.md`, `medium-content-pack-proposal.md`, `high-content-pack-proposal.md`, and `all-g1-approved-content-packs.md` — legacy / superseded records from the former 210-item mixed-pool plan. Do not use as the new production catalog.
 - `g1-rework-implementation-plan.md` — technical implementation plan.
