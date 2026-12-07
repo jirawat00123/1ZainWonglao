@@ -57,6 +57,6 @@ flowchart TD
 - One tap while spinning requests early deceleration; it never rerolls the selected item.
 - Ignore additional early-deceleration taps during the same spin.
 - The chosen result is hidden until the wheel has stopped and the 1-second reveal delay has elapsed.
-- After reveal, return to the wheel's next-spin state. On iPhone, the overlay must not create an accidental double-spin; the exact dismiss/continue affordance remains a prototype review item.
+- After reveal, the Desktop result remains in the right-side panel. On iPhone, tap the result overlay to dismiss it; stop propagation and block the underlying wheel tap. A separate second tap on the centre starts the next spin.
 - Changing style is cosmetic; it must not reset the current outcome or draw bag.
 - After the final eligible item in a draw cycle, automatically shuffle a new cycle, with no end-of-pool modal.
