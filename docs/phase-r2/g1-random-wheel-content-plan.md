@@ -7,9 +7,9 @@
 - **Wheel representation approved:** symbols + colors only; no long text on segments.
 - **iPhone overlay behavior approved:** tap to dismiss with strict event isolation; a second tap is required to spin again.
 - **Basic General 50 + Basic 18+ 20 approved by product owner on 2026-12-07.**
-- Basic and Medium prompt text are approved. High prompt text is proposed and awaiting owner review.
+- Basic, Medium and High prompt text are approved by the product owner on 2026-12-07.
 
-The product owner requires each difficulty pack to be proposed and approved before implementation. The Basic and Medium packs are approved; the High pack is proposed and pending review. Do not copy the old 36 generated samples into production data.
+The product owner requires each difficulty pack to be proposed and approved before implementation. All three difficulty packs (Basic, Medium and High) are approved. G1 implementation, integration and manual UAT remain outstanding. Do not copy the old 36 generated samples into production data.
 
 ## 1. Quantity
 
@@ -105,5 +105,5 @@ Prefer a safe alternative or simulated version while retaining the party-game to
 | Basic 18+ | 20 | Approved 2026-12-07 | Approved content document |
 | Medium General | 50 | Approved 2026-12-07 | Approved content document |
 | Medium 18+ | 20 | Approved 2026-12-07 | Approved content document |
-| High General | 50 | Pending | Proposal submitted |
-| High 18+ | 20 | Pending | Proposal submitted |
+| High General | 50 | Approved 2026-12-07 | Approved content document |
+| High 18+ | 20 | Approved 2026-12-07 | Approved content document |
