@@ -1,6 +1,6 @@
 # G1 High Content Pack — Proposal for Owner Review
 
-> **PROPOSED — NOT APPROVED FOR PRODUCTION.** This document is for review only. Do not copy any prompt into application content code until the product owner explicitly approves all 50 High General and 20 High 18+ records.
+> **APPROVED CONTENT — 2026-12-07.** The product owner approved all 50 High General and 20 High 18+ records in this document as the High G1 content pack.
 
 - Game: G1 Random Wheel
 - Difficulty: High
@@ -113,7 +113,7 @@
 
 | Pool | Proposed | Approved | Status |
 |---|---:|---:|---|
-| High General | 50 | — | Pending owner review |
-| High 18+ | 20 | — | Pending owner review |
+| High General | 50 | 50 | **APPROVED — 2026-12-07** |
+| High 18+ | 20 | 20 | **APPROVED — 2026-12-07** |
 
-No application source code or production content data is changed by this proposal.
+Approval applies to the 70 prompt records and their Thai/English wording. It does not authorize release/merge of R2. These approved records remain in the specification document until the complete game implementation/content integration gate is reached.
