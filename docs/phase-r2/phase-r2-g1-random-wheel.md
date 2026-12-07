@@ -5,7 +5,7 @@
 - Game: G1 Random Wheel
 - Phase: R2
 - Implementation branch: `feature/v3-phase-r2-g1-random-wheel`
-- Specification status: Captured from product-owner decisions on 2026-12-07; awaiting written review/approval of this document before implementation changes
+- Specification status: **Approved by product owner on 2026-12-07**; content-count, segment-label and content-pack approvals remain separate implementation gates
 - Important: Existing R2 game code and the previous 36 sample prompts are not accepted as final G1 gameplay or approved content.
 
 ## 1. Product intent
@@ -291,7 +291,7 @@ Style selection is cosmetic only. Changing style during a spin or after a result
 ## 12. Implementation gate
 
 Do not change G1 application code, replace content data or claim R2 gameplay is accepted until:
-1. Product owner approves this specification.
+1. Product owner approves this specification. **Completed on 2026-12-07.**
 2. Product owner approves the content-count target and segment-label design.
 3. Assistant submits a complete proposed Content Pack for review.
 4. Product owner approves the Content Pack.
