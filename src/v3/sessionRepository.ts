@@ -1,4 +1,4 @@
-import { createNewPartySession, type PartySessionV3 } from "./model";
+import { createDefaultGameState, createNewPartySession, type PartySessionV3 } from "./model";
 import { migrateLegacyPartySession } from "./migration";
 
 interface StoredPartySession extends PartySessionV3 {
@@ -166,11 +166,43 @@ export async function createNewPartySessionAndSave(): Promise<PartySessionV3> {
   return session;
 }
 
+function resetLegacyRandomWheelState(session: PartySessionV3): PartySessionV3 {
+  const savedGame = session.games["random-wheel"];
+  if (!savedGame) return session;
+
+  const interaction = savedGame.interaction;
+  if (
+    interaction.kind === "random-wheel"
+    && "contentModelVersion" in interaction
+    && interaction.contentModelVersion === 2
+  ) {
+    return session;
+  }
+
+  const resetGame = createDefaultGameState("random-wheel", savedGame.difficulty);
+  return {
+    ...session,
+    updatedAt: new Date().toISOString(),
+    games: {
+      ...session.games,
+      "random-wheel": resetGame
+    }
+  };
+}
+
 export function loadOrCreatePartySession(): Promise<PartySessionV3> {
   if (initializationPromise) return initializationPromise;
   initializationPromise = (async () => {
     const existing = await readStoredSession();
-    if (existing) return existing;
+    if (existing) {
+      const migrated = resetLegacyRandomWheelState(existing);
+      if (migrated !== existing) {
+        // Only the incompatible G1 state is reset. All other games and the
+        // surrounding Party Session are preserved byte-for-byte.
+        await savePartySession(migrated);
+      }
+      return migrated;
+    }
 
     const legacyRecord = await readLegacySession();
     const migrated = migrateLegacyPartySession(legacyRecord);
