@@ -34,7 +34,7 @@ function copy(language: Language, th: string, en: string): string {
 export default function MostLikelyToGame({
   language, difficulty, mode, interaction, currentContentId,
   currentContentSnapshot, soundPreferences, onDrawNext,
-  onEntryComplete, onPhaseChange, onRestartCycle
+  onEntryComplete, onPhaseChange, onRestartCycle, onExit
 }: Props) {
   const [exhaustedOpen, setExhaustedOpen] = useState(false);
   const [now, setNow] = useState(Date.now());
