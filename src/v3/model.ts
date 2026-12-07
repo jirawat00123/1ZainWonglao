@@ -15,6 +15,7 @@ export type LocalizedText = { th: string; en: string };
 export type GameStatus = "setup" | "playing";
 export type RandomWheelTheme = "carnival" | "casino" | "party";
 export type RandomWheelMode = "general" | "adult";
+export type PromptContentMode = "general" | "adult";
 export type RandomWheelCategory =
   | "duel"
   | "quick-reflex"
@@ -40,8 +41,8 @@ export interface RandomWheelInteraction {
 
 export type GameInteractionState =
   | RandomWheelInteraction
-  | { kind: "never-have-i-ever"; cardState: "front" | "revealed" }
-  | { kind: "most-likely-to"; phase: "idle" | "prompt" | "countdown" | "complete"; countdownValue: 3; promptStartedAt: string | null }
+  | { kind: "never-have-i-ever"; mode: PromptContentMode; phase: "ready" | "transitioning" | "displayed"; transitionStartedAt: string | null }
+  | { kind: "most-likely-to"; mode: PromptContentMode; phase: "idle" | "entering" | "reading" | "countdown" | "point"; countdownValue: 3 | 2 | 1 | null; promptStartedAt: string | null; phaseStartedAt: string | null }
   | { kind: "truth-or-dare"; mode: "truth-only" | "dare-only" | "random-mix"; activePool: "truth" | "dare" | null; revealState: "hidden" | "revealed" }
   | { kind: "reaction-test"; phase: "ready" | "waiting" | "signal" | "result"; signalStartedAt: string | null; resultPosition: { x: number; y: number } | null }
   | { kind: "kings-cup"; deckOrder: string[]; drawnCardIds: string[]; currentCardId: string | null; phase: "deck-ready" | "card-revealed" }
@@ -59,6 +60,8 @@ export interface GameSessionState {
   cycleNumber: number;
   firstEntryAcknowledged: boolean;
   acknowledgedDifficulty: Difficulty | null;
+  /** Set only after the separate 20+ adult-mode warning is confirmed. */
+  adultModeAcknowledged: boolean;
   interaction: GameInteractionState;
   createdAt: string;
   updatedAt: string;
@@ -110,9 +113,9 @@ export function createDefaultInteraction(gameId: GameId): GameInteractionState {
         wheelTheme: "carnival"
       };
     case "never-have-i-ever":
-      return { kind: "never-have-i-ever", cardState: "front" };
+      return { kind: "never-have-i-ever", mode: "general", phase: "ready", transitionStartedAt: null };
     case "most-likely-to":
-      return { kind: "most-likely-to", phase: "idle", countdownValue: 3, promptStartedAt: null };
+      return { kind: "most-likely-to", mode: "general", phase: "idle", countdownValue: null, promptStartedAt: null, phaseStartedAt: null };
     case "truth-or-dare":
       return { kind: "truth-or-dare", mode: "random-mix", activePool: null, revealState: "hidden" };
     case "reaction-test":
@@ -130,7 +133,11 @@ export function createDefaultGameState(gameId: GameId, difficulty: Difficulty): 
     gameId,
     difficulty,
     status: "setup",
-    selectedCategories: [],
+    selectedCategories: gameId === "never-have-i-ever"
+      ? ["life-experiences", "love-relationships", "friends-social", "party-lifestyle", "funny-embarrassing", "secrets-personal-stories"]
+      : gameId === "most-likely-to"
+        ? ["personality", "everyday-behavior", "friends-social", "love-crushes", "funny-situations", "hypotheticals", "party"]
+        : [],
     currentContentId: null,
     currentContentSnapshot: null,
     usedContentIds: [],
@@ -138,6 +145,7 @@ export function createDefaultGameState(gameId: GameId, difficulty: Difficulty): 
     cycleNumber: 1,
     firstEntryAcknowledged: false,
     acknowledgedDifficulty: null,
+    adultModeAcknowledged: false,
     interaction: createDefaultInteraction(gameId),
     createdAt: now,
     updatedAt: now
