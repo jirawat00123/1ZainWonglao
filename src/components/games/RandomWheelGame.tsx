@@ -408,7 +408,7 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
                 const iconPoint = polarPoint(midAngle, 145);
                 const adultPoint = polarPoint(midAngle, 168);
                 const family = FAMILY_VISUALS[outcome.family];
-                const isWinner = !isSpinning && isResultVisible && outcome.id === currentContentId;
+                const isWinner = !isSpinning && (isRevealPending || isResultVisible) && outcome.id === currentContentId;
                 return (
                   <g key={outcome.id}>
                     <path
