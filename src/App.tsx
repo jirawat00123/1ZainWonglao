@@ -263,6 +263,17 @@ function App() {
 
   function resumeGame(): void {
     if (!session || !selectedGameId || !session.games[selectedGameId]) return;
+    const saved = session.games[selectedGameId];
+    if (
+      (selectedGameId === "never-have-i-ever" || selectedGameId === "most-likely-to")
+      && (saved.interaction.kind === "never-have-i-ever" || saved.interaction.kind === "most-likely-to")
+      && saved.interaction.mode === "adult"
+      && !saved.adultModeAcknowledged
+    ) {
+      setAdultConsentTarget(selectedGameId);
+      setAdultConsentOpen(true);
+      return;
+    }
     commitSession({ ...session, activeGameId: selectedGameId });
     setResumeChoice(false);
     setPage("game");
@@ -1160,7 +1171,7 @@ function App() {
             <h2 id="adult-consent-title">{getText(language, "ยืนยันโหมด Adult (20+)", "Confirm Adult Mode (20+)")}</h2>
             <p>{getText(language, "โปรดยืนยันว่าผู้ร่วมเล่นทุกคนมีอายุ 20 ปีขึ้นไป โหมด Adult ใช้ชุดเนื้อหาแยกจาก General และการยืนยันนี้ไม่ใช่ความยินยอมล่วงหน้าต่อทุกกิจกรรม แต่ละภารกิจที่มีความใกล้ชิดต้องยินยอมเป็นรายครั้ง ทุกคนปฏิเสธหรือหยุดพักได้", "Confirm that everyone participating is at least 20 years old. Adult uses a separate content pack from General. This is not blanket consent: every intimate activity requires separate consent, and anyone may decline or pause.")}</p>
             <div className="modal-actions">
-              <button className="button subtle" onClick={() => setAdultConsentOpen(false)}>{getText(language, "ไม่เปิด / ยกเลิก", "Keep off / Cancel")}</button>
+              <button className="button subtle" onClick={() => { setAdultConsentOpen(false); setAdultConsentTarget(null); }}>{getText(language, "ไม่เปิด / ยกเลิก", "Keep off / Cancel")}</button>
               <button className="button primary" onClick={confirmAdultRandomWheelMode}>{getText(language, "ยืนยันอายุ 20+ และเลือกโหมด", "Confirm 20+ and select mode")}</button>
             </div>
           </section>
