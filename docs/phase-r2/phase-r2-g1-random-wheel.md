@@ -269,7 +269,7 @@ This R2 change set implements G1 only. Do not rewrite G2–G9 code or content du
 - [x] Pre-game shot-size / refusal / pause notice is displayed in G1 rules acknowledgement.
 - [x] Adult mode has a 20+ confirmation/warning and the approved packs carry per-task consent wording.
 - [x] Approved registry contains shot allowances capped at two per affected person per result; pack validation runs when the registry loads.
-- [x] Typecheck and production build pass on branch commit `97ca57af2dcfa1ed9076f0175592e8314c32f4a2`; rerun after subsequent commits.
+- [x] Typecheck and production build pass on the latest verified branch head `b2d88aa40ce3be7715833cc877779397f0743faa` (GitHub Actions: typecheck + production build succeeded).
 - [ ] Owner completes manual Windows Chrome and iPhone Safari UAT.
 - [ ] PR remains Draft until explicit owner UAT acceptance; do not merge early.
 
