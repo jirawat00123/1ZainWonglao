@@ -2,6 +2,10 @@
 
 ## Status
 
+- G1 Specification approved by product owner on 2026-12-07.
+- Content quantity and wheel segment-label strategy remain pending owner decision.
+- No proposed prompt text is approved for production.
+
 The product owner asked the assistant to propose a new G1 content collection and submit it for approval before implementation. No content in this plan is approved prompt text. Do not copy the old 36 generated samples into production data.
 
 ## 1. Quantity
