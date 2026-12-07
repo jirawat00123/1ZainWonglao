@@ -46,7 +46,7 @@ The label is “18+” for product familiarity, but entry requires the user to a
 
 When Exclusive 18+ is selected:
 - Show a blocking, centered adult-content warning and explicit 20+ age confirmation before starting or revealing adult content.
-- Do not load, sample, preview or reveal adult records before confirmation.
+- Do not sample, preview or reveal adult records before confirmation. The records are bundled with the app, but the UI must keep them undisclosed and ineligible until confirmation.
 - State clearly that selecting the mode is not blanket consent to any individual prompt.
 - Every participant may decline to answer or participate. No shame, pressure or in-app penalty may be applied for refusal.
 - On Resume, preserve the already confirmed mode and session. Reconfirm if the user switches from General to Exclusive 18+, or starts a new game configuration that has not acknowledged the adult warning.
