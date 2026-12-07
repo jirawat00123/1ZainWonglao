@@ -5439,6 +5439,66 @@ export const RANDOM_WHEEL_CONTENT: RandomWheelOutcome[] = [
   }
 ] satisfies RandomWheelOutcome[];
 
+const EXPECTED_DIFFICULTIES: Difficulty[] = ["basic", "medium", "high"];
+const EXPECTED_MODES: RandomWheelMode[] = ["general", "adult"];
+const REQUIRED_ADULT_CONSENT_TH = "ทุกฝ่ายต้องยินยอม หากไม่สะดวกสามารถเลือกรับช็อตแทนได้ทันที";
+const REQUIRED_ADULT_CONSENT_EN = "Everyone involved must consent. Anyone who is uncomfortable may choose the shot alternative immediately.";
+
+export function validateRandomWheelContent(
+  content: readonly RandomWheelOutcome[] = RANDOM_WHEEL_CONTENT
+): void {
+  const expectedPackSize = 60;
+  const expectedCategoryCount = 10;
+  const ids = new Set<string>();
+
+  if (content.length !== 360) {
+    throw new Error(`G1 content registry must contain 360 records; found ${content.length}.`);
+  }
+
+  for (const record of content) {
+    if (ids.has(record.id)) {
+      throw new Error(`Duplicate G1 content ID: ${record.id}`);
+    }
+    ids.add(record.id);
+
+    if (!record.label.th.trim() || !record.label.en.trim()
+      || !record.prompt.th.trim() || !record.prompt.en.trim()) {
+      throw new Error(`G1 record is missing a Thai or English field: ${record.id}`);
+    }
+
+    if (record.penaltyShots !== 0 && record.penaltyShots !== 1 && record.penaltyShots !== 2) {
+      throw new Error(`Invalid shot allowance in G1 record: ${record.id}`);
+    }
+
+    if (record.mode === "adult") {
+      if (!record.prompt.th.includes(REQUIRED_ADULT_CONSENT_TH)
+        || !record.prompt.en.includes(REQUIRED_ADULT_CONSENT_EN)) {
+        throw new Error(`Adult G1 record is missing its per-card consent footer: ${record.id}`);
+      }
+    }
+  }
+
+  for (const mode of EXPECTED_MODES) {
+    for (const difficulty of EXPECTED_DIFFICULTIES) {
+      const pack = content.filter((item) => item.mode === mode && item.difficulty === difficulty);
+      if (pack.length !== expectedPackSize) {
+        throw new Error(`G1 ${mode}/${difficulty} pack must contain 60 records; found ${pack.length}.`);
+      }
+
+      for (const category of RANDOM_WHEEL_CATEGORIES) {
+        const categoryCount = pack.filter((item) => item.category === category.id).length;
+        if (categoryCount !== expectedCategoryCount) {
+          throw new Error(
+            `G1 ${mode}/${difficulty}/${category.id} must contain 10 records; found ${categoryCount}.`
+          );
+        }
+      }
+    }
+  }
+}
+
+validateRandomWheelContent();
+
 export function getRandomWheelPool(
   mode: RandomWheelMode,
   difficulty: Difficulty,
