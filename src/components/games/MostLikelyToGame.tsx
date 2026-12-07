@@ -24,6 +24,7 @@ interface Props {
     phaseStartedAt: string | null
   ) => void;
   onRestartCycle: () => boolean;
+  onExit: () => void;
 }
 
 function copy(language: Language, th: string, en: string): string {
@@ -163,7 +164,7 @@ export default function MostLikelyToGame({
             <h2 id="g3-exhausted-title">{copy(language, "คำถามในชุดนี้หมดแล้ว", "You've reached the end of this set")}</h2>
             <p>{copy(language, "เริ่มรอบเนื้อหาใหม่หรือออกจากเกม", "Start a fresh content cycle or leave this game.")}</p>
             <button className="button primary" onClick={restartCycle}>{copy(language, "เริ่มชุดคำถามใหม่", "Start a fresh cycle")}</button>
-            <button className="button subtle" onClick={() => setExhaustedOpen(false)}>{copy(language, "ปิด", "Close")}</button>
+            <button className="button subtle" onClick={onExit}>{copy(language, "ออกจากเกม", "Exit game")}</button>
           </section>
         </div>
       )}
