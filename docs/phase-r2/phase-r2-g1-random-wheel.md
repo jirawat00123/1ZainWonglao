@@ -5,7 +5,7 @@
 - Game: G1 Random Wheel
 - Phase: R2
 - Implementation branch: `feature/v3-phase-r2-g1-random-wheel`
-- Status: **Revised product specification and all six content packs approved; G1 reimplementation and UAT pending**
+- Status: **All six content packs approved; G1 reimplementation applied on the feature branch and CI passed; manual UAT pending**
 - Content approval: **All six packs (60 records each) approved 2026-12-07: General Basic, General Medium, General High, Adult Basic, Adult Medium and Adult High.**
 - Supersedes: The previous G1 design with 50 General + 20 mixed-pool 18+ records per difficulty, 210 total, many wheel slices, and no-repeat draw cycles. Those records and behaviors are legacy and must not be used as the new G1 production source.
 
@@ -251,25 +251,25 @@ This R2 change set implements G1 only. Do not rewrite G2–G9 code or content du
 - [x] All Adult records contain explicit per-task consent and shot alternative wording.
 
 ### Wheel / RNG
-- [ ] Exactly six equal visual slices on every screen/theme.
-- [ ] Wheel stops at the category selected by the category RNG.
-- [ ] Task RNG samples only the selected mode + difficulty + category pool.
-- [ ] Repeated categories and tasks are allowed, including immediately.
-- [ ] No used-counts, shuffle bags, no-repeat behavior, or cycle state remains in G1.
+- [x] Exactly six equal visual slices on every screen/theme (implemented; awaiting device UAT).
+- [x] Wheel stops at the category selected by the category RNG (implemented; awaiting device UAT).
+- [x] Task RNG samples only the selected mode + difficulty + category pool.
+- [x] Repeated categories and tasks are allowed, including immediately.
+- [x] No used-counts, shuffle bags, no-repeat behavior, or cycle state remains in G1.
 
 ### Timing / visuals / state
-- [ ] Normal spin is 10 seconds on Windows and iPhone.
-- [ ] One tap accelerates the same category and stops in about 1.5 seconds.
-- [ ] Result reveals one second after the visible stop.
-- [ ] Carnival, Casino Premium and Mobile Party Game have distinct geometry / materials / pointer / effects.
-- [ ] Desktop and iPhone result layouts meet the responsive contract.
-- [ ] Old G1 state is safely replaced without changing G2–G9 state.
+- [x] Normal spin is implemented as 10 seconds; Windows/iPhone timing awaits manual UAT.
+- [x] One tap accelerates the same category and stops in about 1.5 seconds (awaiting device UAT).
+- [x] Result reveal is scheduled one second after the animation completion (awaiting device UAT).
+- [x] Carnival, Casino Premium and Mobile Party Game have distinct wheel-frame geometry / materials / pointer / effects.
+- [x] Desktop side-by-side and iPhone overlay result layouts are implemented (awaiting manual UAT).
+- [x] Legacy G1 state is selectively reset to the new model; other game entries in the Party Session are preserved by the migration function.
 
 ### Safety / validation
-- [ ] Pre-game shot-size / refusal / pause notice is displayed.
-- [ ] Adult mode has a 20+ warning and explicit per-task consent wording.
-- [ ] Shot penalties respect the approved limits.
-- [ ] Typecheck and production build pass on the final branch head.
+- [x] Pre-game shot-size / refusal / pause notice is displayed in G1 rules acknowledgement.
+- [x] Adult mode has a 20+ confirmation/warning and the approved packs carry per-task consent wording.
+- [x] Approved registry contains shot allowances capped at two per affected person per result; pack validation runs when the registry loads.
+- [x] Typecheck and production build pass on branch commit `97ca57af2dcfa1ed9076f0175592e8314c32f4a2`; rerun after subsequent commits.
 - [ ] Owner completes manual Windows Chrome and iPhone Safari UAT.
 - [ ] PR remains Draft until explicit owner UAT acceptance; do not merge early.
 
