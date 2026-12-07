@@ -1,10 +1,10 @@
-# G1 Random Wheel — General High Content Pack Proposal
+# G1 General High — Review Draft (Approved; superseded by final pack)
 
 - Project: 1ZainWonglao
 - Game: G1 Random Wheel
 - Mode: **General**
 - Difficulty: **High**
-- Status: **Draft for product-owner review — not approved**
+- Status: **Historical review draft — approved and promoted to the source-of-truth file**
 - Pack size: **60 records — 10 per category**
 - Language: Thai and English
 - Category structure: same six fixed wheel categories as General Basic and General Medium
@@ -145,9 +145,9 @@ These are direct High-difficulty penalty outcomes. The recipient and amount are 
 | G1-G-H-LUCK-009 | ดวงแตกสองช็อต / Bad Luck Double | คนหมุนรับโทษ 2 ช็อตทันที | The spinner takes a two-shot penalty immediately. |
 | G1-G-H-LUCK-010 | หมุนชี้ชะตาอีกครั้ง / Fate Re-spin | หมุนวงล้อใหม่ทันที ผลลัพธ์ใหม่แทนที่ผลลัพธ์ปัจจุบัน ไม่มีการสะสมบทลงโทษจากการ์ดที่ถูกแทนที่ | Spin again immediately. The new result replaces the current one; the replaced card's penalty does not carry over. |
 
-## Review checklist for the product owner
+## Owner review checklist (completed)
 
-Please review:
+The pack was reviewed against the following dimensions:
 1. Does High feel clearly more intense than General Medium without becoming unsafe or impractical?
 2. Are the six categories distinct and balanced at ten records each?
 3. Are all 1–2 shot outcomes clear, with no more than two shots per affected person per result?
@@ -156,4 +156,4 @@ Please review:
 6. Are any rules ambiguous, too difficult to judge, or likely to cause conflict about who lost?
 7. Are the Chaos Rule time limits and winner/penalty conditions easy to understand?
 
-**Approval gate:** This is a proposal only. Do not mark General High approved or add it to production source until the product owner explicitly approves it.
+**Approval record:** The product owner explicitly approved this reviewed 60-record bilingual pack on 2026-12-07. The canonical approved copy is `general-high-approved-content-pack.md`.
