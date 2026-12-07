@@ -1000,6 +1000,7 @@ function App() {
                     onDrawNext={drawNextR3Prompt}
                     onTransitionComplete={completeG2CardTransition}
                     onRestartCycle={restartR3CycleAndDraw}
+                    onExit={requestExitCurrentGame}
                   />
                 ) : currentGame.id === "most-likely-to" && currentGameState.interaction.kind === "most-likely-to" ? (
                   <MostLikelyToGame
@@ -1014,6 +1015,7 @@ function App() {
                     onEntryComplete={completeG3Entry}
                     onPhaseChange={updateG3TimedPhase}
                     onRestartCycle={restartR3CycleAndDraw}
+                    onExit={requestExitCurrentGame}
                   />
                 ) : (
                   <div className="foundation-card">
