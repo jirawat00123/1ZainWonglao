@@ -13,9 +13,10 @@ export type Difficulty = "basic" | "medium" | "high";
 export type Language = "th" | "en";
 export type LocalizedText = { th: string; en: string };
 export type GameStatus = "setup" | "playing";
+export type RandomWheelTheme = "carnival" | "casino" | "party";
 
 export type GameInteractionState =
-  | { kind: "random-wheel"; phase: "idle" | "spinning" | "result"; currentOutcomeId: string | null; rotation: number }
+  | { kind: "random-wheel"; phase: "idle" | "spinning" | "result"; currentOutcomeId: string | null; rotation: number; include18Plus: boolean; wheelTheme: RandomWheelTheme }
   | { kind: "never-have-i-ever"; cardState: "front" | "revealed" }
   | { kind: "most-likely-to"; phase: "idle" | "prompt" | "countdown" | "complete"; countdownValue: 3; promptStartedAt: string | null }
   | { kind: "truth-or-dare"; mode: "truth-only" | "dare-only" | "random-mix"; activePool: "truth" | "dare" | null; revealState: "hidden" | "revealed" }
@@ -71,7 +72,7 @@ export function createNewPartySession(): PartySessionV3 {
 export function createDefaultInteraction(gameId: GameId): GameInteractionState {
   switch (gameId) {
     case "random-wheel":
-      return { kind: "random-wheel", phase: "idle", currentOutcomeId: null, rotation: 0 };
+      return { kind: "random-wheel", phase: "idle", currentOutcomeId: null, rotation: 0, include18Plus: false, wheelTheme: "carnival" };
     case "never-have-i-ever":
       return { kind: "never-have-i-ever", cardState: "front" };
     case "most-likely-to":
