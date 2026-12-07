@@ -5,8 +5,8 @@
 - Game: G1 Random Wheel
 - Phase: R2
 - Implementation branch: `feature/v3-phase-r2-g1-random-wheel`
-- Status: **Revised product specification approved; reimplementation and remaining content packs pending**
-- Content approval: **General Basic, General Medium, General High, Adult Basic and Adult Medium (60 records each) approved 2026-12-07**. Adult High remains pending.
+- Status: **Revised product specification and all six content packs approved; G1 reimplementation and UAT pending**
+- Content approval: **All six packs (60 records each) approved 2026-12-07: General Basic, General Medium, General High, Adult Basic, Adult Medium and Adult High.**
 - Supersedes: The previous G1 design with 50 General + 20 mixed-pool 18+ records per difficulty, 210 total, many wheel slices, and no-repeat draw cycles. Those records and behaviors are legacy and must not be used as the new G1 production source.
 
 ## 1. Product intent and boundaries
@@ -96,12 +96,12 @@ Each of the six packs contains 60 records, exactly ten per category.
 | Mode | Difficulty | Records per category | Total | Approval |
 |---|---|---:|---:|---|
 | General | Basic | 10 | 60 | **Approved 2026-12-07** |
-| General | Medium | 10 | 60 | Pending owner review |
-| General | High | 10 | 60 | Pending owner review |
+| General | Medium | 10 | 60 | **Approved 2026-12-07** |
+| General | High | 10 | 60 | **Approved 2026-12-07** |
 | Adult (20+) | Basic | 10 | 60 | **Approved 2026-12-07** |
 | Adult (20+) | Medium | 10 | 60 | **Approved 2026-12-07** |
-| Adult (20+) | High | 10 | 60 | Pending owner review |
-| **Total planned** |  |  | **360** | **Five of six packs approved** |
+| Adult (20+) | High | 10 | 60 | **Approved 2026-12-07** |
+| **Total planned** |  |  | **360** | **All six packs approved** |
 
 Sources of truth for the approved General and Adult packs:
 - `docs/phase-r2/general-basic-approved-content-pack.md`
@@ -109,6 +109,7 @@ Sources of truth for the approved General and Adult packs:
 - `docs/phase-r2/general-high-approved-content-pack.md`
 - `docs/phase-r2/adult-basic-approved-content-pack.md`
 - `docs/phase-r2/adult-medium-approved-content-pack.md`
+- `docs/phase-r2/adult-high-approved-content-pack.md`
 
 Do not promote legacy content into the new packs without fresh review. Approval of one pack does not approve any other pack.
 
@@ -246,8 +247,8 @@ This R2 change set implements G1 only. Do not rewrite G2–G9 code or content du
 - [x] General High 60-record bilingual content pack approved and documented.
 - [x] Adult Basic 60-record bilingual content pack approved and documented.
 - [x] Adult Medium 60-record bilingual content pack approved and documented.
-- [ ] Remaining Adult High 60-record pack written and explicitly approved.
-- [ ] All Adult records contain explicit per-task consent and shot alternative wording.
+- [x] Adult High 60-record bilingual content pack approved and documented.
+- [x] All Adult records contain explicit per-task consent and shot alternative wording.
 
 ### Wheel / RNG
 - [ ] Exactly six equal visual slices on every screen/theme.
@@ -287,4 +288,5 @@ This R2 change set implements G1 only. Do not rewrite G2–G9 code or content du
 11. No teams and shot penalties approved as V3-wide standards. R2 code/content changes remain G1-only.
 12. General Basic, General Medium and General High (60 records each) explicitly approved.
 13. Adult Basic (60 bilingual records, ten per category) explicitly approved on 2026-12-07.
-14. Adult Medium (60 bilingual records, ten per category) explicitly approved on 2026-12-07. Adult High remains pending.
+14. Adult Medium (60 bilingual records, ten per category) explicitly approved on 2026-12-07.
+15. Adult High (60 bilingual records, ten per category) explicitly approved on 2026-12-07. All six planned G1 content packs are now approved.
