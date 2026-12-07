@@ -4,7 +4,7 @@
 - Game: G1 Random Wheel
 - Branch: `feature/v3-phase-r2-g1-random-wheel`
 - Decision baseline: product-owner approvals on 2026-12-07
-- Status: **G1 source reimplementation applied; latest-head Typecheck and Production Build passed; product owner confirmed manual UAT passed on 2026-12-07; ready for merge**
+- Status: **Accepted; latest-head Typecheck and Production Build passed; product owner confirmed manual UAT passed on 2026-12-07; PR #11 merged to `main`**
 - Scope: G1 only. The no-team / shot-penalty policy is recorded as a V3-wide standard for future game phases, but this change set must not refactor G2–G9.
 
 ## 1. Target architecture
@@ -227,14 +227,14 @@ Wheel category positions, RNG mapping, timing, and task data must remain identic
 - [ ] Unit test category selection, task selection, allowed repeats and category-to-slice alignment.
 - [ ] Unit test all six pack metadata and penalty constraints.
 - [ ] Unit test old G1 migration without losing other games.
-- [x] Run Typecheck and Production Build on the latest branch head (`ce0db58250da14009286cf8d8a9e052e071cbab2`); GitHub Actions passed.
+- [x] Run Typecheck and Production Build on the latest branch head (`73f379ab5acd2b4f424ac4ec61f92d4894e87180`); GitHub Actions passed.
 - [x] Product owner confirmed Phase R2 manual UAT passed on 2026-12-07.
-- [ ] Fix and retest every UAT finding.
-- [x] Owner UAT acceptance received on 2026-12-07; PR may be marked ready and merged after latest-head CI verification.
+- [x] Product owner accepted Phase R2 after manual UAT; no additional blocking changes were requested.
+- [x] Owner UAT acceptance received on 2026-12-07; latest-head CI passed; PR #11 merged to `main` with merge commit `321158751e07517658472cf3f6d0febf6e616126`.
 
 ## 7. Out of scope for this change set
 
 - Implementing new gameplay/content for G2–G9.
 - Creating a player roster, player database, team system, turns, voting, scores or rankings.
 - Changing G2–G9 or introducing new G1 content beyond the six approved packs.
-- Merging the PR or marking it ready before Windows/iPhone UAT passes.
+- Prematurely merging the PR or marking it ready before Windows/iPhone UAT passes.
