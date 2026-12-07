@@ -1,4 +1,4 @@
-import { createDefaultGameState, createNewPartySession, type PartySessionV3 } from "./model";
+import { createDefaultGameState, createNewPartySession, type GameInteractionState, type GameSessionState, type PartySessionV3 } from "./model";
 import { migrateLegacyPartySession } from "./migration";
 
 interface StoredPartySession extends PartySessionV3 {
