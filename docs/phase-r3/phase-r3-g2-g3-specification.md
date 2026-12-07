@@ -1,0 +1,212 @@
+# Phase R3 — G2 Never Have I Ever & G3 Most Likely To
+
+- Project: 1ZainWonglao
+- Product baseline: V3.0 + V3.1, with Phase R3 owner decisions confirmed 2026-12-07
+- Branch: `feature/v3-phase-r3-g2-g3-gameplay`
+- Scope: G2 and G3 gameplay, content packs, game-specific setup, interaction and persistence
+- Delivery: One feature branch and one pull request; G2 and G3 have separate implementation and UAT gates
+- Product model: Local-first, single-device, one shared device operated by people physically present
+- Status: **Approved requirements; implementation not yet complete**
+
+## 1. Product boundaries inherited from V3
+
+- One shared device displays the game. There are no accounts, rooms, server-side multiplayer, cloud sync or cross-device sessions.
+- Do not add participant names, player profiles, teams, player turns, in-app votes, scores, rankings, leaderboards or player-specific results.
+- People respond, point, count and agree on real-world outcomes themselves.
+- Preserve the existing V3 Party Session, per-game state isolation, Home-after-refresh behavior, Resume / Start New flow, language preferences, six shared themes, Music Player, Sound Effects and Haptics services.
+- G2 and G3 each maintain their own used-content history. Using content in one game must not consume content in the other.
+- Content is bundled with the application. Do not add an admin dashboard or user-generated content editor.
+- Every content record contains Thai and English text. Language switching changes the presentation of the same selected record; it never draws a different record.
+- Difficulty is Basic / Medium / High, selected on that game's Setup page. There is no global difficulty setting.
+
+## 2. Phase R3 scope
+
+Deliver both active games together:
+
+- **G2 — Never Have I Ever (ฉันไม่เคย...)**: statement cards, one at a time, with a tap-to-draw / tap-to-next interaction.
+- **G3 — Most Likely To (ใครมีโอกาสมากที่สุด...)**: one scenario at a time, five-second reading window, visible three-to-one countdown, then a persistent POINT prompt.
+
+The games may share typed content utilities, mode handling, pool construction, category selection, persistence helpers and common visual primitives. Their gameplay components and acceptance checks remain separate.
+
+Out of scope:
+- Reactivating G5 Quiz or G6 Charades.
+- Rewriting G1, G4, G7, G8 or G9.
+- Player roster, device-to-device voting, vote tallying, score calculation, player assignment or team logic.
+- Backend, cloud sync, accounts, rooms or multiplayer.
+- App-side enforcement of drinking, physical activity or disclosure.
+
+## 3. Content modes and age gate
+
+Each game has two mutually exclusive content modes:
+
+1. **General** — selected by default.
+2. **Exclusive 18+** — a separate content pool, never mixed with General.
+
+The label is “18+” for product familiarity, but entry requires the user to affirm that every participant is **20 years of age or older**. The age step is an on-screen self-confirmation, not identity or legal-age verification.
+
+When Exclusive 18+ is selected:
+- Show a blocking, centered adult-content warning and explicit 20+ age confirmation before starting or revealing adult content.
+- Do not load, sample, preview or reveal adult records before confirmation.
+- State clearly that selecting the mode is not blanket consent to any individual prompt.
+- Every participant may decline to answer or participate. No shame, pressure or in-app penalty may be applied for refusal.
+- On Resume, preserve the already confirmed mode and session. Reconfirm if the user switches from General to Exclusive 18+, or starts a new game configuration that has not acknowledged the adult warning.
+- General and Exclusive 18+ records must have separate mode metadata and stable IDs. There is no cross-mode fallback.
+
+Categories remain the category dimension inside each mode. Exclusive 18+ is not an extra category. Use the same approved category names for the corresponding game, with separate General and Exclusive 18+ records.
+
+## 4. Category catalog and content quantity
+
+### G2 — six categories
+
+1. Life Experiences
+2. Love & Relationships
+3. Friends & Social
+4. Party & Lifestyle
+5. Funny & Embarrassing
+6. Secrets & Personal Stories
+
+### G3 — seven categories
+
+1. Personality
+2. Everyday Behavior
+3. Friends & Social
+4. Love & Crushes
+5. Funny Situations
+6. Hypotheticals
+7. Party
+
+There is no 18+ category. The 18+ mode is an exclusive pool across the same six G2 categories or seven G3 categories.
+
+### Required quantity
+
+Every category in every mode and difficulty has exactly ten unique records.
+
+| Game | Categories | Records per category | Per mode, per difficulty | Total across 2 modes × 3 difficulties |
+|---|---:|---:|---:|---:|
+| G2 | 6 | 10 | 60 | 360 |
+| G3 | 7 | 10 | 70 | 420 |
+| **Total** | **13** | **10** | **130** | **780** |
+
+Every record has Thai and English copy. The 780 count is records, not language variants.
+
+### Pool selection
+
+- Setup requires at least one category to be selected.
+- Multiple selected categories are combined into one eligible pool and sampled uniformly by record.
+- “Select all” is available for the current mode; the user may also select categories individually.
+- General is the default mode and its non-adult categories are selected by default.
+- Exclusive 18+ starts with its game categories selected, but does not become available until age confirmation succeeds.
+- The selected mode, difficulty and categories define the eligible pool.
+- A record may not repeat during the current Party Session in its own game, even if the user changes category selection or returns to a previously used category.
+- G2 and G3 histories are isolated from each other.
+- If the current eligible pool has no unused records, show an exhaustion dialog with two choices: **Start this game's content cycle again** or **Exit game**. Reset only the selected game's used-content history. Never silently repeat a used record.
+- No progress counter or used/remaining counter is shown on the G2 card. Do not show a remaining-content count as a gameplay mechanic in G3 either.
+
+## 5. Difficulty and content tone
+
+Difficulty must create a meaningful change in content intensity, not merely relabel equivalent statements.
+
+| Difficulty | Approved direction for both games |
+|---|---|
+| Basic | Funny, chaotic everyday life and party behavior, including light stories about how people act when tipsy. Keep the prompts easy to answer and playful. |
+| Medium | More personal stories, secrets, relationships, bold decisions and memorable mischievous moments friends might tease each other about. |
+| High | Private truths, revealing experiences and emotionally or socially daring scenarios that make the group think. Keep the prompt direct without humiliating or pressuring anyone. |
+
+Apply that intensity to each game’s own sentence structure:
+- G2 asks about an experience in first-person “I have never…” form.
+- G3 asks which person in the group is most likely to do or experience the described scenario.
+
+### Exclusive 18+ tone
+
+The 18+ packs may be frank and mature for adults aged 20+, including dating, sexual experiences, sexual preferences, intimacy and bedroom preferences. Keep the language direct, natural and party-appropriate, but not graphically pornographic.
+
+Every 18+ prompt must:
+- Refer only to adults and consensual situations.
+- Avoid assuming that anyone has had a particular experience or has a particular orientation.
+- Avoid outing, coercion, non-consensual acts, exploitation, threats, blackmail or disclosure of another person's private information.
+- Make it easy for a participant to decline without explanation.
+- Avoid treating age confirmation as consent to answer or perform an activity.
+
+## 6. Safety and prohibited content
+
+The user-approved high-energy party tone does not override these boundaries:
+
+- No racism, disability-based insults, body-shaming or protected-trait harassment.
+- No prompts that require unlocking a device, opening personal photos, messages, browser history, contacts, private accounts or other private data.
+- No political or religious provocation.
+- No forced drinking, chugging, drinking competitions, rapid consumption, high-volume consumption or instructions to continue drinking.
+- No physical or sexual activity without affirmative consent from everyone involved.
+- No humiliation, coercion, retaliation or pressure for declining.
+- Do not create prompts that target, identify or expose a specific person’s private history.
+
+Drinking-related text is advisory and voluntary. G2 may say that people who have done the statement may take a sip / one agreed shot if they choose. G3 may explain the group-agreed one-shot outcome for the person pointed to most. The app does not compel consumption, record who drank or attach an in-app penalty for refusal. A non-alcoholic alternative and taking a break remain valid.
+
+## 7. G2 gameplay requirements
+
+- Use a dedicated card-focused screen with a large, readable statement.
+- Show the statement, category label, difficulty and category icon.
+- Do not show a progress counter such as 1/60 or 1/70.
+- A tap on the card (and an equivalent accessible Next action) draws and reveals the next unused eligible statement immediately after the card transition.
+- On first entry with no current statement, show a card back / “Tap to reveal” affordance. The first tap selects and reveals the first statement.
+- Subsequent card taps select and reveal the next statement. There is no answer button, response collection or participant tracking.
+- Display the group rule: anyone who has done the statement may choose to sip / take one agreed shot, according to the group's agreement. No one is required to drink.
+- Persist the selected record before or atomically with the reveal transition so refresh cannot accidentally draw a different record.
+- When returning to the game, restore the exact last statement, mode, difficulty, selected categories and card state.
+
+## 8. G3 gameplay requirements
+
+The sequence for every new prompt is fixed:
+
+1. Select and persist the next unused prompt.
+2. Play the entry animation and show the full prompt.
+3. Provide a **5-second reading period** after the prompt has finished entering.
+4. Run a visible **3–2–1 countdown**, one second per number.
+5. Show **“ชี้เลย! / POINT!”** and keep it visible until the user presses Next.
+6. The group points at one another in person. The app does not collect or infer votes, names, targets or a winner.
+7. If the group chooses to apply the house rule, the person pointed to most receives one agreed shot, subject to consent and the right to decline. A tie or no clear choice is decided by the group, not the app.
+8. Pressing Next selects the next unused prompt and restarts the sequence.
+
+Technical timing rules:
+- The 5-second reading period begins after the prompt entry animation completes.
+- Countdown values are 3, 2 and 1, each visible for one second.
+- POINT remains until an explicit Next action.
+- Do not auto-advance after POINT.
+- Persist the current prompt, phase and phase start timestamp. On refresh or resume, calculate the correct remaining time from the saved timestamp rather than restarting the full timer.
+- When a timed phase has elapsed while the app was closed/backgrounded, advance to the appropriate next phase without replaying an expired phase.
+- A Next action during reading or countdown is not offered; the app advances only after POINT appears.
+
+## 9. Session, persistence and navigation
+
+- Reuse the existing V3 Party Session in IndexedDB database `1zw-v3-party-data`.
+- Keep G2 and G3 state independent in `PartySessionV3.games`.
+- Preserve `currentContentId`, `currentContentSnapshot`, `selectedCategories`, `usedContentIds`, `cycleNumber), mode, difficulty, age-gate acknowledgement and game-specific interaction phase.
+- Use stable content IDs and store a content snapshot in the session so a selected prompt remains readable and stable after a content-pack update.
+- Starting New for G2 resets only G2's state and used-content history. Starting New for G3 resets only G3. Other games and Music Player preferences remain unchanged.
+- A new Party Session continues to follow the existing R1 contract and resets all V3 game states only after confirmation.
+- Refresh always returns Home, restores the Party Session and does not automatically navigate into gameplay.
+- When a saved game is selected, offer Resume / Start New as the existing app contract requires.
+- Changing language must not draw a new record. Changing the selected mode, difficulty or categories during Setup must not silently change the current prompt of a saved run; the user must choose Start New to apply a different configuration.
+
+## 10. Integration constraints
+
+- Integrate G2/G3 through the active V3 app shell in `src/App.tsx`, the V3 catalog/model and the V3 Session repository.
+- Create or extend dedicated V3 game components under `src/components/games/`.
+- The old `src/components/GamePlayBoard.tsx` is the legacy V2 room/session implementation and must not be used as the active V3 gameplay engine.
+- Do not alter G1 random wheel behavior or other games except for shared, backward-compatible type/model utilities that are required by R3.
+- Keep Music Player volume/preferences independent from Sound Effects.
+- Use the existing shared feedback service for game events; do not add duplicate notification channels.
+- Do not remove or rewrite saved R1/R2 game data. If the V3 interaction union or GameSessionState needs a schema update, include a backward-compatible migration and tests proving unrelated game states survive.
+
+## 11. Definition of Done
+
+- G2 and G3 each work end-to-end on Windows Chrome and iPhone Safari.
+- All 780 required bilingual records are present, unique and correctly tagged.
+- General and Exclusive 18+ are isolated; Adult content cannot be exposed before the 20+ confirmation.
+- Multi-category pooling and no-repeat behavior work across a Party Session, with separate histories per game.
+- G2 has no progress counter and reliably advances one statement per tap.
+- G3 uses the exact 5-second read, 3–2–1 countdown and persistent POINT stage.
+- Refresh / Resume restores the same prompt and correct interaction phase.
+- Pool exhaustion only resets the chosen game's cycle after explicit user choice.
+- G1, G4, G7, G8 and G9 state remains intact.
+- Typecheck and Production Build pass on the latest PR head.
+- Product owner completes separate G2 and G3 UAT and explicitly accepts Phase R3 before merge.
