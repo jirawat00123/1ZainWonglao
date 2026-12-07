@@ -20,8 +20,7 @@ import {
   getHapticsSupport,
   playGameSound,
   playWheelTickSound,
-  triggerHaptic,
-  triggerVisualFeedback
+  triggerHaptic
 } from "../../v3/media";
 
 type RandomWheelInteraction = Extract<GameInteractionState, { kind: "random-wheel" }>;
@@ -340,8 +339,6 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
     setIsResultDismissed(true);
   }
 
-  const themeLabel = WHEEL_THEMES.find((item) => item.id === wheelTheme)?.label[language]
-    ?? WHEEL_THEMES[0].label[language];
   const centerLabel = isSpinning
     ? isAccelerating
       ? (language === "th" ? "กำลังหยุด..." : "SLOWING...")
