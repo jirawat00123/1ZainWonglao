@@ -62,10 +62,6 @@ const WHEEL_THEMES: { id: RandomWheelTheme; label: Record<Language, string> }[] 
   { id: "party", label: { th: "Mobile Party Game", en: "Mobile Party Game" } }
 ];
 
-function normalizeAngle(angle: number): number {
-  return ((angle % 360) + 360) % 360;
-}
-
 function polarPoint(angleDegrees: number, radius: number): { x: number; y: number } {
   const angle = (angleDegrees * Math.PI) / 180;
   return {
