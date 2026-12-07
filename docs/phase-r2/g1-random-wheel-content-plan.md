@@ -9,7 +9,7 @@
 - **Basic General 50 + Basic 18+ 20 approved by product owner on 2026-12-07.**
 - Basic, Medium and High prompt text are approved by the product owner on 2026-12-07.
 
-The product owner requires each difficulty pack to be proposed and approved before implementation. All three difficulty packs (Basic, Medium and High) are approved. G1 implementation, integration and manual UAT remain outstanding. Do not copy the old 36 generated samples into production data.
+The product owner requires each difficulty pack to be proposed and approved before implementation. All three difficulty packs (Basic, Medium and High) are approved. G1 implementation and integration are in progress; manual UAT remains outstanding. Do not copy the old 36 generated samples into production data.
 
 ## 1. Quantity
 
@@ -94,7 +94,7 @@ Prefer a safe alternative or simulated version while retaining the party-game to
 
 - `basic-content-pack-proposal.md` contains 50 General + 20 18+ bilingual Basic prompts; **approved by owner on 2026-12-07**.
 - `medium-content-pack-proposal.md` contains 50 General + 20 18+ bilingual Medium prompts; **approved by owner on 2026-12-07**.
-- `high-content-pack-proposal.md` contains 50 General + 20 18+ bilingual High prompts; **pending owner review**.
+- `high-content-pack-proposal.md` contains 50 General + 20 18+ bilingual High prompts; **approved by owner on 2026-12-07**.
 - The Basic proposal includes a proposed symbol/color mapping for the six authoring families.
 
 ## 9. Approval record
