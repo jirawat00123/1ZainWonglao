@@ -5,7 +5,7 @@
 - Game: G1 Random Wheel
 - Phase: R2
 - Implementation branch: `feature/v3-phase-r2-g1-random-wheel`
-- Specification status: **Approved by product owner on 2026-12-07**; content-count, segment-label and content-pack approvals remain separate implementation gates
+- Specification and content status: **G1 specification and all three bilingual content packs approved by product owner on 2026-12-07**
 - Important: Existing R2 game code and the previous 36 sample prompts are not accepted as final G1 gameplay or approved content.
 
 ## 1. Product intent
@@ -48,13 +48,17 @@ Difficulty changes content intensity, task complexity and challenge level. It do
 - English should use natural party-game phrasing with equivalent intent and energy, not awkward literal translation.
 - Language changes must not reroll the wheel or change the current outcome.
 
-### 2.4 Quantity — deliberately not finalized
+### 2.4 Approved quantity
 
-The product owner deferred the final content quantity decision.
+The product owner approved **50 General + 20 18+ records for each difficulty** (70 records per difficulty when Include 18+ is enabled).
 
-The currently approved V3.0 master baseline specifies at least 50 G1 commands per difficulty. Keep that baseline as the provisional minimum until the product owner explicitly changes it. Do not interpret the deferral as approval for a smaller pack.
+| Difficulty | General | 18+ | Total when enabled |
+|---|---:|---:|---:|
+| Basic | 50 | 20 | 70 |
+| Medium | 50 | 20 | 70 |
+| High | 50 | 20 | 70 |
 
-The quantity of the additional 18+ pool is also not yet approved. Do not invent a quantity.
+All 210 unique bilingual records (150 General + 60 18+) are approved and stored in the three content-pack documents.
 
 ### 2.5 18+ content
 
@@ -85,9 +89,10 @@ Follow the V3.0 master requirements:
 - The wheel keeps its eligible segments visible; a selected segment does not disappear.
 - Do not dim, cross out, check-mark or otherwise mark previously selected segments.
 - Do not show remaining/used numerical counters or progress numbers.
-- Wheel-segment labels/icons are not finalized yet. The visual treatment must support a large content pool without crowding; final label strategy is a later approval item.
+- Wheel segments show **family symbol + color only**; no long text labels are displayed on the wheel. The selected content title and instruction are shown only in the result card.
 - General items are eligible by default. When Include 18+ is confirmed, eligible 18+ items are added to the same wheel and visually mixed with General items.
 - No player, team or selectable content-category control is shown.
+- The approved first-pass family symbol mapping is A ⚡, B ⭐, C 💬, D 😂, E ❤️ and F 🎲. 18+ records add a 🔞 marker while retaining the family symbol/color. Final visual contrast and appearance remain part of UAT.
 
 ### 3.2 Fair-use cycle / shuffle-bag rule
 
@@ -167,7 +172,7 @@ The same result-card visual language is used across devices; its placement adapt
 
 - The game remains ready for the next spin after the result is shown.
 - The intended primary interaction remains tapping the centre of the wheel.
-- The iPhone overlay must provide a clear, non-confusing way to return interaction to the wheel without accidentally triggering an extra spin. Final micro-interaction (dismiss card vs. overlay action) must be shown in the prototype for owner review; do not invent an additional generic Next flow.
+- **Approved iPhone interaction:** tap the result card to dismiss it. The dismissal tap must stop propagation and must not pass through to the wheel. A separate second tap on the centre hub starts the next spin. No extra Next button is added.
 
 ## 6. Wheel visual styles
 
@@ -210,8 +215,8 @@ Style selection is cosmetic only. Changing style during a spin or after a result
 ### 8.3 Full Screen placement
 
 - Full Screen control belongs on Home at the top-right, immediately to the left of Settings.
-- Remove the duplicate Full Screen control from the G1/game page.
-- The app continues in Full Screen after navigation into G1 when the browser permits it.
+- Remove every Full Screen control from the G1/game page.
+- The app continues in Full Screen after navigation into G1 when the browser permits it. Starting or resuming a game does not independently toggle Full Screen.
 
 ### 8.4 Exit and resume
 
@@ -285,13 +290,11 @@ Style selection is cosmetic only. Changing style during a spin or after a result
 1. **Quantity:** 50 General + 20 18+ items per difficulty (70 total when Include 18+ is enabled).
 2. **Wheel wedges:** symbol + color only; no long text labels. Use a distinct symbol/color treatment per authoring family, with an additional 18+ marker layered over the family symbol where applicable.
 3. **iPhone result overlay:** tap the result card to dismiss it. The dismissal tap must not pass through to the wheel; a separate second tap on the centre starts the next spin.
-4. **Content wording:** the Basic pack of 50 General + 20 18+ bilingual records was approved by the product owner on 2026-12-07. Medium and High remain unapproved.
+4. **Content wording:** Basic, Medium and High packs were all approved by the product owner on 2026-12-07; each contains 50 General + 20 18+ bilingual records.
 
 ## 12. Implementation gate
 
-Do not change G1 application code, replace content data or claim R2 gameplay is accepted until:
-1. Product owner approves this specification. **Completed on 2026-12-07.**
-2. Product owner approves the content quantity and symbol/color representation. **Quantity and symbol-only direction confirmed on 2026-12-07; family mapping is proposed for review.**
-3. Assistant submits a complete proposed Content Pack for review. **Basic pack submitted and approved on 2026-12-07; Medium and High submissions remain pending.**
-4. Product owner approves the Content Pack.
-5. Only then may implementation work resume on the R2 branch.
+All specification and content approval gates are complete. G1 implementation may proceed on the R2 branch. This does **not** mean R2 gameplay has been accepted. Do not mark the PR ready or merge until:
+1. Typecheck and production build pass on the latest branch head.
+2. The owner completes manual gameplay UAT on Windows and iPhone against the acceptance criteria, including normal/accelerated timing, auto-cycle, Include 18+, overlay touch isolation, themes, audio/haptics, exit/resume and Full Screen placement.
+3. Any UAT findings are fixed and retested by the owner.
