@@ -20,7 +20,7 @@ A local-first, single-device party-game web app. One shared device presents rand
 |---|---|---|
 | R0 | Requirement and architecture revision | Accepted and merged to `main` |
 | R1 | Single-device foundation | Accepted, UAT passed, merged to `main` |
-| R2 | G1 Random Wheel | Revised six-slice/two-layer spec approved; all six General and Adult packs (60 each) approved; implementation rework not yet applied |
+| R2 | G1 Random Wheel | Revised six-slice/two-layer spec approved; all six content packs (360 records) approved; G1 reimplementation applied on R2 branch and CI passed on earlier head; latest CI and Windows/iPhone UAT pending |
 | R3 | G2 Never Have I Ever and G3 Most Likely To | Planned |
 | R4 | G4 Truth or Dare | Planned |
 | R5 | G7 Reaction Test | Planned |
