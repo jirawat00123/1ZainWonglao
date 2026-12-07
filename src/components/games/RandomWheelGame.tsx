@@ -329,7 +329,9 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
     });
   }
 
-  function handleWheelSurfaceTap(): void {
+  function handleWheelSurfaceTap(event: React.MouseEvent<HTMLDivElement>): void {
+    const target = event.target as HTMLElement;
+    if (target.closest(".random-wheel-center-button")) return;
     if (spinningRef.current) accelerateSpin();
   }
 
@@ -445,7 +447,10 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
           <button
             type="button"
             className="random-wheel-center-button"
-            onClick={spinWheel}
+            onClick={() => {
+              if (isSpinning) accelerateSpin();
+              else spinWheel();
+            }}
             disabled={isAccelerating || isRevealPending}
             aria-label={
               language === "th"
