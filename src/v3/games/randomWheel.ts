@@ -1,49 +1,39 @@
 import type { Difficulty } from "../model";
 import {
   getRandomWheelPool,
+  RANDOM_WHEEL_CATEGORIES,
+  type RandomWheelCategory,
+  type RandomWheelMode,
   type RandomWheelOutcome
 } from "./randomWheelContent";
 
-export function getAvailableRandomWheelOutcomes(
-  difficulty: Difficulty,
-  usedContentIds: readonly string[],
-  include18Plus = false
-): RandomWheelOutcome[] {
-  const used = new Set(usedContentIds);
-  return getRandomWheelPool(difficulty, include18Plus).filter((outcome) => !used.has(outcome.id));
+export interface RandomWheelSelection {
+  category: RandomWheelCategory;
+  outcome: RandomWheelOutcome;
 }
 
-export interface RandomWheelSelection {
-  outcome: RandomWheelOutcome;
-  cycleReset: boolean;
-}
+export type RandomIndex = (length: number) => number;
 
 /**
- * Selects without replacement for the current content cycle.
- * When the pool is exhausted, a fresh cycle starts automatically and avoids
- * immediately selecting the previous cycle's final result where possible.
+ * Selects a category first, then independently selects a task from only that
+ * category's mode + difficulty pool. No used-ID list, shuffle bag, or cycle
+ * participates in either draw; immediate repeats are valid.
  */
 export function selectNextRandomWheelOutcome(
+  mode: RandomWheelMode,
   difficulty: Difficulty,
-  include18Plus: boolean,
-  usedContentIds: readonly string[],
-  previousOutcomeId: string | null
+  randomIndex: RandomIndex = getRandomIndex
 ): RandomWheelSelection | null {
-  const fullPool = getRandomWheelPool(difficulty, include18Plus);
-  if (fullPool.length === 0) return null;
+  const categoryIndex = randomIndex(RANDOM_WHEEL_CATEGORIES.length);
+  const category = RANDOM_WHEEL_CATEGORIES[categoryIndex];
+  if (!category) return null;
 
-  const used = new Set(usedContentIds);
-  let candidates = fullPool.filter((outcome) => !used.has(outcome.id));
-  let cycleReset = false;
+  const categoryPool = getRandomWheelPool(mode, difficulty, category.id);
+  if (categoryPool.length === 0) return null;
 
-  if (candidates.length === 0) {
-    cycleReset = true;
-    candidates = fullPool.filter((outcome) => outcome.id !== previousOutcomeId);
-    if (candidates.length === 0) candidates = fullPool;
-  }
-
-  const outcome = candidates[getRandomIndex(candidates.length)];
-  return outcome ? { outcome, cycleReset } : null;
+  const taskIndex = randomIndex(categoryPool.length);
+  const outcome = categoryPool[taskIndex];
+  return outcome ? { category: category.id, outcome } : null;
 }
 
 export function getRandomIndex(length: number): number {
@@ -58,7 +48,7 @@ export function getRandomIndex(length: number): number {
     let value = 0;
     do {
       crypto.getRandomValues(sample);
-      value = sample[0];
+      value = sample[0] ?? 0;
     } while (value >= limit);
     return value % length;
   }
@@ -67,13 +57,13 @@ export function getRandomIndex(length: number): number {
 }
 
 /**
- * Calculates the final CSS rotation that places the selected segment under
- * the fixed pointer at twelve o'clock, while completing several full turns.
+ * Calculates the final CSS/SVG rotation that places the selected one of six
+ * category slices under the fixed pointer at twelve o'clock.
  */
 export function calculateWheelRotation(
   currentRotation: number,
   selectedIndex: number,
-  segmentCount: number,
+  segmentCount = RANDOM_WHEEL_CATEGORIES.length,
   extraTurns = 7,
   random = Math.random
 ): number {
@@ -89,7 +79,8 @@ export function calculateWheelRotation(
   const targetAngle = ((360 - segmentCenter) % 360 + 360) % 360;
   const currentAngle = ((currentRotation % 360) + 360) % 360;
   const alignmentDelta = (targetAngle - currentAngle + 360) % 360;
-  const additionalTurns = Math.max(0, extraTurns) + Math.floor(Math.max(0, Math.min(0.999999, random())) * 3);
+  const additionalTurns = Math.max(0, extraTurns)
+    + Math.floor(Math.max(0, Math.min(0.999999, random())) * 3);
 
   return currentRotation + alignmentDelta + additionalTurns * 360;
 }
