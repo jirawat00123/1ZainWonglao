@@ -8,7 +8,8 @@
 - General and Adult are separate modes. Each has Basic / Medium / High.
 - Target: six content packs × 60 records = **360 bilingual records**, exactly ten records per category in every pack.
 - **General Basic: 60 records approved on 2026-12-07.**
-- General Medium, General High, Adult Basic, Adult Medium and Adult High: pending proposal and explicit owner approval.
+- **General Medium: 60 records approved on 2026-12-07.**
+- General High, Adult Basic, Adult Medium and Adult High: pending proposal and explicit owner approval.
 - Previous 210 records (50 General + 20 Adult/18+ per difficulty) are legacy content and are superseded. They are not approved for the new G1 production catalog.
 
 ## 1. Six category definitions
@@ -29,7 +30,7 @@ Every pack contains exactly ten items in each category. The wheel uses the six s
 | Mode | Difficulty | General / Adult | Quantity | Status |
 |---|---|---|---:|---|
 | General | Basic | General Basic | 60 | **Approved** |
-| General | Medium | General Medium | 60 | Pending review |
+| General | Medium | General Medium | 60 | **Approved** |
 | General | High | General High | 60 | Pending review |
 | Adult (20+) | Basic | Adult Basic | 60 | Pending review |
 | Adult (20+) | Medium | Adult Medium | 60 | Pending review |
@@ -145,7 +146,8 @@ Validation must enforce:
 ## 9. Files
 
 - `general-basic-approved-content-pack.md` — new approved General Basic 60-item source of truth.
-- `general-medium-content-pack-proposal.md` — General Medium 60-item bilingual proposal; **draft for owner review, not approved**.
+- `general-medium-approved-content-pack.md` — approved General Medium 60-item bilingual source of truth.
+- `general-medium-content-pack-proposal.md` — historical owner-review draft, retained as approval history.
 - `basic-content-pack-proposal.md`, `medium-content-pack-proposal.md`, `high-content-pack-proposal.md`, and `all-g1-approved-content-packs.md` — legacy / superseded records from the former 210-item mixed-pool plan. Do not use as the new production catalog.
 - `g1-rework-implementation-plan.md` — technical implementation plan.
 
