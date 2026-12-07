@@ -246,9 +246,9 @@ Style selection is cosmetic only. Changing style during a spin or after a result
 ## 10. Acceptance criteria
 
 ### Content
-- [ ] All prompts are proposed by the assistant but individually/content-batch approved by the product owner before entering production content.
-- [ ] Final quantity is explicitly approved; provisional V3.0 baseline remains at least 50 commands per difficulty until changed.
-- [ ] Every record has Thai and English content and passes tone/translation review.
+- [x] All 210 prompts (150 General + 60 18+) across Basic/Medium/High are owner-approved bilingual records and have been added to the G1 content source.
+- [x] Final quantity approved: 50 General + 20 18+ for each difficulty.
+- [x] Every approved record contains Thai and English text; final visual/wording UAT remains part of owner gameplay review.
 - [ ] Basic / Medium / High progression is demonstrable and consistent.
 - [ ] The six approved content families are represented appropriately; no unapproved categories or team-target outcomes.
 - [ ] 18+ is separate from difficulty and only enters the mixed pool after explicit setup confirmation.
