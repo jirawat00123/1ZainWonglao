@@ -1,6 +1,6 @@
 # G1 Random Wheel — UI Flow and Interaction Map
 
-This document describes the approved direction captured on 2026-12-07. It is a review artifact, not authorization to modify gameplay code.
+This document records the owner-approved G1 flow and the current implementation contract for Phase R2. Gameplay implementation is in progress; manual UAT remains pending.
 
 ## Flow
 
@@ -59,4 +59,5 @@ flowchart TD
 - The chosen result is hidden until the wheel has stopped and the 1-second reveal delay has elapsed.
 - After reveal, the Desktop result remains in the right-side panel. On iPhone, tap the result overlay to dismiss it; stop propagation and block the underlying wheel tap. A separate second tap on the centre starts the next spin.
 - Changing style is cosmetic; it must not reset the current outcome or draw bag.
-- After the final eligible item in a draw cycle, automatically shuffle a new cycle, with no end-of-pool modal.
+- The selected segment stays visible at all times. The same eligible pool is shown even after items are drawn; there are no used markers or counts.
+- After the final eligible item in a draw cycle, automatically start a new shuffle cycle, with no end-of-pool modal. The previous cycle's last item is excluded from the first draw when possible.
