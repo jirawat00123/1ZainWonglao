@@ -1,12 +1,49 @@
 import type { Difficulty } from "../model";
-import { getRandomWheelPool, type RandomWheelOutcome } from "./randomWheelContent";
+import {
+  getRandomWheelPool,
+  type RandomWheelOutcome
+} from "./randomWheelContent";
 
 export function getAvailableRandomWheelOutcomes(
   difficulty: Difficulty,
-  usedContentIds: readonly string[]
+  usedContentIds: readonly string[],
+  include18Plus = false
 ): RandomWheelOutcome[] {
   const used = new Set(usedContentIds);
-  return getRandomWheelPool(difficulty).filter((outcome) => !used.has(outcome.id));
+  return getRandomWheelPool(difficulty, include18Plus).filter((outcome) => !used.has(outcome.id));
+}
+
+export interface RandomWheelSelection {
+  outcome: RandomWheelOutcome;
+  cycleReset: boolean;
+}
+
+/**
+ * Selects without replacement for the current content cycle.
+ * When the pool is exhausted, a fresh cycle starts automatically and avoids
+ * immediately selecting the previous cycle's final result where possible.
+ */
+export function selectNextRandomWheelOutcome(
+  difficulty: Difficulty,
+  include18Plus: boolean,
+  usedContentIds: readonly string[],
+  previousOutcomeId: string | null
+): RandomWheelSelection | null {
+  const fullPool = getRandomWheelPool(difficulty, include18Plus);
+  if (fullPool.length === 0) return null;
+
+  const used = new Set(usedContentIds);
+  let candidates = fullPool.filter((outcome) => !used.has(outcome.id));
+  let cycleReset = false;
+
+  if (candidates.length === 0) {
+    cycleReset = true;
+    candidates = fullPool.filter((outcome) => outcome.id !== previousOutcomeId);
+    if (candidates.length === 0) candidates = fullPool;
+  }
+
+  const outcome = candidates[getRandomIndex(candidates.length)];
+  return outcome ? { outcome, cycleReset } : null;
 }
 
 export function getRandomIndex(length: number): number {
@@ -37,7 +74,7 @@ export function calculateWheelRotation(
   currentRotation: number,
   selectedIndex: number,
   segmentCount: number,
-  extraTurns = 5,
+  extraTurns = 7,
   random = Math.random
 ): number {
   if (!Number.isFinite(currentRotation)) throw new TypeError("Current rotation must be finite.");
