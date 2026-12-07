@@ -92,7 +92,7 @@ Important:
 - General is selected by default.
 - Adult mode cannot start until the 20+ self-confirmation modal is accepted.
 - Keep age acknowledgement separate from `firstEntryAcknowledged` and `acknowledgedDifficulty`.
-- Do not persist names, identity proof, birth dates or participant lists. Only persist that the mode warning was acknowledged for the current game configuration / Party Session as required for Resume.
+- Do not persist names, identity proof, birth dates or participant lists. Only persist that the mode warning was acknowledged for the current game configuration / Party Session as required for Resume. The adult records are bundled in the application registry; they are not sampled or shown by the UI until acknowledgement.
 - Switching to General removes adult content from the eligible pool immediately.
 - Adult content must never be used as a fallback when General is empty, or vice versa.
 
