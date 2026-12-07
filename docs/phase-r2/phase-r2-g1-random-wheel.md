@@ -5,7 +5,7 @@
 - Game: G1 Random Wheel
 - Phase: R2
 - Implementation branch: `feature/v3-phase-r2-g1-random-wheel`
-- Status: **All six content packs approved; G1 reimplementation applied on the feature branch and CI passed; manual UAT pending**
+- Status: **All six content packs approved; G1 reimplementation applied; latest-head CI passed; product owner confirmed manual UAT passed on 2026-12-07; ready for merge**
 - Content approval: **All six packs (60 records each) approved 2026-12-07: General Basic, General Medium, General High, Adult Basic, Adult Medium and Adult High.**
 - Supersedes: The previous G1 design with 50 General + 20 mixed-pool 18+ records per difficulty, 210 total, many wheel slices, and no-repeat draw cycles. Those records and behaviors are legacy and must not be used as the new G1 production source.
 
@@ -251,27 +251,27 @@ This R2 change set implements G1 only. Do not rewrite G2–G9 code or content du
 - [x] All Adult records contain explicit per-task consent and shot alternative wording.
 
 ### Wheel / RNG
-- [x] Exactly six equal visual slices on every screen/theme (implemented; awaiting device UAT).
+- [x] Exactly six equal visual slices on every screen/theme (implemented; owner manual UAT passed 2026-12-07).
 - [x] Wheel stops at the category selected by the category RNG (implemented; awaiting device UAT).
 - [x] Task RNG samples only the selected mode + difficulty + category pool.
 - [x] Repeated categories and tasks are allowed, including immediately.
 - [x] No used-counts, shuffle bags, no-repeat behavior, or cycle state remains in G1.
 
 ### Timing / visuals / state
-- [x] Normal spin is implemented as 10 seconds; Windows/iPhone timing awaits manual UAT.
-- [x] One tap accelerates the same category and stops in about 1.5 seconds (awaiting device UAT).
+- [x] Normal spin is implemented as 10 seconds; owner manual UAT passed 2026-12-07.
+- [x] One tap accelerates the same category and stops in about 1.5 seconds (owner manual UAT passed 2026-12-07).
 - [x] Result reveal is scheduled one second after the animation completion (awaiting device UAT).
 - [x] Carnival, Casino Premium and Mobile Party Game have distinct wheel-frame geometry / materials / pointer / effects.
-- [x] Desktop side-by-side and iPhone overlay result layouts are implemented (awaiting manual UAT).
+- [x] Desktop side-by-side and iPhone overlay result layouts are implemented (owner manual UAT passed 2026-12-07).
 - [x] Legacy G1 state is selectively reset to the new model; other game entries in the Party Session are preserved by the migration function.
 
 ### Safety / validation
 - [x] Pre-game shot-size / refusal / pause notice is displayed in G1 rules acknowledgement.
 - [x] Adult mode has a 20+ confirmation/warning and the approved packs carry per-task consent wording.
 - [x] Approved registry contains shot allowances capped at two per affected person per result; pack validation runs when the registry loads.
-- [x] Typecheck and production build pass on the latest verified branch head `b2d88aa40ce3be7715833cc877779397f0743faa` (GitHub Actions: typecheck + production build succeeded).
-- [ ] Owner completes manual Windows Chrome and iPhone Safari UAT.
-- [ ] PR remains Draft until explicit owner UAT acceptance; do not merge early.
+- [x] Typecheck and production build pass on the latest verified branch head `ce0db58250da14009286cf8d8a9e052e071cbab2` (GitHub Actions: typecheck + production build succeeded).
+- [x] Product owner confirmed Phase R2 manual UAT passed on 2026-12-07.
+- [x] Owner UAT acceptance received on 2026-12-07; PR may be marked ready and merged after latest-head CI verification.
 
 ## 13. Approval record — 2026-12-07
 
@@ -290,3 +290,7 @@ This R2 change set implements G1 only. Do not rewrite G2–G9 code or content du
 13. Adult Basic (60 bilingual records, ten per category) explicitly approved on 2026-12-07.
 14. Adult Medium (60 bilingual records, ten per category) explicitly approved on 2026-12-07.
 15. Adult High (60 bilingual records, ten per category) explicitly approved on 2026-12-07. All six planned G1 content packs are now approved.
+
+## 14. Manual UAT acceptance — 2026-12-07
+
+The product owner reported that Phase R2 testing passed. This closes the manual UAT acceptance gate for PR #11. The recorded latest-head GitHub Actions Typecheck and Production Build run passed on `ce0db58250da14009286cf8d8a9e052e071cbab2`.
