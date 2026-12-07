@@ -3,7 +3,6 @@ import type {
   Difficulty,
   GameInteractionState,
   Language,
-  LocalizedText,
   RandomWheelTheme
 } from "../../v3/model";
 import type { AppPreferences } from "../../v3/preferences";
@@ -31,7 +30,6 @@ interface RandomWheelGameProps {
   interaction: RandomWheelInteraction;
   usedContentIds: string[];
   currentContentId: string | null;
-  currentContentSnapshot: LocalizedText | null;
   soundPreferences: AppPreferences;
   onSpinStart: () => void;
   onRecordResult: (outcome: RandomWheelOutcome, rotation: number, cycleReset: boolean) => void;
@@ -91,24 +89,14 @@ function readRenderedAngle(element: HTMLElement): number {
 
 function resultCopy(
   outcome: RandomWheelOutcome | undefined,
-  snapshot: LocalizedText | null,
   language: Language
 ): { title: string; prompt: string; isAdult: boolean } | null {
-  if (outcome) {
-    return {
-      title: outcome.label[language],
-      prompt: outcome.prompt[language],
-      isAdult: outcome.isAdult
-    };
-  }
-  if (snapshot) {
-    return {
-      title: language === "th" ? "คำสั่งของคุณ" : "Your command",
-      prompt: snapshot[language],
-      isAdult: false
-    };
-  }
-  return null;
+  if (!outcome) return null;
+  return {
+    title: outcome.label[language],
+    prompt: outcome.prompt[language],
+    isAdult: outcome.isAdult
+  };
 }
 
 export default function RandomWheelGame(props: RandomWheelGameProps) {
@@ -136,7 +124,7 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
     () => fullPool.find((item) => item.id === (currentContentId ?? interaction.currentOutcomeId)),
     [fullPool, currentContentId, interaction.currentOutcomeId]
   );
-  const result = resultCopy(selectedOutcome, currentContentSnapshot, language);
+  const result = resultCopy(selectedOutcome, language);
 
   const rotorRef = useRef<HTMLDivElement>(null);
   const finishTimerRef = useRef<number | null>(null);
