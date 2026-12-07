@@ -1,0 +1,121 @@
+# Phase R3 — Data Model & Persistence Contract
+
+- Baseline: V3.0 / V3.1
+- Scope: G2 and G3 only
+- Status: Approved design contract; code changes pending
+
+## 1. Content record
+
+Use a shared typed content model for G2 and G3, while keeping game-specific prompt text and UI separate.
+
+Conceptual contract:
+
+```ts
+type ContentMode = "general" | "adult";
+type R3Difficulty = "basic" | "medium" | "high";
+
+interface R3ContentRecord {
+  id: string;
+  gameId: "never-have-i-ever" | "most-likely-to";
+  mode: ContentMode;
+  difficulty: R3Difficulty;
+  category: string;
+  text: {
+    th: string;
+    en: string;
+  };
+}
+```
+
+The actual implementation may align names with existing V3 types, but must retain these semantic dimensions. Category IDs are game-specific. Content IDs are globally unique and stable.
+
+## 2. Game state
+
+Reuse the existing `GameSessionState` fields where possible:
+- `gameId`
+- `difficulty`
+- `selectedCategories`
+- `currentContentId`
+- `currentContentSnapshot`
+- `usedContentIds`
+- `cycleNumber`
+- `firstEntryAcknowledged`
+- `acknowledgedDifficulty`
+- timestamps
+
+Add a persisted content mode for G2/G3, with General as the default for new sessions. Persist the adult 20+ acknowledgement as a distinct flag / timestamp in the relevant game state. It must not be conflated with ordinary rules acknowledgement or treated as per-prompt consent.
+
+Keep the interaction union discriminated by the existing game ID:
+
+### G2 interaction
+
+Conceptual fields:
+- `kind: "never-have-i-ever"`
+- `phase: "ready" | "transitioning" | "displayed"`
+- current card transition timestamp / sequence where needed
+- selected mode may live in the common game state, but must be restored with the interaction
+
+The exact prompt ID and bilingual snapshot remain on `GameSessionState`. A tap never changes the selected prompt until the next draw has been successfully selected and persisted.
+
+### G3 interaction
+
+Conceptual fields:
+- `kind: "most-likely-to"`
+- `phase: "idle" | "entering" | "reading" | "countdown" | "point"`
+- `countdownValue: 3 | 2 | 1 | null`
+- `phaseStartedAt: string | null` (ISO timestamp)
+- `promptStartedAt: string | null` (ISO timestamp for the persisted prompt / lifecycle)
+
+Persist the timestamp, not just a React interval counter. Calculate elapsed time after refresh/resume. Never persist vote targets, names, counts or result identity because the app does not collect those values.
+
+## 3. Pool and no-repeat service
+
+Pool dimensions:
+`gameId + mode + difficulty + selectedCategories[]`
+
+Selection:
+1. Build the union of all records matching the selected game, mode, difficulty and selected categories.
+2. Filter out IDs in that game's `usedContentIds`.
+3. Select one eligible record using unbiased randomness where available.
+4. Persist the selected ID, content snapshot and updated used list before exposing the result.
+5. When the eligible list is empty, show explicit exhaustion choices. Reset only that game's `usedContentIds` and increment only that game's cycle when the owner chooses a new cycle.
+
+Important:
+- Used IDs are maintained per game within the current Party Session, not per selected category.
+- Changing a category selection does not make previously used records eligible again.
+- G2 history does not consume G3 content and vice versa.
+- A change of mode/difficulty/categories while a game is running requires Start New; do not mutate the active run's pool underneath its current prompt.
+- New Party Session resets all game histories under the existing V3 behavior.
+
+## 4. Age-gate and configuration persistence
+
+- General is selected by default.
+- Adult mode cannot start until the 20+ self-confirmation modal is accepted.
+- Keep age acknowledgement separate from `firstEntryAcknowledged` and `acknowledgedDifficulty`.
+- Do not persist names, identity proof, birth dates or participant lists. Only persist that the mode warning was acknowledged for the current game configuration / Party Session as required for Resume.
+- Switching to General removes adult content from the eligible pool immediately.
+- Adult content must never be used as a fallback when General is empty, or vice versa.
+
+## 5. Timer and animation correctness
+
+For G3:
+- Entry animation completion establishes the start of the 5,000 ms reading window.
+- Reading completion establishes the 3,000 ms countdown window.
+- Countdown digits correspond to elapsed time: 3, 2, 1, each one second.
+- The POINT phase has no timeout.
+- Persist phase transitions and timestamps. Avoid duplicate timer sources.
+- On Resume, reconcile expired timed phases immediately and persist the corrected phase. Do not re-select the prompt.
+
+For G2:
+- Persist prompt selection before or atomically with the reveal transition.
+- On refresh during transition, restore the same prompt and complete or shorten the visual transition.
+- Do not draw a new prompt simply because a component remounted.
+
+## 6. Schema compatibility and migration
+
+- The existing V3 model already has placeholder G2/G3 interaction discriminants, but they do not yet contain mode, complete timed phases or the adult acknowledgement contract.
+- Extend the V3 types and add a defensive migration/defaulting path for existing Party Sessions created before R3.
+- Do not discard G1, G4, G7, G8 or G9 state.
+- Preserve Party Session schema compatibility and avoid a broad destructive database reset.
+- Add tests for old session records with missing new optional fields.
+- If a schema version increment is required, document it and test the upgrade path from the currently released V3 shape.
