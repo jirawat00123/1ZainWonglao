@@ -21,12 +21,27 @@ A local-first, single-device party-game web app. One shared device presents rand
 | R0 | Requirement and architecture revision | Accepted and merged to `main` |
 | R1 | Single-device foundation | Accepted, UAT passed, merged to `main` |
 | R2 | G1 Random Wheel | Accepted; owner manual UAT passed; CI passed; merged to `main` via PR #11 on 2026-12-07 (`32115875…`) |
-| R3 | G2 Never Have I Ever and G3 Most Likely To | Planned |
+| R3 | G2 Never Have I Ever and G3 Most Likely To | Requirements approved; six R3 specification / flow / data / UAT documents added on `feature/v3-phase-r3-g2-g3-gameplay`; implementation and 780 bilingual content records pending |
 | R4 | G4 Truth or Dare | Planned |
 | R5 | G7 Reaction Test | Planned |
 | R6 | G8 King's Cup | Planned |
 | R7 | G9 Deep Talk | Planned |
 | R8 | Content completion and integration | Planned |
+
+
+
+## Phase R3 — G2 & G3
+
+The Phase R3 product decisions were confirmed on 2026-12-07. G2 and G3 are developed together in one branch / PR, while their implementations and UAT remain independently verifiable. The approved scope uses separate General and Exclusive 18+ (20+ confirmation) content modes, Basic / Medium / High difficulty, multi-category pools, 10 records per category per difficulty per mode, and 780 total bilingual records (360 G2 + 420 G3).
+
+- Product specification: `docs/phase-r3/phase-r3-g2-g3-specification.md`
+- G2 UI / interaction flow: `docs/phase-r3/g2-never-have-i-ever-ui-flow.md`
+- G3 UI / interaction flow: `docs/phase-r3/g3-most-likely-to-ui-flow.md`
+- Content matrix and editorial QA: `docs/phase-r3/r3-content-matrix.md`
+- Data model / persistence contract: `docs/phase-r3/r3-data-model-and-persistence.md`
+- Implementation plan / UAT: `docs/phase-r3/r3-implementation-plan-and-uat.md`
+
+The Phase R3 feature branch currently contains approved documentation only. No G2/G3 gameplay implementation or R3 content records have been delivered yet.
 
 ## V3 implementation baseline
 
