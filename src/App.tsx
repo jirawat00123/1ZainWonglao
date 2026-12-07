@@ -618,17 +618,38 @@ function App() {
                         onChange={(event) => requestInclude18Plus(event.target.checked)}
                       />
                     </label>
-                    <label className="wheel-setup-theme">
-                      <span>{getText(language, "รูปแบบวงล้อ", "Wheel style")}</span>
-                      <select
-                        value={currentGameState.interaction.wheelTheme ?? "carnival"}
-                        onChange={(event) => changeRandomWheelTheme(event.target.value as RandomWheelTheme)}
-                      >
-                        <option value="carnival">{getText(language, "คาร์นิวัล / เกมโชว์", "Carnival / Game Show")}</option>
-                        <option value="casino">{getText(language, "คาสิโนพรีเมียม", "Casino Premium")}</option>
-                        <option value="party">{getText(language, "ปาร์ตี้เกมมือถือ", "Mobile Party Game")}</option>
-                      </select>
-                    </label>
+                    <div className="wheel-theme-picker">
+                      <strong>{getText(language, "เลือกรูปแบบวงล้อ", "Choose a wheel style")}</strong>
+                      <div className="wheel-theme-options" role="group" aria-label={getText(language, "ตัวอย่างรูปแบบวงล้อ", "Wheel style previews")}>
+                        {([
+                          ["carnival", getText(language, "คาร์นิวัล / เกมโชว์", "Carnival / Game Show"), getText(language, "สีสดและไฟงานเกม", "Bright colours and game-show lights")],
+                          ["casino", getText(language, "คาสิโนพรีเมียม", "Casino Premium"), getText(language, "โทนเข้มและประกายทอง", "Dark tones with refined gold")],
+                          ["party", getText(language, "ปาร์ตี้เกมมือถือ", "Mobile Party Game"), getText(language, "นีออนและสีไล่ระดับ", "Neon accents and gradients")]
+                        ] as [RandomWheelTheme, string, string][]).map(([theme, label, description]) => (
+                          <button
+                            key={theme}
+                            type="button"
+                            className={`wheel-theme-option wheel-theme-option-${theme}${(currentGameState.interaction.kind === "random-wheel" ? (currentGameState.interaction.wheelTheme ?? "carnival") === theme : false) ? " selected" : ""}`}
+                            aria-pressed={currentGameState.interaction.kind === "random-wheel" && (currentGameState.interaction.wheelTheme ?? "carnival") === theme}
+                            onClick={() => changeRandomWheelTheme(theme)}
+                          >
+                            <span className={`wheel-theme-preview wheel-theme-preview-${theme}`} aria-hidden="true">
+                              <i />
+                              <i />
+                              <i />
+                              <b>✦</b>
+                            </span>
+                            <span className="wheel-theme-option-copy">
+                              <strong>{label}</strong>
+                              <small>{description}</small>
+                            </span>
+                            <span className="wheel-theme-selected" aria-hidden="true">
+                              {currentGameState.interaction.kind === "random-wheel" && (currentGameState.interaction.wheelTheme ?? "carnival") === theme ? "✓" : ""}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 )}
                 <button className="button primary start-game-button" onClick={startGame}>
