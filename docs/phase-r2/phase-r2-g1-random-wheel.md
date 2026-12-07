@@ -5,7 +5,7 @@
 - Game: G1 Random Wheel
 - Phase: R2
 - Implementation branch: `feature/v3-phase-r2-g1-random-wheel`
-- Status: **All six content packs approved; G1 reimplementation applied; latest-head CI passed; product owner confirmed manual UAT passed on 2026-12-07; ready for merge**
+- Status: **Accepted; all six content packs approved; latest-head CI passed; owner manual UAT passed; merged to `main` via PR #11 on 2026-12-07**
 - Content approval: **All six packs (60 records each) approved 2026-12-07: General Basic, General Medium, General High, Adult Basic, Adult Medium and Adult High.**
 - Supersedes: The previous G1 design with 50 General + 20 mixed-pool 18+ records per difficulty, 210 total, many wheel slices, and no-repeat draw cycles. Those records and behaviors are legacy and must not be used as the new G1 production source.
 
@@ -269,7 +269,7 @@ This R2 change set implements G1 only. Do not rewrite G2–G9 code or content du
 - [x] Pre-game shot-size / refusal / pause notice is displayed in G1 rules acknowledgement.
 - [x] Adult mode has a 20+ confirmation/warning and the approved packs carry per-task consent wording.
 - [x] Approved registry contains shot allowances capped at two per affected person per result; pack validation runs when the registry loads.
-- [x] Typecheck and production build pass on the latest verified branch head `ce0db58250da14009286cf8d8a9e052e071cbab2` (GitHub Actions: typecheck + production build succeeded).
+- [x] Typecheck and production build pass on the latest verified branch head `73f379ab5acd2b4f424ac4ec61f92d4894e87180` (GitHub Actions: typecheck + production build succeeded).
 - [x] Product owner confirmed Phase R2 manual UAT passed on 2026-12-07.
 - [x] Owner UAT acceptance received on 2026-12-07; PR may be marked ready and merged after latest-head CI verification.
 
@@ -293,4 +293,4 @@ This R2 change set implements G1 only. Do not rewrite G2–G9 code or content du
 
 ## 14. Manual UAT acceptance — 2026-12-07
 
-The product owner reported that Phase R2 testing passed. This closes the manual UAT acceptance gate for PR #11. The recorded latest-head GitHub Actions Typecheck and Production Build run passed on `ce0db58250da14009286cf8d8a9e052e071cbab2`.
+The product owner reported that Phase R2 testing passed. This closes the manual UAT acceptance gate for PR #11. The recorded latest-head GitHub Actions Typecheck and Production Build run passed on `73f379ab5acd2b4f424ac4ec61f92d4894e87180`. PR #11 merged to `main` on 2026-12-07 with merge commit `321158751e07517658472cf3f6d0febf6e616126`.
