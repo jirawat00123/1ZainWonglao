@@ -56,6 +56,14 @@ function makeEventId(): string {
     : String(Date.now()) + "-" + Math.random().toString(36).slice(2);
 }
 
+function isAdultR3Mode(state: GameSessionState): boolean {
+  const interaction = state.interaction;
+  return (
+    (interaction.kind === "never-have-i-ever" || interaction.kind === "most-likely-to")
+    && interaction.mode === "adult"
+  );
+}
+
 function getText(language: Language, th: string, en: string): string {
   return language === "th" ? th : en;
 }
@@ -245,7 +253,7 @@ function App() {
     if (
       (currentGameState.gameId === "never-have-i-ever" || currentGameState.gameId === "most-likely-to")
       && (currentGameState.interaction.kind === "never-have-i-ever" || currentGameState.interaction.kind === "most-likely-to")
-      && currentGameState.interaction.mode === "adult"
+      && isAdultR3Mode(currentGameState)
       && !currentGameState.adultModeAcknowledged
     ) {
       setAdultConsentTarget(currentGameState.gameId);
@@ -890,8 +898,8 @@ function App() {
                       </button>
                       <button
                         type="button"
-                        className={`wheel-mode-option ${currentGameState.interaction.mode === "adult" ? "selected" : ""}`}
-                        aria-pressed={currentGameState.interaction.mode === "adult"}
+                        className={`wheel-mode-option ${isAdultR3Mode(currentGameState) ? "selected" : ""}`}
+                        aria-pressed={isAdultR3Mode(currentGameState)}
                         onClick={() => requestRandomWheelMode("adult")}
                       >
                         <strong>Adult · 20+</strong>
@@ -944,32 +952,32 @@ function App() {
                           <strong>General</strong>
                           <small>{getText(language, "เนื้อหาทั่วไป", "General content")}</small>
                         </button>
-                        <button type="button" className={`wheel-mode-option ${currentGameState.interaction.mode === "adult" ? "selected" : ""}`}
-                          aria-pressed={currentGameState.interaction.mode === "adult"}
+                        <button type="button" className={`wheel-mode-option ${isAdultR3Mode(currentGameState) ? "selected" : ""}`}
+                          aria-pressed={isAdultR3Mode(currentGameState)}
                           onClick={() => requestR3PromptMode("adult")}>
                           <strong>Exclusive 18+ · 20+</strong>
                           <small>{getText(language, "ชุดเนื้อหาแยกสำหรับผู้ใหญ่", "Separate adult-only content pool")}</small>
                         </button>
                       </div>
                     </div>
-                    <div className={`r3-setup-section r3-category-selection ${currentGameState.interaction.mode === "adult" ? "is-disabled" : ""}`}>
+                    <div className={`r3-setup-section r3-category-selection ${isAdultR3Mode(currentGameState) ? "is-disabled" : ""}`}>
                       <div className="section-heading compact-heading">
                         <strong>{getText(language, "เลือกหมวดหมู่ (เลือกได้หลายหมวด)", "Choose categories (multi-select)")}</strong>
                         <button type="button" className="button subtle test-button" onClick={selectAllR3Categories}
-                          disabled={currentGameState.interaction.mode === "adult"}>
+                          disabled={isAdultR3Mode(currentGameState)}>
                           {getR3Categories(currentGame.id).every((category) => currentGameState.selectedCategories.includes(category.id))
                             ? getText(language, "ยกเลิกทั้งหมด", "Deselect all")
                             : getText(language, "เลือกทั้งหมด", "Select all")}
                         </button>
                       </div>
-                      <div className="r3-category-grid" aria-disabled={currentGameState.interaction.mode === "adult"}>
+                      <div className="r3-category-grid" aria-disabled={isAdultR3Mode(currentGameState)}>
                         {getR3Categories(currentGame.id).map((category) => {
                           const selected = currentGameState.selectedCategories.includes(category.id);
                           return (
                             <button key={category.id} type="button"
                               className={`r3-category-option ${selected ? "selected" : ""}`}
                               aria-pressed={selected}
-                              disabled={currentGameState.interaction.mode === "adult"}
+                              disabled={isAdultR3Mode(currentGameState)}
                               onClick={() => toggleR3Category(category.id)}>
                               <span>{category.icon}</span>
                               <strong>{category.label[language]}</strong>
@@ -978,7 +986,7 @@ function App() {
                           );
                         })}
                       </div>
-                      {currentGameState.interaction.mode === "adult" ? (
+                      {isAdultR3Mode(currentGameState) ? (
                         <p className="r3-category-selection-note" role="status">
                           {getText(language, "18+ ใช้คลังเนื้อหาทั้งหมด", "18+ uses the full adult content pool.")}
                         </p>
@@ -989,7 +997,7 @@ function App() {
                       ) : null}
                     </div>
                     <p className="difficulty-description">
-                      {currentGameState.interaction.mode === "adult"
+                      {isAdultR3Mode(currentGameState)
                         ? getText(language, "โหมด 18+ แยกจาก General ต้องยืนยันว่าผู้ร่วมเล่นทุกคนอายุ 20 ปีขึ้นไปก่อนเริ่ม", "Exclusive 18+ is separate from General. Everyone must confirm they are 20+ before play.")
                         : getText(language, "เลือกหนึ่งหมวดหรือหลายหมวดเพื่อรวมเป็นชุดสุ่มเดียว", "Choose one or more categories to combine them into one prompt pool.")}
                     </p>
@@ -1172,7 +1180,7 @@ function App() {
             {currentGameState.gameId === "random-wheel" && currentGameState.interaction.kind === "random-wheel" && (
               <>
                 <p className="modal-voluntary">{getText(language, "ตกลงขนาดช็อตมาตรฐานร่วมกันก่อนเริ่ม และสามารถปฏิเสธหรือหยุดพักได้ทุกเมื่อ", "Agree on a standard shot size before starting. Anyone may decline or take a break at any time.")}</p>
-                {currentGameState.interaction.mode === "adult" && (
+                {isAdultR3Mode(currentGameState) && (
                   <p className="modal-voluntary adult-mode-warning">{getText(language, "โหมด Adult สำหรับผู้เล่นอายุ 20 ปีขึ้นไป เนื้อหา General และ Adult แยกจากกัน ทุกภารกิจใกล้ชิดต้องยินยอมเป็นรายครั้ง", "Adult Mode is for participants aged 20 and above. General and Adult content pools are separate. Consent is required for each intimate activity.")}</p>
                 )}
               </>
@@ -1189,7 +1197,7 @@ function App() {
                     "ทุกคนชี้พร้อมกัน คนที่ถูกชี้มากที่สุดอาจรับ 1 ช็อตตามข้อตกลงของวง หากเสมอให้กลุ่มตัดสินกันเอง แอปไม่เก็บผลโหวต",
                     "Everyone points at once. The person with the most votes may take one agreed shot under your group's rules. The group settles ties; the app records no votes.")}</p>
                 )}
-                {currentGameState.interaction.mode === "adult" && (
+                {isAdultR3Mode(currentGameState) && (
                   <p className="modal-voluntary adult-mode-warning">{getText(language,
                     "โหมด Exclusive 18+ สำหรับผู้ร่วมเล่นอายุ 20 ปีขึ้นไป ทุกคำถามเป็นทางเลือกส่วนบุคคล สามารถไม่ตอบได้",
                     "Exclusive 18+ is for participants aged 20 and above. Every prompt is optional; anyone may pass.")}</p>

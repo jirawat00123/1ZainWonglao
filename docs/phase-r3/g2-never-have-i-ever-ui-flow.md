@@ -3,7 +3,7 @@
 - Phase: R3
 - Game ID: `never-have-i-ever`
 - Baseline: Phase R3 owner decisions confirmed 2026-12-07
-- Status: Approved design specification; implementation pending
+- Status: Implemented on the Phase R3 feature branch; manual UAT pending
 
 ## 1. Setup
 
@@ -14,10 +14,11 @@
    - Exclusive 18+
 4. For Exclusive 18+, show the blocking 20+ self-confirmation and adult-content warning before allowing Start. Do not fetch or display adult prompts before confirmation.
 5. Select Basic / Medium / High. The difficulty explanation must reflect the approved party tone.
-6. Select one or more of the six G2 categories. Provide Select All and clear category selected-state styling. General categories are selected by default for a new General run.
-7. Show the selected mode, difficulty, categories, content-intensity explanation and concise rules.
-8. The first entry / changed configuration uses the existing centered rules acknowledgement modal. Adult acknowledgement is separate and must not be treated as consent to every statement.
-9. Start opens the card gameplay screen.
+6. In General, select one or more of the six G2 categories. Select All toggles between selecting every category and clearing all. Clearing all temporarily is allowed, but Start remains disabled until at least one category is selected.
+7. In Exclusive 18+, keep the category section visible but greyed out and disabled with “18+ ใช้คลังเนื้อหาทั้งหมด”. The adult pool combines every adult category; switching back to General restores the previous General selection.
+8. Show the selected mode, difficulty, content-intensity explanation and concise rules.
+9. The first entry / changed configuration uses the existing centered rules acknowledgement modal. Adult acknowledgement is separate and must not be treated as consent to every statement.
+10. Start opens the card gameplay screen.
 
 ## 2. Card gameplay screen
 
@@ -31,8 +32,8 @@ Primary visual hierarchy:
 
 Card states:
 - **Face down / ready:** show the card back and a clear Tap to reveal hint.
-- **Transitioning:** play the card flip / reveal animation. Prevent double-tap from selecting two records during the transition.
-- **Revealed:** show the selected statement. Tapping the card or accessible Next button draws the next unused eligible statement.
+- **Transitioning:** shuffle motion, short suspense pause with a subtle shake, then a card-flip reveal. Prevent double-tap from selecting two records during the transition.
+- **Revealed:** show the selected statement. Tapping the card is the only draw/next interaction and draws the next unused eligible statement.
 
 ## 3. Interaction details
 
@@ -65,13 +66,13 @@ English:
 
 ## 5. Accessibility and responsive behavior
 
-- Card and Next action must be keyboard-operable and expose an accessible button role/name.
+- The card button must be keyboard-operable and expose an accessible button role/name.
 - Do not rely on color alone for selected category or mode.
 - Statement text must remain readable in narrow portrait screens and large desktop layouts.
 - Long statements wrap naturally and must not be clipped by the card.
 - Respect reduced-motion preference by shortening or simplifying the card animation without changing the draw result.
 - Touch targets must be comfortably tappable on iPhone.
-- The floating Music Player remains available and does not overlap the central card or the primary Next affordance.
+- The floating Music Player remains available and does not overlap the central card or its tap hint.
 
 ## 6. Resume behavior
 

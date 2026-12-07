@@ -3,7 +3,7 @@
 - Phase: R3
 - Game ID: `most-likely-to`
 - Baseline: Phase R3 owner decisions confirmed 2026-12-07
-- Status: Approved design specification; implementation pending
+- Status: Implemented on the Phase R3 feature branch; manual UAT pending
 
 ## 1. Setup
 
@@ -12,9 +12,10 @@
 3. Select General or Exclusive 18+. General is the default.
 4. Selecting Exclusive 18+ requires a blocking 20+ self-confirmation and adult-content warning before Start. No adult text may appear before confirmation.
 5. Select Basic / Medium / High.
-6. Select one or more of the seven G3 categories. Provide Select All. General categories are selected by default for a new General run.
-7. Show selected options, concise rules and the difficulty description in the existing centered acknowledgement flow.
-8. Start opens the G3 gameplay screen.
+6. In General, select one or more of the seven G3 categories. Select All toggles between selecting all and clearing all; at least one General category is required to start.
+7. In Exclusive 18+, the category section stays visible but greyed out and disabled with “18+ ใช้คลังเนื้อหาทั้งหมด”. The adult pool combines all adult categories, and switching back to General restores the earlier General selection.
+8. Show the selected mode, difficulty, concise rules and difficulty description in the existing centered acknowledgement flow.
+9. Start opens the G3 gameplay screen.
 
 ## 2. Six-stage round flow
 
@@ -24,19 +25,21 @@
 - Run a short, polished entry animation. Do not begin the five-second reading clock until the animation has completed.
 
 ### Stage 2 — Reading window (5 seconds)
-- Display the complete prompt with a subtle progress indicator.
-- Allow five seconds for everyone to read.
+- Keep the complete prompt visible for five seconds without a numeric counter or visual progress meter.
+- Play five soft ticks, one per second, during this reading window.
 - Do not show POINT yet.
 - Do not offer Next during the reading window.
 
 ### Stage 3 — Countdown
 - Show large, unmistakable digits: 3, 2, 1.
 - Each digit remains visible for one second.
-- Use the existing Sound Effects / Haptics services according to their preferences.
+- Play separate sound cues for 3, 2 and 1; the final 1 cue is stronger.
+- Use the shared Sound Effects setting and volume.
 - Avoid flashing or motion that makes the prompt unreadable.
 
 ### Stage 4 — POINT
 - Show a high-contrast “ชี้เลย! / POINT!” callout.
+- Play a distinct POINT cue when the callout appears.
 - Keep the callout visible until the user presses Next.
 - Do not auto-advance and do not collect taps/gestures that might be interpreted as votes.
 - The group points at one another in person.
@@ -66,7 +69,6 @@
 ## 4. Suggested screen copy
 
 Thai:
-- Reading label: “อ่านให้ทัน อีก 5 วินาที”
 - Countdown: “3” → “2” → “1”
 - POINT: “ชี้เลย!”
 - Instruction: “ทุกคนชี้พร้อมกัน คนที่ถูกชี้มากที่สุดรับ 1 ช็อตตามข้อตกลงของวง ใครไม่สะดวกสามารถปฏิเสธได้”
@@ -74,7 +76,6 @@ Thai:
 - Pool exhausted: “คำถามในชุดนี้หมดแล้ว”
 
 English:
-- Reading label: “Read it — 5 seconds”
 - Countdown: “3” → “2” → “1”
 - POINT: “POINT!”
 - Instruction: “Everyone points at once. The person with the most votes gets one agreed shot under your group's rules. Anyone can pass.”
