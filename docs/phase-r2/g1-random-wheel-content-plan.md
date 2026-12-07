@@ -90,11 +90,11 @@ Reject or rewrite proposals that:
 
 Prefer a safe alternative or simulated version while retaining the party-game tone.
 
-## 8. Basic proposal submitted for review
+## 8. Content proposals
 
-- `basic-content-pack-proposal.md` contains 50 General and 20 18+ bilingual candidate prompts.
-- All rows are proposals, not approved production content.
-- The proposal includes a suggested symbol/color mapping for the six authoring families.
+- `basic-content-pack-proposal.md` contains 50 General + 20 18+ bilingual Basic prompts; **approved by owner on 2026-12-07**.
+- `medium-content-pack-proposal.md` contains 50 General + 20 18+ bilingual Medium prompts; **pending owner review**.
+- The Basic proposal includes a proposed symbol/color mapping for the six authoring families.
 
 ## 9. Approval record
 
@@ -102,7 +102,7 @@ Prefer a safe alternative or simulated version while retaining the party-game to
 |---|---:|---|---|
 | Basic General | 50 | Approved 2026-12-07 | Approved content document |
 | Basic 18+ | 20 | Approved 2026-12-07 | Approved content document |
-| Medium General | 50 | Pending | Not authored |
-| Medium 18+ | 20 | Pending | Not authored |
+| Medium General | 50 | Pending | Proposal submitted |
+| Medium 18+ | 20 | Pending | Proposal submitted |
 | High General | 50 | Pending | Not authored |
 | High 18+ | 20 | Pending | Not authored |
