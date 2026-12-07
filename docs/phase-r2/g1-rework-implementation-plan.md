@@ -14,9 +14,9 @@
 The wheel UI is a fixed presentation layer of six equal 60-degree slices. The content layer is independent and is not rendered as wheel geometry.
 
 1. The category RNG chooses one of six categories: Duel, Quick Reflex, Chaos Rule, Neighbor Challenge, Shot Penalty, Luck / Wildcard.
-2. The wheel animation stops at the chosen category slice.
-3. After the category is fixed, the task RNG chooses one record from the selected mode + difficulty + category pool.
-4. The task record is revealed in the result card. The task does not change the number or geometry of wheel slices.
+2. Once the category is fixed, the task RNG chooses one record from the selected mode + difficulty + category pool. Lock this pair before starting the animation.
+3. Animate the wheel to the chosen category slice while keeping the selected task hidden.
+4. Reveal the locked task in the result card only after the wheel visibly stops and the reveal delay completes. The task does not change the number or geometry of wheel slices.
 
 Both RNG stages allow repeats, including an immediate repeat of the previous category or task. Do not retain shuffle bags, used IDs, cycle positions, no-repeat filters, or pool-exhaustion flows for G1.
 
