@@ -1,8 +1,8 @@
-# G1 High Content Pack — Proposal for Owner Review
+# Legacy G1 High Content Pack — Superseded
 
 > **LEGACY / SUPERSEDED — revised 2026-12-07.** This file belongs to the former G1 model (50 General + 20 mixed-pool 18+ per difficulty, with the old six-family taxonomy). It is retained only as historical reference. Do not use these records in the new G1 production catalog. The new approved source for General Basic is `general-basic-approved-content-pack.md`; the other five new 60-item packs are pending owner review.
 
-> **APPROVED CONTENT — 2026-12-07.** The product owner approved all 50 High General and 20 High 18+ records in this document as the High G1 content pack.
+> Historical approval applied only to the superseded 50 General + 20 18+ plan. These records are not approved for the current six-category / six-pack G1 rework.
 
 - Game: G1 Random Wheel
 - Difficulty: High
