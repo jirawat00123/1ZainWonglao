@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import type {
   Difficulty,
   GameInteractionState,
@@ -329,13 +329,13 @@ export default function RandomWheelGame(props: RandomWheelGameProps) {
     });
   }
 
-  function handleWheelSurfaceTap(event: React.MouseEvent<HTMLDivElement>): void {
+  function handleWheelSurfaceTap(event: MouseEvent<HTMLDivElement>): void {
     const target = event.target as HTMLElement;
     if (target.closest(".random-wheel-center-button")) return;
     if (spinningRef.current) accelerateSpin();
   }
 
-  function dismissMobileResult(event: React.MouseEvent<HTMLElement>): void {
+  function dismissMobileResult(event: MouseEvent<HTMLElement>): void {
     event.stopPropagation();
     setIsResultDismissed(true);
   }
