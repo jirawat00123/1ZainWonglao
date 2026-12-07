@@ -1,7 +1,6 @@
-import type { Difficulty, LocalizedText } from "../model";
+import type { Difficulty, LocalizedText, RandomWheelTheme } from "../model";
 
 export type RandomWheelFamily = "A" | "B" | "C" | "D" | "E" | "F";
-export type RandomWheelTheme = "carnival" | "casino" | "party";
 
 export interface RandomWheelOutcome {
   id: string;
