@@ -117,6 +117,12 @@ function normalizeR3GameState(game: GameSessionState): GameSessionState {
 
 function normalizeR3Session(session: PartySessionV3): PartySessionV3 {
   const games = { ...session.games };
+  for (const gameId of Object.keys(games) as (keyof typeof games)[]) {
+    const game = games[gameId];
+    if (game && game.adultModeAcknowledged === undefined) {
+      games[gameId] = { ...game, adultModeAcknowledged: false };
+    }
+  }
   for (const gameId of ["never-have-i-ever", "most-likely-to"] as const) {
     const game = games[gameId];
     if (game) games[gameId] = normalizeR3GameState(game);
