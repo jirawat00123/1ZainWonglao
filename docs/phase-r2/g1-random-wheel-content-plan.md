@@ -12,7 +12,7 @@
 - **General High: 60 records approved on 2026-12-07.**
 - **Adult Basic: 60 records explicitly approved on 2026-12-07**; source: `adult-basic-approved-content-pack.md`.
 - **Adult Medium: 60 records explicitly approved on 2026-12-07**; source: `adult-medium-approved-content-pack.md`.
-- Adult High: pending proposal and explicit owner approval.
+- **Adult High: 60 records explicitly approved on 2026-12-07**; source: `adult-high-approved-content-pack.md`.
 - Previous 210 records (50 General + 20 Adult/18+ per difficulty) are legacy content and are superseded. They are not approved for the new G1 production catalog.
 
 ## 1. Six category definitions
@@ -37,11 +37,11 @@ Every pack contains exactly ten items in each category. The wheel uses the six s
 | General | High | General High | 60 | **Approved** |
 | Adult (20+) | Basic | Adult Basic | 60 | **Approved 2026-12-07** |
 | Adult (20+) | Medium | Adult Medium | 60 | **Approved 2026-12-07** |
-| Adult (20+) | High | Adult High | 60 | Pending review |
-| **Total** |  |  | **360** | **Five of six packs approved** |
+| Adult (20+) | High | Adult High | 60 | **Approved 2026-12-07** |
+| **Total** |  |  | **360** | **All six packs approved** |
 
 Source of truth:
-- Approved: `general-basic-approved-content-pack.md`, `general-medium-approved-content-pack.md`, `general-high-approved-content-pack.md`, `adult-basic-approved-content-pack.md`, `adult-medium-approved-content-pack.md`
+- Approved: `general-basic-approved-content-pack.md`, `general-medium-approved-content-pack.md`, `general-high-approved-content-pack.md`, `adult-basic-approved-content-pack.md`, `adult-medium-approved-content-pack.md`, `adult-high-approved-content-pack.md`
 - Engineering/spec: `phase-r2-g1-random-wheel.md`, `g1-rework-implementation-plan.md`
 
 Do not use the previous Basic / Medium / High proposal files or the previous 210-record combined file as the new production catalog. They are archived/superseded reference material only.
@@ -161,6 +161,7 @@ Validation must enforce:
 - `general-high-approved-content-pack.md` — approved General High 60-item bilingual source of truth.
 - `adult-basic-approved-content-pack.md` — approved Adult Basic 60-item bilingual source of truth.
 - `adult-medium-approved-content-pack.md` — approved Adult Medium 60-item bilingual source of truth.
+- `adult-high-approved-content-pack.md` — approved Adult High 60-item bilingual source of truth.
 - `general-high-content-pack-proposal.md` — historical review draft, retained as approval history.
 - `basic-content-pack-proposal.md`, `medium-content-pack-proposal.md`, `high-content-pack-proposal.md`, and `all-g1-approved-content-packs.md` — legacy / superseded records from the former 210-item mixed-pool plan. Do not use as the new production catalog.
 - `g1-rework-implementation-plan.md` — technical implementation plan.
