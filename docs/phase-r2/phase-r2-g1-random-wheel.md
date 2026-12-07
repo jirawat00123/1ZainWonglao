@@ -101,7 +101,7 @@ Each of the six packs contains 60 records, exactly ten per category.
 | Adult (20+) | Basic | 10 | 60 | **Approved 2026-12-07** |
 | Adult (20+) | Medium | 10 | 60 | **Approved 2026-12-07** |
 | Adult (20+) | High | 10 | 60 | Pending owner review |
-| **Total planned** |  |  | **360** | One of six packs approved |
+| **Total planned** |  |  | **360** | **Five of six packs approved** |
 
 Sources of truth for the approved General and Adult packs:
 - `docs/phase-r2/general-basic-approved-content-pack.md`
