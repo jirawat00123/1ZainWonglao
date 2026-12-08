@@ -301,7 +301,7 @@ export const G2_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ฉันไม่เคยมีเซ็กซ์ผ่านวิดีโอคอลกับคนคุย","I've never had steamy video sex with someone I was seeing."],
     ["ฉันไม่เคยถ่ายคลิปเสียวกับคนคุยโดยตกลงกันก่อน","I've never made a sexy video with a partner after agreeing together."],
     ["ฉันไม่เคยมีเซ็กซ์กับคนที่เพิ่งรู้จักกันในคืนเดียว","I've never had sex with someone I met that same night."],
-    ["ฉันไม่เคยมีความลับเรื่องเซ็กซ์ที่ไม่มีใครในแก๊งรู้","I've never had a sex secret that nobody in my group knows about."],
+    ["ฉันไม่เคยมีบัญชีลับไว้คุยเรื่องเซ็กซ์กับคนแปลกหน้า","I've never had a secret account for talking about sex with strangers."],
     ["ฉันไม่เคยลองส่งข้อความเสียวแบบบรรยายตรง ๆ","I've never sent a sext with very explicit details."],
     ["ฉันไม่เคยแอบคุยเสียวกับคนที่ไม่ใช่แฟน","I've never secretly sexted someone who wasn't my partner."],
     ["ฉันไม่เคยมีเซ็กซ์กับคนสองคนในช่วงเวลาไล่เลี่ยกัน","I've never slept with two different people within a very short period."],
