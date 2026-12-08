@@ -1,6 +1,6 @@
 # Phase R6 — G8 King's Cup Specification
 
-- **Status:** Draft for product-owner sample and specification review
+- **Status:** Draft implementation and content pack authored; CI passed; owner editorial review and device UAT pending
 - **Baseline:** V3.0 + V3.1 and V3 Master Safety & Editorial Standard 1.1
 - **Game:** G8 — King's Cup
 - **Branch:** `feature/v3-phase-r6-g8-kings-cup`
@@ -78,7 +78,7 @@ Each physical card has its own stable card ID, rank and suit. The four physical 
 
 The Waterfall rule is deliberately a safer V3 adaptation, not a forced traditional drinking sequence. It must never instruct participants to keep drinking until another person stops.
 
-### 4.2 Prompt-rank archetypes — proposed for sample review
+### 4.2 Prompt-rank archetypes — owner-confirmed for R6
 
 The following mapping provides six distinct prompt mechanics. It is a proposed R6 house-rule mapping and is subject to owner review of the sample cards.
 
