@@ -1,6 +1,6 @@
 import type { R4DareRecord } from "../../r4TruthDareTypes";
 
-/** 150 bilingual Adult Dare records: 10 per category per difficulty. */
+/** 150 bilingual Adult Dare records with a progressive adult intensity ladder and consent notes only for contact or clothing-removal actions. */
 export const ADULT_DARE_CONTENT: R4DareRecord[] = [
   {
     "id": "g4-adult-dare-basic-touch-tease-001",
@@ -10,14 +10,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "สบตาให้ใจเต้น",
-      "en": "Steady Eye Contact"
+      "th": "จูบแก้ม",
+      "en": "Cheek Kiss"
     },
     "instruction": {
-      "th": "สบตากับคนทางขวาอย่างมั่นใจ 10 วินาทีโดยไม่ต้องสัมผัสตัว",
-      "en": "Hold confident eye contact with the person on your right for 10 seconds without touching."
+      "th": "จูบแก้มคนทางซ้ายหนึ่งครั้ง",
+      "en": "Give the person on your left one kiss on the cheek."
     },
-    "durationSeconds": 10
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
+    }
   },
   {
     "id": "g4-adult-dare-basic-touch-tease-002",
@@ -27,12 +30,16 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "กระซิบคำชม",
-      "en": "Whispered Compliment"
+      "th": "จูบหน้าผาก",
+      "en": "Forehead Kiss"
     },
     "instruction": {
-      "th": "กระซิบคำชมหวาน ๆ ให้คนรักหรือคนทางขวาฟังจากระยะที่ทั้งคู่สบายใจ",
-      "en": "Whisper a sweet compliment to your partner or the person on your right from a distance you both find comfortable."
+      "th": "จูบหน้าผากคนรักหรือคนทางซ้ายหนึ่งครั้ง",
+      "en": "Give your partner or the person on your left one kiss on the forehead."
+    },
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -43,12 +50,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "วาดหัวใจบนฝ่ามือ",
-      "en": "Palm Heart"
+      "th": "จับมือสบตา",
+      "en": "Hand Hold and Gaze"
     },
     "instruction": {
-      "th": "ใช้นิ้ววาดรูปหัวใจบนฝ่ามือของตัวเองแล้วส่งยิ้มให้คนที่เลือก",
-      "en": "Trace a heart on your own palm, then smile at the person you choose."
+      "th": "จับมือคนรักหรือคนทางขวาแล้วสบตากัน 8 วินาที",
+      "en": "Hold your partner's or the person on your right's hand and make eye contact for 8 seconds."
+    },
+    "durationSeconds": 8,
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -59,17 +71,16 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "จับมือเบา ๆ",
-      "en": "Gentle Hand Hold"
+      "th": "จูบหลังมือ",
+      "en": "Back-of-Hand Kiss"
     },
     "instruction": {
-      "th": "จับมือคนรักหรือคนทางขวาไว้อย่างอ่อนโยน 10 วินาที",
-      "en": "Gently hold your partner's or the person on your right's hand for 10 seconds."
+      "th": "จูบหลังมือคนทางขวาหนึ่งครั้ง",
+      "en": "Give the person on your right one kiss on the back of the hand."
     },
-    "durationSeconds": 10,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -80,17 +91,18 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "จูบแก้มหนึ่งครั้ง",
-      "en": "Cheek Kiss"
+      "th": "แตะไหล่ชวนใจเต้น",
+      "en": "Shoulder Touch"
     },
     "instruction": {
-      "th": "จูบแก้มคนรักหรือคนทางขวาเบา ๆ หนึ่งครั้ง",
-      "en": "Give your partner or the person on your right one gentle kiss on the cheek."
+      "th": "วางมือบนไหล่คนรักแล้วสบตา 5 วินาที",
+      "en": "Place your hand on your partner's shoulder and hold eye contact for 5 seconds."
     },
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
-    }
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
+    },
+    "durationSeconds": 5
   },
   {
     "id": "g4-adult-dare-basic-touch-tease-006",
@@ -100,17 +112,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "สัมผัสปลายนิ้ว",
+      "th": "แตะปลายนิ้ว",
       "en": "Fingertip Touch"
     },
     "instruction": {
-      "th": "แตะปลายนิ้วกับคนรักหรือคนทางซ้ายอย่างแผ่วเบา 5 วินาที",
-      "en": "Lightly touch fingertips with your partner or the person on your left for 5 seconds."
+      "th": "แตะปลายนิ้วกับคนรัก 5 วินาที",
+      "en": "Touch fingertips with your partner for 5 seconds."
     },
     "durationSeconds": 5,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -121,17 +133,16 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "กุมมือพร้อมยิ้ม",
-      "en": "Hand-in-Hand Smile"
+      "th": "จูบขมับ",
+      "en": "Temple Kiss"
     },
     "instruction": {
-      "th": "กุมมือคนรักแล้วสบตากันพร้อมยิ้ม 10 วินาที",
-      "en": "Hold your partner's hand and share a smile for 10 seconds."
+      "th": "จูบขมับคนรักหนึ่งครั้ง",
+      "en": "Give your partner one kiss on the temple."
     },
-    "durationSeconds": 10,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -142,17 +153,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "แตะไหล่แผ่วเบา",
-      "en": "Soft Shoulder Touch"
+      "th": "สัมผัสแก้ม",
+      "en": "Cheek Caress"
     },
     "instruction": {
-      "th": "วางมือบนไหล่คนรักหรือคนทางขวาอย่างอ่อนโยน 5 วินาที",
-      "en": "Rest your hand gently on your partner's or the person on your right's shoulder for 5 seconds."
+      "th": "ใช้ปลายนิ้วสัมผัสแก้มคนรัก 5 วินาที",
+      "en": "Trace your fingertips along your partner's cheek for 5 seconds."
     },
     "durationSeconds": 5,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -163,12 +174,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "ท่าทางชวนจูบ",
-      "en": "Almost a Kiss"
+      "th": "กุมมือแนบตัว",
+      "en": "Close Hand Hold"
     },
     "instruction": {
-      "th": "ทำท่าทางเหมือนกำลังจะจูบในฉากหนังโรแมนติกโดยไม่ต้องสัมผัสใคร",
-      "en": "Act out the moment just before a romantic movie kiss without touching anyone."
+      "th": "กุมมือคนรักไว้ใกล้ตัว 10 วินาที",
+      "en": "Hold your partner's hand close to you for 10 seconds."
+    },
+    "durationSeconds": 10,
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -179,14 +195,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "เต้นใกล้กันแบบสุภาพ",
-      "en": "Close Slow Dance"
+      "th": "จูบปลายนิ้ว",
+      "en": "Fingertip Kiss"
     },
     "instruction": {
-      "th": "เต้นช้า ๆ ข้างคนรักหรือคนทางขวา 10 วินาทีโดยเว้นระยะตามสบาย",
-      "en": "Slow-dance beside your partner or the person on your right for 10 seconds, keeping whatever distance feels comfortable."
+      "th": "จูบปลายนิ้วคนรักหนึ่งครั้ง",
+      "en": "Give your partner one kiss on the fingertips."
     },
-    "durationSeconds": 10
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
+    }
   },
   {
     "id": "g4-adult-dare-basic-seduction-bold-moves-001",
@@ -196,12 +215,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "ประโยคชวนใจสั่น",
-      "en": "Heart-Racing Line"
+      "th": "กระซิบประโยคแซ่บ",
+      "en": "Spicy Whisper"
     },
     "instruction": {
-      "th": "พูดประโยคจีบหนึ่งประโยคด้วยน้ำเสียงมั่นใจและสบตา",
-      "en": "Deliver one confident flirty line while making eye contact."
+      "th": "กระซิบประโยคจีบที่ชัดเจนข้างหูคนทางขวา",
+      "en": "Whisper a bold pickup line near the ear of the person on your right."
     }
   },
   {
@@ -212,13 +231,14 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "เดินเข้าฉากโรแมนติก",
-      "en": "Romantic Entrance"
+      "th": "ส่งสายตายั่วยวน",
+      "en": "Seductive Gaze"
     },
     "instruction": {
-      "th": "เดินเข้ามาในวงเหมือนกำลังเปิดฉากเดตสุดพิเศษ",
-      "en": "Enter the room as if you're beginning a very special date."
-    }
+      "th": "สบตาคนที่เลือกด้วยสายตายั่วยวน 8 วินาที",
+      "en": "Give the person you choose a seductive gaze for 8 seconds."
+    },
+    "durationSeconds": 8
   },
   {
     "id": "g4-adult-dare-basic-seduction-bold-moves-003",
@@ -228,14 +248,13 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "ส่งสายตายั่วเบา ๆ",
-      "en": "Playful Look"
+      "th": "ชมจุดเซ็กซี่",
+      "en": "Sexy Feature Compliment"
     },
     "instruction": {
-      "th": "ส่งสายตาขี้เล่นให้คนรักหรือคนทางซ้าย 5 วินาที",
-      "en": "Give your partner or the person on your left a playful look for 5 seconds."
-    },
-    "durationSeconds": 5
+      "th": "ชมจุดที่ดูเซ็กซี่ที่สุดของคนในวงหนึ่งคน",
+      "en": "Compliment the sexiest feature of one person in the group."
+    }
   },
   {
     "id": "g4-adult-dare-basic-seduction-bold-moves-004",
@@ -245,12 +264,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "ชมรอยยิ้มตรง ๆ",
-      "en": "Direct Smile Compliment"
+      "th": "ขยิบตาแบบยั่ว",
+      "en": "Teasing Wink"
     },
     "instruction": {
-      "th": "บอกคนที่คุณเลือกว่ารอยยิ้มของเขามีเสน่ห์ตรงไหน",
-      "en": "Tell the person you choose what makes their smile attractive."
+      "th": "ขยิบตาให้คนที่เลือกพร้อมพูดประโยคชวนใจเต้น",
+      "en": "Give the person you choose a teasing wink and say a heart-racing line."
     }
   },
   {
@@ -261,12 +280,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "ขยิบตาแบบมั่นใจ",
-      "en": "Confident Wink"
+      "th": "พูดประโยคชวนจูบ",
+      "en": "Kiss Invitation Line"
     },
     "instruction": {
-      "th": "ขยิบตาให้คนที่คุณเลือกพร้อมยิ้มอย่างมั่นใจ",
-      "en": "Give the person you choose a confident wink and smile."
+      "th": "พูดประโยคชวนจูบที่ตรงไปตรงมาโดยไม่ต้องแตะตัวใคร",
+      "en": "Deliver a direct kiss invitation without touching anyone."
     }
   },
   {
@@ -277,12 +296,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "เต้นยั่วแบบน่ารัก",
-      "en": "Playful Tease Dance"
+      "th": "โพสท่ายั่วยวน",
+      "en": "Seductive Pose"
     },
     "instruction": {
-      "th": "เต้นท่ายั่วขี้เล่น 8 วินาทีโดยไม่สัมผัสใคร",
-      "en": "Do a playful teasing dance for 8 seconds without touching anyone."
+      "th": "โพสท่ายั่วยวนหน้ากลุ่มค้างไว้ 8 วินาที",
+      "en": "Hold a seductive pose in front of the group for 8 seconds."
     },
     "durationSeconds": 8
   },
@@ -294,12 +313,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "ชวนเดตในฝัน",
-      "en": "Dream Date Invite"
+      "th": "บอกเสน่ห์ทางเพศ",
+      "en": "Sex Appeal"
     },
     "instruction": {
-      "th": "ชวนคนรักหรือคนที่คุณเลือกไปเดตในฝันด้วยประโยคเดียว",
-      "en": "Invite your partner or chosen person on your dream date in one sentence."
+      "th": "บอกเสน่ห์ทางเพศหนึ่งอย่างที่ทำให้คนอื่นสนใจ",
+      "en": "Name one aspect of your sexual appeal that attracts attention."
     }
   },
   {
@@ -310,14 +329,13 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "จำลองการพบกันครั้งแรก",
-      "en": "First-Meet Scene"
+      "th": "กระซิบชื่อแฟนตาซี",
+      "en": "Fantasy Whisper"
     },
     "instruction": {
-      "th": "เล่นบทพบกันครั้งแรกแบบโรแมนติก 10 วินาที",
-      "en": "Act out a romantic first-meeting scene for 10 seconds."
-    },
-    "durationSeconds": 10
+      "th": "กระซิบชื่อแฟนตาซีสำหรับค่ำคืนนี้หนึ่งชื่อ",
+      "en": "Whisper one title for tonight's fantasy."
+    }
   },
   {
     "id": "g4-adult-dare-basic-seduction-bold-moves-009",
@@ -327,12 +345,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "เลือกกลิ่นชวนหลงใหล",
-      "en": "Signature Scent"
+      "th": "จ้องตาแล้วพูดตรง",
+      "en": "Direct Eye Contact"
     },
     "instruction": {
-      "th": "บอกกลิ่นน้ำหอมหรือกลิ่นที่คุณคิดว่าเซ็กซี่ที่สุด",
-      "en": "Name a perfume or scent you find most seductive."
+      "th": "สบตาคนรักแล้วพูดว่าจุดไหนของเขาดึงดูดใจที่สุด",
+      "en": "Look into your partner's eyes and say what attracts you most about them."
     }
   },
   {
@@ -343,12 +361,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "ชวนเต้นด้วยมือ",
-      "en": "Dance Invitation"
+      "th": "พูดคำชมแซ่บ",
+      "en": "Bold Compliment"
     },
     "instruction": {
-      "th": "ยื่นมือชวนคนรักหรือคนทางขวาเต้นหนึ่งรอบ โดยให้อีกฝ่ายเลือกตอบรับได้",
-      "en": "Offer your hand to invite your partner or the person on your right to dance, letting them freely choose whether to join."
+      "th": "พูดคำชมที่มีนัยยั่วยวนให้คนที่เลือกหนึ่งประโยค",
+      "en": "Give the person you choose one suggestive compliment."
     }
   },
   {
@@ -359,12 +377,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "ชนแก้วคู่",
-      "en": "Paired Toast"
+      "th": "ชนแก้วโทนเซ็กซี่",
+      "en": "Sensual Toast"
     },
     "instruction": {
-      "th": "ชนแก้วกับคนรักหรือคนทางซ้ายด้วยเครื่องดื่มที่แต่ละคนเลือกเอง",
-      "en": "Share a toast with your partner or the person on your left using drinks each of you chooses."
+      "th": "ยกแก้วแล้วกล่าวคำชนแก้วที่มีนัยชวนใจเต้นหนึ่งประโยค",
+      "en": "Raise your glass and give one suggestive, heart-racing toast."
     }
   },
   {
@@ -375,12 +393,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "จิบตามสบาย",
-      "en": "Comfortable Sip"
+      "th": "จิบตามกฎหมายหรือเลือกน้ำ",
+      "en": "Legal Sip or Water"
     },
     "instruction": {
-      "th": "เลือกจิบเครื่องดื่มที่คุณสบายใจหนึ่งครั้ง หรือเลือกน้ำเปล่าก็ได้",
-      "en": "Take one sip of a drink you're comfortable with, or choose water instead."
+      "th": "เลือกจิบเครื่องดื่มที่มีสิทธิ์ดื่มตามกฎหมายหนึ่งครั้ง หรือเลือกน้ำเปล่า",
+      "en": "Take one sip of a drink you are legally allowed to have, or choose water."
     }
   },
   {
@@ -391,12 +409,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "คำอวยพรแซ่บ ๆ",
-      "en": "Flirty Toast"
+      "th": "ประกาศเสน่ห์ตัวเอง",
+      "en": "Own Your Appeal"
     },
     "instruction": {
-      "th": "กล่าวคำอวยพรที่มีเสน่ห์ให้คนในวงหนึ่งประโยค",
-      "en": "Give the group one charming, flirty toast."
+      "th": "พูดหนึ่งประโยคว่าจุดไหนของตัวเองเซ็กซี่ที่สุด",
+      "en": "Say one sentence about what makes you sexy."
     }
   },
   {
@@ -407,13 +425,14 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "เพลงคืนพิเศษ",
-      "en": "Special-Night Song"
+      "th": "ฮัมเพลงยั่ว",
+      "en": "Seductive Song Line"
     },
     "instruction": {
-      "th": "เลือกเพลงหนึ่งเพลงที่เหมาะกับค่ำคืนสุดโรแมนติกและบอกเหตุผล",
-      "en": "Choose a song for a romantic night and explain why."
-    }
+      "th": "ฮัมท่อนเพลงที่ให้บรรยากาศเซ็กซี่ 10 วินาที",
+      "en": "Hum a song line with a sexy vibe for 10 seconds."
+    },
+    "durationSeconds": 10
   },
   {
     "id": "g4-adult-dare-basic-wild-party-dares-005",
@@ -423,14 +442,13 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "เต้นไหล่เบา ๆ",
-      "en": "Shoulder Groove"
+      "th": "ตั้งชื่อคืนเร่าร้อน",
+      "en": "Passionate Night Title"
     },
     "instruction": {
-      "th": "ขยับไหล่ตามจังหวะเพลง 10 วินาทีอย่างมั่นใจ",
-      "en": "Move your shoulders confidently to the beat for 10 seconds."
-    },
-    "durationSeconds": 10
+      "th": "ตั้งชื่อค่ำคืนนี้เหมือนชื่อหนังโรแมนติกเร่าร้อน",
+      "en": "Give tonight a title like a passionate romantic movie."
+    }
   },
   {
     "id": "g4-adult-dare-basic-wild-party-dares-006",
@@ -440,12 +458,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "ชมเสน่ห์หนึ่งข้อ",
-      "en": "One Attractive Quality"
+      "th": "เล่าความทรงจำจูบ",
+      "en": "Kiss Memory"
     },
     "instruction": {
-      "th": "บอกเสน่ห์หนึ่งอย่างของคนในวงที่คุณรู้สึกว่าน่าดึงดูด",
-      "en": "Name one attractive quality you notice in someone in the group."
+      "th": "เล่าความทรงจำจูบที่เร่าร้อนที่สุดเท่าที่อยากเปิดเผย",
+      "en": "Share the most passionate kissing memory you are willing to talk about."
     }
   },
   {
@@ -456,12 +474,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "เล่าความทรงจำจูบแรก",
-      "en": "First-Kiss Story"
+      "th": "กล่าวคำสารภาพแซ่บ",
+      "en": "Spicy Confession"
     },
     "instruction": {
-      "th": "เล่าเรื่องจูบแรกแบบที่คุณสบายใจจะเปิดเผย",
-      "en": "Share your first-kiss story to whatever extent you're comfortable."
+      "th": "พูดคำสารภาพเรื่องความต้องการทางเพศหนึ่งประโยค",
+      "en": "Share one sentence confessing an adult desire."
     }
   },
   {
@@ -472,12 +490,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "ตั้งชื่อเครื่องดื่มแซ่บ",
-      "en": "Spicy Drink Name"
+      "th": "เลือกเพลงเปิดอารมณ์",
+      "en": "Mood-Setting Song"
     },
     "instruction": {
-      "th": "ตั้งชื่อเครื่องดื่มสำหรับเดตสุดเร่าร้อนโดยไม่ต้องผสมหรือดื่มจริง",
-      "en": "Invent a name for a passionate-date drink without needing to mix or drink anything."
+      "th": "เลือกเพลงหนึ่งเพลงที่เหมาะกับการเริ่มต้นความใกล้ชิด",
+      "en": "Choose a song that sets the mood for intimacy."
     }
   },
   {
@@ -488,12 +506,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "เลือกเพลงชวนเขิน",
-      "en": "Blush Playlist"
+      "th": "ท่าทางชวนหลง",
+      "en": "Alluring Move"
     },
     "instruction": {
-      "th": "เปิดหรือฮัมท่อนเพลงที่ทำให้คุณเขินได้ง่าย",
-      "en": "Play or hum a line from a song that easily makes you blush."
+      "th": "สาธิตท่าทางยั่วยวนหนึ่งท่าโดยไม่สัมผัสใคร",
+      "en": "Demonstrate one seductive move without touching anyone."
     }
   },
   {
@@ -504,12 +522,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "จิบหรือพักได้",
-      "en": "Sip or Skip the Drink"
+      "th": "จิบหรือพัก",
+      "en": "Sip or Pause"
     },
     "instruction": {
-      "th": "ถ้าสบายใจให้เลือกจิบหนึ่งครั้ง หรือเลือกน้ำเปล่าและพักได้โดยไม่ต้องอธิบาย",
-      "en": "Take one sip if comfortable, or choose water and pause without having to explain."
+      "th": "เลือกจิบเครื่องดื่มที่มีสิทธิ์ดื่มตามกฎหมาย น้ำเปล่า หรือพักจากกิจกรรมเครื่องดื่ม",
+      "en": "Choose one sip of a legally permitted drink, water, or a pause from the drink activity."
     }
   },
   {
@@ -520,12 +538,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "ชุดที่มั่นใจที่สุด",
-      "en": "Most Confident Outfit"
+      "th": "บอกชุดชั้นในที่ชอบ",
+      "en": "Favorite Lingerie Style"
     },
     "instruction": {
-      "th": "บอกชุดที่ทำให้คุณรู้สึกมีเสน่ห์และมั่นใจที่สุด",
-      "en": "Describe the outfit that makes you feel most attractive and confident."
+      "th": "บอกสไตล์ชุดชั้นในที่ชอบโดยไม่ต้องเปิดเผยหรือถอดให้ดู",
+      "en": "Describe your favorite lingerie style without showing or removing anything."
     }
   },
   {
@@ -536,12 +554,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "เครื่องประดับประจำใจ",
-      "en": "Favorite Accessory"
+      "th": "เผยลุคเซ็กซี่",
+      "en": "Sexy Look Reveal"
     },
     "instruction": {
-      "th": "ถอดเครื่องประดับหนึ่งชิ้นที่คุณเลือกแล้วเล่าว่าทำไมถึงชอบ",
-      "en": "Remove one accessory of your choice and explain why you like it."
+      "th": "บรรยายลุคที่ทำให้รู้สึกเซ็กซี่ที่สุดในสามประโยค",
+      "en": "Describe the look that makes you feel sexiest in three sentences."
     }
   },
   {
@@ -552,12 +570,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "บรรยากาศในฝัน",
-      "en": "Dream Atmosphere"
+      "th": "บอกจุดเด่นของตัวเอง",
+      "en": "Favorite Feature"
     },
     "instruction": {
-      "th": "บรรยายบรรยากาศที่ทำให้คุณรู้สึกโรแมนติกที่สุดในสามประโยค",
-      "en": "Describe the atmosphere that feels most romantic to you in three sentences."
+      "th": "บอกส่วนที่คิดว่าเป็นจุดเด่นและเซ็กซี่ที่สุดของตัวเอง",
+      "en": "Name the feature you consider your sexiest."
     }
   },
   {
@@ -568,12 +586,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "ความลับชวนยิ้ม",
-      "en": "Private Little Secret"
+      "th": "ตั้งชื่อแฟนตาซี",
+      "en": "Fantasy Title"
     },
     "instruction": {
-      "th": "เล่าความลับน่ารัก ๆ เกี่ยวกับการจีบที่คุณสบายใจจะแบ่งปัน",
-      "en": "Share a cute flirting secret you're comfortable revealing."
+      "th": "ตั้งชื่อแฟนตาซีทางเพศหนึ่งเรื่องโดยไม่เล่ารายละเอียด",
+      "en": "Give one sexual fantasy a title without describing its details."
     }
   },
   {
@@ -584,12 +602,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "เปิดตัวแบบมั่นใจ",
-      "en": "Confident Entrance"
+      "th": "พูดความต้องการตรง ๆ",
+      "en": "Direct Desire"
     },
     "instruction": {
-      "th": "จับชายเสื้อคลุมแล้วหมุนตัวเปิดตัวเหมือนเดินเข้างานแฟชั่น โดยไม่ต้องถอดเสื้อผ้า",
-      "en": "Hold the edge of your jacket and make a fashion-show entrance without removing any clothing."
+      "th": "บอกความต้องการทางเพศหนึ่งอย่างที่อยากให้คนรักรับรู้",
+      "en": "State one sexual desire you want a partner to know."
     }
   },
   {
@@ -600,14 +618,13 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "ท่าโพสมั่นใจ",
-      "en": "Confident Pose"
+      "th": "เลือกคำชมที่ชอบ",
+      "en": "Favorite Sexy Compliment"
     },
     "instruction": {
-      "th": "โพสท่าที่ทำให้คุณรู้สึกเซ็กซี่ที่สุดค้างไว้ 8 วินาที",
-      "en": "Hold the pose that makes you feel most sexy for 8 seconds."
-    },
-    "durationSeconds": 8
+      "th": "บอกคำชมเชิงเซ็กซี่ที่อยากได้ยินจากคนรัก",
+      "en": "Name the sexy compliment you would like to hear from a partner."
+    }
   },
   {
     "id": "g4-adult-dare-basic-exposure-boldness-007",
@@ -617,12 +634,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "คำชมที่อยากได้",
-      "en": "Desired Compliment"
+      "th": "เปิดเผยโทน sexting",
+      "en": "Sexting Style"
     },
     "instruction": {
-      "th": "บอกคำชมหนึ่งประโยคที่คุณอยากได้ยินจากคนรัก",
-      "en": "Say one compliment you'd love to hear from a partner."
+      "th": "บอกว่าชอบ sexting แบบตรงไปตรงมาหรือแบบเล่นกับจินตนาการ",
+      "en": "Say whether you prefer direct sexting or messages that play with imagination."
     }
   },
   {
@@ -633,12 +650,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "สีที่ทำให้รู้สึกเซ็กซี่",
-      "en": "Sensual Color"
+      "th": "บอกสีชุดที่ชอบ",
+      "en": "Favorite Outfit Color"
     },
     "instruction": {
-      "th": "เลือกสีหนึ่งสีที่ทำให้คุณรู้สึกเซ็กซี่และอธิบายเหตุผล",
-      "en": "Choose one color that makes you feel sensual and explain why."
+      "th": "เลือกสีชุดที่ทำให้รู้สึกเซ็กซี่ที่สุดแล้วอธิบายสั้น ๆ",
+      "en": "Choose the outfit color that makes you feel sexiest and briefly explain why."
     }
   },
   {
@@ -649,12 +666,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "ความกล้าในเดต",
-      "en": "Bold Date Move"
+      "th": "เล่าความกล้าทางเพศ",
+      "en": "Bold Adult Choice"
     },
     "instruction": {
-      "th": "บอกการกระทำโรแมนติกที่คุณกล้าทำในเดตแต่ไม่ค่อยกล้าพูดถึง",
-      "en": "Name a romantic move you'd dare to make on a date but rarely talk about."
+      "th": "เล่าการตัดสินใจเรื่องเซ็กซ์ที่กล้าที่สุดเท่าที่อยากเปิดเผย",
+      "en": "Share the boldest sexual decision you are willing to reveal."
     }
   },
   {
@@ -665,12 +682,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "ความชอบที่ไม่ค่อยบอก",
-      "en": "Quiet Preference"
+      "th": "สารภาพเรื่องที่อยากลอง",
+      "en": "Something to Explore"
     },
     "instruction": {
-      "th": "แบ่งปันความชอบส่วนตัวเกี่ยวกับบรรยากาศใกล้ชิดหนึ่งอย่าง",
-      "en": "Share one personal preference about an intimate atmosphere."
+      "th": "พูดหนึ่งเรื่องเกี่ยวกับความใกล้ชิดที่อยากลองกับคนรัก",
+      "en": "Name one intimate thing you would like to explore with a partner."
     }
   },
   {
@@ -681,12 +698,16 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "กระซิบคำหวาน",
-      "en": "Whisper Something Sweet"
+      "th": "จูบแก้มคนรัก",
+      "en": "Partner Cheek Kiss"
     },
     "instruction": {
-      "th": "กระซิบคำหวานหนึ่งประโยคให้คนรักหรือคนทางขวาฟัง",
-      "en": "Whisper one sweet sentence to your partner or the person on your right."
+      "th": "จูบแก้มคนรักหนึ่งครั้ง",
+      "en": "Give your partner one kiss on the cheek."
+    },
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -697,14 +718,18 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "คำชมที่ทำให้ใจเต้น",
-      "en": "Heart-Racing Compliment"
+      "th": "จูบหน้าผากคนรัก",
+      "en": "Partner Forehead Kiss"
     },
     "instruction": {
-      "th": "สบตาคนรักแล้วบอกคุณสมบัติหนึ่งอย่างที่ทำให้คุณรู้สึกหลงใหล",
-      "en": "Look into your partner's eyes and name one quality that makes you feel captivated."
+      "th": "จูบหน้าผากคนรักแล้วสบตากัน 5 วินาที",
+      "en": "Kiss your partner on the forehead and hold eye contact for 5 seconds."
     },
-    "durationSeconds": 10
+    "durationSeconds": 5,
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
+    }
   },
   {
     "id": "g4-adult-dare-basic-group-partner-dares-003",
@@ -714,16 +739,16 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "จูบหน้าผาก",
-      "en": "Forehead Kiss"
+      "th": "จับมือกระซิบ",
+      "en": "Hand Hold Whisper"
     },
     "instruction": {
-      "th": "จูบหน้าผากคนรักหรือคนทางขวาเบา ๆ หนึ่งครั้ง",
-      "en": "Give your partner or the person on your right one gentle kiss on the forehead."
+      "th": "จับมือคนรักแล้วกระซิบคำชมที่มีนัยยั่วยวนหนึ่งประโยค",
+      "en": "Hold your partner's hand and whisper one suggestive compliment."
     },
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -734,14 +759,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "เต้นคู่ช้า ๆ",
-      "en": "Slow Couple Dance"
+      "th": "จูบหลังมือ",
+      "en": "Partner Hand Kiss"
     },
     "instruction": {
-      "th": "ชวนคนรักเต้นช้า ๆ 15 วินาทีในระยะที่ทั้งคู่สบายใจ",
-      "en": "Invite your partner to slow-dance for 15 seconds at a distance comfortable for both."
+      "th": "จูบหลังมือคนรักหนึ่งครั้ง",
+      "en": "Give your partner one kiss on the back of the hand."
     },
-    "durationSeconds": 15
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
+    }
   },
   {
     "id": "g4-adult-dare-basic-group-partner-dares-005",
@@ -751,13 +779,14 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "เล่าความทรงจำหวาน",
-      "en": "Sweet Memory"
+      "th": "สบตาใกล้ชิด",
+      "en": "Close Eye Contact"
     },
     "instruction": {
-      "th": "เล่าความทรงจำโรแมนติกหนึ่งเรื่องให้คนรักหรือกลุ่มฟัง",
-      "en": "Share one romantic memory with your partner or the group."
-    }
+      "th": "สบตาคนรักจากระยะใกล้ 10 วินาที",
+      "en": "Hold close eye contact with your partner for 10 seconds."
+    },
+    "durationSeconds": 10
   },
   {
     "id": "g4-adult-dare-basic-group-partner-dares-006",
@@ -767,12 +796,16 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "ถามคำถามชวนใจเต้น",
-      "en": "Heart-Racing Question"
+      "th": "แตะไหล่แล้วชม",
+      "en": "Shoulder Touch Compliment"
     },
     "instruction": {
-      "th": "ถามคนรักหรือคนทางซ้ายว่าชอบการแสดงความรักแบบไหนที่สุด",
-      "en": "Ask your partner or the person on your left what kind of affection they like most."
+      "th": "วางมือบนไหล่คนรักแล้วชมจุดเซ็กซี่หนึ่งอย่าง",
+      "en": "Place your hand on your partner's shoulder and compliment one sexy feature."
+    },
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -783,14 +816,13 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "สบตาแล้วส่งยิ้ม",
-      "en": "Look and Smile"
+      "th": "กระซิบชวนจูบ",
+      "en": "Whispered Kiss Invitation"
     },
     "instruction": {
-      "th": "สบตาคนรัก 10 วินาทีแล้วส่งยิ้มให้",
-      "en": "Hold your partner's gaze for 10 seconds, then smile."
-    },
-    "durationSeconds": 10
+      "th": "กระซิบชวนคนรักจูบด้วยประโยคตรง ๆ",
+      "en": "Whisper a direct invitation for a kiss to your partner."
+    }
   },
   {
     "id": "g4-adult-dare-basic-group-partner-dares-008",
@@ -800,12 +832,16 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "ชมคนรักต่อหน้าวง",
-      "en": "Public Appreciation"
+      "th": "จูบขมับคนรัก",
+      "en": "Partner Temple Kiss"
     },
     "instruction": {
-      "th": "บอกคุณสมบัติหนึ่งอย่างของคนรักที่คุณภูมิใจต่อหน้ากลุ่ม",
-      "en": "Tell the group one quality in your partner that makes you proud."
+      "th": "จูบขมับคนรักหนึ่งครั้ง",
+      "en": "Give your partner one kiss on the temple."
+    },
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -816,17 +852,18 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "จับมือเดินหนึ่งก้าว",
-      "en": "Hand-in-Hand Step"
+      "th": "กุมมือแนบตัว",
+      "en": "Close Couple Hand Hold"
     },
     "instruction": {
-      "th": "จับมือคนรักแล้วก้าวเดินพร้อมกันหนึ่งก้าว",
-      "en": "Hold your partner's hand and take one step together."
+      "th": "กุมมือคนรักแล้วดึงเข้ามาใกล้ในระยะที่ตกลงกัน 5 วินาที",
+      "en": "Hold your partner's hand and draw them closer to an agreed distance for 5 seconds."
     },
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
-    }
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
+    },
+    "durationSeconds": 5
   },
   {
     "id": "g4-adult-dare-basic-group-partner-dares-010",
@@ -836,12 +873,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "ประโยคปิดเดต",
-      "en": "Date-Night Closing Line"
+      "th": "พูดคำชมรูปร่าง",
+      "en": "Body Appeal Compliment"
     },
     "instruction": {
-      "th": "พูดประโยคส่งท้ายเดตที่ทำให้คนฟังยิ้มได้",
-      "en": "Say a date-night closing line that would make someone smile."
+      "th": "บอกส่วนที่น่าดึงดูดของคนรักหนึ่งอย่าง",
+      "en": "Name one physically attractive feature of your partner."
     }
   },
   {
@@ -852,17 +889,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "จูบซอกคอเบา ๆ",
-      "en": "Soft Neck Kiss"
+      "th": "จูบซอกคอ",
+      "en": "Neck Kiss"
     },
     "instruction": {
-      "th": "จูบซอกคอคนรักหรือคนทางขวาเบา ๆ 5 วินาที",
-      "en": "Give your partner or the person on your right a gentle neck kiss for 5 seconds."
+      "th": "จูบซอกคอคนรัก 5 วินาที",
+      "en": "Kiss your partner's neck for 5 seconds."
     },
     "durationSeconds": 5,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -873,17 +910,16 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "ลูบฝ่ามือ",
-      "en": "Palm Caress"
+      "th": "จูบหลังใบหู",
+      "en": "Behind-the-Ear Kiss"
     },
     "instruction": {
-      "th": "ใช้นิ้วลูบฝ่ามือคนรักช้า ๆ 10 วินาที",
-      "en": "Slowly trace your partner's palm with one finger for 10 seconds."
+      "th": "จูบหลังใบหูคนรักหนึ่งครั้ง",
+      "en": "Give your partner one kiss behind the ear."
     },
-    "durationSeconds": 10,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -894,17 +930,18 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "จูบหลังมือ",
-      "en": "Back-of-Hand Kiss"
+      "th": "นวดไหล่",
+      "en": "Shoulder Massage"
     },
     "instruction": {
-      "th": "จูบหลังมือคนรักหรือคนทางซ้ายอย่างนุ่มนวลหนึ่งครั้ง",
-      "en": "Give your partner or the person on your left one gentle kiss on the back of the hand."
+      "th": "นวดไหล่คนรัก 10 วินาที",
+      "en": "Massage your partner's shoulders for 10 seconds."
     },
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
-    }
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
+    },
+    "durationSeconds": 10
   },
   {
     "id": "g4-adult-dare-medium-touch-tease-004",
@@ -914,17 +951,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "ไล้นิ้วตามแขน",
-      "en": "Forearm Trace"
+      "th": "ไล้นิ้วตามไหปลาร้า",
+      "en": "Collarbone Trace"
     },
     "instruction": {
-      "th": "ใช้นิ้วไล้ตามท่อนแขนคนรักเบา ๆ 8 วินาที",
-      "en": "Gently trace along your partner's forearm with a fingertip for 8 seconds."
+      "th": "ใช้ปลายนิ้วไล้ตามแนวไหปลาร้าคนรัก 5 วินาที",
+      "en": "Trace your fingertips along your partner's collarbone for 5 seconds."
     },
-    "durationSeconds": 8,
+    "durationSeconds": 5,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -935,17 +972,16 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "แนบฝ่ามือกับแก้ม",
-      "en": "Palm Against Your Cheek"
+      "th": "จูบต้นคอ",
+      "en": "Nape Kiss"
     },
     "instruction": {
-      "th": "จับมือคนรักแล้วแนบฝ่ามือของเขากับแก้มคุณเบา ๆ 5 วินาที",
-      "en": "Take your partner's hand and gently place their palm against your cheek for 5 seconds."
+      "th": "จูบต้นคอคนรักหนึ่งครั้ง",
+      "en": "Give your partner one kiss at the nape of the neck."
     },
-    "durationSeconds": 5,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -956,17 +992,18 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "ประคองแก้ม",
-      "en": "Gentle Face Hold"
+      "th": "นวดต้นคอ",
+      "en": "Nape Massage"
     },
     "instruction": {
-      "th": "ประคองแก้มคนรักทั้งสองข้างเบา ๆ แล้วส่งยิ้ม",
-      "en": "Gently cup your partner's cheeks and smile."
+      "th": "นวดต้นคอคนรัก 10 วินาที",
+      "en": "Massage your partner's nape for 10 seconds."
     },
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
-    }
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
+    },
+    "durationSeconds": 10
   },
   {
     "id": "g4-adult-dare-medium-touch-tease-007",
@@ -976,17 +1013,16 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "นวดบ่าเบา ๆ",
-      "en": "Shoulder Massage"
+      "th": "จูบหัวไหล่",
+      "en": "Shoulder Kiss"
     },
     "instruction": {
-      "th": "นวดบ่าคนรักเบา ๆ 10 วินาที",
-      "en": "Give your partner a gentle shoulder massage for 10 seconds."
+      "th": "จูบหัวไหล่คนรักหนึ่งครั้ง",
+      "en": "Give your partner one kiss on the shoulder."
     },
-    "durationSeconds": 10,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -997,17 +1033,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "กอดจากด้านข้าง",
-      "en": "Side Hug"
+      "th": "สัมผัสต้นขาด้านนอก",
+      "en": "Outer-Thigh Touch"
     },
     "instruction": {
-      "th": "กอดคนรักจากด้านข้างอย่างอบอุ่น 10 วินาที",
-      "en": "Give your partner a warm side hug for 10 seconds."
+      "th": "วางมือลงบนต้นขาด้านนอกของคนรัก 5 วินาที",
+      "en": "Place your hand on your partner's outer thigh for 5 seconds."
     },
-    "durationSeconds": 10,
+    "durationSeconds": 5,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -1018,12 +1054,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "กระซิบชิดใกล้",
-      "en": "Close Whisper"
+      "th": "โอบเอว",
+      "en": "Waist Hold"
     },
     "instruction": {
-      "th": "กระซิบประโยคจีบข้างหูคนรักโดยไม่ต้องสัมผัสส่วนอื่น",
-      "en": "Whisper a flirty line near your partner's ear without touching elsewhere."
+      "th": "โอบเอวคนรักแล้วสบตา 8 วินาที",
+      "en": "Hold your partner by the waist and make eye contact for 8 seconds."
+    },
+    "durationSeconds": 8,
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -1034,16 +1075,16 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "จูบแก้มสลับข้าง",
-      "en": "Two Cheek Kisses"
+      "th": "จูบไหปลาร้า",
+      "en": "Collarbone Kiss"
     },
     "instruction": {
-      "th": "จูบแก้มคนรักเบา ๆ ข้างละหนึ่งครั้ง",
-      "en": "Give your partner one gentle kiss on each cheek."
+      "th": "จูบแนวไหปลาร้าคนรักหนึ่งครั้ง",
+      "en": "Give your partner one kiss along the collarbone."
     },
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -1054,13 +1095,14 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "วางแผนค่ำคืนชวนหลง",
-      "en": "Plan a Captivating Evening"
+      "th": "เต้นยั่วยวน",
+      "en": "Teasing Dance"
     },
     "instruction": {
-      "th": "บอก 3 อย่างที่คุณจะเตรียมเพื่อทำให้ค่ำคืนกับคนรักพิเศษและน่าจดจำ",
-      "en": "Name three things you'd prepare to make an evening with your partner special and memorable."
-    }
+      "th": "เต้นยั่วยวนต่อหน้าคนรัก 12 วินาที",
+      "en": "Perform a teasing dance for your partner for 12 seconds."
+    },
+    "durationSeconds": 12
   },
   {
     "id": "g4-adult-dare-medium-seduction-bold-moves-002",
@@ -1070,12 +1112,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "บอกสิ่งที่ดึงดูดใจ",
-      "en": "What Draws You In"
+      "th": "เดินเข้าหาแบบยั่ว",
+      "en": "Seductive Approach"
     },
     "instruction": {
-      "th": "บอกคนรักตรง ๆ หนึ่งอย่างที่ทำให้คุณรู้สึกดึงดูดเขา",
-      "en": "Tell your partner directly one thing that makes you feel attracted to them."
+      "th": "เดินเข้าหาคนรักด้วยสายตายั่วยวนแล้วหยุดใกล้ ๆ",
+      "en": "Approach your partner with a seductive gaze and stop close to them."
     }
   },
   {
@@ -1086,12 +1128,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "ประโยคจีบแบบตรง",
-      "en": "Direct Flirt"
+      "th": "กระซิบความต้องการ",
+      "en": "Whisper a Desire"
     },
     "instruction": {
-      "th": "พูดประโยคจีบที่ตรงและกล้ากว่าปกติให้คนที่คุณเลือก",
-      "en": "Deliver a bolder-than-usual direct pickup line to the person you choose."
+      "th": "กระซิบความต้องการทางเพศหนึ่งอย่างให้คนรักฟัง",
+      "en": "Whisper one sexual desire to your partner."
     }
   },
   {
@@ -1102,13 +1144,14 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "เปิดฉากเดตในฝัน",
-      "en": "Set the Dream-Date Scene"
+      "th": "โชว์ท่าโพสเซ็กซี่",
+      "en": "Sexy Pose"
     },
     "instruction": {
-      "th": "เล่าฉากเปิดเดตในฝันของคุณ 3 ประโยคด้วยน้ำเสียงชวนใจเต้น",
-      "en": "Describe the opening of your dream date in three heart-racing sentences."
-    }
+      "th": "โพสท่าเซ็กซี่ให้คนรักดู 10 วินาที",
+      "en": "Hold a sexy pose for your partner for 10 seconds."
+    },
+    "durationSeconds": 10
   },
   {
     "id": "g4-adult-dare-medium-seduction-bold-moves-005",
@@ -1118,12 +1161,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "แสดงท่าทางชวนหลง",
-      "en": "Alluring Gesture"
+      "th": "พูด dirty talk แบบไม่กราฟิก",
+      "en": "Non-Graphic Dirty Talk"
     },
     "instruction": {
-      "th": "สาธิตท่าทางหนึ่งอย่างที่คุณคิดว่ามีเสน่ห์โดยไม่สัมผัสใคร",
-      "en": "Demonstrate one gesture you find alluring without touching anyone."
+      "th": "พูดประโยค dirty talk ที่ไม่บรรยายรายละเอียดทางเพศแบบกราฟิก",
+      "en": "Say one dirty-talk line without graphic sexual description."
     }
   },
   {
@@ -1134,14 +1177,13 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "จำลองฉากจีบ",
-      "en": "Flirt Scene"
+      "th": "ชวนเริ่มเล้าโลม",
+      "en": "Initiate Foreplay"
     },
     "instruction": {
-      "th": "เล่นฉากจีบคนรักแบบมั่นใจ 15 วินาที",
-      "en": "Act out a confident flirting scene with your partner for 15 seconds."
-    },
-    "durationSeconds": 15
+      "th": "ชวนคนรักเริ่มช่วงเล้าโลมด้วยประโยคตรง ๆ",
+      "en": "Invite your partner to begin foreplay with a direct line."
+    }
   },
   {
     "id": "g4-adult-dare-medium-seduction-bold-moves-007",
@@ -1151,12 +1193,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "กระซิบสิ่งที่อยากลอง",
-      "en": "A Wish to Try"
+      "th": "บอกจังหวะที่ชอบ",
+      "en": "Preferred Pace"
     },
     "instruction": {
-      "th": "บอกคนรักหนึ่งอย่างเกี่ยวกับบรรยากาศใกล้ชิดที่คุณอยากลอง",
-      "en": "Tell your partner one thing about an intimate atmosphere you'd like to try."
+      "th": "บอกคนรักว่าชอบจังหวะช้าหรือเร็วระหว่างความใกล้ชิด",
+      "en": "Tell your partner whether you prefer a slow or fast pace during intimacy."
     }
   },
   {
@@ -1167,14 +1209,13 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "ยิ้มมุมปาก",
-      "en": "Half-Smile"
+      "th": "สบตาพร้อมกระซิบ",
+      "en": "Gaze and Whisper"
     },
     "instruction": {
-      "th": "ส่งยิ้มมุมปากให้คนรักพร้อมสบตา 8 วินาที",
-      "en": "Give your partner a half-smile while holding eye contact for 8 seconds."
-    },
-    "durationSeconds": 8
+      "th": "สบตาคนรักแล้วกระซิบประโยคยั่วหนึ่งประโยค",
+      "en": "Look into your partner's eyes and whisper one teasing line."
+    }
   },
   {
     "id": "g4-adult-dare-medium-seduction-bold-moves-009",
@@ -1184,13 +1225,14 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "เลือกบทบาทนำ",
-      "en": "Take the Lead"
+      "th": "จำลองท่าเต้นใกล้ชิด",
+      "en": "Close-Dance Move"
     },
     "instruction": {
-      "th": "บอกว่าถ้าเป็นเดตคืนนี้ คุณอยากเป็นฝ่ายวางแผนหรือปล่อยให้อีกฝ่ายนำ",
-      "en": "Say whether you'd lead the plan or let your partner take the lead on tonight's date."
-    }
+      "th": "สาธิตท่าเต้นใกล้ชิด 10 วินาทีโดยไม่สัมผัสตัว",
+      "en": "Demonstrate a close-dance move for 10 seconds without touching."
+    },
+    "durationSeconds": 10
   },
   {
     "id": "g4-adult-dare-medium-seduction-bold-moves-010",
@@ -1200,12 +1242,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "ชวนด้วยประโยคเดียว",
-      "en": "One-Line Invitation"
+      "th": "เชิญขึ้นเตียงอย่างมีเสน่ห์",
+      "en": "Bedroom Invitation"
     },
     "instruction": {
-      "th": "ชวนคนรักไปเดตต่อด้วยประโยคเดียวที่ฟังแล้วใจเต้น",
-      "en": "Invite your partner on a next date with one heart-racing sentence."
+      "th": "ชวนคนรักไปใช้เวลาส่วนตัวด้วยประโยคชัดเจนและมั่นใจ",
+      "en": "Confidently invite your partner to spend private time together."
     }
   },
   {
@@ -1216,12 +1258,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "ชนแก้วหนึ่งช็อตตามสมัครใจ",
-      "en": "One Optional Shot"
+      "th": "จิบหรือเลือกน้ำ",
+      "en": "Optional Sip"
     },
     "instruction": {
-      "th": "หากทุกคนสบายใจและเลือกดื่มแอลกอฮอล์ ให้เลือกช็อตมาตรฐานหนึ่งช็อตหรือเลือกเครื่องดื่มไม่มีแอลกอฮอล์แทน",
-      "en": "If everyone is comfortable choosing alcohol, have one standard shot or choose a non-alcoholic drink instead."
+      "th": "เลือกจิบเครื่องดื่มที่มีสิทธิ์ดื่มตามกฎหมายหนึ่งครั้ง หรือเลือกน้ำเปล่า",
+      "en": "Take one sip of a drink you are legally allowed to have, or choose water."
     }
   },
   {
@@ -1232,12 +1274,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "จิบเครื่องดื่มคู่",
-      "en": "Paired Sip"
+      "th": "ชนแก้วคำสารภาพ",
+      "en": "Confession Toast"
     },
     "instruction": {
-      "th": "เลือกเครื่องดื่มคนละแก้วแล้วจิบพร้อมกันหนึ่งครั้ง หรือเลือกน้ำเปล่าก็ได้",
-      "en": "Choose a drink each and take one sip together, or choose water."
+      "th": "ยกแก้วแล้วพูดความปรารถนาสำหรับค่ำคืนนี้หนึ่งประโยค",
+      "en": "Raise your glass and say one desire for tonight."
     }
   },
   {
@@ -1248,13 +1290,14 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "กล่าวคำชนแก้วสุดแซ่บ",
-      "en": "Bold Toast"
+      "th": "เต้นเพลงยั่ว",
+      "en": "Teasing Song Dance"
     },
     "instruction": {
-      "th": "กล่าวคำชนแก้วที่มั่นใจและชวนยิ้มหนึ่งประโยค",
-      "en": "Give one confident, smile-inducing toast."
-    }
+      "th": "เต้นตามเพลงที่เลือกด้วยท่ายั่วยวน 15 วินาที",
+      "en": "Dance seductively to a song of your choice for 15 seconds."
+    },
+    "durationSeconds": 15
   },
   {
     "id": "g4-adult-dare-medium-wild-party-dares-004",
@@ -1264,14 +1307,13 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "เต้นเพลงโปรด",
-      "en": "Favorite Song Dance"
+      "th": "พูดสิ่งที่อยากลองบนเตียง",
+      "en": "Bedroom Wish"
     },
     "instruction": {
-      "th": "เลือกเพลงที่ชอบแล้วเต้นตามจังหวะ 15 วินาที",
-      "en": "Choose a favorite song and dance to it for 15 seconds."
-    },
-    "durationSeconds": 15
+      "th": "บอกสิ่งหนึ่งที่อยากลองบนเตียงกับคนรัก",
+      "en": "Name one thing you would like to try in bed with a partner."
+    }
   },
   {
     "id": "g4-adult-dare-medium-wild-party-dares-005",
@@ -1281,12 +1323,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "มอบฉายาแซ่บ",
+      "th": "ตั้งฉายาแซ่บ",
       "en": "Spicy Nickname"
     },
     "instruction": {
-      "th": "ตั้งฉายาน่ารักแต่แซ่บให้ตัวเองหนึ่งชื่อ",
-      "en": "Give yourself one cute but spicy nickname."
+      "th": "ตั้งฉายาแซ่บให้ตัวเองแล้วพูดออกมา",
+      "en": "Give yourself a spicy nickname and say it aloud."
     }
   },
   {
@@ -1297,12 +1339,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "เล่าโมเมนต์ใจเต้น",
-      "en": "Butterflies Story"
+      "th": "เล่าโมเมนต์เล้าโลม",
+      "en": "Foreplay Memory"
     },
     "instruction": {
-      "th": "เล่าโมเมนต์ที่ทำให้หัวใจเต้นแรงที่สุดในเดตหนึ่งครั้ง",
-      "en": "Share one dating moment that made your heart race the most."
+      "th": "เล่าโมเมนต์เล้าโลมที่จำได้ชัดเท่าที่ต้องการเปิดเผย",
+      "en": "Share a foreplay memory to whatever level of detail you choose."
     }
   },
   {
@@ -1313,14 +1355,13 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "ท่าประจำตัวชวนหลง",
-      "en": "Signature Move"
+      "th": "แสดงท่าทางเร่าร้อน",
+      "en": "Passionate Gesture"
     },
     "instruction": {
-      "th": "คิดท่าโพสชวนหลงหนึ่งท่าแล้วค้างไว้ 10 วินาที",
-      "en": "Create an alluring signature pose and hold it for 10 seconds."
-    },
-    "durationSeconds": 10
+      "th": "สาธิตท่าทางเร่าร้อนหนึ่งท่าโดยไม่แตะตัวใคร",
+      "en": "Demonstrate one passionate gesture without touching anyone."
+    }
   },
   {
     "id": "g4-adult-dare-medium-wild-party-dares-008",
@@ -1330,12 +1371,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "เลือกเพลงเปิดใจ",
-      "en": "Confession Song"
+      "th": "พูดคำชมส่วนตัว",
+      "en": "Private Compliment"
     },
     "instruction": {
-      "th": "เลือกเพลงหนึ่งเพลงที่เหมาะกับการสารภาพความรู้สึก",
-      "en": "Choose one song that would fit a confession of feelings."
+      "th": "พูดคำชมเรื่องเสน่ห์ทางเพศให้คนรักหนึ่งประโยค",
+      "en": "Give your partner one compliment about their sexual appeal."
     }
   },
   {
@@ -1346,12 +1387,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "ชนแก้วแล้วพัก",
-      "en": "Toast and Pause"
+      "th": "ชวนคุยเรื่องของเล่น",
+      "en": "Adult Toy Conversation"
     },
     "instruction": {
-      "th": "ยกแก้วเครื่องดื่มที่คุณเลือกขึ้นชนแก้วพร้อมคำอวยพรหนึ่งประโยค โดยไม่จำเป็นต้องดื่ม",
-      "en": "Raise your chosen drink for a toast with one short wish; drinking is not required."
+      "th": "ตั้งคำถามหนึ่งข้อเกี่ยวกับของเล่นผู้ใหญ่ที่อยากลองคุยกับคนรัก",
+      "en": "Ask one question about an adult toy you would like to discuss with a partner."
     }
   },
   {
@@ -1362,12 +1403,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "กล่าวชื่นชมคู่เดต",
-      "en": "Date Partner Praise"
+      "th": "พักจากเครื่องดื่ม",
+      "en": "Drink Pause"
     },
     "instruction": {
-      "th": "กล่าวชมคนรักหรือคนที่คุณเลือกหนึ่งอย่างแบบชัดเจนตรงไปตรงมา",
-      "en": "Give your partner or chosen person one clear, direct compliment."
+      "th": "เลือกน้ำเปล่า พัก หรือเปลี่ยนเป็นกิจกรรมอื่นได้ทันที",
+      "en": "Choose water, pause, or switch to another activity."
     }
   },
   {
@@ -1378,12 +1419,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "เผยลุคเดตในฝัน",
-      "en": "Dream Date Look"
+      "th": "ถอดเครื่องประดับ",
+      "en": "Accessory Reveal"
     },
     "instruction": {
-      "th": "บรรยายชุดที่คุณอยากใส่ในเดตที่ทำให้รู้สึกมั่นใจและมีเสน่ห์ที่สุด",
-      "en": "Describe the outfit you'd wear on a date to feel your most confident and attractive."
+      "th": "ถอดเครื่องประดับหนึ่งชิ้นแล้วบอกว่าทำไมถึงเลือกใส่",
+      "en": "Remove one accessory and say why you chose to wear it."
     }
   },
   {
@@ -1394,12 +1435,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "เปิดเผยความชอบส่วนตัว",
-      "en": "Reveal a Preference"
+      "th": "เล่ารสนิยมบนเตียง",
+      "en": "Bedroom Preference"
     },
     "instruction": {
-      "th": "บอกความชอบส่วนตัวหนึ่งอย่างเกี่ยวกับการสัมผัสหรือความใกล้ชิด",
-      "en": "Reveal one personal preference about touch or intimacy."
+      "th": "บอกรสนิยมบนเตียงหนึ่งอย่างที่อยากให้คนรักเข้าใจ",
+      "en": "Share one bedroom preference you want a partner to understand."
     }
   },
   {
@@ -1410,12 +1451,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "โชว์รอยสักที่เลือกเอง",
-      "en": "Chosen Tattoo Reveal"
+      "th": "บอกแฟนตาซีที่สนใจ",
+      "en": "Fantasy Reveal"
     },
     "instruction": {
-      "th": "หากมีรอยสัก ให้เลือกเปิดให้ดูหนึ่งจุดเฉพาะเมื่อคุณสบายใจ หรือเล่าเรื่องเครื่องประดับแทน",
-      "en": "If you have a tattoo, show one only if comfortable, or tell the story of an accessory instead."
+      "th": "เล่าแฟนตาซีทางเพศหนึ่งอย่างโดยไม่ลงรายละเอียดกราฟิก",
+      "en": "Share one sexual fantasy without graphic detail."
     }
   },
   {
@@ -1426,13 +1467,14 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "พูดความต้องการชัด ๆ",
-      "en": "Say What You Want"
+      "th": "โพสท่าบนเตียงสมมติ",
+      "en": "Imaginary Bed Pose"
     },
     "instruction": {
-      "th": "พูดหนึ่งประโยคถึงสิ่งที่คุณอยากให้คนรักทำในเดตหน้า",
-      "en": "Say one sentence about something you'd like your partner to do on your next date."
-    }
+      "th": "โพสท่าเซ็กซี่เหมือนอยู่บนเตียง 10 วินาทีโดยไม่ต้องถอดเสื้อผ้า",
+      "en": "Strike a sexy pose as if on a bed for 10 seconds without removing clothing."
+    },
+    "durationSeconds": 10
   },
   {
     "id": "g4-adult-dare-medium-exposure-boldness-005",
@@ -1442,12 +1484,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "เล่าแฟนตาซีโรแมนติก",
-      "en": "Romantic Fantasy"
+      "th": "พูดความต้องการตรง ๆ",
+      "en": "Direct Bedroom Request"
     },
     "instruction": {
-      "th": "เล่าแฟนตาซีโรแมนติกหนึ่งอย่างที่คุณสบายใจจะแบ่งปัน",
-      "en": "Share one romantic fantasy you're comfortable talking about."
+      "th": "บอกสิ่งที่อยากให้คนรักทำระหว่างเล้าโลมหนึ่งอย่าง",
+      "en": "Name one thing you want a partner to do during foreplay."
     }
   },
   {
@@ -1458,12 +1500,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "ยอมรับจุดที่เขิน",
-      "en": "Admit Your Shy Spot"
+      "th": "บอกจุดสัมผัสโปรด",
+      "en": "Favorite Touch Point"
     },
     "instruction": {
-      "th": "บอกเรื่องหนึ่งที่ทำให้คุณเขินได้ง่ายเมื่ออยู่กับคนรัก",
-      "en": "Name one thing that easily makes you blush around a partner."
+      "th": "บอกบริเวณที่ชอบให้สัมผัสมากที่สุดและเหตุผลสั้น ๆ",
+      "en": "Name your favorite place to be touched and briefly explain why."
     }
   },
   {
@@ -1474,12 +1516,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "ตั้งชื่อชุดพิเศษ",
-      "en": "Special Outfit Name"
+      "th": "เปิดเผยสไตล์ sexting",
+      "en": "Sexting Preference"
     },
     "instruction": {
-      "th": "ตั้งชื่อให้ชุดที่คุณใส่แล้วรู้สึกมีเสน่ห์ที่สุด",
-      "en": "Give a name to the outfit that makes you feel most attractive."
+      "th": "เล่าสไตล์ sexting ที่ชอบโดยไม่ต้องเปิดเผยข้อความจริง",
+      "en": "Describe your preferred sexting style without revealing real messages."
     }
   },
   {
@@ -1490,12 +1532,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "บอกความกล้าหนึ่งอย่าง",
-      "en": "One Bold Move"
+      "th": "เล่าประสบการณ์ของเล่นผู้ใหญ่",
+      "en": "Adult Toy Experience"
     },
     "instruction": {
-      "th": "เล่าการกระทำที่คุณอยากลองในเดตแต่ยังไม่เคยทำ",
-      "en": "Describe one bold move you'd like to try on a date but haven't yet."
+      "th": "เล่าประสบการณ์หรือความสนใจเรื่องของเล่นผู้ใหญ่เท่าที่ต้องการ",
+      "en": "Share as much as you wish about your experience or interest in adult toys."
     }
   },
   {
@@ -1506,12 +1548,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "เลือกคำเรียกส่วนตัว",
-      "en": "Private Pet Name"
+      "th": "บอกขอบเขตบนเตียง",
+      "en": "Bedroom Boundary"
     },
     "instruction": {
-      "th": "คิดคำเรียกหวาน ๆ สำหรับคนรักหนึ่งคำแล้วพูดออกมา",
-      "en": "Invent one sweet private pet name for your partner and say it aloud."
+      "th": "บอกขอบเขตหนึ่งข้อที่ต้องการให้คนรักเคารพระหว่างมีเซ็กซ์",
+      "en": "State one boundary you want a partner to respect during sex."
     }
   },
   {
@@ -1522,12 +1564,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "สารภาพความลับแซ่บ",
-      "en": "Spicy Secret"
+      "th": "เลือกคำพูดชวนใจเต้น",
+      "en": "Turn-On Phrase"
     },
     "instruction": {
-      "th": "เปิดเผยความลับแซ่บ ๆ เกี่ยวกับตัวเองหนึ่งข้อโดยเลือกเล่าเท่าที่สบายใจ",
-      "en": "Reveal one spicy secret about yourself, sharing only as much as feels comfortable."
+      "th": "พูดประโยคหนึ่งที่อยากได้ยินระหว่างช่วงใกล้ชิด",
+      "en": "Say one line you would like to hear during intimacy."
     }
   },
   {
@@ -1538,16 +1580,16 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "จูบปลายจมูก",
-      "en": "Nose Kiss"
+      "th": "จูบใบหู",
+      "en": "Ear Kiss"
     },
     "instruction": {
-      "th": "จูบปลายจมูกคนรักเบา ๆ หนึ่งครั้ง",
-      "en": "Give your partner one gentle kiss on the tip of the nose."
+      "th": "จูบใบหูคนรักหนึ่งครั้ง",
+      "en": "Give your partner one kiss on the ear."
     },
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -1558,17 +1600,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "จับมือแนบอก",
-      "en": "Hand to Heart"
+      "th": "นั่งตัก 10 วินาที",
+      "en": "Lap Sit"
     },
     "instruction": {
-      "th": "จับมือคนรักวางบนอกตัวเองเบา ๆ 5 วินาที",
-      "en": "Gently place your partner's hand over your heart for 5 seconds."
+      "th": "นั่งบนตักคนรัก 10 วินาที",
+      "en": "Sit on your partner's lap for 10 seconds."
     },
-    "durationSeconds": 5,
+    "durationSeconds": 10,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -1579,17 +1621,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "กอดจากด้านหลัง",
-      "en": "Back Hug"
+      "th": "นวดไหล่แล้วกระซิบ",
+      "en": "Massage and Whisper"
     },
     "instruction": {
-      "th": "กอดคนรักจากด้านหลังอย่างนุ่มนวล 8 วินาที",
-      "en": "Give your partner a gentle back hug for 8 seconds."
+      "th": "นวดไหล่คนรัก 10 วินาทีแล้วกระซิบคำชวนใจเต้น",
+      "en": "Massage your partner's shoulders for 10 seconds, then whisper a heart-racing line."
     },
-    "durationSeconds": 8,
+    "durationSeconds": 10,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -1600,17 +1642,18 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "จูบขมับอย่างอ่อนโยน",
-      "en": "Gentle Temple Kiss"
+      "th": "จูบซอกคอ",
+      "en": "Partner Neck Kiss"
     },
     "instruction": {
-      "th": "จูบขมับคนรักเบา ๆ หนึ่งครั้ง",
-      "en": "Give your partner one gentle kiss on the temple."
+      "th": "จูบซอกคอคนรัก 5 วินาที",
+      "en": "Kiss your partner's neck for 5 seconds."
     },
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
-    }
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
+    },
+    "durationSeconds": 5
   },
   {
     "id": "g4-adult-dare-medium-group-partner-dares-005",
@@ -1620,12 +1663,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "กระซิบความรู้สึก",
-      "en": "Whisper Your Feelings"
+      "th": "กอดจากด้านหลัง",
+      "en": "Back Hug"
     },
     "instruction": {
-      "th": "กระซิบบอกคนรักหนึ่งประโยคว่าช่วงเวลาแบบไหนทำให้คุณรู้สึกใกล้ชิดที่สุด",
-      "en": "Whisper one sentence to your partner about what makes you feel closest to them."
+      "th": "กอดคนรักจากด้านหลัง 10 วินาที",
+      "en": "Give your partner a back hug for 10 seconds."
+    },
+    "durationSeconds": 10,
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -1636,12 +1684,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "กระซิบความปรารถนา",
-      "en": "Whisper a Desire"
+      "th": "จูบข้อมือ",
+      "en": "Wrist Kiss"
     },
     "instruction": {
-      "th": "กระซิบบอกคนรักหนึ่งอย่างที่คุณอยากทำร่วมกันในคืนพิเศษ",
-      "en": "Whisper one thing you'd like to do together on a special night."
+      "th": "จูบข้อมือคนรักแล้วสบตา 5 วินาที",
+      "en": "Kiss your partner's wrist and hold eye contact for 5 seconds."
+    },
+    "durationSeconds": 5,
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -1652,12 +1705,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "เล่าความทรงจำที่ชอบ",
-      "en": "Favorite Intimate Memory"
+      "th": "โอบเอวแล้วเต้น",
+      "en": "Waist Hold Dance"
     },
     "instruction": {
-      "th": "เล่าความทรงจำใกล้ชิดกับคนรักที่คุณยังยิ้มทุกครั้งเมื่อนึกถึง",
-      "en": "Share an intimate memory with your partner that still makes you smile."
+      "th": "โอบเอวคนรักแล้วเต้นช้า ๆ 10 วินาที",
+      "en": "Hold your partner by the waist and slow-dance for 10 seconds."
+    },
+    "durationSeconds": 10,
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -1668,17 +1726,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "จูบมือแล้วสบตา",
-      "en": "Kiss and Look"
+      "th": "ลูบต้นแขน",
+      "en": "Arm Caress"
     },
     "instruction": {
-      "th": "จูบมือคนรักแล้วสบตากัน 5 วินาที",
-      "en": "Kiss your partner's hand, then hold eye contact for 5 seconds."
+      "th": "ลูบต้นแขนคนรักช้า ๆ 5 วินาที",
+      "en": "Caress your partner's upper arm for 5 seconds."
     },
     "durationSeconds": 5,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -1689,12 +1747,16 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "ส่งคำถามแสนซน",
-      "en": "Playful Question"
+      "th": "จูบแนวกราม",
+      "en": "Jawline Kiss"
     },
     "instruction": {
-      "th": "ถามคนรักหนึ่งคำถามแสนซนเกี่ยวกับเดตหรือความใกล้ชิด",
-      "en": "Ask your partner one mischievous question about dating or intimacy."
+      "th": "จูบแนวกรามคนรักหนึ่งครั้ง",
+      "en": "Give your partner one kiss along the jawline."
+    },
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -1705,16 +1767,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "กอดแล้วกระซิบ",
-      "en": "Hug and Whisper"
+      "th": "กระซิบข้างหู",
+      "en": "Ear Whisper"
     },
     "instruction": {
-      "th": "กอดคนรักเบา ๆ แล้วกระซิบคำหวานหนึ่งประโยค",
-      "en": "Give your partner a gentle hug and whisper one sweet sentence."
-    },
-    "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "กระซิบคำยั่วข้างหูคนรักโดยไม่ต้องสัมผัสส่วนอื่น",
+      "en": "Whisper a teasing line near your partner's ear without touching elsewhere."
     }
   },
   {
@@ -1725,17 +1783,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "จูบซอกคอ 10 วินาที",
-      "en": "Ten-Second Neck Kiss"
+      "th": "French Kiss 10 วินาที",
+      "en": "Ten-Second French Kiss"
     },
     "instruction": {
-      "th": "จูบซอกคอคนรักหรือคนทางขวา 10 วินาที",
-      "en": "Kiss your partner or the person on your right on the neck for 10 seconds."
+      "th": "จูบ French Kiss กับคนรัก 10 วินาที",
+      "en": "Share a French kiss with your partner for 10 seconds."
     },
     "durationSeconds": 10,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -1746,17 +1804,18 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "จูบหลังใบหู",
-      "en": "Behind-the-Ear Kiss"
+      "th": "จูบไล้ไหปลาร้า",
+      "en": "Collarbone Kiss and Trace"
     },
     "instruction": {
-      "th": "จูบหลังใบหูคนรักเบา ๆ หนึ่งครั้ง",
-      "en": "Give your partner one gentle kiss behind the ear."
+      "th": "จูบแล้วไล้ปลายนิ้วตามแนวไหปลาร้าคนรัก 10 วินาที",
+      "en": "Kiss and trace your fingertips along your partner's collarbone for 10 seconds."
     },
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
-    }
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
+    },
+    "durationSeconds": 10
   },
   {
     "id": "g4-adult-dare-high-touch-tease-003",
@@ -1766,17 +1825,18 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "จูบปากอย่างนุ่มนวล",
-      "en": "Soft Lip Kiss"
+      "th": "จูบซอกคอเร่าร้อน",
+      "en": "Passionate Neck Kiss"
     },
     "instruction": {
-      "th": "จูบปากคนรักอย่างนุ่มนวลหนึ่งครั้ง",
-      "en": "Give your partner one gentle kiss on the lips."
+      "th": "จูบซอกคอคนรัก 10 วินาที",
+      "en": "Kiss your partner's neck for 10 seconds."
     },
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
-    }
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
+    },
+    "durationSeconds": 10
   },
   {
     "id": "g4-adult-dare-high-touch-tease-004",
@@ -1786,17 +1846,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "วางมือบนเอวแล้วสบตา",
-      "en": "Waist Hold and Gaze"
+      "th": "จูบหลังใบหู",
+      "en": "Behind-the-Ear Kiss"
     },
     "instruction": {
-      "th": "วางมือบนเอวคนรักอย่างนุ่มนวลพร้อมสบตา 10 วินาที",
-      "en": "Gently place your hand on your partner's waist while holding eye contact for 10 seconds."
+      "th": "จูบหลังใบหูคนรักแล้วไล้ปลายนิ้วที่ต้นคอ 5 วินาที",
+      "en": "Kiss behind your partner's ear and trace the nape with your fingertips for 5 seconds."
     },
-    "durationSeconds": 10,
+    "durationSeconds": 5,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -1807,17 +1867,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "ไล้นิ้วบนต้นแขน",
-      "en": "Slow Arm Trace"
+      "th": "สัมผัสต้นขาด้านนอก",
+      "en": "Outer-Thigh Touch"
     },
     "instruction": {
-      "th": "ไล้นิ้วบนต้นแขนคนรักช้า ๆ 10 วินาที",
-      "en": "Slowly trace your fingertips along your partner's upper arm for 10 seconds."
+      "th": "วางมือบนต้นขาด้านนอกของคนรัก 10 วินาที",
+      "en": "Place your hand on your partner's outer thigh for 10 seconds."
     },
     "durationSeconds": 10,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -1828,17 +1888,18 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "จูบหัวไหล่",
-      "en": "Shoulder-Line Kiss"
+      "th": "โอบเอวแนบชิด",
+      "en": "Close Waist Hold"
     },
     "instruction": {
-      "th": "จูบหัวไหล่คนรักเบา ๆ หนึ่งครั้ง",
-      "en": "Give your partner one gentle kiss on the shoulder."
+      "th": "โอบเอวคนรักแล้วดึงเข้ามาใกล้ 10 วินาที",
+      "en": "Hold your partner by the waist and draw them close for 10 seconds."
     },
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
-    }
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
+    },
+    "durationSeconds": 10
   },
   {
     "id": "g4-adult-dare-high-touch-tease-007",
@@ -1848,17 +1909,16 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "ประคองท้ายทอย",
-      "en": "Nape Hold"
+      "th": "จูบหัวไหล่ไล่ถึงไหปลาร้า",
+      "en": "Shoulder-to-Collarbone Kiss"
     },
     "instruction": {
-      "th": "ประคองท้ายทอยคนรักอย่างอ่อนโยนแล้วมองตา 5 วินาที",
-      "en": "Gently rest your hand at your partner's nape and look into their eyes for 5 seconds."
+      "th": "จูบจากหัวไหล่ไล่ขึ้นถึงแนวไหปลาร้าคนรัก",
+      "en": "Kiss from your partner's shoulder up to the collarbone."
     },
-    "durationSeconds": 5,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -1869,17 +1929,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "สัมผัสแนวไหปลาร้า",
-      "en": "Collarbone Trace"
+      "th": "นวดต้นคอ",
+      "en": "Nape Massage"
     },
     "instruction": {
-      "th": "ใช้ปลายนิ้วไล้ตามแนวไหปลาร้าของคนรักอย่างแผ่วเบา 5 วินาที",
-      "en": "Gently trace along your partner's collarbone with one fingertip for 5 seconds."
+      "th": "นวดต้นคอคนรัก 15 วินาที",
+      "en": "Massage your partner's nape for 15 seconds."
     },
-    "durationSeconds": 5,
+    "durationSeconds": 15,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -1890,17 +1950,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "โอบกอดแนบชิด",
-      "en": "Close Embrace"
+      "th": "จูบข้อมือแล้วดึงเข้าใกล้",
+      "en": "Wrist Kiss and Draw Close"
     },
     "instruction": {
-      "th": "โอบกอดคนรักแนบชิด 15 วินาที",
-      "en": "Hold your partner in a close embrace for 15 seconds."
+      "th": "จูบข้อมือคนรักแล้วดึงมือเข้ามาใกล้ตัว 5 วินาที",
+      "en": "Kiss your partner's wrist and draw their hand close for 5 seconds."
     },
-    "durationSeconds": 15,
+    "durationSeconds": 5,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -1911,17 +1971,18 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "จูบข้อมือ",
-      "en": "Wrist Kiss"
+      "th": "กอดแนบชิด",
+      "en": "Close Embrace"
     },
     "instruction": {
-      "th": "จูบข้อมือคนรักหนึ่งครั้งแล้วกระซิบคำหวาน",
-      "en": "Kiss your partner's wrist once and whisper something sweet."
+      "th": "กอดคนรักแนบชิด 15 วินาที",
+      "en": "Hold your partner in a close embrace for 15 seconds."
     },
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
-    }
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
+    },
+    "durationSeconds": 15
   },
   {
     "id": "g4-adult-dare-high-seduction-bold-moves-001",
@@ -1931,12 +1992,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "บอกความต้องการแบบตรง",
-      "en": "Direct Desire"
+      "th": "Lap Dance 15 วินาที",
+      "en": "Fifteen-Second Lap Dance"
     },
     "instruction": {
-      "th": "พูดกับคนรักตรง ๆ ว่าคุณอยากให้ค่ำคืนนี้มีบรรยากาศแบบไหน",
-      "en": "Tell your partner directly what kind of mood you'd like for tonight."
+      "th": "เต้น Lap Dance บนตักคนรัก 15 วินาที",
+      "en": "Perform a lap dance on your partner's lap for 15 seconds."
+    },
+    "durationSeconds": 15,
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -1947,13 +2013,14 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "เดินยั่วอย่างมั่นใจ",
-      "en": "Confident Seductive Walk"
+      "th": "เต้นยั่วยวนหน้าเตียง",
+      "en": "Bedside Tease Dance"
     },
     "instruction": {
-      "th": "เดินเข้าหาคนรักอย่างมั่นใจช้า ๆ แล้วหยุดในระยะที่ทั้งคู่สบายใจ",
-      "en": "Walk slowly and confidently toward your partner, stopping at a distance comfortable for both."
-    }
+      "th": "เต้นยั่วยวนข้างเตียง 15 วินาทีโดยไม่สัมผัสใคร",
+      "en": "Perform a seductive dance beside the bed for 15 seconds without touching anyone."
+    },
+    "durationSeconds": 15
   },
   {
     "id": "g4-adult-dare-high-seduction-bold-moves-003",
@@ -1963,12 +2030,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "กระซิบประโยคเร่าร้อน",
-      "en": "Passionate Whisper"
+      "th": "กระซิบ dirty talk",
+      "en": "Dirty-Talk Whisper"
     },
     "instruction": {
-      "th": "กระซิบประโยคยั่วเย้าที่คุณแต่งเองให้คนรักฟัง",
-      "en": "Whisper an original seductive line to your partner."
+      "th": "กระซิบประโยค dirty talk ที่ตรงไปตรงมาแต่ไม่บรรยายภาพทางเพศแบบกราฟิก",
+      "en": "Whisper a direct dirty-talk line without graphic sexual description."
     }
   },
   {
@@ -1979,14 +2046,13 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "เต้นยั่วยวน 15 วินาที",
-      "en": "Fifteen-Second Tease"
+      "th": "ชวนเริ่มเล้าโลม",
+      "en": "Initiate Foreplay"
     },
     "instruction": {
-      "th": "เต้นยั่วยวน 15 วินาทีโดยไม่สัมผัสใคร",
-      "en": "Perform a seductive dance for 15 seconds without touching anyone."
-    },
-    "durationSeconds": 15
+      "th": "สบตาคนรักแล้วชวนเริ่มเล้าโลมด้วยประโยคชัดเจน",
+      "en": "Look into your partner's eyes and invite them to begin foreplay with a clear line."
+    }
   },
   {
     "id": "g4-adult-dare-high-seduction-bold-moves-005",
@@ -1996,13 +2062,14 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "บอกจุดที่ดึงดูดใจ",
-      "en": "Name Your Attraction"
+      "th": "โชว์ท่าเต้นบนตักแบบไม่สัมผัส",
+      "en": "Lap-Dance Tease"
     },
     "instruction": {
-      "th": "บอกคนรักว่าจุดไหนในบุคลิกหรือท่าทางของเขาทำให้คุณใจเต้น",
-      "en": "Tell your partner which part of their personality or mannerisms makes your heart race."
-    }
+      "th": "สาธิตท่าเต้น Lap Dance ข้างคนรักโดยไม่ขึ้นนั่งบนตัก 15 วินาที",
+      "en": "Demonstrate a lap-dance move beside your partner without sitting on their lap for 15 seconds."
+    },
+    "durationSeconds": 15
   },
   {
     "id": "g4-adult-dare-high-seduction-bold-moves-006",
@@ -2012,12 +2079,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "จำลองฉากชวนขึ้นห้อง",
-      "en": "Private-Date Scene"
+      "th": "กระซิบความต้องการตรง ๆ",
+      "en": "Direct Desire Whisper"
     },
     "instruction": {
-      "th": "เล่นบทชวนคนรักไปใช้เวลาส่วนตัวด้วยกันอย่างมั่นใจและสุภาพ",
-      "en": "Act out confidently and respectfully inviting your partner to spend private time together."
+      "th": "กระซิบบอกคนรักว่าต้องการสัมผัสแบบไหนในค่ำคืนนี้",
+      "en": "Whisper to your partner what kind of touch you want tonight."
     }
   },
   {
@@ -2028,14 +2095,13 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "กระซิบคำท้าแสนซน",
-      "en": "Whisper a Playful Challenge"
+      "th": "โพสท่าชวนขึ้นเตียง",
+      "en": "Bedroom Invitation Pose"
     },
     "instruction": {
-      "th": "กระซิบคำท้าเชิงหยอกล้อให้คนรัก แล้วเปิดโอกาสให้อีกฝ่ายตอบกลับด้วยประโยคที่มั่นใจ",
-      "en": "Whisper a teasing challenge to your partner, then invite them to answer with a confident line."
-    },
-    "durationSeconds": 12
+      "th": "โพสท่าชวนใจเต้นแล้วชวนคนรักไปใช้เวลาส่วนตัว",
+      "en": "Strike a heart-racing pose and invite your partner to spend private time together."
+    }
   },
   {
     "id": "g4-adult-dare-high-seduction-bold-moves-008",
@@ -2045,12 +2111,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "เลือกบทบาทที่อยากลอง",
-      "en": "Choose a Role"
+      "th": "จ้องตาพร้อม dirty talk",
+      "en": "Dirty-Talk Eye Contact"
     },
     "instruction": {
-      "th": "บอกคนรักว่าคุณอยากลองเป็นฝ่ายนำหรือปล่อยให้อีกฝ่ายนำในช่วงเวลาใกล้ชิด",
-      "en": "Tell your partner whether you'd like to lead or let them lead during an intimate moment."
+      "th": "สบตาคนรักแล้วพูด dirty talk หนึ่งประโยค",
+      "en": "Hold your partner's gaze and say one dirty-talk line."
     }
   },
   {
@@ -2061,13 +2127,14 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "ชวนเดตแบบไม่อ้อมค้อม",
-      "en": "No-Hesitation Invite"
+      "th": "จำลองฉากจูบ",
+      "en": "Kiss Scene"
     },
     "instruction": {
-      "th": "ชวนคนรักไปเดตต่อด้วยคำพูดที่ชัดเจนและมั่นใจ",
-      "en": "Invite your partner on another date with clear, confident words."
-    }
+      "th": "เล่นฉากก่อนจูบแบบภาพยนตร์กับคนรัก 10 วินาที โดยหยุดก่อนสัมผัสจริง",
+      "en": "Act out a movie-style moment before a kiss with your partner for 10 seconds, stopping before actual contact."
+    },
+    "durationSeconds": 10
   },
   {
     "id": "g4-adult-dare-high-seduction-bold-moves-010",
@@ -2077,12 +2144,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "สารภาพแรงดึงดูด",
-      "en": "Confess the Chemistry"
+      "th": "ชวนลองแฟนตาซี",
+      "en": "Fantasy Invitation"
     },
     "instruction": {
-      "th": "สบตาคนรักแล้วบอกตรง ๆ ว่าอะไรทำให้คุณรู้สึกมีแรงดึงดูดกับเขา",
-      "en": "Look into your partner's eyes and tell them directly what creates chemistry for you."
+      "th": "พูดชวนคนรักคุยเรื่องแฟนตาซีทางเพศหนึ่งอย่างอย่างตรงไปตรงมา",
+      "en": "Directly invite your partner to discuss one sexual fantasy."
     }
   },
   {
@@ -2093,12 +2160,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "หนึ่งช็อตหรือทางเลือกอื่น",
-      "en": "One Standard Shot or Alternative"
+      "th": "จิบตามกฎหมายหรือพัก",
+      "en": "Legal Sip or Pause"
     },
     "instruction": {
-      "th": "หากคุณเลือกดื่มและสบายใจ ให้ดื่มช็อตมาตรฐานหนึ่งช็อต หรือเลือกเครื่องดื่มไม่มีแอลกอฮอล์ น้ำ หรือพักแทน",
-      "en": "If you choose to drink and feel comfortable, have one standard shot, or choose a non-alcoholic drink, water, or a pause instead."
+      "th": "เลือกจิบเครื่องดื่มที่มีสิทธิ์ดื่มตามกฎหมายหนึ่งครั้ง น้ำเปล่า หรือพักได้",
+      "en": "Choose one sip of a drink you are legally allowed to have, water, or a pause."
     }
   },
   {
@@ -2109,12 +2176,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "ชนแก้วคู่รัก",
-      "en": "Couple's Toast"
+      "th": "กล่าวคำสารภาพเร่าร้อน",
+      "en": "Passionate Confession"
     },
     "instruction": {
-      "th": "ชนแก้วกับคนรักแล้วกล่าวคำอวยพรส่วนตัวหนึ่งประโยค",
-      "en": "Share a toast with your partner and give one personal wish."
+      "th": "พูดคำสารภาพทางเพศหนึ่งประโยคโดยไม่เปิดเผยข้อมูลส่วนตัวของคนอื่น",
+      "en": "Give one sexual confession without revealing anyone else's private information."
     }
   },
   {
@@ -2125,13 +2192,14 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "จิบช้า ๆ ตามใจ",
-      "en": "One Comfortable Sip"
+      "th": "เต้นปิดเพลงยั่วยวน",
+      "en": "Seductive Finale Dance"
     },
     "instruction": {
-      "th": "เลือกจิบเครื่องดื่มที่คุณสบายใจหนึ่งครั้งโดยไม่ต้องดื่มต่อ",
-      "en": "Take one sip of a drink you're comfortable with; there is no need to continue drinking."
-    }
+      "th": "เต้นยั่วยวนตามเพลงที่เลือก 20 วินาที",
+      "en": "Dance seductively to a song of your choice for 20 seconds."
+    },
+    "durationSeconds": 20
   },
   {
     "id": "g4-adult-dare-high-wild-party-dares-004",
@@ -2141,14 +2209,13 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "เต้นปิดเพลง",
-      "en": "Final Song Dance"
+      "th": "บอกความต้องการบนเตียง",
+      "en": "Bedroom Desire"
     },
     "instruction": {
-      "th": "เต้นกับเพลงที่กลุ่มเลือก 20 วินาทีในสไตล์ที่มั่นใจที่สุด",
-      "en": "Dance to a song chosen by the group for 20 seconds in your most confident style."
-    },
-    "durationSeconds": 20
+      "th": "บอกความต้องการบนเตียงหนึ่งอย่างที่อยากให้คนรักรับรู้",
+      "en": "State one bedroom desire you want a partner to know."
+    }
   },
   {
     "id": "g4-adult-dare-high-wild-party-dares-005",
@@ -2158,12 +2225,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "กล่าวคำสารภาพแซ่บ",
-      "en": "Spicy Confession Toast"
+      "th": "ตั้งชื่อแฟนตาซีแรง ๆ",
+      "en": "Bold Fantasy Title"
     },
     "instruction": {
-      "th": "กล่าวคำสารภาพแซ่บ ๆ เกี่ยวกับตัวเองหนึ่งประโยคโดยไม่เปิดเผยข้อมูลของคนอื่น",
-      "en": "Give one spicy confession about yourself without exposing anyone else's private information."
+      "th": "ตั้งชื่อแฟนตาซีทางเพศที่กล้าที่สุดหนึ่งชื่อโดยไม่เล่ารายละเอียดกราฟิก",
+      "en": "Give your boldest sexual fantasy a title without graphic details."
     }
   },
   {
@@ -2174,12 +2241,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "ตั้งชื่อคืนสุดเร่าร้อน",
-      "en": "Passionate Night Title"
+      "th": "กล่าวคำชมส่วนที่เซ็กซี่",
+      "en": "Sexiest Feature Compliment"
     },
     "instruction": {
-      "th": "ตั้งชื่อให้ค่ำคืนนี้เหมือนชื่อภาพยนตร์โรแมนติกเร่าร้อน",
-      "en": "Give tonight a title like a passionate romantic movie."
+      "th": "บอกส่วนที่เซ็กซี่ที่สุดของคนรักหนึ่งอย่างแบบตรงไปตรงมา",
+      "en": "Directly name one of your partner's sexiest features."
     }
   },
   {
@@ -2190,14 +2257,13 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "ท่าโพสปกนิตยสาร",
-      "en": "Magazine Cover Pose"
+      "th": "พูดประโยค sexting",
+      "en": "Sexting Line"
     },
     "instruction": {
-      "th": "โพสท่าเหมือนขึ้นปกนิตยสารแนวเซ็กซี่ค้างไว้ 10 วินาที",
-      "en": "Hold a pose as if appearing on a sensual magazine cover for 10 seconds."
-    },
-    "durationSeconds": 10
+      "th": "แต่งประโยค sexting ที่กล้าตรงไปตรงมาแต่ไม่กราฟิกแล้วอ่านออกเสียง",
+      "en": "Write a bold but non-graphic sexting line and read it aloud."
+    }
   },
   {
     "id": "g4-adult-dare-high-wild-party-dares-008",
@@ -2207,12 +2273,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "เลือกเพลงเปิดเผยใจ",
-      "en": "Open-Heart Song"
+      "th": "ชนแก้วแบบเร่าร้อน",
+      "en": "Passionate Toast"
     },
     "instruction": {
-      "th": "เลือกเพลงหนึ่งเพลงที่บอกความต้องการในความรักของคุณได้ดีที่สุด",
-      "en": "Choose one song that best expresses what you want in love."
+      "th": "ยกแก้วแล้วกล่าวคำชนแก้วที่สื่อถึงความปรารถนาโดยไม่ต้องดื่ม",
+      "en": "Raise your glass and give a toast about desire; drinking is not required."
     }
   },
   {
@@ -2223,12 +2289,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "กล่าวคำชมแบบกล้า",
-      "en": "Bold Compliment"
+      "th": "เลือกเพลงปลุกอารมณ์",
+      "en": "Turn-On Song"
     },
     "instruction": {
-      "th": "พูดคำชมที่กล้าตรงไปตรงมาให้คนที่คุณเลือกหนึ่งประโยค",
-      "en": "Give your chosen person one bold, direct compliment."
+      "th": "เลือกเพลงหนึ่งเพลงที่ทำให้นึกถึงความใกล้ชิดบนเตียง",
+      "en": "Choose one song that makes you think of bedroom intimacy."
     }
   },
   {
@@ -2239,12 +2305,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "ชนแก้วแบบไม่ต้องดื่ม",
-      "en": "No-Drink Toast"
+      "th": "ประกาศขอบเขต",
+      "en": "Boundary Statement"
     },
     "instruction": {
-      "th": "ยกแก้วน้ำหรือเครื่องดื่มที่เลือกเองแล้วกล่าวคำอวยพรแบบเร่าร้อน",
-      "en": "Raise water or any drink you choose and give a passionate toast."
+      "th": "พูดขอบเขตหนึ่งข้อที่ต้องการให้เคารพทุกครั้งบนเตียง",
+      "en": "State one boundary you want respected every time in bed."
     }
   },
   {
@@ -2255,16 +2321,16 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "ถอดเสื้อคลุมพร้อมความมั่นใจ",
-      "en": "Confident Outer-Layer Reveal"
+      "th": "ถอดเสื้อผ้าชั้นนอกหนึ่งชิ้น",
+      "en": "Remove One Outer Layer"
     },
     "instruction": {
-      "th": "ถอดเสื้อคลุมชั้นนอกหนึ่งชิ้นอย่างมั่นใจ แล้วเลือกสวมกลับได้ทันที",
-      "en": "Confidently remove one outer layer of clothing, and put it back on whenever you wish."
+      "th": "ถอดเสื้อผ้าชั้นนอกหนึ่งชิ้น โดยไม่ถอดชุดชั้นใน และสวมกลับได้ทันที",
+      "en": "Remove one outer clothing layer, never underwear, and put it back on whenever you wish."
     },
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -2275,13 +2341,14 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "เล่ารสนิยมที่ชัดเจน",
-      "en": "Clear Preference"
+      "th": "โพสท่าบนเตียง",
+      "en": "Bed Pose"
     },
     "instruction": {
-      "th": "บอกรสนิยมทางเพศหรือความใกล้ชิดหนึ่งอย่างที่คุณสบายใจจะเปิดเผย",
-      "en": "Share one sexual or intimacy preference you're comfortable revealing."
-    }
+      "th": "ขึ้นไปโพสท่าเซ็กซี่บนเตียง 15 วินาทีโดยไม่ต้องถอดเสื้อผ้า",
+      "en": "Strike a sexy pose on the bed for 15 seconds without removing clothing."
+    },
+    "durationSeconds": 15
   },
   {
     "id": "g4-adult-dare-high-exposure-boldness-003",
@@ -2291,12 +2358,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "เปิดเผยจุดอ่อนไหว",
-      "en": "Sensitive Spot Reveal"
+      "th": "บอกรสนิยมทางเพศตรง ๆ",
+      "en": "Direct Sexual Preference"
     },
     "instruction": {
-      "th": "บอกบริเวณที่อ่อนไหวต่อสัมผัสที่สุดของคุณโดยไม่ต้องให้ใครแตะ",
-      "en": "Name your most touch-sensitive area without anyone needing to touch it."
+      "th": "บอกรสนิยมทางเพศหนึ่งอย่างที่อยากให้คนรักรู้",
+      "en": "State one sexual preference you want a partner to know."
     }
   },
   {
@@ -2307,12 +2374,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "เล่าแฟนตาซีที่อยากลอง",
-      "en": "Fantasy to Explore"
+      "th": "เปิดเผยจุดเสียว",
+      "en": "Erogenous Zone Reveal"
     },
     "instruction": {
-      "th": "เล่าแฟนตาซีทางเพศหนึ่งอย่างที่อยากพูดคุยกับคนรัก",
-      "en": "Share one sexual fantasy you'd like to discuss with a partner."
+      "th": "บอก erogenous zone ที่ชอบที่สุดและอยากให้สัมผัสแบบไหน",
+      "en": "Name your favorite erogenous zone and how you like it touched."
     }
   },
   {
@@ -2323,12 +2390,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "พูดคำขอแบบตรงไปตรงมา",
-      "en": "Direct Request"
+      "th": "พูดแฟนตาซีที่อยากลอง",
+      "en": "Fantasy to Explore"
     },
     "instruction": {
-      "th": "พูดคำขอเกี่ยวกับช่วงเวลาใกล้ชิดที่คุณอยากให้คนรักรับรู้หนึ่งข้อ",
-      "en": "Make one direct request about intimacy that you'd like your partner to know."
+      "th": "เล่าแฟนตาซีทางเพศที่อยากลองหนึ่งเรื่องโดยไม่ลงรายละเอียดกราฟิก",
+      "en": "Share one sexual fantasy you want to explore without graphic detail."
     }
   },
   {
@@ -2339,12 +2406,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "บอกสิ่งที่ทำให้ใจเต้น",
-      "en": "What Turns You On"
+      "th": "สารภาพความต้องการ",
+      "en": "Confess a Desire"
     },
     "instruction": {
-      "th": "บอกสิ่งหนึ่งที่ทำให้คุณรู้สึกมีอารมณ์หรือใจเต้นแรงได้ทันที",
-      "en": "Name one thing that immediately builds your excitement or arousal."
+      "th": "พูดความต้องการทางเพศที่เก็บไว้มานานหนึ่งอย่าง",
+      "en": "State one sexual desire you have kept to yourself for a long time."
     }
   },
   {
@@ -2355,12 +2422,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "เปิดเผยความกล้าในอดีต",
-      "en": "Past Bold Move"
+      "th": "บอกสไตล์ sexting",
+      "en": "Sexting Preference"
     },
     "instruction": {
-      "th": "เล่าการกระทำที่กล้าที่สุดที่คุณเคยทำในเรื่องความรักหรือเซ็กซ์",
-      "en": "Share the boldest thing you've done in love or sex."
+      "th": "บอกข้อความ sexting แบบที่อยากได้รับมากที่สุดโดยไม่ต้องอ่านข้อความจริง",
+      "en": "Describe the sexting message you most want to receive without reading a real message."
     }
   },
   {
@@ -2371,12 +2438,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "ตั้งชื่อแฟนตาซี",
-      "en": "Fantasy Name"
+      "th": "พูดเรื่องของเล่นผู้ใหญ่",
+      "en": "Adult Toy Confession"
     },
     "instruction": {
-      "th": "ตั้งชื่อแฟนตาซีทางเพศหนึ่งเรื่องของคุณโดยไม่ต้องเล่ารายละเอียด",
-      "en": "Give one of your sexual fantasies a title without describing the details."
+      "th": "บอกของเล่นผู้ใหญ่ที่เคยใช้หรืออยากลองหนึ่งชนิด",
+      "en": "Name one adult toy you have used or would like to try."
     }
   },
   {
@@ -2387,12 +2454,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "เล่าคำพูดที่ชอบ",
-      "en": "Favorite Words"
+      "th": "บอกสิ่งที่ทำให้ถึงจุดสุดยอด",
+      "en": "Orgasm Preference"
     },
     "instruction": {
-      "th": "บอกคำพูดหรือประโยคที่ทำให้คุณรู้สึกถูกยั่วยวนที่สุด",
-      "en": "Name the words or phrase that make you feel most seduced."
+      "th": "บอกปัจจัยหนึ่งอย่างที่ช่วยให้ถึงจุดสุดยอด โดยไม่ต้องลงรายละเอียดกราฟิก",
+      "en": "Name one factor that helps you reach orgasm without graphic detail."
     }
   },
   {
@@ -2403,12 +2470,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "บอกขอบเขตที่ชัดเจน",
-      "en": "Clear Boundary"
+      "th": "เปิดเผยขอบเขตบนเตียง",
+      "en": "Bedroom Boundary"
     },
     "instruction": {
-      "th": "บอกขอบเขตหนึ่งข้อที่สำคัญกับคุณมากในเรื่องความใกล้ชิด",
-      "en": "Name one boundary that matters deeply to you around intimacy."
+      "th": "บอกสิ่งหนึ่งที่ต้องการให้คนรักหยุดหรือหลีกเลี่ยงบนเตียง",
+      "en": "Name one thing you want a partner to stop or avoid in bed."
     }
   },
   {
@@ -2419,17 +2486,18 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "จูบฝ่ามืออย่างแผ่วเบา",
-      "en": "Soft Palm Kiss"
+      "th": "French Kiss 10 วินาที",
+      "en": "Ten-Second French Kiss"
     },
     "instruction": {
-      "th": "จูบฝ่ามือคนรักหนึ่งครั้ง แล้วค่อย ๆ วางมือลงอย่างนุ่มนวล",
-      "en": "Give your partner one gentle kiss on the palm, then softly lower their hand."
+      "th": "จูบ French Kiss กับคนรัก 10 วินาที",
+      "en": "Share a French kiss with your partner for 10 seconds."
     },
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
-    }
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
+    },
+    "durationSeconds": 10
   },
   {
     "id": "g4-adult-dare-high-group-partner-dares-002",
@@ -2439,17 +2507,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "กอดแน่น 15 วินาที",
-      "en": "Fifteen-Second Hug"
+      "th": "นั่งตักแล้วสบตา",
+      "en": "Lap Sit and Gaze"
     },
     "instruction": {
-      "th": "กอดคนรักอย่างอบอุ่น 15 วินาที",
-      "en": "Give your partner a warm hug for 15 seconds."
+      "th": "นั่งบนตักคนรัก 10 วินาทีแล้วสบตากัน",
+      "en": "Sit on your partner's lap for 10 seconds and make eye contact."
     },
-    "durationSeconds": 15,
+    "durationSeconds": 10,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -2460,17 +2528,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "จูบซอกคอคนรัก",
-      "en": "Partner Neck Kiss"
+      "th": "เต้น Lap Dance",
+      "en": "Partner Lap Dance"
     },
     "instruction": {
-      "th": "จูบซอกคอคนรักเบา ๆ 5 วินาที",
-      "en": "Give your partner a gentle kiss on the neck for 5 seconds."
+      "th": "เต้น Lap Dance บนตักคนรัก 15 วินาที",
+      "en": "Perform a lap dance on your partner's lap for 15 seconds."
     },
-    "durationSeconds": 5,
+    "durationSeconds": 15,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -2481,17 +2549,18 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "จับมือแล้วกระซิบ",
-      "en": "Hand Hold Whisper"
+      "th": "จูบไล้ไหปลาร้า",
+      "en": "Collarbone Kiss and Trace"
     },
     "instruction": {
-      "th": "จับมือคนรักแล้วกระซิบประโยคที่ทำให้เขารู้สึกพิเศษ",
-      "en": "Hold your partner's hand and whisper something that makes them feel special."
+      "th": "จูบแล้วไล้ปลายนิ้วตามแนวไหปลาร้าคนรัก 10 วินาที",
+      "en": "Kiss and trace your fingertips along your partner's collarbone for 10 seconds."
     },
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
-    }
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
+    },
+    "durationSeconds": 10
   },
   {
     "id": "g4-adult-dare-high-group-partner-dares-005",
@@ -2501,17 +2570,16 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "สัมผัสแก้มอย่างอ่อนโยน",
-      "en": "Gentle Cheek Caress"
+      "th": "โอบเอวแล้วจูบ",
+      "en": "Waist Hold and Kiss"
     },
     "instruction": {
-      "th": "ใช้นิ้วสัมผัสแก้มคนรักอย่างอ่อนโยน 5 วินาที",
-      "en": "Gently caress your partner's cheek with your fingertips for 5 seconds."
+      "th": "โอบเอวคนรักแล้วจูบปากหนึ่งครั้ง",
+      "en": "Hold your partner by the waist and give them one kiss on the lips."
     },
-    "durationSeconds": 5,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -2522,17 +2590,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "หมุนตัวคู่กัน",
-      "en": "Hand-in-Hand Turn"
+      "th": "จูบซอกคอ",
+      "en": "Neck Kiss"
     },
     "instruction": {
-      "th": "จับมือคนรักแล้วหมุนตัวช้า ๆ ไปด้วยกันหนึ่งรอบ ก่อนหยุดสบตากัน",
-      "en": "Hold your partner's hand and slowly turn together once, then stop and meet each other's eyes."
+      "th": "จูบซอกคอคนรัก 10 วินาที",
+      "en": "Kiss your partner's neck for 10 seconds."
     },
     "durationSeconds": 10,
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -2543,12 +2611,17 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "กระซิบความปรารถนา",
-      "en": "Whisper Your Wish"
+      "th": "นวดไหล่แล้วจูบ",
+      "en": "Massage and Kiss"
     },
     "instruction": {
-      "th": "กระซิบบอกคนรักหนึ่งความปรารถนาส่วนตัวที่คุณสบายใจจะแบ่งปัน",
-      "en": "Whisper one personal desire to your partner that you're comfortable sharing."
+      "th": "นวดไหล่คนรัก 10 วินาทีแล้วจูบแก้มหนึ่งครั้ง",
+      "en": "Massage your partner's shoulders for 10 seconds, then kiss their cheek once."
+    },
+    "durationSeconds": 10,
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -2559,18 +2632,14 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "จูบข้อมือแล้วสบตา",
-      "en": "Wrist Kiss and Gaze"
+      "th": "โพสท่าบนเตียงคู่",
+      "en": "Couple Bed Pose"
     },
     "instruction": {
-      "th": "จูบข้อมือคนรักหนึ่งครั้งแล้วสบตากัน 8 วินาที",
-      "en": "Kiss your partner's wrist once and hold eye contact for 8 seconds."
+      "th": "โพสท่าบนเตียงข้างคนรัก 15 วินาทีโดยไม่ต้องถอดเสื้อผ้า",
+      "en": "Pose on the bed beside your partner for 15 seconds without removing clothing."
     },
-    "durationSeconds": 8,
-    "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
-    }
+    "durationSeconds": 15
   },
   {
     "id": "g4-adult-dare-high-group-partner-dares-009",
@@ -2580,12 +2649,16 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "บอกจุดที่อยากให้สัมผัส",
-      "en": "Where You Like Touch"
+      "th": "จับมือแล้วกระซิบความต้องการ",
+      "en": "Hand Hold and Desire"
     },
     "instruction": {
-      "th": "บอกคนรักว่าคุณอยากให้สัมผัสบริเวณไหนมากที่สุด โดยไม่จำเป็นต้องลงมือ",
-      "en": "Tell your partner where you most enjoy being touched; no action is required."
+      "th": "จับมือคนรักแล้วกระซิบความต้องการบนเตียงหนึ่งอย่าง",
+      "en": "Hold your partner's hand and whisper one bedroom desire."
+    },
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   },
   {
@@ -2596,16 +2669,16 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "จูบหน้าผากแล้วกอด",
-      "en": "Forehead Kiss and Hug"
+      "th": "จูบแนวไหปลาร้า",
+      "en": "Collarbone Kiss"
     },
     "instruction": {
-      "th": "จูบหน้าผากคนรักแล้วกอดอย่างอบอุ่น",
-      "en": "Kiss your partner's forehead and give them a warm hug."
+      "th": "จูบแนวไหปลาร้าคนรักหนึ่งครั้ง",
+      "en": "Give your partner one kiss along the collarbone."
     },
     "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     }
   }
 ];
