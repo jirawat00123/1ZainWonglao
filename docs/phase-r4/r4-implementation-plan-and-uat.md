@@ -67,8 +67,8 @@
 - [x] Integrate G4 component into `App.tsx`.
 - [x] Extend game rules / 20+ Adult acknowledgement for G4.
 - [x] Reuse the existing G4 sound profile and shared media feedback controls.
-- [x] `npm run typecheck` passes on the latest verified CI head (before the final small edge-case refinements; re-run CI on the current head).
-- [x] `npm run build` passes on the latest verified CI head (before the final small edge-case refinements; re-run CI on the current head).
+- [x] `npm run typecheck` passes on the latest PR head `0d9514f` (GitHub Actions PR workflow #47995914922).
+- [x] `npm run build` passes on the latest PR head `0d9514f` (GitHub Actions PR workflow #47995914922).
 - [ ] Add automated tests for pool isolation, 50:50 selection, independent histories, partial exhaustion and migration. (The project currently has no test runner configured; add a suitable test harness or explicit test workflow.)
 
 ## 2. Manual UAT — Windows Chrome
@@ -130,7 +130,7 @@
 
 - [x] All 600 bilingual records pass structural validation.\n- [x] Product owner approved the 600-record bilingual Content Pack and Master Safety & Editorial Standard 1.1 on 2026-12-08 (recorded in PR #13).
 - [x] Product owner approved the pack against the Standard 1.1 editorial/safety scope; runtime and device-specific safeguards remain subject to UAT.
-- [ ] Typecheck and Production Build pass on the latest PR head after the final edge-case refinements.
+- [x] Typecheck and Production Build pass on the latest PR head `0d9514f`.
 - [ ] Windows Chrome UAT passes.
 - [ ] iPhone Safari portrait / landscape UAT passes.
 - [ ] Cross-game regression passes.
