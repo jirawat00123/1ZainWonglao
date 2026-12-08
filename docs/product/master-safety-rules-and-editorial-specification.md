@@ -2,9 +2,9 @@
 
 - Project: 1ZainWonglao
 - Standard: V3 Master Safety & Editorial Standard
-- Version: 1.0
-- Owner decisions: approved in conversation on 2026-12-08
-- Repository status: owner-approved draft; effective in the repository after review and merge
+- Version: 1.1
+- Owner decisions: 2026-12-08; intensity and Thai-language amendment: 2026-12-08
+- Repository status: amended project standard; effective in the repository after review and merge
 - Scope: active V3 games G1, G2, G3, G4, G8 and G9, plus future games formally added to the active catalogue
 - Language standard: Thai and English
 - Product model: local-first, single-device party game
@@ -112,14 +112,13 @@ The game app must not automatically open private content, scrape messages, enume
 
 ### 5.2 Adult editorial range
 
-Adult content may be frank, mature, direct and playful. Adult High should be the strongest level within the relevant game's format. The project may include:
+Adult content may be frank, mature, direct and playful. Every Adult difficulty must be recognizably adult from its first record; difficulty changes intensity and specificity, not whether the content is adult. For G4, apply the following progression:
 
-- Romantic, intimate and sensual themes for consenting adult couples.
-- Questions about adult relationships, intimacy, experiences, preferences and fantasies.
-- Bold but non-coercive party challenges involving consenting adults where the game's mechanics support an action.
-- Clothing/undressing or close-contact themes only within the game's approved mechanics and the activity-specific consent rules below.
+- **Adult Basic:** adult subject matter from the first item. Use clear questions and light adult actions about kissing, flirtation, sexual preferences, consensual intimacy and adult relationship experiences. Do not mix in General-style questions, generic party prompts or soft non-adult tasks.
+- **Adult Medium:** be more explicit about bedroom situations, intimate touch, kissing, massage, sexual desires and preferences. Specific consensual physical dares may include close contact or sitting on a partner's lap for a stated short duration.
+- **Adult High:** use the most direct ordinary vocabulary and the highest approved specificity. Questions may explore sexual preferences, sexting, adult toys, intimate experiences and fantasies. Dares may include a lap dance, French kiss, close intimate touch or removing one outer clothing layer where the G4 rules and consent safeguards allow it.
 
-Keep sexual descriptions non-graphic. Do not write pornographic step-by-step sexual instructions. Adult High means direct and specific wording, not coercion, explicit graphic detail, or removal of a participant's ability to decline.
+The intensity ladder does not remove any safety boundary. Keep sexual descriptions non-graphic; do not write pornographic step-by-step sexual instructions or graphic anatomical detail. A clothing-removal prompt may refer only to one outer clothing layer, never underwear, and must not require public nudity, recording or image sharing. Physical or intimate actions require specific, affirmative and ongoing consent from everyone directly involved. Any participant may decline or stop without pressure, shame or an in-app penalty.
 
 ### 5.3 Consent for real-world activities
 
@@ -173,18 +172,22 @@ Political or religious debate/provocation must not be used as a party-game penal
 
 ### 8.1 Thai and English
 
-- Thai must sound natural, conversational and appropriate for a real group of friends or a couple.
-- English must be idiomatic, concise and equivalent in intent, intensity, target and action.
+- Thai must sound natural, conversational, concise and appropriate for a real group of friends or consenting adults.
+- Do not use the pronoun **"คุณ"** in Thai content. Omit the subject when natural or rewrite the sentence so it remains clear and conversational.
+- Do not add polite ending particles such as "ครับ", "ค่ะ" or "คะ", and remove unnecessary honorific wording and excessive softening/adjectives. Use direct, everyday phrasing.
 - Keep prompts short enough to understand when read aloud, usually one breath.
+- Do not remove words that communicate a real safety choice, such as the right to decline, pause, stop, use water/non-alcoholic alternatives, or keep private information private.
+- English must be idiomatic, concise and equivalent in intent, intensity, target and action.
 - Avoid literal translation, stiff language, repetitive sentence patterns, vague filler and unnecessary disclaimers.
 - Slang and profanity may be used when natural and appropriate to the selected mode, without targeting protected traits or turning into abuse.
 - The Thai and English versions must preserve the same consent boundaries and safety meaning.
 
 ### 8.2 Difficulty
 
-- **Basic:** light, accessible, lower-pressure content within the selected mode.
-- **Medium:** more personal, bold, expressive or challenging, while remaining within the game's format.
-- **High:** strongest approved intensity and specificity for that mode and game; never more coercive, dangerous or privacy-invasive.
+- **General Basic / Medium / High:** retain the game's approved General progression and non-adult boundaries.
+- **Adult Basic:** clearly adult from the first record; never use General questions, generic party prompts or non-adult filler.
+- **Adult Medium:** more direct about bedroom situations, intimate touch, kissing, massage, sexual desires and preferences.
+- **Adult High:** the strongest approved intensity and specificity for the game, including direct questions about sexual preferences, sexting, adult toys and fantasies, and consensual intimate dares where supported. Never more coercive, dangerous, graphic or privacy-invasive.
 
 ### 8.3 Content quality
 

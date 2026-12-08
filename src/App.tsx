@@ -4,6 +4,9 @@ import MusicPlayer from "./components/MusicPlayer";
 import RandomWheelGame from "./components/games/RandomWheelGame";
 import NeverHaveIeverGame from "./components/games/NeverHaveIeverGame";
 import MostLikelyToGame from "./components/games/MostLikelyToGame";
+import TruthOrDareGame from "./components/games/TruthOrDareGame";
+import { drawNextR4Card as selectNextR4Card } from "./v3/games/r4TruthDareEngine";
+import type { R4Mode, TruthOrDareInteraction } from "./v3/games/r4TruthDareTypes";
 import { getR3Categories } from "./v3/games/r3PromptContent";
 import { drawNextR3Prompt as selectNextR3Prompt } from "./v3/games/r3PromptEngine";
 import type { RandomWheelOutcome } from "./v3/games/randomWheelContent";
@@ -66,6 +69,10 @@ function isAdultR3Mode(state: GameSessionState): boolean {
 
 function getText(language: Language, th: string, en: string): string {
   return language === "th" ? th : en;
+}
+
+function isAdultTruthOrDareMode(state: GameSessionState): boolean {
+  return state.interaction.kind === "truth-or-dare" && state.interaction.mode === "adult";
 }
 
 function difficultyLabel(difficulty: Difficulty, language: Language): string {
@@ -232,7 +239,15 @@ function App() {
     void playGameSound(selectedGameId, "action", preferences);
   }
 
-  function hasValidR3CategorySelection(): boolean {
+  function hasValidCategorySelection(): boolean {
+    if (selectedGameId === "truth-or-dare") {
+      const state = session?.games[selectedGameId];
+      if (!state || state.interaction.kind !== "truth-or-dare" || state.interaction.mode === "adult") return true;
+      const style = state.interaction.playStyle;
+      const requiredPools = style === "truth-only" ? ["truth"] : style === "dare-only" ? ["dare"] : ["truth", "dare"];
+      return requiredPools.every((pool) => state.interaction.kind === "truth-or-dare"
+        && state.interaction.selectedCategoriesByPool[pool as "truth" | "dare"].length > 0);
+    }
     if (selectedGameId !== "never-have-i-ever" && selectedGameId !== "most-likely-to") return true;
     const state = session?.games[selectedGameId];
     if (!state) return true;
@@ -246,14 +261,15 @@ function App() {
 
   function startGame(): void {
     if (!currentGameState) return;
-    if (!hasValidR3CategorySelection()) {
+    if (!hasValidCategorySelection()) {
       notify(getText(language, "กรุณาเลือกอย่างน้อย 1 หมวดหมู่ก่อนเริ่มเกม", "Choose at least one category before starting."), "warning");
       return;
     }
     if (
-      (currentGameState.gameId === "never-have-i-ever" || currentGameState.gameId === "most-likely-to")
-      && (currentGameState.interaction.kind === "never-have-i-ever" || currentGameState.interaction.kind === "most-likely-to")
-      && isAdultR3Mode(currentGameState)
+      ((currentGameState.gameId === "never-have-i-ever" || currentGameState.gameId === "most-likely-to")
+        && (currentGameState.interaction.kind === "never-have-i-ever" || currentGameState.interaction.kind === "most-likely-to")
+        && isAdultR3Mode(currentGameState)
+        || currentGameState.gameId === "truth-or-dare" && isAdultTruthOrDareMode(currentGameState))
       && !currentGameState.adultModeAcknowledged
     ) {
       setAdultConsentTarget(currentGameState.gameId);
@@ -289,9 +305,10 @@ function App() {
     if (!session || !selectedGameId || !session.games[selectedGameId]) return;
     const saved = session.games[selectedGameId];
     if (
-      (selectedGameId === "never-have-i-ever" || selectedGameId === "most-likely-to")
-      && (saved.interaction.kind === "never-have-i-ever" || saved.interaction.kind === "most-likely-to")
-      && saved.interaction.mode === "adult"
+      ((selectedGameId === "never-have-i-ever" || selectedGameId === "most-likely-to")
+        && (saved.interaction.kind === "never-have-i-ever" || saved.interaction.kind === "most-likely-to")
+        && saved.interaction.mode === "adult"
+        || selectedGameId === "truth-or-dare" && isAdultTruthOrDareMode(saved))
       && !saved.adultModeAcknowledged
     ) {
       setAdultConsentTarget(selectedGameId);
@@ -500,9 +517,162 @@ function App() {
       updateRandomWheelSetup({ mode: "adult" });
     } else if (adultConsentTarget === "never-have-i-ever" || adultConsentTarget === "most-likely-to") {
       updateR3Setup({ mode: "adult", adultModeAcknowledged: true });
+    } else if (adultConsentTarget === "truth-or-dare") {
+      updateR4Setup({ mode: "adult", adultModeAcknowledged: true });
     }
     setAdultConsentOpen(false);
     setAdultConsentTarget(null);
+  }
+
+  function updateR4Setup(patch: Partial<TruthOrDareInteraction> & { adultModeAcknowledged?: boolean }): void {
+    if (!session || selectedGameId !== "truth-or-dare") return;
+    const current = session.games["truth-or-dare"];
+    if (!current || current.interaction.kind !== "truth-or-dare") return;
+    const { adultModeAcknowledged, ...interactionPatch } = patch;
+    const patchKeys = Object.keys(interactionPatch);
+    const isSafetyAcknowledgementOnly = adultModeAcknowledged === true
+      && (patchKeys.length === 0 || patchKeys.length === 1 && interactionPatch.mode === current.interaction.mode);
+    if (current.status === "playing" && !isSafetyAcknowledgementOnly) return;
+    const nextState: GameSessionState = {
+      ...current,
+      adultModeAcknowledged: patch.mode === "general"
+        ? false
+        : adultModeAcknowledged ?? current.adultModeAcknowledged,
+      interaction: { ...current.interaction, ...interactionPatch },
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({ ...session, games: { ...session.games, "truth-or-dare": nextState } });
+  }
+
+  function requestR4Mode(mode: R4Mode): void {
+    if (mode === "adult") {
+      const current = session?.games["truth-or-dare"];
+      if (current?.interaction.kind === "truth-or-dare" && current.interaction.mode === "adult") return;
+      if (current?.adultModeAcknowledged) {
+        updateR4Setup({ mode: "adult" });
+        return;
+      }
+      setAdultConsentTarget("truth-or-dare");
+      setAdultConsentOpen(true);
+      return;
+    }
+    updateR4Setup({ mode: "general" });
+  }
+
+  function drawNextG4Card(): void {
+    if (!session || selectedGameId !== "truth-or-dare") return;
+    const current = session.games["truth-or-dare"];
+    if (!current || current.interaction.kind !== "truth-or-dare" || current.status !== "playing") return;
+    if (current.interaction.mode === "adult" && !current.adultModeAcknowledged) {
+      setAdultConsentTarget("truth-or-dare");
+      setAdultConsentOpen(true);
+      return;
+    }
+
+    const result = selectNextR4Card({
+      mode: current.interaction.mode,
+      difficulty: current.difficulty,
+      playStyle: current.interaction.playStyle,
+      selectedCategoriesByPool: current.interaction.selectedCategoriesByPool,
+      usedContentByPool: current.usedContentByPool,
+      mixContinuation: current.interaction.mixContinuation
+    });
+    const now = new Date().toISOString();
+
+    if (result.kind === "exhausted") {
+      const nextState: GameSessionState = {
+        ...current,
+        interaction: {
+          ...current.interaction,
+          phase: "pool-exhausted",
+          activePool: null,
+          exhaustedPools: result.exhaustedPools,
+          remainingPool: result.remainingPool,
+          revealStartedAt: null
+        },
+        updatedAt: now
+      };
+      commitSession({ ...session, games: { ...session.games, "truth-or-dare": nextState } });
+      void playGameSound("truth-or-dare", "warning", preferences);
+      return;
+    }
+
+    const nextState: GameSessionState = {
+      ...current,
+      currentContentId: result.card.id,
+      currentContentSnapshot: result.card.prompt,
+      usedContentByPool: {
+        ...current.usedContentByPool,
+        [result.pool]: [...current.usedContentByPool[result.pool], result.card.id]
+      },
+      interaction: {
+        ...current.interaction,
+        phase: "revealing",
+        activePool: result.pool,
+        exhaustedPools: [],
+        remainingPool: null,
+        currentCardSnapshot: result.card,
+        revealStartedAt: now
+      },
+      updatedAt: now
+    };
+    commitSession({ ...session, activeGameId: "truth-or-dare", games: { ...session.games, "truth-or-dare": nextState } });
+    void playGameSound("truth-or-dare", "reveal", preferences);
+    if (preferences.hapticsEnabled) {
+      if (hapticsSupport.supported) triggerHaptic(22);
+      triggerVisualFeedback();
+    }
+  }
+
+  function completeG4CardFlip(): void {
+    if (!session || selectedGameId !== "truth-or-dare") return;
+    const current = session.games["truth-or-dare"];
+    if (!current || current.interaction.kind !== "truth-or-dare" || current.interaction.phase !== "revealing") return;
+    const nextState: GameSessionState = {
+      ...current,
+      interaction: { ...current.interaction, phase: "displayed", revealStartedAt: null },
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({ ...session, games: { ...session.games, "truth-or-dare": nextState } });
+  }
+
+  function handleG4ExhaustionAction(action: "restart-truth" | "restart-dare" | "continue-truth" | "continue-dare" | "exit"): void {
+    if (action === "exit") {
+      exitCurrentGame();
+      return;
+    }
+    if (!session || selectedGameId !== "truth-or-dare") return;
+    const current = session.games["truth-or-dare"];
+    if (!current || current.interaction.kind !== "truth-or-dare" || current.interaction.phase !== "pool-exhausted") return;
+
+    const restartPool = action === "restart-truth" ? "truth" : action === "restart-dare" ? "dare" : null;
+    const continuation = action === "continue-truth" ? "truth-only" : action === "continue-dare" ? "dare-only" : null;
+    const nextUsed = restartPool
+      ? { ...current.usedContentByPool, [restartPool]: [] }
+      : current.usedContentByPool;
+    const nextInteraction: TruthOrDareInteraction = {
+      ...current.interaction,
+      phase: "ready",
+      activePool: null,
+      exhaustedPools: [],
+      remainingPool: null,
+      mixContinuation: current.interaction.playStyle === "random-mix"
+        ? continuation ?? "balanced"
+        : null,
+      truthCycle: restartPool === "truth" ? current.interaction.truthCycle + 1 : current.interaction.truthCycle,
+      dareCycle: restartPool === "dare" ? current.interaction.dareCycle + 1 : current.interaction.dareCycle,
+      currentCardSnapshot: null,
+      revealStartedAt: null
+    };
+    const nextState: GameSessionState = {
+      ...current,
+      currentContentId: null,
+      currentContentSnapshot: null,
+      usedContentByPool: nextUsed,
+      interaction: nextInteraction,
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({ ...session, games: { ...session.games, "truth-or-dare": nextState } });
   }
 
   function toggleR3Category(categoryId: string): void {
@@ -862,6 +1032,21 @@ function App() {
                   <button className="button primary" onClick={startFreshGame}>{getText(language, "เริ่มเกมใหม่", "Start a new game")}</button>
                 </div>
               </div>
+            ) : currentGame.id === "truth-or-dare" && currentGameState.interaction.kind === "truth-or-dare" ? (
+              <TruthOrDareGame
+                language={language}
+                difficulty={currentGameState.difficulty}
+                interaction={currentGameState.interaction}
+                adultModeAcknowledged={currentGameState.adultModeAcknowledged}
+                isPlaying={currentGameState.status === "playing"}
+                onModeRequest={requestR4Mode}
+                onDifficultyChange={changeGameDifficulty}
+                onInteractionChange={(patch) => updateR4Setup(patch)}
+                onStart={startGame}
+                onDrawNext={drawNextG4Card}
+                onFlipComplete={completeG4CardFlip}
+                onExhaustionAction={handleG4ExhaustionAction}
+              />
             ) : currentGameState.status === "setup" ? (
               <div className="game-settings-card">
                 <div className="section-heading compact-heading">
@@ -1003,8 +1188,8 @@ function App() {
                     </p>
                   </div>
                 )}
-                <button className="button primary start-game-button" onClick={startGame} disabled={!hasValidR3CategorySelection()}>
-                  {getText(language, hasValidR3CategorySelection() ? "เริ่มเกม" : "เลือกอย่างน้อย 1 หมวด", hasValidR3CategorySelection() ? "Start game" : "Select at least one category")} →
+                <button className="button primary start-game-button" onClick={startGame} disabled={!hasValidCategorySelection()}>
+                  {getText(language, hasValidCategorySelection() ? "เริ่มเกม" : "เลือกอย่างน้อย 1 หมวด", hasValidCategorySelection() ? "Start game" : "Select at least one category")} →
                 </button>
               </div>
             ) : (
@@ -1175,13 +1360,37 @@ function App() {
             <p>{currentGame.rules[language]}</p>
             <div className="modal-difficulty">
               <strong>{getText(language, "ระดับความยาก", "Selected difficulty")}: {difficultyLabel(currentGameState.difficulty, language)}</strong>
-              <span>{currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</span>
+              <span>{currentGameState.interaction.kind === "truth-or-dare" && currentGameState.interaction.mode === "adult"
+                ? currentGameState.difficulty === "basic"
+                  ? getText(language, "เนื้อหา Adult ชัดเจนตั้งแต่ข้อแรก ทั้งเรื่องจูบ ความใกล้ชิด ความชอบ และประสบการณ์ผู้ใหญ่", "Adult subject matter from the very first card: kissing, intimacy, preferences and adult relationship experiences.")
+                  : currentGameState.difficulty === "medium"
+                    ? getText(language, "เจาะเรื่องบนเตียง การสัมผัส จูบ นวด ความต้องการทางเพศ และความชอบส่วนตัวมากขึ้น", "More direct bedroom topics, intimate touch, kissing, massage, sexual desires and personal preferences.")
+                    : getText(language, "ระดับเข้มข้นที่สุด ถามตรงเรื่องความชอบ จินตนาการ sexting และกิจกรรมใกล้ชิดแบบสมัครใจ โดยไม่ใช้คำบรรยายโจ่งแจ้ง", "The most direct level: preferences, fantasies, sexting and consensual intimate dares, while remaining non-graphic.")
+                : currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</span>
             </div>
             {currentGameState.gameId === "random-wheel" && currentGameState.interaction.kind === "random-wheel" && (
               <>
                 <p className="modal-voluntary">{getText(language, "ตกลงขนาดช็อตมาตรฐานร่วมกันก่อนเริ่ม และสามารถปฏิเสธหรือหยุดพักได้ทุกเมื่อ", "Agree on a standard shot size before starting. Anyone may decline or take a break at any time.")}</p>
                 {isAdultR3Mode(currentGameState) && (
                   <p className="modal-voluntary adult-mode-warning">{getText(language, "โหมด Adult สำหรับผู้เล่นอายุ 20 ปีขึ้นไป เนื้อหา General และ Adult แยกจากกัน ทุกภารกิจใกล้ชิดต้องยินยอมเป็นรายครั้ง", "Adult Mode is for participants aged 20 and above. General and Adult content pools are separate. Consent is required for each intimate activity.")}</p>
+                )}
+              </>
+            )}
+            {currentGameState.gameId === "truth-or-dare" && currentGameState.interaction.kind === "truth-or-dare" && (
+              <>
+                <p className="modal-voluntary">{getText(language,
+                  "สุ่มจริงและกล้าจากคนละชุด ประวัติไม่ซ้ำแยกกัน หากเลือกสุ่มผสม ระบบเลือกประเภทจริงหรือกล้าด้วยโอกาส 50:50 ขณะทั้งสองชุดยังมีรายการเหลือ แอปไม่เลือกคนตอบหรือคนทำ ทุกคนปฏิเสธได้โดยไม่มีโทษในแอป",
+                  "Truth and Dare use separate pools and independent no-repeat histories. Random Mix chooses each type with equal 50:50 probability while both pools have unused cards. The app does not pick a person; anyone may decline without an in-app penalty.")}</p>
+                <p className="modal-voluntary">{getText(language,
+                  "คำท้าที่มีการสัมผัสใกล้ชิดหรือถอดเสื้อผ้าต้องได้รับความยินยอมอย่างชัดเจนเป็นรายกิจกรรมจากทุกฝ่าย และหยุดได้ทันที เครื่องดื่มเป็นทางเลือกเสมอ เลือกน้ำหรือเครื่องดื่มไม่มีแอลกอฮอล์ พัก หรือเปลี่ยนคำท้าได้",
+                  "Dares involving intimate contact or clothing removal require specific, ongoing agreement from everyone involved; anyone may stop at any time. Drinking is always optional, with water, non-alcoholic drinks, a pause or another prompt accepted.")}</p>
+                <p className="modal-voluntary">{getText(language,
+                  "ภารกิจบนมือถือให้เจ้าของอุปกรณ์เป็นผู้เลือก ตรวจดู และยืนยันการเปิดเผยหรือส่งด้วยตัวเอง ห้ามเปิดแชต รูป หรือข้อมูลส่วนตัวของผู้อื่นโดยไม่ได้รับอนุญาต",
+                  "For device-based tasks, the device owner selects, reviews and personally confirms any reveal or send action. Never expose another person's private chats, photos or data without permission.")}</p>
+                {currentGameState.interaction.mode === "adult" && (
+                  <p className="modal-voluntary adult-mode-warning">{getText(language,
+                    "โหมด Adult แสดงป้าย 18+ แต่ผู้ร่วมเล่นทุกคนต้องยืนยันว่าอายุ 20 ปีขึ้นไป เนื้อหา Adult แยกจาก General และการยืนยันอายุไม่ใช่การยินยอมให้ทำกิจกรรมใด",
+                    "Adult is labelled 18+, but every participant must confirm they are at least 20. Adult content is isolated from General, and age confirmation is not consent to any activity.")}</p>
                 )}
               </>
             )}

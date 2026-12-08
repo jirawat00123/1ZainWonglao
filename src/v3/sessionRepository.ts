@@ -1,5 +1,7 @@
 import { createDefaultGameState, createNewPartySession, type GameInteractionState, type GameSessionState, type PartySessionV3 } from "./model";
 import { migrateLegacyPartySession } from "./migration";
+import { R4_CONTENT_PACK_VERSION, R4_TRUTH_OR_DARE_CONTENT } from "./games/r4TruthDareContent";
+import { R4_CATEGORY_CATALOG, type R4GamePhase, type R4Mode, type R4PlayStyle, type R4Pool, type TruthOrDareInteraction } from "./games/r4TruthDareTypes";
 
 interface StoredPartySession extends PartySessionV3 {
   key: "active";
@@ -145,7 +147,129 @@ function normalizeR3GameState(game: GameSessionState): GameSessionState {
   return game;
 }
 
-function normalizeR3Session(session: PartySessionV3): PartySessionV3 {
+
+export function normalizeR4GameState(game: GameSessionState): GameSessionState {
+  if (game.gameId !== "truth-or-dare") return game;
+
+  const legacy = game.interaction as unknown as Partial<TruthOrDareInteraction>;
+  const legacyMode = (game.interaction as unknown as { mode?: unknown }).mode;
+  const mode: R4Mode = legacyMode === "adult" ? "adult" : "general";
+  const playStyle: R4PlayStyle =
+    legacy.playStyle === "truth-only" || legacy.playStyle === "dare-only" || legacy.playStyle === "random-mix"
+      ? legacy.playStyle
+      : legacyMode === "truth-only" || legacyMode === "dare-only" || legacyMode === "random-mix"
+        ? legacyMode
+        : "random-mix";
+
+  const defaults = createDefaultGameState("truth-or-dare", game.difficulty);
+  const defaultInteraction = defaults.interaction as TruthOrDareInteraction;
+  const allowedTruth = new Set(R4_CATEGORY_CATALOG.general.truth.map((item) => item.id));
+  const allowedDare = new Set(R4_CATEGORY_CATALOG.general.dare.map((item) => item.id));
+  const normalizeCategories = (value: unknown, allowed: Set<string>, fallback: string[]) => {
+    if (!Array.isArray(value)) return [...fallback];
+    const valid = [...new Set(value.filter((item): item is string => typeof item === "string" && allowed.has(item)))];
+    return valid.length ? valid : [...fallback];
+  };
+
+  const legacySelections = legacy.selectedCategoriesByPool;
+  const selectedCategoriesByPool = {
+    truth: normalizeCategories(legacySelections?.truth, allowedTruth, defaultInteraction.selectedCategoriesByPool.truth),
+    dare: normalizeCategories(legacySelections?.dare, allowedDare, defaultInteraction.selectedCategoriesByPool.dare)
+  };
+
+  const currentCardSnapshot = legacy.currentCardSnapshot && typeof legacy.currentCardSnapshot === "object"
+    ? legacy.currentCardSnapshot as TruthOrDareInteraction["currentCardSnapshot"]
+    : null;
+  const validCurrentCard = currentCardSnapshot !== null
+    && currentCardSnapshot.mode === mode
+    && currentCardSnapshot.difficulty === game.difficulty
+    && R4_TRUTH_OR_DARE_CONTENT.some((record) => record.id === currentCardSnapshot.id
+      && record.mode === mode && record.pool === currentCardSnapshot.pool
+      && record.difficulty === game.difficulty);
+
+  const compatible = game.contentPackVersion === R4_CONTENT_PACK_VERSION
+    && legacy.kind === "truth-or-dare";
+  const validPhase = legacy.phase === "ready" || legacy.phase === "revealing"
+    || legacy.phase === "displayed" || legacy.phase === "pool-exhausted";
+  const validPool = (value: unknown): value is R4Pool => value === "truth" || value === "dare";
+  const exhaustedPools = Array.isArray(legacy.exhaustedPools)
+    ? legacy.exhaustedPools.filter(validPool)
+    : [];
+  const used = game.usedContentByPool && typeof game.usedContentByPool === "object"
+    ? game.usedContentByPool
+    : { truth: [], dare: [] };
+  const usedContentByPool = {
+    truth: Array.isArray(used.truth) ? [...new Set(used.truth.filter((id): id is string => typeof id === "string"))] : [],
+    dare: Array.isArray(used.dare) ? [...new Set(used.dare.filter((id): id is string => typeof id === "string"))] : []
+  };
+
+  const normalizedInteraction: TruthOrDareInteraction = {
+    ...defaultInteraction,
+    ...(legacy as Partial<TruthOrDareInteraction>),
+    kind: "truth-or-dare",
+    contentPackVersion: R4_CONTENT_PACK_VERSION,
+    mode,
+    playStyle,
+    phase: compatible && validPhase && (legacy.phase === "ready" || validCurrentCard || legacy.phase === "pool-exhausted")
+      ? legacy.phase as R4GamePhase
+      : "ready",
+    activePool: validPool(legacy.activePool) ? legacy.activePool : null,
+    exhaustedPools: compatible ? exhaustedPools : [],
+    remainingPool: validPool(legacy.remainingPool) ? legacy.remainingPool : null,
+    selectedCategoriesByPool,
+    mixContinuation: legacy.mixContinuation === "balanced" || legacy.mixContinuation === "truth-only" || legacy.mixContinuation === "dare-only"
+      ? legacy.mixContinuation
+      : playStyle === "random-mix" ? "balanced" : null,
+    truthCycle: Number.isInteger(legacy.truthCycle) && (legacy.truthCycle ?? 0) > 0 ? legacy.truthCycle as number : 1,
+    dareCycle: Number.isInteger(legacy.dareCycle) && (legacy.dareCycle ?? 0) > 0 ? legacy.dareCycle as number : 1,
+    currentCardSnapshot: compatible && validCurrentCard ? currentCardSnapshot : null,
+    revealStartedAt: compatible && typeof legacy.revealStartedAt === "string" ? legacy.revealStartedAt : null
+  };
+
+  const adultModeAcknowledged = mode === "adult" && game.adultModeAcknowledged === true;
+  if (compatible) {
+    const needsSafetyReset = mode === "adult" && !adultModeAcknowledged;
+    return {
+      ...game,
+      contentPackVersion: R4_CONTENT_PACK_VERSION,
+      adultModeAcknowledged,
+      currentContentId: needsSafetyReset ? null : validCurrentCard && currentCardSnapshot ? currentCardSnapshot.id : null,
+      currentContentSnapshot: needsSafetyReset ? null : validCurrentCard && currentCardSnapshot?.pool === "truth" ? currentCardSnapshot.prompt : null,
+      usedContentByPool,
+      interaction: needsSafetyReset
+        ? { ...normalizedInteraction, phase: "ready", activePool: null, exhaustedPools: [], remainingPool: null, currentCardSnapshot: null, revealStartedAt: null }
+        : normalizedInteraction,
+      status: needsSafetyReset ? "setup" : game.status,
+      firstEntryAcknowledged: needsSafetyReset ? false : game.firstEntryAcknowledged,
+      acknowledgedDifficulty: needsSafetyReset ? null : game.acknowledgedDifficulty
+    };
+  }
+
+  // The R4 pack changed incompatibly. Reset only G4 content history and card state.
+  return {
+    ...game,
+    contentPackVersion: R4_CONTENT_PACK_VERSION,
+    status: "setup",
+    adultModeAcknowledged,
+    currentContentId: null,
+    currentContentSnapshot: null,
+    usedContentIds: [],
+    usedContentByPool: { truth: [], dare: [] },
+    cycleNumber: 1,
+    firstEntryAcknowledged: false,
+    acknowledgedDifficulty: null,
+    interaction: {
+      ...defaultInteraction,
+      mode,
+      playStyle,
+      selectedCategoriesByPool,
+      mixContinuation: playStyle === "random-mix" ? "balanced" : null
+    },
+    updatedAt: new Date().toISOString()
+  };
+}
+
+export function normalizePartySession(session: PartySessionV3): PartySessionV3 {
   const games = { ...session.games };
   for (const gameId of Object.keys(games) as (keyof typeof games)[]) {
     const game = games[gameId];
@@ -157,6 +281,8 @@ function normalizeR3Session(session: PartySessionV3): PartySessionV3 {
     const game = games[gameId];
     if (game) games[gameId] = normalizeR3GameState(game);
   }
+  const truthOrDare = games["truth-or-dare"];
+  if (truthOrDare) games["truth-or-dare"] = normalizeR4GameState(truthOrDare);
   return { ...session, games };
 }
 
@@ -172,7 +298,7 @@ async function readStoredSession(): Promise<PartySessionV3 | null> {
         return;
       }
       const { key: _key, ...session } = record;
-      resolve(normalizeR3Session(session));
+      resolve(normalizePartySession(session));
     };
     request.onerror = () => reject(request.error ?? new Error("Could not read the saved V3 session."));
     transaction.onabort = () => reject(transaction.error ?? new Error("The V3 session read was aborted."));

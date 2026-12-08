@@ -22,7 +22,7 @@ A local-first, single-device party-game web app. One shared device presents rand
 | R1 | Single-device foundation | Accepted, UAT passed, merged to `main` |
 | R2 | G1 Random Wheel | Accepted; owner manual UAT passed; CI passed; merged via PR #11 on 2026-12-07 |
 | R3 | G2 Never Have I Ever and G3 Most Likely To | Accepted; full owner UAT and CI passed; merged via PR #12 on 2026-12-08; release tag `v3.0-r3` |
-| R4 | G4 Truth or Dare | In progress on `feature/v3-phase-r4-g4-truth-or-dare`; requirements and sample approved; 600-record bilingual pack and gameplay implementation pending (Draft PR #13) |
+| R4 | G4 Truth or Dare | 600 bilingual records and typed structural registry authored; semantic editorial / owner review, gameplay implementation and UAT pending (Draft PR #13) |
 | R5 | G7 Reaction Test | Paused / hidden from the active catalogue |
 | R6 | G8 King's Cup | Planned |
 | R7 | G9 Deep Talk | Planned |
@@ -44,7 +44,7 @@ Phase R3 is accepted and merged into `main`. G2 and G3 deliver 780 bilingual pro
 
 ## Phase R4 — G4 Truth or Dare
 
-Phase R4 is in progress on `feature/v3-phase-r4-g4-truth-or-dare`. The product owner approved the setup order, Truth / Dare / Random Mix behavior, 50:50 balanced Mix, separate General and Adult catalogs, 20+ age gate, 600 bilingual-record target, Card Flip interaction and editorial standards on 2026-12-08. The 600-record pack and playable G4 implementation are still pending. PR #13 remains Draft; do not merge until content review, implementation, CI, Windows/iPhone UAT and explicit owner acceptance pass.
+Phase R4 is in progress on `feature/v3-phase-r4-g4-truth-or-dare`. The product owner approved the setup order, Truth / Dare / Random Mix behavior, 50:50 balanced Mix, separate General and Adult catalogs, 20+ age gate, 600 bilingual-record target, Card Flip interaction and editorial standards on 2026-12-08. The 600 bilingual records and typed structural registry are now authored in the R4 branch; structural read-back QA passed (counts, distributions, unique IDs, bilingual completeness and exact-duplicate checks). Semantic editorial / full safety review, playable G4 implementation, CI on the latest head and Windows/iPhone UAT remain pending. PR #13 remains Draft; do not merge until all review gates and explicit owner acceptance pass.
 
 - Product specification: `docs/phase-r4/phase-r4-g4-truth-or-dare-specification.md`
 - Content matrix and QA: `docs/phase-r4/r4-content-matrix.md`
@@ -55,7 +55,7 @@ Phase R4 is in progress on `feature/v3-phase-r4-g4-truth-or-dare`. The product o
 
 ## Safety & Editorial Standards
 
-The owner-approved V3 Master Safety & Editorial Standard 1.0 is maintained in three levels:
+The owner-approved V3 Master Safety & Editorial Standard 1.1 is maintained in three levels:
 
 1. Master rules: `docs/product/master-safety-rules-and-editorial-specification.md`
 2. Game-specific rules for G1, G2, G3, G4, G8 and G9: `docs/product/game-specific-editorial-rules.md`
