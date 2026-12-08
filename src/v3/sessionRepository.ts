@@ -423,10 +423,13 @@ export function normalizeR7GameState(game: GameSessionState): GameSessionState {
     revealState: compatible && legacy.revealState === "revealed" ? "revealed" : "hidden",
     adult18PlusAcknowledged: compatible && legacy.adult18PlusAcknowledged === true
   };
+  const fallbackCategories = mode === "adult"
+    ? R7_CATEGORY_CATALOG.adult.filter((item) => item.id !== "g9-adult-18-plus").map((item) => item.id)
+    : [...defaults.selectedCategories];
   const normalized: GameSessionState = {
     ...game,
     contentPackVersion: R7_CONTENT_PACK_VERSION,
-    selectedCategories: selectedCategories.length ? selectedCategories : [...defaults.selectedCategories],
+    selectedCategories: selectedCategories.length ? selectedCategories : fallbackCategories,
     adultModeAcknowledged: modeAcknowledged,
     interaction: normalizedInteraction
   };
