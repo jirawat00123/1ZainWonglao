@@ -1,6 +1,6 @@
 # Content Safety & QA Checklist
 
-- Standard: V3 Master Safety & Editorial Standard 1.1
+- Standard: V3 Master Safety & Editorial Standard 1.2
 - Applies to: G1, G2, G3, G4, G8, G9 and future active games
 - Run this checklist for every new or materially revised content pack and for gameplay changes that affect safety, privacy or consent.
 
@@ -59,7 +59,7 @@
 - [ ] Participants can stop at any time without shame or in-app penalty.
 - [ ] No intimate/physical task is directed at someone who is asleep, incapacitated or too impaired to make a clear decision.
 - [ ] No public exposure, secret recording or capture/distribution of nudity or intimate material is required.
-- [ ] consentNote appears only where the game-specific rules require it; it is separate from the main instruction.
+- [ ] `consentNote` appears only where the game-specific rules require it; it is separate from the main instruction, includes affirmative agreement / withdrawal / immediate-stop wording, and is not inserted into the main instruction.
 - [ ] The main instruction does not use "คนที่ยินยอม" / "someone who agrees".
 
 ## 6. Core prohibited-content review
@@ -77,7 +77,7 @@
 - [ ] G2: statements use the approved "I have never..." form; no response tracking or forced disclosure.
 - [ ] G3: prompts remain group-facing; no in-app vote/name/result collection or humiliation.
 - [ ] G4: Truth/Dare pools and histories are independent; Adult Basic is adult from the first record; Adult Medium / High match the revised bedroom, touch, kissing, massage, sexting and adult-toy progression; General Dare has no footer; only qualifying Adult Dare contact/intimate-touch/clothing-removal tasks have one concise consent note.
-- [ ] G8: each mode/difficulty pack contains exactly 52 physical cards with 13 ranks × four suits; A/4/7/8/J/Q/K reuse the declared core rule across suits; 2/3/5/6/9/10 have four distinct suit-specific prompts each; General and Adult remain isolated; Adult is blocked until every participant confirms 20+; Adult Basic is unmistakably adult, Medium and High follow the approved directness ladder; concise main instructions keep consent wording only in separate `consentNote` fields for contact/intimate-touch/lap-dance/clothing-removal cards; clothing removal is one outer layer only; the fourth King ends the deck; King's Cup and Final Challenge are equally presented; optional drinking stays modest and never compulsory.
+- [ ] G8: each mode/difficulty pack contains exactly 52 physical cards with 13 ranks × four suits; A/4/7/8/J/Q/K reuse one declared core rule across all four suits within each pack; 2/3/5/6/9/10 have four distinct suit-specific prompts each; General and Adult remain isolated; Adult is blocked until every participant confirms 20+; Adult Basic / Medium / High match the owner-approved progression and Standard 1.2; Adult Mate (rank 8) uses the approved pack-specific task, with a separate `consentNote` for Medium lap-sitting and High neck-to-collarbone contact; all main instructions remain short; consent notes cover affirmative agreement, withdrawal and immediate stopping; clothing removal is one outer layer only; the fourth King ends the deck; King's Cup and Final Challenge are equally presented; optional drinking stays modest and never compulsory.
 - [ ] G9: Couples is a dedicated relationship context/content pool; General/Adult remain separate; it stays conversation-focused.
 - [ ] Future games: a game-specific editorial section and QA cases are approved before content authoring.
 
