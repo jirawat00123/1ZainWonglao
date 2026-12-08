@@ -112,3 +112,17 @@ Use the existing `usedContentByPool` arrays for independent no-repeat histories.
 ## 6. Content-pack version
 
 Use an explicit G4 R4 content-pack version. The current authored pack is version 2 (version 1 was the initial 600-record pack before the Adult intensity / Thai editorial amendment on 2026-12-08). Increment it when a future release changes prompt IDs / category membership incompatibly. A pack update must reset only G4's stale state as defined above.
+
+
+## 7. Implemented runtime contract (feature branch)
+
+The feature branch now implements the G4 interaction with these persisted fields:
+- `contentPackVersion`, `mode`, `playStyle`, `phase`, `activePool`.
+- `exhaustedPools` and `remainingPool` for type-specific exhaustion choices.
+- `selectedCategoriesByPool.truth` and `selectedCategoriesByPool.dare` for independent General category selection.
+- `mixContinuation` (`balanced`, `truth-only`, `dare-only`, or `null`).
+- `truthCycle`, `dareCycle`, `currentCardSnapshot`, and `revealStartedAt`.
+
+The runtime draw engine filters on exact mode, pool, difficulty and selected categories. Adult automatically uses the complete selected-type Adult pool. Random Mix selects the type with equal probability before selecting one unused item from that pool. A continuation mode remains locked to the selected remaining pool; when that pool later exhausts, its own modal offers only a restart of that pool or exit.
+
+The G4 normalizer is additive and game-specific. An incompatible content-pack version clears only G4's stale current card, Truth history and Dare history, returns G4 to Setup, and preserves valid G4 setup values and valid Adult acknowledgement. General mode clears Adult acknowledgement. Unrelated game states and the V3 IndexedDB schema are not reset.
