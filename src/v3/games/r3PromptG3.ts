@@ -491,7 +491,7 @@ export const G3_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ใครมีโอกาสมากที่สุดที่จะอยากมีเซ็กซ์ใกล้คนอื่น","Who is most likely to want to have sex with other people nearby?"],
     ["ใครมีโอกาสมากที่สุดที่จะอยากเปิดเผยรสนิยมทางเพศที่ไม่เคยบอกใคร","Who is most likely to reveal a sexual preference they've never told anyone?"],
     ["ใครมีโอกาสมากที่สุดที่จะใช้ของเล่นผู้ใหญ่ควบคุมระยะไกล","Who is most likely to try a remote-controlled sex toy?"],
-    ["ใครมีโอกาสมากที่สุดที่จะอยากมีเซ็กซ์ไม่ผูกมัดหลายคน","Who is most likely to want casual sex with multiple partners?"],
+    ["ใครมีโอกาสมากที่สุดที่จะจินตนาการถึงการถูกปิดตาตอนมีเซ็กซ์","Who is most likely to fantasize about being blindfolded during sex?"],
     ["ใครมีโอกาสมากที่สุดที่จะเปิดเผยจินตนาการทางเพศที่แรงที่สุดกลางวง","Who is most likely to reveal their wildest sexual fantasy to the group?"]
   ]}
 ];
