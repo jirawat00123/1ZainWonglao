@@ -1,6 +1,6 @@
 import type { R4TruthRecord } from "../../r4TruthDareTypes";
 
-/** 150 bilingual General Truth records: 50 per difficulty. */
+/** 150 bilingual General Truth records; Thai prompts use conversational wording without the pronoun คุณ. */
 export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
   {
     "id": "g4-general-truth-basic-self-thoughts-001",
@@ -10,7 +10,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "นิสัยเล็ก ๆ อะไรที่คุณทำเป็นประจำโดยแทบไม่รู้ตัว?",
+      "th": "นิสัยเล็ก ๆ อะไรที่ทำเป็นประจำโดยแทบไม่รู้ตัว?",
       "en": "What small habit do you do almost without noticing?"
     }
   },
@@ -22,7 +22,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "เรื่องง่าย ๆ อะไรที่ช่วยให้วันแย่ ๆ ของคุณดีขึ้นได้?",
+      "th": "เรื่องง่าย ๆ อะไรที่ช่วยให้วันแย่ ๆ ของตัวเองดีขึ้นได้?",
       "en": "What simple thing can turn a bad day around for you?"
     }
   },
@@ -34,7 +34,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "ตื่นนอนแล้วสิ่งแรกที่คุณมักนึกถึงคืออะไร?",
+      "th": "ตื่นนอนแล้วสิ่งแรกที่มักนึกถึงคืออะไร?",
       "en": "What's usually the first thing on your mind when you wake up?"
     }
   },
@@ -46,7 +46,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "ถ้าเลือกเรียนทักษะใหม่ได้ทันทีหนึ่งอย่าง คุณจะเลือกอะไร?",
+      "th": "ถ้าเลือกเรียนทักษะใหม่ได้ทันทีหนึ่งอย่าง จะเลือกอะไร?",
       "en": "What one skill would you learn instantly if you could?"
     }
   },
@@ -70,7 +70,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "เวลาเหนื่อย คุณชอบอยู่คนเดียวหรือหาใครสักคนคุยด้วย?",
+      "th": "เวลาเหนื่อย ชอบอยู่คนเดียวหรือหาใครสักคนคุยด้วย?",
       "en": "When you're tired, do you prefer being alone or talking to someone?"
     }
   },
@@ -82,7 +82,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "คำชมแบบไหนที่ทำให้คุณยิ้มได้ทุกครั้ง?",
+      "th": "คำชมแบบไหนที่ทำให้ยิ้มได้ทุกครั้ง?",
       "en": "What kind of compliment always makes you smile?"
     }
   },
@@ -94,7 +94,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "ของชิ้นไหนที่คุณมักพกติดตัวจนขาดไม่ได้?",
+      "th": "ของชิ้นไหนที่มักพกติดตัวจนขาดไม่ได้?",
       "en": "What item do you carry so often that you rarely leave without it?"
     }
   },
@@ -106,7 +106,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "ถ้าตัวเองมีพลังพิเศษได้หนึ่งอย่าง คุณอยากได้พลังอะไร?",
+      "th": "ถ้าตัวเองมีพลังพิเศษได้หนึ่งอย่าง อยากได้พลังอะไร?",
       "en": "What one superpower would you choose for yourself?"
     }
   },
@@ -118,7 +118,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "ความทรงจำในวัยเรียนเรื่องไหนที่ทำให้คุณหัวเราะได้เสมอ?",
+      "th": "ความทรงจำในวัยเรียนเรื่องไหนที่ทำให้หัวเราะได้เสมอ?",
       "en": "Which school memory can still make you laugh?"
     }
   },
@@ -130,7 +130,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "ครั้งล่าสุดที่คุณลองกินอะไรใหม่ ๆ แล้วชอบมากคืออะไร?",
+      "th": "ครั้งล่าสุดที่ลองกินอะไรใหม่ ๆ แล้วชอบมากคืออะไร?",
       "en": "What's the last new food you tried and ended up loving?"
     }
   },
@@ -142,7 +142,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "คุณเคยหลงทางแล้วไปเจอสถานที่น่าสนใจโดยบังเอิญไหม?",
+      "th": "เคยหลงทางแล้วไปเจอสถานที่น่าสนใจโดยบังเอิญไหม?",
       "en": "Have you ever gotten lost and stumbled upon an interesting place?"
     }
   },
@@ -154,7 +154,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "ใครเคยช่วยคุณในวันที่ไม่คาดคิด และเขาช่วยอย่างไร?",
+      "th": "ใครเคยช่วยในวันที่ไม่คาดคิด และเขาช่วยอย่างไร?",
       "en": "Who helped you when you least expected it, and how?"
     }
   },
@@ -166,7 +166,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "วันเกิดครั้งไหนที่คุณจำได้ชัดที่สุด?",
+      "th": "วันเกิดครั้งไหนที่จำได้ชัดที่สุด?",
       "en": "Which birthday do you remember most clearly?"
     }
   },
@@ -178,7 +178,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "เรื่องพลาดครั้งไหนที่ตอนนี้คุณเล่าแล้วขำได้?",
+      "th": "เรื่องพลาดครั้งไหนที่ตอนนี้เล่าแล้วขำได้?",
       "en": "What mistake can you laugh about now?"
     }
   },
@@ -202,7 +202,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "ครั้งแรกที่คุณกล้าทำอะไรต่อหน้าคนเยอะ ๆ คือเรื่องอะไร?",
+      "th": "ครั้งแรกที่กล้าทำอะไรต่อหน้าคนเยอะ ๆ คือเรื่องอะไร?",
       "en": "What was the first thing you dared to do in front of a crowd?"
     }
   },
@@ -214,7 +214,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "คุณเคยช่วยคนแปลกหน้าเรื่องเล็ก ๆ อะไรบ้าง?",
+      "th": "เคยช่วยคนแปลกหน้าเรื่องเล็ก ๆ อะไรบ้าง?",
       "en": "What's a small way you've helped a stranger?"
     }
   },
@@ -226,7 +226,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "คุณมีนิสัยแปลก ๆ ตอนอยู่คนเดียวที่ไม่ค่อยมีใครรู้ไหม?",
+      "th": "มีนิสัยแปลก ๆ ตอนอยู่คนเดียวที่ไม่ค่อยมีใครรู้ไหม?",
       "en": "Do you have a quirky habit when you're alone that few people know about?"
     }
   },
@@ -250,7 +250,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "ขนมหรือของกินอะไรที่คุณชอบแอบเก็บไว้กินคนเดียว?",
+      "th": "ขนมหรือของกินอะไรที่ชอบแอบเก็บไว้กินคนเดียว?",
       "en": "What snack do you secretly like to keep all to yourself?"
     }
   },
@@ -262,7 +262,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "คุณเคยใช้ข้ออ้างตลก ๆ เพื่อขอกลับจากงานสังสรรค์ไหม?",
+      "th": "เคยใช้ข้ออ้างตลก ๆ เพื่อขอกลับจากงานสังสรรค์ไหม?",
       "en": "Have you ever used a funny excuse to leave a gathering?"
     }
   },
@@ -274,7 +274,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "มีของชิ้นเล็ก ๆ อะไรที่คุณเก็บไว้เพราะผูกพันเป็นพิเศษ?",
+      "th": "มีของชิ้นเล็ก ๆ อะไรที่เก็บไว้เพราะผูกพันเป็นพิเศษ?",
       "en": "What small item do you keep because it means something special to you?"
     }
   },
@@ -286,7 +286,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "คุณเคยค้นหาเรื่องอะไรแล้วรีบปิดหน้าจอเมื่อมีคนเดินมา?",
+      "th": "เคยค้นหาเรื่องอะไรแล้วรีบปิดหน้าจอเมื่อมีคนเดินมา?",
       "en": "What have you searched for that made you quickly close the screen when someone walked by?"
     }
   },
@@ -298,7 +298,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "มีเรื่องอะไรที่คุณทำเป็นมั่นใจ ทั้งที่จริง ๆ ยังไม่ค่อยแน่ใจ?",
+      "th": "มีเรื่องอะไรที่ทำเป็นมั่นใจ ทั้งที่จริง ๆ ยังไม่ค่อยแน่ใจ?",
       "en": "What do you act confident about even though you're not fully sure?"
     }
   },
@@ -310,7 +310,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "คุณเคยซ้อมบทสนทนาในหัวก่อนคุยกับใครไหม?",
+      "th": "เคยซ้อมบทสนทนาในหัวก่อนคุยกับใครไหม?",
       "en": "Have you ever rehearsed a conversation in your head before talking to someone?"
     }
   },
@@ -322,7 +322,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "อะไรคือสัญญาณเล็ก ๆ ที่ทำให้คุณรู้สึกว่าใครสักคนใส่ใจ?",
+      "th": "อะไรคือสัญญาณเล็ก ๆ ที่ทำให้รู้สึกว่าใครสักคนใส่ใจ?",
       "en": "What's a small sign that makes you feel someone cares?"
     }
   },
@@ -334,7 +334,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "คุณชอบการเดตแบบเรียบง่ายหรือแบบวางแผนพิเศษมากกว่า?",
+      "th": "ชอบการเดตแบบเรียบง่ายหรือแบบวางแผนพิเศษมากกว่า?",
       "en": "Do you prefer a simple date or one with special plans?"
     }
   },
@@ -346,7 +346,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "เพลงรักเพลงไหนที่คุณฟังแล้วนึกถึงใครบางคน?",
+      "th": "เพลงรักเพลงไหนที่ฟังแล้วนึกถึงใครบางคน?",
       "en": "What love song makes you think of someone?"
     }
   },
@@ -358,7 +358,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "ตัวละครจากหนังหรือซีรีส์คนไหนที่เคยทำให้คุณแอบหวั่นไหว?",
+      "th": "ตัวละครจากหนังหรือซีรีส์คนไหนที่เคยทำให้แอบหวั่นไหว?",
       "en": "Which movie or series character has made you develop a little crush?"
     }
   },
@@ -370,7 +370,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "คุณชอบแสดงความรักด้วยคำพูดหรือการกระทำมากกว่ากัน?",
+      "th": "ชอบแสดงความรักด้วยคำพูดหรือการกระทำมากกว่ากัน?",
       "en": "Do you prefer showing love through words or actions?"
     }
   },
@@ -382,7 +382,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "ถ้าได้เลือกเดตในฝันแบบไม่ต้องใช้งบเยอะ คุณจะทำอะไร?",
+      "th": "ถ้าได้เลือกเดตในฝันแบบไม่ต้องใช้งบเยอะ จะทำอะไร?",
       "en": "What's your dream low-budget date?"
     }
   },
@@ -394,7 +394,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "นิสัยอะไรที่ทำให้คนคนหนึ่งดูน่ารักขึ้นทันทีสำหรับคุณ?",
+      "th": "นิสัยอะไรที่ทำให้คนคนหนึ่งดูน่ารักขึ้นทันทีสำหรับ?",
       "en": "What habit instantly makes someone more attractive to you?"
     }
   },
@@ -406,7 +406,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "คุณเคยชอบใครเพราะเรื่องเล็ก ๆ อะไรเป็นพิเศษ?",
+      "th": "เคยชอบใครเพราะเรื่องเล็ก ๆ อะไรเป็นพิเศษ?",
       "en": "What's a little thing that has made you like someone?"
     }
   },
@@ -418,7 +418,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "ช่วงนี้เรื่องอะไรทำให้คุณภูมิใจในตัวเองที่สุด?",
+      "th": "ช่วงนี้เรื่องอะไรทำให้ภูมิใจในตัวเองที่สุด?",
       "en": "What have you felt most proud of lately?"
     }
   },
@@ -430,7 +430,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "สถานการณ์แบบไหนที่ทำให้คุณประหม่าได้ง่าย?",
+      "th": "สถานการณ์แบบไหนที่ทำให้ประหม่าได้ง่าย?",
       "en": "What kind of situation makes you nervous easily?"
     }
   },
@@ -442,7 +442,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "อะไรทำให้คุณรู้สึกปลอดภัยและเป็นตัวเองได้?",
+      "th": "อะไรทำให้รู้สึกปลอดภัยและเป็นตัวเองได้?",
       "en": "What helps you feel safe enough to be yourself?"
     }
   },
@@ -454,7 +454,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "คุณบอกคำว่า 'ขอบคุณ' กับใครได้ยากที่สุด และเพราะอะไร?",
+      "th": "บอกคำว่า 'ขอบ' กับใครได้ยากที่สุด และเพราะอะไร?",
       "en": "Who is it hardest for you to thank, and why?"
     }
   },
@@ -478,7 +478,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "อะไรเป็นวิธีปลอบใจที่ได้ผลกับคุณเร็วที่สุด?",
+      "th": "อะไรเป็นวิธีปลอบใจที่ได้ผลกับเร็วที่สุด?",
       "en": "What is the quickest way to cheer you up?"
     }
   },
@@ -490,7 +490,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "ครั้งล่าสุดที่คุณรู้สึกสงบจริง ๆ คือเมื่อไร?",
+      "th": "ครั้งล่าสุดที่รู้สึกสงบจริง ๆ คือเมื่อไร?",
       "en": "When was the last time you felt truly at peace?"
     }
   },
@@ -502,7 +502,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "คุณแสดงความรู้สึกออกมาง่ายหรือมักเก็บไว้ก่อน?",
+      "th": "แสดงความรู้สึกออกมาง่ายหรือมักเก็บไว้ก่อน?",
       "en": "Do you express your feelings easily or tend to keep them in?"
     }
   },
@@ -514,7 +514,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "ความประทับใจแรกที่คุณมีต่อกลุ่มนี้คืออะไร?",
+      "th": "ความประทับใจแรกที่มีต่อกลุ่มนี้คืออะไร?",
       "en": "What was your first impression of this group?"
     }
   },
@@ -526,7 +526,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "เวลาเลือกอะไรไม่ถูก คุณมักขอความเห็นจากใคร?",
+      "th": "เวลาเลือกอะไรไม่ถูก มักขอความเห็นจากใคร?",
       "en": "Who do you usually ask when you can't make a decision?"
     }
   },
@@ -538,7 +538,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "โมเมนต์ไหนกับเพื่อนที่ทำให้คุณขำจนหยุดไม่ได้?",
+      "th": "โมเมนต์ไหนกับเพื่อนที่ทำให้ขำจนหยุดไม่ได้?",
       "en": "What moment with friends made you laugh uncontrollably?"
     }
   },
@@ -550,7 +550,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "ถ้ากลุ่มนี้ไปเที่ยวด้วยกันหนึ่งวัน คุณอยากไปที่ไหน?",
+      "th": "ถ้ากลุ่มนี้ไปเที่ยวด้วยกันหนึ่งวัน อยากไปที่ไหน?",
       "en": "Where would you take this group for a one-day trip?"
     }
   },
@@ -562,7 +562,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "ใครในกลุ่มนี้เล่าเรื่องได้สนุกที่สุดในมุมมองของคุณ?",
+      "th": "ใครในกลุ่มนี้เล่าเรื่องได้สนุกที่สุดในมุมมองของตัวเอง?",
       "en": "Who in this group tells the most entertaining stories, in your opinion?"
     }
   },
@@ -574,7 +574,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "คุณรู้สึกคุยกับคนแบบไหนได้สบายใจที่สุด?",
+      "th": "รู้สึกคุยกับคนแบบไหนได้สบายใจที่สุด?",
       "en": "What kind of person do you feel most comfortable talking to?"
     }
   },
@@ -586,7 +586,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "คุณชอบอะไรในบรรยากาศเวลาทุกคนอยู่พร้อมหน้ากัน?",
+      "th": "ชอบอะไรในบรรยากาศเวลาทุกคนอยู่พร้อมหน้ากัน?",
       "en": "What do you like about the atmosphere when everyone is together?"
     }
   },
@@ -598,7 +598,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "ถ้าต้องร่วมทีมแก้ปริศนา คุณอยากชวนใครเป็นคนแรก?",
+      "th": "ถ้าต้องร่วมทีมแก้ปริศนา อยากชวนใครเป็นคนแรก?",
       "en": "Who would you pick first as a teammate for a puzzle challenge?"
     }
   },
@@ -610,7 +610,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "มีความเชื่อเรื่องไหนที่คุณเคยมั่นใจมาก แต่ตอนนี้เปลี่ยนไปแล้ว?",
+      "th": "มีความเชื่อเรื่องไหนที่เคยมั่นใจมาก แต่ตอนนี้เปลี่ยนไปแล้ว?",
       "en": "What belief were you once sure about but no longer hold?"
     }
   },
@@ -622,7 +622,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "นิสัยอะไรของตัวเองที่คุณกำลังพยายามปรับอยู่?",
+      "th": "นิสัยอะไรของตัวเองที่กำลังพยายามปรับอยู่?",
       "en": "What habit of yours are you currently trying to change?"
     }
   },
@@ -634,7 +634,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "คำวิจารณ์แบบไหนที่คุณมักเก็บมาคิดนานกว่าที่ควร?",
+      "th": "คำวิจารณ์แบบไหนที่มักเก็บมาคิดนานกว่าที่ควร?",
       "en": "What kind of criticism stays on your mind longer than it should?"
     }
   },
@@ -646,7 +646,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "คุณเคยตัดสินใจตามใจคนอื่นทั้งที่ตัวเองไม่อยากทำเรื่องอะไร?",
+      "th": "เคยตัดสินใจตามใจคนอื่นทั้งที่ตัวเองไม่อยากทำเรื่องอะไร?",
       "en": "When have you gone along with someone else's choice even though you didn't want to?"
     }
   },
@@ -658,7 +658,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "เรื่องอะไรที่คุณอยากเก่งขึ้น แต่ไม่ค่อยกล้าเริ่มจริงจัง?",
+      "th": "เรื่องอะไรที่อยากเก่งขึ้น แต่ไม่ค่อยกล้าเริ่มจริงจัง?",
       "en": "What would you like to get better at but rarely commit to starting?"
     }
   },
@@ -670,7 +670,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "คุณมักเปรียบเทียบตัวเองกับคนอื่นในเรื่องใด?",
+      "th": "มักเปรียบเทียบตัวเองกับคนอื่นในเรื่องใด?",
       "en": "What do you tend to compare yourself with others about?"
     }
   },
@@ -682,7 +682,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "มีคำขอโทษแบบไหนที่คุณอยากพูดให้ตัวเองฟัง?",
+      "th": "มีคำขอโทษแบบไหนที่อยากพูดให้ตัวเองฟัง?",
       "en": "What kind of apology do you wish you could say to yourself?"
     }
   },
@@ -694,7 +694,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "ช่วงไหนของชีวิตที่คุณรู้สึกว่าตัวเองเปลี่ยนไปมากที่สุด?",
+      "th": "ช่วงไหนของชีวิตที่รู้สึกว่าตัวเองเปลี่ยนไปมากที่สุด?",
       "en": "When in your life have you felt that you changed the most?"
     }
   },
@@ -706,7 +706,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "มีโอกาสครั้งไหนที่คุณเกือบปฏิเสธ แต่สุดท้ายดีใจที่ตอบตกลง?",
+      "th": "มีโอกาสครั้งไหนที่เกือบปฏิเสธ แต่สุดท้ายดีใจที่ตอบตกลง?",
       "en": "What opportunity did you almost turn down but are glad you accepted?"
     }
   },
@@ -718,7 +718,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "ครั้งไหนที่คุณต้องยอมรับว่าตัวเองเข้าใจอะไรผิดไป?",
+      "th": "ครั้งไหนที่ต้องยอมรับว่าตัวเองเข้าใจอะไรผิดไป?",
       "en": "When did you have to admit that you had misunderstood something?"
     }
   },
@@ -730,7 +730,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "ความผิดหวังครั้งไหนที่สอนอะไรสำคัญกับคุณ?",
+      "th": "ความผิดหวังครั้งไหนที่สอนอะไรสำคัญกับ?",
       "en": "What disappointment taught you an important lesson?"
     }
   },
@@ -742,7 +742,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "คุณเคยเริ่มต้นใหม่ทั้งที่ยังกลัวอยู่ไหม เกิดอะไรขึ้น?",
+      "th": "เคยเริ่มต้นใหม่ทั้งที่ยังกลัวอยู่ไหม เกิดอะไรขึ้น?",
       "en": "Have you ever started over while still afraid? What happened?"
     }
   },
@@ -754,7 +754,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "ช่วงเวลาไหนที่คุณรู้สึกว่าไม่มีใครเข้าใจคุณเลย?",
+      "th": "ช่วงเวลาไหนที่รู้สึกว่าไม่มีใครเข้าใจเลย?",
       "en": "When have you felt that nobody understood you?"
     }
   },
@@ -766,7 +766,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "การตัดสินใจเล็ก ๆ ครั้งไหนที่ส่งผลต่อชีวิตคุณมากกว่าที่คิด?",
+      "th": "การตัดสินใจเล็ก ๆ ครั้งไหนที่ส่งผลต่อชีวิตมากกว่าที่คิด?",
       "en": "What small decision affected your life more than you expected?"
     }
   },
@@ -778,7 +778,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "คุณเคยพลาดโอกาสเพราะลังเลหรือกลัวอะไร?",
+      "th": "เคยพลาดโอกาสเพราะลังเลหรือกลัวอะไร?",
       "en": "What opportunity have you missed because of hesitation or fear?"
     }
   },
@@ -790,7 +790,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "มีเรื่องไหนที่ตอนนั้นยากมาก แต่ตอนนี้คุณขอบคุณตัวเองที่ผ่านมันมา?",
+      "th": "มีเรื่องไหนที่ตอนนั้นยากมาก แต่ตอนนี้ขอบตัวเองที่ผ่านมันมา?",
       "en": "What was very hard at the time, but you're now grateful you got through it?"
     }
   },
@@ -802,7 +802,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "คุณเคยเก็บความรู้สึกไว้เพราะกลัวทำให้บรรยากาศเสียไหม?",
+      "th": "เคยเก็บความรู้สึกไว้เพราะกลัวทำให้บรรยากาศเสียไหม?",
       "en": "Have you hidden your feelings because you feared spoiling the mood?"
     }
   },
@@ -814,7 +814,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "มีเรื่องเล็ก ๆ อะไรที่คุณเคยโกหกเพื่อรักษาหน้าตัวเอง?",
+      "th": "มีเรื่องเล็ก ๆ อะไรที่เคยโกหกเพื่อรักษาหน้าตัวเอง?",
       "en": "What's a small lie you've told to save face?"
     }
   },
@@ -826,7 +826,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "คุณเคยแอบหวังให้ใครบางคนทักมาก่อนหรือไม่?",
+      "th": "เคยแอบหวังให้ใครบางคนทักมาก่อนหรือไม่?",
       "en": "Have you secretly hoped a certain person would message you first?"
     }
   },
@@ -838,7 +838,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "คุณเคยเก็บข้อความที่พิมพ์ไว้แต่ไม่กล้าส่งเพราะอะไร?",
+      "th": "เคยเก็บข้อความที่พิมพ์ไว้แต่ไม่กล้าส่งเพราะอะไร?",
       "en": "What message have you written but never dared to send, and why?"
     }
   },
@@ -850,7 +850,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "มีความสามารถอะไรที่คุณไม่ค่อยบอกคนอื่นเพราะกลัวถูกคาดหวัง?",
+      "th": "มีความสามารถอะไรที่ไม่ค่อยบอกคนอื่นเพราะกลัวถูกคาดหวัง?",
       "en": "What ability do you rarely mention because you fear people will expect too much?"
     }
   },
@@ -874,7 +874,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "มีเรื่องอะไรที่คุณยังไม่เล่าให้เพื่อนสนิทบางคนฟัง?",
+      "th": "มีเรื่องอะไรที่ยังไม่เล่าให้เพื่อนสนิทบางคนฟัง?",
       "en": "What have you still not told some of your closest friends?"
     }
   },
@@ -886,7 +886,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "คุณเคยรู้สึกอิจฉาใครแล้วพยายามไม่แสดงออกไหม?",
+      "th": "เคยรู้สึกอิจฉาใครแล้วพยายามไม่แสดงออกไหม?",
       "en": "Have you ever felt jealous of someone and tried not to show it?"
     }
   },
@@ -898,7 +898,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "คุณเคยแอบอ่านรีวิวหรือส่องโปรไฟล์ใครก่อนเจอกันไหม?",
+      "th": "เคยแอบอ่านรีวิวหรือส่องโปรไฟล์ใครก่อนเจอกันไหม?",
       "en": "Have you ever secretly checked someone's reviews or profile before meeting them?"
     }
   },
@@ -910,7 +910,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "คุณเคยชอบใครนานแค่ไหนโดยที่อีกฝ่ายไม่รู้?",
+      "th": "เคยชอบใครนานแค่ไหนโดยที่อีกฝ่ายไม่รู้?",
       "en": "How long have you liked someone without them knowing?"
     }
   },
@@ -922,7 +922,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "ความสัมพันธ์แบบไหนที่คุณรู้สึกว่าตัวเองทุ่มเทมากเกินไป?",
+      "th": "ความสัมพันธ์แบบไหนที่รู้สึกว่าตัวเองทุ่มเทมากเกินไป?",
       "en": "In what kind of relationship have you felt you gave too much?"
     }
   },
@@ -934,7 +934,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "คุณเคยเสียใจที่ไม่กล้าบอกความรู้สึกกับใครไหม?",
+      "th": "เคยเสียใจที่ไม่กล้าบอกความรู้สึกกับใครไหม?",
       "en": "Have you regretted not telling someone how you felt?"
     }
   },
@@ -946,7 +946,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "คุณรับมือกับความหึงหวงของตัวเองอย่างไร?",
+      "th": "รับมือกับความหึงหวงของตัวเองอย่างไร?",
       "en": "How do you handle your own jealousy?"
     }
   },
@@ -958,7 +958,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "อะไรคือสัญญาณเตือนในความสัมพันธ์ที่คุณจะไม่มองข้ามอีกแล้ว?",
+      "th": "อะไรคือสัญญาณเตือนในความสัมพันธ์ที่จะไม่มองข้ามอีกแล้ว?",
       "en": "What relationship red flag will you no longer ignore?"
     }
   },
@@ -970,7 +970,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "คุณเคยกลับไปคุยกับคนเดิมทั้งที่รู้ว่าอาจไม่เวิร์กไหม?",
+      "th": "เคยกลับไปคุยกับคนเดิมทั้งที่รู้ว่าอาจไม่เวิร์กไหม?",
       "en": "Have you gone back to someone even though you knew it might not work?"
     }
   },
@@ -982,7 +982,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "คุณชอบให้คนรักแสดงความใส่ใจแบบไหนในวันที่เหนื่อย?",
+      "th": "ชอบให้คนรักแสดงความใส่ใจแบบไหนในวันที่เหนื่อย?",
       "en": "How do you like a partner to show care when you're exhausted?"
     }
   },
@@ -994,7 +994,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "มีเรื่องอะไรที่คุณเคยยอมเปลี่ยนเพราะความรัก แล้วภายหลังคิดอย่างไร?",
+      "th": "มีเรื่องอะไรที่เคยยอมเปลี่ยนเพราะความรัก แล้วภายหลังคิดอย่างไร?",
       "en": "What have you changed for love, and how do you feel about it now?"
     }
   },
@@ -1006,7 +1006,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "คุณเคยชอบใครเพราะความสบายใจมากกว่าความตื่นเต้นไหม?",
+      "th": "เคยชอบใครเพราะความสบายใจมากกว่าความตื่นเต้นไหม?",
       "en": "Have you liked someone more for the comfort they bring than the excitement?"
     }
   },
@@ -1018,7 +1018,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "คุณมักซ่อนอารมณ์ไหนไว้ไม่ให้คนอื่นเห็น?",
+      "th": "มักซ่อนอารมณ์ไหนไว้ไม่ให้คนอื่นเห็น?",
       "en": "Which emotion do you most often hide from others?"
     }
   },
@@ -1030,7 +1030,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "คำพูดแบบไหนที่กระทบใจคุณมากกว่าที่คนพูดคิด?",
+      "th": "คำพูดแบบไหนที่กระทบใจมากกว่าที่คนพูดคิด?",
       "en": "What kind of words affect you more deeply than the speaker realizes?"
     }
   },
@@ -1042,7 +1042,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "ครั้งไหนที่คุณอยากให้ใครสักคนถามว่า 'ไหวไหม' แต่ไม่มีใครถาม?",
+      "th": "ครั้งไหนที่อยากให้ใครสักคนถามว่า 'ไหวไหม' แต่ไม่มีใครถาม?",
       "en": "When did you wish someone would ask if you were okay, but nobody did?"
     }
   },
@@ -1054,7 +1054,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "คุณให้อภัยตัวเองเรื่องอะไรได้ยากที่สุด?",
+      "th": "ให้อภัยตัวเองเรื่องอะไรได้ยากที่สุด?",
       "en": "What is hardest for you to forgive yourself for?"
     }
   },
@@ -1066,7 +1066,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "ความสำเร็จเรื่องไหนที่คุณอยากให้คนใกล้ตัวมองเห็นมากกว่านี้?",
+      "th": "ความสำเร็จเรื่องไหนที่อยากให้คนใกล้ตัวมองเห็นมากกว่านี้?",
       "en": "What achievement do you wish people close to you noticed more?"
     }
   },
@@ -1078,7 +1078,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "อะไรทำให้คุณรู้สึกโดดเดี่ยวแม้อยู่ท่ามกลางคนเยอะ ๆ?",
+      "th": "อะไรทำให้รู้สึกโดดเดี่ยวแม้อยู่ท่ามกลางคนเยอะ ๆ?",
       "en": "What makes you feel lonely even when surrounded by people?"
     }
   },
@@ -1090,7 +1090,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "คุณแสดงความโกรธออกมาตรง ๆ หรือเงียบไปก่อน?",
+      "th": "แสดงความโกรธออกมาตรง ๆ หรือเงียบไปก่อน?",
       "en": "Do you show anger directly or go quiet first?"
     }
   },
@@ -1102,7 +1102,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "คำพูดไหนที่คุณอยากได้ยินในช่วงที่กำลังหมดกำลังใจ?",
+      "th": "คำพูดไหนที่อยากได้ยินในช่วงที่กำลังหมดกำลังใจ?",
       "en": "What words do you wish to hear when you're losing motivation?"
     }
   },
@@ -1114,7 +1114,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "คุณเคยรู้สึกเป็นคนนอกในกลุ่มเพื่อนของตัวเองไหม?",
+      "th": "เคยรู้สึกเป็นคนนอกในกลุ่มเพื่อนของตัวเองไหม?",
       "en": "Have you ever felt like an outsider in your own friend group?"
     }
   },
@@ -1126,7 +1126,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "อะไรทำให้คุณไว้ใจใครสักคนได้จริง ๆ?",
+      "th": "อะไรทำให้ไว้ใจใครสักคนได้จริง ๆ?",
       "en": "What makes you genuinely trust someone?"
     }
   },
@@ -1138,7 +1138,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "คุณเคยต้องเว้นระยะจากเพื่อนเพราะอะไร?",
+      "th": "เคยต้องเว้นระยะจากเพื่อนเพราะอะไร?",
       "en": "What has made you need some distance from a friend?"
     }
   },
@@ -1150,7 +1150,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "มีเรื่องอะไรที่คุณอยากให้เพื่อนเข้าใจเกี่ยวกับตัวคุณมากขึ้น?",
+      "th": "มีเรื่องอะไรที่อยากให้เพื่อนเข้าใจเกี่ยวกับตัวมากขึ้น?",
       "en": "What do you wish your friends understood better about you?"
     }
   },
@@ -1162,7 +1162,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "คุณเคยเก็บความไม่พอใจไว้เพราะไม่อยากมีปัญหากับกลุ่มไหม?",
+      "th": "เคยเก็บความไม่พอใจไว้เพราะไม่อยากมีปัญหากับกลุ่มไหม?",
       "en": "Have you kept resentment to yourself to avoid conflict in a group?"
     }
   },
@@ -1174,7 +1174,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "คุณคิดว่าตัวเองเป็นเพื่อนแบบไหนในวันที่เพื่อนมีปัญหา?",
+      "th": "คิดว่าตัวเองเป็นเพื่อนแบบไหนในวันที่เพื่อนมีปัญหา?",
       "en": "What kind of friend do you think you are when someone is struggling?"
     }
   },
@@ -1186,7 +1186,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "มิตรภาพแบบไหนที่คุณไม่อยากเสียไปที่สุด?",
+      "th": "มิตรภาพแบบไหนที่ไม่อยากเสียไปที่สุด?",
       "en": "What kind of friendship would you hate to lose?"
     }
   },
@@ -1198,7 +1198,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "คุณเคยเข้าใจเพื่อนผิดแล้วเพิ่งมารู้ทีหลังไหม?",
+      "th": "เคยเข้าใจเพื่อนผิดแล้วเพิ่งมารู้ทีหลังไหม?",
       "en": "Have you ever misunderstood a friend and only realized it later?"
     }
   },
@@ -1210,7 +1210,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "ข้อเสียข้อไหนของตัวเองที่คุณรู้ว่ากระทบคนรอบข้างมากที่สุด?",
+      "th": "ข้อเสียข้อไหนของตัวเองที่รู้ว่ากระทบคนรอบข้างมากที่สุด?",
       "en": "Which of your flaws do you know affects people around you the most?"
     }
   },
@@ -1222,7 +1222,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "คุณกลัวว่าคนอื่นจะค้นพบความจริงเรื่องไหนเกี่ยวกับตัวคุณ?",
+      "th": "กลัวว่าคนอื่นจะค้นพบความจริงเรื่องไหนเกี่ยวกับตัว?",
       "en": "What truth about yourself are you afraid others might discover?"
     }
   },
@@ -1234,7 +1234,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "คุณเคยทำอะไรเพื่อให้คนยอมรับจนรู้สึกว่าไม่เป็นตัวเองไหม?",
+      "th": "เคยทำอะไรเพื่อให้คนยอมรับจนรู้สึกว่าไม่เป็นตัวเองไหม?",
       "en": "Have you done something to gain acceptance that made you feel unlike yourself?"
     }
   },
@@ -1246,7 +1246,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "เป้าหมายไหนที่คุณพูดถึงบ่อย แต่ลึก ๆ ยังไม่กล้าลงมือ?",
+      "th": "เป้าหมายไหนที่พูดถึงบ่อย แต่ลึก ๆ ยังไม่กล้าลงมือ?",
       "en": "What goal do you often talk about but secretly fear pursuing?"
     }
   },
@@ -1258,7 +1258,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "คุณคิดว่าตัวเองกำลังหลอกตัวเองเรื่องอะไรอยู่?",
+      "th": "คิดว่าตัวเองกำลังหลอกตัวเองเรื่องอะไรอยู่?",
       "en": "What do you think you might be lying to yourself about?"
     }
   },
@@ -1270,7 +1270,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "ความจริงข้อไหนที่คุณรู้มานานแล้วแต่ยังไม่ยอมรับเต็มที่?",
+      "th": "ความจริงข้อไหนที่รู้มานานแล้วแต่ยังไม่ยอมรับเต็มที่?",
       "en": "What truth have you known for a long time but still haven't fully accepted?"
     }
   },
@@ -1282,7 +1282,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "คุณเคยทำร้ายความรู้สึกใครทั้งที่รู้ว่าตัวเองกำลังทำอยู่ไหม?",
+      "th": "เคยทำร้ายความรู้สึกใครทั้งที่รู้ว่าตัวเองกำลังทำอยู่ไหม?",
       "en": "Have you hurt someone's feelings while knowing exactly what you were doing?"
     }
   },
@@ -1294,7 +1294,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "self-thoughts",
     "prompt": {
-      "th": "ถ้าต้องเลิกนิสัยหนึ่งอย่างเพื่อให้ชีวิตดีขึ้น คุณต้องเลิกอะไร?",
+      "th": "ถ้าต้องเลิกนิสัยหนึ่งอย่างเพื่อให้ชีวิตดีขึ้น ต้องเลิกอะไร?",
       "en": "What habit would you need to give up to make your life better?"
     }
   },
@@ -1306,7 +1306,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "การตัดสินใจครั้งไหนที่คุณยังสงสัยว่าตัวเองเลือกถูกหรือไม่?",
+      "th": "การตัดสินใจครั้งไหนที่ยังสงสัยว่าตัวเองเลือกถูกหรือไม่?",
       "en": "What decision do you still wonder whether you got right?"
     }
   },
@@ -1318,7 +1318,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "คุณเคยเสียใครบางคนไปเพราะไม่ยอมพูดความจริงไหม?",
+      "th": "เคยเสียใครบางคนไปเพราะไม่ยอมพูดความจริงไหม?",
       "en": "Have you lost someone because you didn't tell the truth?"
     }
   },
@@ -1330,7 +1330,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "ประสบการณ์ไหนที่ทำให้คุณมองโลกหรือคนเปลี่ยนไปอย่างชัดเจน?",
+      "th": "ประสบการณ์ไหนที่ทำให้มองโลกหรือคนเปลี่ยนไปอย่างชัดเจน?",
       "en": "What experience clearly changed how you see the world or people?"
     }
   },
@@ -1342,7 +1342,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "คุณเคยเลือกความสบายใจแทนสิ่งที่ตัวเองต้องการจริง ๆ ไหม?",
+      "th": "เคยเลือกความสบายใจแทนสิ่งที่ตัวเองต้องการจริง ๆ ไหม?",
       "en": "Have you chosen comfort over what you truly wanted?"
     }
   },
@@ -1354,7 +1354,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "ช่วงไหนที่คุณรู้สึกผิดกับการตัดสินใจของตัวเองมากที่สุด?",
+      "th": "ช่วงไหนที่รู้สึกผิดกับการตัดสินใจของตัวเองมากที่สุด?",
       "en": "When have you felt the most guilty about one of your decisions?"
     }
   },
@@ -1366,7 +1366,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "คำสัญญาอะไรที่คุณเคยให้ไว้แต่ทำไม่สำเร็จ?",
+      "th": "คำสัญญาอะไรที่เคยให้ไว้แต่ทำไม่สำเร็จ?",
       "en": "What promise have you made but failed to keep?"
     }
   },
@@ -1378,7 +1378,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "คุณเคยต้องยอมปล่อยมือจากเรื่องที่ยังรักอยู่ไหม?",
+      "th": "เคยต้องยอมปล่อยมือจากเรื่องที่ยังรักอยู่ไหม?",
       "en": "Have you had to let go of something you still cared about?"
     }
   },
@@ -1390,7 +1390,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "life-experiences",
     "prompt": {
-      "th": "ถ้าย้อนกลับไปแก้เหตุการณ์หนึ่งได้ คุณจะกลับไปแก้เรื่องไหน?",
+      "th": "ถ้าย้อนกลับไปแก้เหตุการณ์หนึ่งได้ จะกลับไปแก้เรื่องไหน?",
       "en": "If you could change one event in your past, which would it be?"
     }
   },
@@ -1402,7 +1402,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "คุณเคยปิดบังความจริงเพื่อหลีกเลี่ยงผลที่ตามมาเรื่องอะไร?",
+      "th": "เคยปิดบังความจริงเพื่อหลีกเลี่ยงผลที่ตามมาเรื่องอะไร?",
       "en": "What truth have you hidden to avoid the consequences?"
     }
   },
@@ -1414,7 +1414,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "มีความรู้สึกอะไรที่คุณแอบมีต่อใครบางคนแต่ไม่เคยยอมรับออกมา?",
+      "th": "มีความรู้สึกอะไรที่แอบมีต่อใครบางคนแต่ไม่เคยยอมรับออกมา?",
       "en": "What feeling have you secretly had for someone but never admitted?"
     }
   },
@@ -1426,7 +1426,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "คุณเคยทำให้ใครเข้าใจผิดเพราะอยากให้ตัวเองดูดีขึ้นไหม?",
+      "th": "เคยทำให้ใครเข้าใจผิดเพราะอยากให้ตัวเองดูดีขึ้นไหม?",
       "en": "Have you let someone misunderstand something because it made you look better?"
     }
   },
@@ -1438,7 +1438,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "คุณเคยเก็บความลับที่ทำให้ตัวเองรู้สึกหนักใจไว้นานแค่ไหน?",
+      "th": "เคยเก็บความลับที่ทำให้ตัวเองรู้สึกหนักใจไว้นานแค่ไหน?",
       "en": "How long have you kept a secret that weighed heavily on you?"
     }
   },
@@ -1450,7 +1450,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "คุณเคยรู้ความจริงบางอย่างแล้วเลือกทำเหมือนไม่รู้ไหม?",
+      "th": "เคยรู้ความจริงบางอย่างแล้วเลือกทำเหมือนไม่รู้ไหม?",
       "en": "Have you learned an uncomfortable truth and pretended not to know?"
     }
   },
@@ -1462,7 +1462,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "เรื่องไหนที่คุณอยากสารภาพ แต่ยังกลัวปฏิกิริยาของคนฟัง?",
+      "th": "เรื่องไหนที่อยากสารภาพ แต่ยังกลัวปฏิกิริยาของคนฟัง?",
       "en": "What would you like to confess but still fear the listener's reaction?"
     }
   },
@@ -1474,7 +1474,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "คุณเคยแสร้งทำเป็นไม่สนใจ ทั้งที่จริง ๆ แคร์มากแค่ไหน?",
+      "th": "เคยแสร้งทำเป็นไม่สนใจ ทั้งที่จริง ๆ แคร์มากแค่ไหน?",
       "en": "How often have you pretended not to care when you cared a lot?"
     }
   },
@@ -1486,7 +1486,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "secrets",
     "prompt": {
-      "th": "คุณเคยปฏิเสธความช่วยเหลือทั้งที่ต้องการมันมากไหม?",
+      "th": "เคยปฏิเสธความช่วยเหลือทั้งที่ต้องการมันมากไหม?",
       "en": "Have you turned down help even when you desperately needed it?"
     }
   },
@@ -1498,7 +1498,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "คุณเคยอยู่ในความสัมพันธ์เพราะกลัวการเริ่มต้นใหม่หรือไม่?",
+      "th": "เคยอยู่ในความสัมพันธ์เพราะกลัวการเริ่มต้นใหม่หรือไม่?",
       "en": "Have you stayed in a relationship because you feared starting over?"
     }
   },
@@ -1510,7 +1510,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "คุณเคยรู้สึกดีกับคนสองคนในช่วงเวลาเดียวกันไหม และรับมืออย่างไร?",
+      "th": "เคยรู้สึกดีกับคนสองคนในช่วงเวลาเดียวกันไหม และรับมืออย่างไร?",
       "en": "Have you had feelings for two people at once, and how did you handle it?"
     }
   },
@@ -1522,7 +1522,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "เรื่องอะไรในความรักที่คุณเคยยอมรับไม่ได้ แต่ตอนนี้เข้าใจแล้ว?",
+      "th": "เรื่องอะไรในความรักที่เคยยอมรับไม่ได้ แต่ตอนนี้เข้าใจแล้ว?",
       "en": "What about love could you not accept before but understand now?"
     }
   },
@@ -1534,7 +1534,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "คุณเคยทำเหมือนไม่หึงทั้งที่จริง ๆ หึงมากไหม?",
+      "th": "เคยทำเหมือนไม่หึงทั้งที่จริง ๆ หึงมากไหม?",
       "en": "Have you acted like you weren't jealous when you were very jealous?"
     }
   },
@@ -1546,7 +1546,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "ความต้องการอะไรของคุณที่มักไม่ได้รับการพูดถึงในความสัมพันธ์?",
+      "th": "ความต้องการอะไรของตัวเองที่มักไม่ได้รับการพูดถึงในความสัมพันธ์?",
       "en": "What need of yours often goes unspoken in a relationship?"
     }
   },
@@ -1558,7 +1558,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "คุณเคยให้โอกาสครั้งที่สองกับใครทั้งที่คนรอบตัวไม่เห็นด้วยไหม?",
+      "th": "เคยให้โอกาสครั้งที่สองกับใครทั้งที่คนรอบตัวไม่เห็นด้วยไหม?",
       "en": "Have you given someone a second chance when people around you disagreed?"
     }
   },
@@ -1570,7 +1570,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "อะไรคือสิ่งที่คุณไม่ยอมประนีประนอมในความสัมพันธ์อีกต่อไป?",
+      "th": "อะไรคือสิ่งที่ไม่ยอมประนีประนอมในความสัมพันธ์อีกต่อไป?",
       "en": "What will you no longer compromise on in a relationship?"
     }
   },
@@ -1582,7 +1582,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "love",
     "prompt": {
-      "th": "คุณเคยรู้สึกว่าตัวเองรักภาพที่คาดหวังมากกว่าตัวตนจริงของใครไหม?",
+      "th": "เคยรู้สึกว่าตัวเองรักภาพที่คาดหวังมากกว่าตัวตนจริงของใครไหม?",
       "en": "Have you loved the idea of someone more than who they really were?"
     }
   },
@@ -1594,7 +1594,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "บาดแผลทางใจเรื่องไหนที่คุณยังรู้สึกได้เมื่อถูกพูดถึง?",
+      "th": "บาดแผลทางใจเรื่องไหนที่ยังรู้สึกได้เมื่อถูกพูดถึง?",
       "en": "What emotional wound can you still feel when it comes up?"
     }
   },
@@ -1606,7 +1606,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "คุณเคยทำเป็นเข้มแข็งเพื่อไม่ให้ใครเห็นว่ากำลังพังไหม?",
+      "th": "เคยทำเป็นเข้มแข็งเพื่อไม่ให้ใครเห็นว่ากำลังพังไหม?",
       "en": "Have you acted strong so nobody would see you falling apart?"
     }
   },
@@ -1618,7 +1618,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "ความผิดหวังจากใครที่คุณยังไม่ได้พูดออกไปตรง ๆ?",
+      "th": "ความผิดหวังจากใครที่ยังไม่ได้พูดออกไปตรง ๆ?",
       "en": "Whose disappointment have you still not spoken about openly?"
     }
   },
@@ -1630,7 +1630,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "คุณกลัวการถูกปฏิเสธในเรื่องไหนมากที่สุด?",
+      "th": "กลัวการถูกปฏิเสธในเรื่องไหนมากที่สุด?",
       "en": "What kind of rejection are you most afraid of?"
     }
   },
@@ -1642,7 +1642,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "คุณเคยขอโทษทั้งที่ไม่ได้ผิดเพียงเพื่อรักษาความสัมพันธ์ไหม?",
+      "th": "เคยขอโทษทั้งที่ไม่ได้ผิดเพียงเพื่อรักษาความสัมพันธ์ไหม?",
       "en": "Have you apologized when you weren't wrong just to preserve a relationship?"
     }
   },
@@ -1654,7 +1654,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "อะไรคือความต้องการทางใจที่คุณไม่ค่อยกล้าขอจากคนอื่น?",
+      "th": "อะไรคือความต้องการทางใจที่ไม่ค่อยกล้าขอจากคนอื่น?",
       "en": "What emotional need do you rarely dare to ask others to meet?"
     }
   },
@@ -1666,7 +1666,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "คุณเคยรู้สึกว่าตัวเองไม่ดีพอสำหรับโอกาสหรือคนบางคนไหม?",
+      "th": "เคยรู้สึกว่าตัวเองไม่ดีพอสำหรับโอกาสหรือคนบางคนไหม?",
       "en": "Have you ever felt you weren't good enough for an opportunity or a person?"
     }
   },
@@ -1678,7 +1678,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "ช่วงไหนที่คุณต้องการความช่วยเหลือมากที่สุดแต่กลับไม่ยอมขอ?",
+      "th": "ช่วงไหนที่ต้องการความช่วยเหลือมากที่สุดแต่กลับไม่ยอมขอ?",
       "en": "When did you need help most but refuse to ask for it?"
     }
   },
@@ -1690,7 +1690,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "feelings",
     "prompt": {
-      "th": "คุณเคยพูดคำว่า 'ไม่เป็นไร' ทั้งที่อยากร้องไห้ไหม?",
+      "th": "เคยพูดคำว่า 'ไม่เป็นไร' ทั้งที่อยากร้องไห้ไหม?",
       "en": "Have you said 'I'm fine' when you really wanted to cry?"
     }
   },
@@ -1702,7 +1702,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "คุณเคยเสียความเชื่อใจในเพื่อนเพราะเรื่องอะไร โดยไม่ต้องเอ่ยชื่อ?",
+      "th": "เคยเสียความเชื่อใจในเพื่อนเพราะเรื่องอะไร โดยไม่ต้องเอ่ยชื่อ?",
       "en": "What has made you lose trust in a friend, without naming anyone?"
     }
   },
@@ -1714,7 +1714,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "คุณเคยเลือกไม่พูดความจริงกับเพื่อนเพราะกลัวเสียมิตรภาพไหม?",
+      "th": "เคยเลือกไม่พูดความจริงกับเพื่อนเพราะกลัวเสียมิตรภาพไหม?",
       "en": "Have you withheld the truth from a friend because you feared losing the friendship?"
     }
   },
@@ -1726,7 +1726,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "คุณคิดว่าเคยเป็นเพื่อนที่แย่ในช่วงไหนของชีวิต?",
+      "th": "คิดว่าเคยเป็นเพื่อนที่แย่ในช่วงไหนของชีวิต?",
       "en": "When in your life do you think you were a bad friend?"
     }
   },
@@ -1738,7 +1738,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "มีคำพูดไหนจากเพื่อนที่คุณยังจำได้เพราะมันเปลี่ยนความคิดคุณ?",
+      "th": "มีคำพูดไหนจากเพื่อนที่ยังจำได้เพราะมันเปลี่ยนความคิด?",
       "en": "What words from a friend do you still remember because they changed your mind?"
     }
   },
@@ -1750,7 +1750,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "คุณเคยรู้สึกว่าต้องแข่งขันกับเพื่อนในเรื่องใดเรื่องหนึ่งไหม?",
+      "th": "เคยรู้สึกว่าต้องแข่งขันกับเพื่อนในเรื่องใดเรื่องหนึ่งไหม?",
       "en": "Have you ever felt you were competing with a friend over something?"
     }
   },
@@ -1762,7 +1762,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "คุณเคยห่างจากเพื่อนเพราะไม่กล้าคุยเรื่องที่ค้างคาไหม?",
+      "th": "เคยห่างจากเพื่อนเพราะไม่กล้าคุยเรื่องที่ค้างคาไหม?",
       "en": "Have you drifted from a friend because you were afraid to address an unresolved issue?"
     }
   },
@@ -1774,7 +1774,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "ถ้าต้องพูดความจริงหนึ่งอย่างกับกลุ่มนี้ คุณอยากให้ทุกคนรู้อะไร?",
+      "th": "ถ้าต้องพูดความจริงหนึ่งอย่างกับกลุ่มนี้ อยากให้ทุกคนรู้อะไร?",
       "en": "If you could tell this group one honest thing, what would you want everyone to know?"
     }
   },
@@ -1786,7 +1786,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "มิตรภาพครั้งไหนที่คุณยังเสียดาย แม้จะเข้าใจว่าทำไมมันจบลง?",
+      "th": "มิตรภาพครั้งไหนที่ยังเสียดาย แม้จะเข้าใจว่าทำไมมันจบลง?",
       "en": "Which friendship do you still miss, even though you understand why it ended?"
     }
   },
@@ -1798,7 +1798,7 @@ export const GENERAL_TRUTH_CONTENT: R4TruthRecord[] = [
     "pool": "truth",
     "category": "friends-social",
     "prompt": {
-      "th": "คุณเคยแกล้งหัวเราะตามกลุ่มทั้งที่ไม่เข้าใจมุกไหม?",
+      "th": "เคยแกล้งหัวเราะตามกลุ่มทั้งที่ไม่เข้าใจมุกไหม?",
       "en": "Have you ever laughed along with the group even though you didn't get the joke?"
     }
   }
