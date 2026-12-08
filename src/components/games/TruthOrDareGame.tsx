@@ -297,8 +297,8 @@ export default function TruthOrDareGame({
       )}
 
       <div className="r4-history-status">
-        <span>{text(language, "ประวัติจริง", "Truth used")}: {interaction ? interaction.truthCycle : 1}</span>
-        <span>{text(language, "ประวัติกล้า", "Dare used")}: {interaction ? interaction.dareCycle : 1}</span>
+        <span>{text(language, "รอบจริง", "Truth cycle")}: {interaction ? interaction.truthCycle : 1}</span>
+        <span>{text(language, "รอบกล้า", "Dare cycle")}: {interaction ? interaction.dareCycle : 1}</span>
         <button type="button" className="r4-text-button" onClick={() => onExhaustionAction("exit")}>{text(language, "ออกจากเกม", "Exit game")}</button>
       </div>
 
