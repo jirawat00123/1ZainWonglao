@@ -11,10 +11,10 @@ export interface R3RawPromptGroup {
 
 export const G2_PROMPT_GROUPS: R3RawPromptGroup[] = [
   { gameId:"g2", mode:"general", difficulty:"basic", category:"life-experiences", prompts:[
-    ["ฉันไม่เคยเข้าร้านสะดวกซื้อซื้ออย่างเดียว แต่กลับออกมาพร้อมของเต็มถุง","I've never gone into a convenience store for one thing and left with a full bag."],
+    ["ฉันไม่เคยเข้าร้านสะดวกซื้อซื้ออย่างเดียว แต่กลับออกมาพร้อมถุงใหญ่","I've never gone into a convenience store for one thing and left with a full bag."],
     ["ฉันไม่เคยขึ้นรถผิดสายแล้วรู้ตัวตอนเลยป้าย","I've never taken the wrong bus and noticed only after my stop."],
     ["ฉันไม่เคยหลงทางในห้างทั้งที่มาบ่อยจนคิดว่าจำทางได้","I've never gotten lost in a mall I thought I knew by heart."],
-    ["ฉันไม่เคยทำอาหารตามคลิปแล้วหน้าตาไม่เหมือนต้นฉบับเลย","I've never followed a cooking video and ended up with something that looked nothing like it."],
+    ["ฉันไม่เคยทำอาหารตามคลิปแล้วหน้าตาไม่เหมือนต้นฉบับเลย","I've never followed a recipe video and made a total mess."],
     ["ฉันไม่เคยตื่นสายจนต้องแต่งตัวระหว่างทาง","I've never woken up so late that I had to get dressed on the way."],
     ["ฉันไม่เคยลืมกุญแจจนต้องโทรให้คนที่บ้านช่วย","I've never forgotten my keys and had to call someone at home for help."],
     ["ฉันไม่เคยไปเที่ยวแบบไม่วางแผนแล้วสนุกกว่าที่คิด","I've never taken an unplanned trip that turned out better than expected."],
@@ -27,19 +27,19 @@ export const G2_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ฉันไม่เคยใช้เงินเก็บก้อนใหญ่กับของที่อยากได้มานาน","I've never blown a big chunk of my savings on something I'd wanted for ages."],
     ["ฉันไม่เคยโกหกที่บ้านว่าเงินยังเหลือ ทั้งที่บัญชีแทบเกลี้ยง","I've never told my family I still had money when my account was nearly empty."],
     ["ฉันไม่เคยรับงานเพิ่มจนไม่มีเวลาให้ตัวเอง","I've never taken on so much extra work that I had no time left for myself."],
-    ["ฉันไม่เคยพลาดโอกาสดี ๆ เพราะมัวแต่กลัวว่าจะทำไม่ได้","I've never missed a great opportunity because I was too scared I couldn't handle it."],
+    ["ฉันไม่เคยพลาดโอกาสดี ๆ เพราะมัวแต่กลัวว่าจะทำไม่ได้","I've never missed a big opportunity because I doubted myself."],
     ["ฉันไม่เคยย้ายบ้านหรือย้ายเมืองเพราะอยากเริ่มใหม่","I've never moved house or city because I wanted a fresh start."],
     ["ฉันไม่เคยกลับไปขอโทษใครหลังปล่อยให้เรื่องค้างคามานาน","I've never gone back to apologize after letting something linger for too long."],
-    ["ฉันไม่เคยตัดสินใจซื้อของแพงแล้วต้องกินประหยัดไปทั้งเดือน","I've never made an expensive purchase and had to live on a tight budget for the rest of the month."],
+    ["ฉันไม่เคยตัดสินใจซื้อของแพงแล้วต้องกินประหยัดไปทั้งเดือน","I've never bought something expensive and lived on a tight budget all month."],
     ["ฉันไม่เคยทำเป็นเข้าใจงานทั้งที่ยังงงอยู่เต็มหัว","I've never pretended to understand a task when I was completely lost."],
     ["ฉันไม่เคยเปลี่ยนแผนชีวิตเพราะคำพูดของคนคนเดียว","I've never changed my life plans because of something one person said."]
   ]},
   { gameId:"g2", mode:"general", difficulty:"high", category:"life-experiences", prompts:[
     ["ฉันไม่เคยทิ้งชีวิตที่ดูมั่นคงเพื่อเริ่มใหม่ตามใจตัวเอง","I've never walked away from a secure life to start over on my own terms."],
-    ["ฉันไม่เคยยอมรับความจริงที่ทำให้ต้องเปลี่ยนความคิดเกี่ยวกับตัวเอง","I've never faced a truth that forced me to rethink who I was."],
+    ["ฉันไม่เคยยอมรับความจริงจนต้องมองตัวเองใหม่","I've never faced a truth that forced me to rethink who I was."],
     ["ฉันไม่เคยเริ่มต้นใหม่หลังแผนใหญ่พังไม่เป็นท่า","I've never had to rebuild my life after a major plan fell apart."],
     ["ฉันไม่เคยตัดคนสำคัญออกจากชีวิตทั้งที่ยังคิดถึงเขา","I've never cut someone important out of my life even though I still missed them."],
-    ["ฉันไม่เคยเลือกความสุขตัวเองทั้งที่รู้ว่าจะทำให้บางคนผิดหวัง","I've never chosen my own happiness knowing it would disappoint someone."],
+    ["ฉันไม่เคยเลือกความสุขตัวเองทั้งที่บางคนต้องผิดหวัง","I've never chosen my own happiness knowing it would disappoint someone."],
     ["ฉันไม่เคยยอมเสียโอกาสใหญ่เพื่อรักษาคำสัญญา","I've never given up a major opportunity to keep a promise."],
     ["ฉันไม่เคยปิดบังความผิดพลาดครั้งใหญ่จากทุกคนมานานหลายปี","I've never hidden a major mistake from everyone for years."],
     ["ฉันไม่เคยตัดสินใจครั้งสำคัญโดยไม่มีใครเห็นด้วยเลย","I've never made a life-changing decision when nobody around me agreed."],
@@ -60,7 +60,7 @@ export const G2_PROMPT_GROUPS: R3RawPromptGroup[] = [
   ]},
   { gameId:"g2", mode:"general", difficulty:"medium", category:"love-relationships", prompts:[
     ["ฉันไม่เคยคุยกับสองคนพร้อมกันแล้วจำแชตสลับกัน","I've never talked to two people at once and mixed up their chats."],
-    ["ฉันไม่เคยกลับไปคุยกับแฟนเก่าทั้งที่บอกเพื่อนว่าจะไม่กลับไปแล้ว","I've never started talking to an ex again after swearing to my friends I was done."],
+    ["ฉันไม่เคยกลับไปคุยกับแฟนเก่าหลังสาบานกับเพื่อนว่าจะไม่กลับไป","I've never gone back to an ex after promising my friends I was done."],
     ["ฉันไม่เคยแอบหึงทั้งที่ยังไม่ได้เป็นอะไรกัน","I've never felt jealous when we weren't even together."],
     ["ฉันไม่เคยเทนัดเพื่อนเพราะอยากไปเจอคนที่กำลังคุย","I've never cancelled on friends because I'd rather see someone I was talking to."],
     ["ฉันไม่เคยลบแชตเพราะกลัวแฟนมาเห็น","I've never deleted a chat because I was afraid my partner might see it."],
@@ -71,13 +71,13 @@ export const G2_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ฉันไม่เคยเป็นฝ่ายทักไปก่อนทั้งที่ตั้งใจว่าจะไม่ทัก","I've never texted first after promising myself I wouldn't."]
   ]},
   { gameId:"g2", mode:"general", difficulty:"high", category:"love-relationships", prompts:[
-    ["ฉันไม่เคยกลับไปหาคนที่เคยทำให้เจ็บทั้งที่รู้ว่าเสี่ยงเจ็บซ้ำ","I've never gone back to someone who hurt me, knowing I could get hurt again."],
+    ["ฉันไม่เคยกลับไปหาคนที่เคยทำให้เจ็บ","I've never gone back to someone who hurt me, knowing I could get hurt again."],
     ["ฉันไม่เคยจบความสัมพันธ์ทั้งที่ยังรักกันอยู่","I've never ended a relationship while we were still in love."],
     ["ฉันไม่เคยปิดบังความสัมพันธ์เพราะกลัวคนรอบตัวไม่ยอมรับ","I've never kept a relationship secret because I feared how people would react."],
     ["ฉันไม่เคยมีใจให้คนที่มีเจ้าของแล้ว","I've never caught feelings for someone who was already taken."],
     ["ฉันไม่เคยเลือกอยู่คนเดียวแทนการฝืนคบต่อ","I've never chosen to be alone rather than force a relationship to continue."],
     ["ฉันไม่เคยให้อภัยเรื่องใหญ่ที่เพื่อนเตือนว่าไม่ควรให้อภัย","I've never forgiven something major after my friends told me not to."],
-    ["ฉันไม่เคยสารภาพความรู้สึกทั้งที่รู้ว่าอีกฝ่ายอาจไม่คิดเหมือนกัน","I've never confessed my feelings knowing they might not feel the same."],
+    ["ฉันไม่เคยสารภาพรักทั้งที่รู้ว่าเขาอาจไม่คิดเหมือนกัน","I've never confessed my feelings knowing they might not feel the same."],
     ["ฉันไม่เคยเสียเพื่อนเพราะความรัก","I've never lost a friendship because of a relationship."],
     ["ฉันไม่เคยกลับไปคบกับคนเดิมเป็นรอบที่สาม","I've never gotten back together with the same person for a third time."],
     ["ฉันไม่เคยยอมรับว่าความสัมพันธ์ที่พยายามรักษามานานมันจบแล้ว","I've never admitted that a relationship I'd fought to save was really over."]
@@ -107,13 +107,13 @@ export const G2_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ฉันไม่เคยเก็บความไม่พอใจไว้จนระเบิดใส่เพื่อนทีเดียว","I've never bottled up frustration until I finally blew up at a friend."]
   ]},
   { gameId:"g2", mode:"general", difficulty:"high", category:"friends-social", prompts:[
-    ["ฉันไม่เคยตัดเพื่อนออกจากชีวิตเพราะทนพฤติกรรมไม่ไหว","I've never cut a friend out of my life because I couldn't take their behavior anymore."],
+    ["ฉันไม่เคยตัดเพื่อนออกจากชีวิตเพราะทนพฤติกรรมไม่ไหว","I've never cut off a friend because I couldn't take their behavior."],
     ["ฉันไม่เคยเปิดโปงเรื่องที่เพื่อนโกหกทั้งแก๊ง","I've never exposed a friend's lie to the whole group."],
     ["ฉันไม่เคยปกป้องเพื่อนทั้งที่รู้ว่าเขาเป็นฝ่ายผิด","I've never defended a friend even though I knew they were in the wrong."],
-    ["ฉันไม่เคยยุติมิตรภาพเพราะเพื่อนหักหลังเรื่องสำคัญ","I've never ended a friendship because a friend betrayed me over something important."],
+    ["ฉันไม่เคยยุติมิตรภาพเพราะเพื่อนหักหลังเรื่องสำคัญ","I've never ended a friendship over a major betrayal."],
     ["ฉันไม่เคยบอกความจริงแรง ๆ ที่ทำให้เพื่อนร้องไห้","I've never told a hard truth that made a friend cry."],
     ["ฉันไม่เคยเสียเพื่อนทั้งกลุ่มเพราะเลือกยืนข้างคนคนเดียว","I've never lost an entire friend group by choosing one person's side."],
-    ["ฉันไม่เคยรู้ว่าเพื่อนสนิทพูดลับหลังแล้วแกล้งทำเป็นปกติ","I've never found out a close friend talked behind my back and acted like nothing happened."],
+    ["ฉันไม่เคยรู้ว่าเพื่อนสนิทพูดลับหลังแล้วแกล้งทำเป็นปกติ","I've never found out a close friend talked behind my back and acted normal."],
     ["ฉันไม่เคยขอโทษก่อนทั้งที่ยังคิดว่าอีกฝ่ายก็ผิด","I've never apologized first while still believing the other person was wrong too."],
     ["ฉันไม่เคยออกจากกลุ่มเพื่อนที่อยู่แล้วไม่มีความสุข","I've never walked away from a friend group that made me unhappy."],
     ["ฉันไม่เคยเก็บเรื่องทรยศจากเพื่อนสนิทไว้คนเดียว","I've never kept a close friend's betrayal to myself."]
@@ -147,7 +147,7 @@ export const G2_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ฉันไม่เคยตัดสินใจเดินทางต่อทั้งที่ไม่มีแผนกลับ","I've never decided to keep travelling when I had no plan for getting back."],
     ["ฉันไม่เคยออกจากงานกลางคันเพราะบรรยากาศแย่เกินไป","I've never left an event early because the vibe was just too awful."],
     ["ฉันไม่เคยเจอคนที่ปาร์ตี้แล้วเปลี่ยนมุมมองต่อเขาไปเลย","I've never seen someone at a party and completely changed my opinion of them."],
-    ["ฉันไม่เคยเปิดเผยเรื่องที่เก็บไว้นานตอนคุยกันหลังเที่ยงคืน","I've never shared something I'd kept secret for ages during a late-night conversation."],
+    ["ฉันไม่เคยเปิดเผยเรื่องที่เก็บไว้นานตอนคุยกันหลังเที่ยงคืน","I've never shared an old secret during a late-night chat."],
     ["ฉันไม่เคยตัดสินใจครั้งใหญ่ระหว่างทริปที่เริ่มจากการปาร์ตี้","I've never made a major life decision during a trip that started as a party."],
     ["ฉันไม่เคยหนีออกจากงานเพราะไม่อยากเจอใครบางคน","I've never slipped out of an event to avoid seeing someone."],
     ["ฉันไม่เคยมีเรื่องกับคนในวงแล้วต้องกลับมาคุยกันตอนสร่าง","I've never fallen out with someone at a party and had to talk it through sober."],
@@ -180,7 +180,7 @@ export const G2_PROMPT_GROUPS: R3RawPromptGroup[] = [
   ]},
   { gameId:"g2", mode:"general", difficulty:"high", category:"funny-embarrassing", prompts:[
     ["ฉันไม่เคยโดนเพื่อนขุดเรื่องเก่ามาแฉจนอยากหนีออกจากวง","I've never had friends dig up an old story and expose me until I wanted to leave."],
-    ["ฉันไม่เคยเผลอเปิดแชตส่วนตัวต่อหน้าคนที่ไม่ควรเห็น","I've never accidentally shown a private chat to someone who shouldn't have seen it."],
+    ["ฉันไม่เคยเผลอเปิดแชตส่วนตัวต่อหน้าคนที่ไม่ควรเห็น","I've never shown a private chat to the wrong person."],
     ["ฉันไม่เคยพูดโป๊ะแตกจนทุกคนเงียบพร้อมกัน","I've never said something so awkward that the whole room went silent."],
     ["ฉันไม่เคยเดินผิดเข้าห้องแล้วทำเป็นตั้งใจมา","I've never walked into the wrong room and pretended I meant to."],
     ["ฉันไม่เคยถูกจับได้ว่ากำลังโกหกเรื่องเล็ก ๆ","I've never been caught lying about something completely trivial."],
@@ -203,7 +203,7 @@ export const G2_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ฉันไม่เคยแอบส่องคนที่ไม่เคยคุยด้วยเลย","I've never secretly checked out someone I've never even spoken to."]
   ]},
   { gameId:"g2", mode:"general", difficulty:"medium", category:"secrets-personal-stories", prompts:[
-    ["ฉันไม่เคยปิดบังเรื่องสำคัญจากคนสนิทเพราะกลัวเขามองเปลี่ยนไป","I've never hidden something important from someone close because I feared they'd see me differently."],
+    ["ฉันไม่เคยซ่อนเรื่องสำคัญจากคนสนิทเพราะกลัวเขามองไม่เหมือนเดิม","I've never hidden something important because I feared being judged."],
     ["ฉันไม่เคยสร้างเรื่องขึ้นมาเพื่อให้ตัวเองดูดี","I've never made up a story to make myself look better."],
     ["ฉันไม่เคยเก็บความรู้สึกที่มีต่อเพื่อนไว้คนเดียว","I've never kept my feelings for a friend to myself."],
     ["ฉันไม่เคยแอบอ่านไดอารี่หรือข้อความของคนอื่น","I've never secretly read someone else's diary or messages."],
@@ -221,9 +221,9 @@ export const G2_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ฉันไม่เคยเลือกความจริงแทนการรักษาความสัมพันธ์","I've never chosen the truth over keeping a relationship intact."],
     ["ฉันไม่เคยตัดสินใจเรื่องใหญ่โดยไม่บอกครอบครัวล่วงหน้า","I've never made a major decision without telling my family first."],
     ["ฉันไม่เคยแกล้งเป็นคนเข้มแข็งทั้งที่ข้างในพังหมดแล้ว","I've never acted strong when I was falling apart inside."],
-    ["ฉันไม่เคยทำร้ายความรู้สึกคนอื่นแล้วปล่อยให้เขาเข้าใจผิดต่อไป","I've never hurt someone and let them keep believing the wrong story."],
+    ["ฉันไม่เคยทำให้ใครเจ็บแล้วปล่อยให้เขาเข้าใจผิด","I've never hurt someone and let them keep believing the wrong story."],
     ["ฉันไม่เคยปิดบังความผิดของตัวเองจนเกือบมีคนอื่นรับแทน","I've never hidden my mistake until someone else nearly took the blame."],
-    ["ฉันไม่เคยสารภาพเรื่องที่เก็บไว้นานจนความสัมพันธ์เปลี่ยนไป","I've never confessed something I'd kept secret for so long that it changed a relationship."],
+    ["ฉันไม่เคยสารภาพเรื่องที่เก็บไว้นานจนความสัมพันธ์เปลี่ยนไป","I've never confessed a long-kept secret that changed a relationship."],
     ["ฉันไม่เคยยอมรับกับตัวเองว่าต้องปล่อยใครบางคนไป","I've never admitted to myself that I needed to let someone go."]
   ]},
 
@@ -299,7 +299,7 @@ export const G2_PROMPT_GROUPS: R3RawPromptGroup[] = [
   ]},
   { gameId:"g2", mode:"adult", difficulty:"high", category:"spicy-confessions", prompts:[
     ["ฉันไม่เคยส่งคลิปส่วนตัวตอนมีอารมณ์ให้คนรักโดยยินยอมทั้งคู่","I've never sent an intimate video to a partner with both of us fully agreeing."],
-    ["ฉันไม่เคยถ่ายคลิปเสียวกับคนคุยโดยตกลงกันก่อน","I've never made a sexy video with someone I was seeing after agreeing on it together."],
+    ["ฉันไม่เคยถ่ายคลิปเสียวกับคนคุยโดยตกลงกันก่อน","I've never made a sexy video with a partner after agreeing together."],
     ["ฉันไม่เคยมีเซ็กซ์กับคนที่เพิ่งรู้จักกันในคืนเดียว","I've never had sex with someone I met that same night."],
     ["ฉันไม่เคยมีความลับเรื่องเซ็กซ์ที่ไม่มีใครในแก๊งรู้","I've never had a sex secret that nobody in my group knows about."],
     ["ฉันไม่เคยลองส่งข้อความเสียวแบบบรรยายตรง ๆ","I've never sent a sext with very explicit details."],
@@ -435,6 +435,6 @@ export const G2_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ฉันไม่เคยอยากลองเป็นฝ่ายคุมเกมบนเตียงแบบเต็มตัว","I've never wanted to take complete control in the bedroom."],
     ["ฉันไม่เคยอยากลองให้คนรักเป็นฝ่ายคุมเกมทั้งหมด","I've never wanted my partner to take complete control in bed."],
     ["ฉันไม่เคยอยากลองมีเซ็กซ์ในสถานที่ที่ตื่นเต้นและไม่คุ้นเคย","I've never wanted to have sex somewhere unfamiliar and exciting."],
-    ["ฉันไม่เคยอยากลองเปิดเผยจินตนาการทางเพศที่แรงที่สุดของตัวเอง","I've never wanted to reveal my wildest sexual fantasy."]
+    ["ฉันไม่เคยอยากเปิดเผยจินตนาการทางเพศของตัวเอง","I've never wanted to reveal my wildest sexual fantasy."]
   ]}
 ];
