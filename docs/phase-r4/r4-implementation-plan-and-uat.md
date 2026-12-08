@@ -6,7 +6,7 @@
 - Owner requirement decisions: approved 2026-12-08
 - Sample language / tone: approved with 3 editorial amendments 2026-12-08
 - Current state: 600 bilingual content records approved by the product owner on 2026-12-08; Master Safety & Editorial Standard 1.1 applied. Dedicated G4 setup, card gameplay, R4 draw engine, persistence normalization and App integration are implemented on the feature branch. Latest-head CI and device UAT remain release gates.
-- Do not begin gameplay implementation until the 600-record bilingual content pack and runtime contract have passed structural and editorial review.
+- Content and editorial approval passed on 2026-12-08. Runtime implementation is now in progress on this feature branch; release remains gated by latest-head CI, automated logic coverage where supported, Windows Chrome / iPhone Safari UAT and cross-game regression.
 
 ## 1. Implementation sequence
 
@@ -38,38 +38,38 @@
 ### R4-C — Content runtime and G4 Setup
 
 - [x] Create typed Truth and Dare content records, four separated packs and the versioned G4 aggregate registry.
-- [ ] Implement strict mode + pool + difficulty + category filtering using `sharedContent.ts` where applicable.
-- [ ] Implement General multi-category selection separately for Truth / Dare.
-- [ ] Implement Adult automatic all-category pools with 20+ confirmation.
-- [ ] Implement Setup order exactly as approved.
+- [x] Implement strict mode + pool + difficulty + category filtering in the dedicated R4 runtime engine.
+- [x] Implement General multi-category selection separately for Truth / Dare.
+- [x] Implement Adult automatic all-category pools with explicit 20+ confirmation.
+- [x] Implement Setup order exactly as approved: Mode → Difficulty → Play Style → Categories → Start.
 
 ### R4-D — G4 Card Flip gameplay
 
-- [ ] Build the dedicated G4 card component and responsive styles.
-- [ ] Implement one-card draw / flip / reveal / next interaction.
-- [ ] Implement Dare title, instruction, detail, optional duration and conditional consent note.
-- [ ] Add card-flip SFX and optional haptic feedback.
-- [ ] Guard against rapid double taps and duplicate content draws.
-- [ ] Persist selection before animation and restore the same card after refresh.
+- [x] Build the dedicated G4 card component and responsive styles.
+- [x] Implement one-card draw / flip / reveal / next interaction.
+- [x] Implement Dare title, instruction, detail, optional duration and conditional consent note.
+- [x] Reuse shared G4 SFX preferences and add optional haptic / visual feedback on card draw.
+- [x] Guard against rapid double taps and draw exactly one unused record per action.
+- [x] Persist the selected ID, card snapshot and pool history before animation; resume the same card and remaining flip transition after refresh.
 
 ### R4-E — Random Mix, exhaustion and state safety
 
-- [ ] Enforce 50:50 type selection while both eligible pools have unused records.
-- [ ] Keep Truth and Dare no-repeat histories separate.
-- [ ] Implement type-specific exhaustion modal for Random Mix.
-- [ ] Restart only the selected exhausted type and resume balanced Mix.
-- [ ] Continue remaining type only without clearing its history.
-- [ ] Implement Start New / Resume without changing G1/G2/G3/G8/G9 state.
-- [ ] Add G4 content-pack version migration.
+- [x] Enforce 50:50 type-first selection while both eligible pools have unused records.
+- [x] Keep Truth and Dare no-repeat histories separate.
+- [x] Implement type-specific exhaustion modal for Random Mix and single-type modes.
+- [x] Restart only the selected exhausted type and resume balanced Mix.
+- [x] Continue remaining type only without clearing its history.
+- [x] Implement Start New / Resume without changing G1/G2/G3/G8/G9 state.
+- [x] Add G4-only content-pack v2 normalization and migration; unrelated games remain untouched.
 
 ### R4-F — Integration and validation
 
-- [ ] Integrate G4 component into `App.tsx`.
-- [ ] Extend game rules / 20+ Adult acknowledgement for G4.
-- [ ] Add G4 sound profile to shared media feedback.
-- [ ] Run `npm run typecheck`.
-- [ ] Run `npm run build`.
-- [ ] Add automated tests for pool isolation, 50:50 selection, independent histories, partial exhaustion and migration.
+- [x] Integrate G4 component into `App.tsx`.
+- [x] Extend game rules / 20+ Adult acknowledgement for G4.
+- [x] Reuse the existing G4 sound profile and shared media feedback controls.
+- [x] `npm run typecheck` passes on the latest verified CI head (before the final small edge-case refinements; re-run CI on the current head).
+- [x] `npm run build` passes on the latest verified CI head (before the final small edge-case refinements; re-run CI on the current head).
+- [ ] Add automated tests for pool isolation, 50:50 selection, independent histories, partial exhaustion and migration. (The project currently has no test runner configured; add a suitable test harness or explicit test workflow.)
 
 ## 2. Manual UAT — Windows Chrome
 
@@ -130,7 +130,7 @@
 
 - [x] All 600 bilingual records pass structural validation.\n- [x] Product owner approved the 600-record bilingual Content Pack and Master Safety & Editorial Standard 1.1 on 2026-12-08 (recorded in PR #13).
 - [x] Product owner approved the pack against the Standard 1.1 editorial/safety scope; runtime and device-specific safeguards remain subject to UAT.
-- [ ] Typecheck and Production Build pass on the latest PR head.
+- [ ] Typecheck and Production Build pass on the latest PR head after the final edge-case refinements.
 - [ ] Windows Chrome UAT passes.
 - [ ] iPhone Safari portrait / landscape UAT passes.
 - [ ] Cross-game regression passes.
