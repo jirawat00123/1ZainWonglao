@@ -179,7 +179,7 @@ function normalizeR4GameState(game: GameSessionState): GameSessionState {
   const currentCardSnapshot = legacy.currentCardSnapshot && typeof legacy.currentCardSnapshot === "object"
     ? legacy.currentCardSnapshot as TruthOrDareInteraction["currentCardSnapshot"]
     : null;
-  const validCurrentCard = currentCardSnapshot
+  const validCurrentCard = currentCardSnapshot !== null
     && currentCardSnapshot.mode === mode
     && currentCardSnapshot.difficulty === game.difficulty
     && R4_TRUTH_OR_DARE_CONTENT.some((record) => record.id === currentCardSnapshot.id
@@ -232,8 +232,8 @@ function normalizeR4GameState(game: GameSessionState): GameSessionState {
       ...game,
       contentPackVersion: R4_CONTENT_PACK_VERSION,
       adultModeAcknowledged,
-      currentContentId: validCurrentCard && compatible ? currentCardSnapshot.id : null,
-      currentContentSnapshot: validCurrentCard && currentCardSnapshot.pool === "truth" ? currentCardSnapshot.prompt : null,
+      currentContentId: compatible && validCurrentCard && currentCardSnapshot ? currentCardSnapshot.id : null,
+      currentContentSnapshot: compatible && validCurrentCard && currentCardSnapshot?.pool === "truth" ? currentCardSnapshot.prompt : null,
       usedContentByPool,
       interaction: needsSafetyReset
         ? { ...normalizedInteraction, phase: "ready", activePool: null, exhaustedPools: [], remainingPool: null, currentCardSnapshot: null, revealStartedAt: null }
