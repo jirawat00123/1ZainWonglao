@@ -1785,7 +1785,7 @@ function App() {
             </div>
             {currentGameState.gameId === "deep-talk-couples" && currentGameState.interaction.kind === "deep-talk-couples" && (
               <>
-                <p className="modal-voluntary">{getText(language, "บริบท: ", "Context: ")}{R7_CONTEXTS.find((item) => item.id === currentGameState.interaction.context)?.label[language]} · {R7_DEPTHS.find((item) => item.id === currentGameState.interaction.depth)?.label[language]}</p>
+                <p className="modal-voluntary">{getText(language, "บริบท: ", "Context: ")}{R7_CONTEXTS.find((item) => item.id === (currentGameState.interaction as DeepTalkInteraction).context)?.label[language]} · {R7_DEPTHS.find((item) => item.id === (currentGameState.interaction as DeepTalkInteraction).depth)?.label[language]}</p>
                 <p className="modal-voluntary">{R7_DEPTHS.find((item) => item.id === currentGameState.interaction.depth)?.description[language]}</p>
                 <p className="modal-voluntary">{getText(language, "คำถามเป็นเรื่องชวนสนทนา ทุกคนเลือกตอบหรือเงียบได้ ไม่มีการเก็บคำตอบ ชื่อ คะแนน หรือผลประเมินความสัมพันธ์", "Prompts are conversation starters. Anyone may answer or stay quiet. No answers, names, scores or relationship evaluations are collected.")}</p>
                 {currentGameState.interaction.mode === "adult" && <p className="modal-voluntary adult-mode-warning">{getText(language, "ผู้ร่วมเล่นทุกคนต้องยืนยันอายุ 20 ปีขึ้นไป หมวด 18+ ต้องยืนยันแยกต่างหาก การยืนยันไม่ใช่ข้อผูกมัดให้ตอบ", "Everyone must confirm they are at least 20. The 18+ category requires separate acknowledgement. Neither confirmation obligates anyone to answer.")}</p>}
