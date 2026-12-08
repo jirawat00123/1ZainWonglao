@@ -415,25 +415,44 @@ export function normalizeR7GameState(game: GameSessionState): GameSessionState {
     : [];
   const compatible = game.contentPackVersion === R7_CONTENT_PACK_VERSION && legacy.kind === "deep-talk-couples";
   const modeAcknowledged = mode === "adult" && game.adultModeAcknowledged === true;
+  const fallbackCategories = mode === "adult"
+    ? R7_CATEGORY_CATALOG.adult.filter((item) => item.id !== "g9-adult-18-plus").map((item) => item.id)
+    : [...defaults.selectedCategories];
+  const normalizedCategories = selectedCategories.length ? selectedCategories : fallbackCategories;
   const normalizedInteraction: DeepTalkInteraction = {
     kind: "deep-talk-couples",
     mode,
     context,
     depth,
-    revealState: compatible && legacy.revealState === "revealed" ? "revealed" : "hidden",
-    adult18PlusAcknowledged: compatible && legacy.adult18PlusAcknowledged === true
+    revealState: compatible && (legacy.revealState === "revealed" || legacy.revealState === "pool-exhausted")
+      ? legacy.revealState
+      : "hidden",
+    adult18PlusAcknowledged: compatible
+      && mode === "adult"
+      && normalizedCategories.includes("g9-adult-18-plus")
+      && legacy.adult18PlusAcknowledged === true
   };
-  const fallbackCategories = mode === "adult"
-    ? R7_CATEGORY_CATALOG.adult.filter((item) => item.id !== "g9-adult-18-plus").map((item) => item.id)
-    : [...defaults.selectedCategories];
   const normalized: GameSessionState = {
     ...game,
     contentPackVersion: R7_CONTENT_PACK_VERSION,
-    selectedCategories: selectedCategories.length ? selectedCategories : fallbackCategories,
+    selectedCategories: normalizedCategories,
     adultModeAcknowledged: modeAcknowledged,
     interaction: normalizedInteraction
   };
-  if (compatible && (mode !== "adult" || modeAcknowledged)) return normalized;
+  if (compatible && (mode !== "adult" || modeAcknowledged)) {
+    const categoriesAlreadyNormalized = Array.isArray(game.selectedCategories)
+      && game.selectedCategories.length === normalizedCategories.length
+      && game.selectedCategories.every((id, index) => id === normalizedCategories[index]);
+    const interactionAlreadyNormalized = legacy.mode === mode
+      && legacy.context === context
+      && legacy.depth === depth
+      && legacy.revealState === normalizedInteraction.revealState
+      && legacy.adult18PlusAcknowledged === normalizedInteraction.adult18PlusAcknowledged;
+    if (categoriesAlreadyNormalized && interactionAlreadyNormalized && game.adultModeAcknowledged === modeAcknowledged) {
+      return game;
+    }
+    return normalized;
+  }
   return {
     ...normalized,
     status: "setup",
