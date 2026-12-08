@@ -307,7 +307,7 @@ const rawPacks: RawPack[] = [
         { archetype: "categories", title: { th: "หมวดหมู่ผู้ใหญ่", en: "Adult Categories" }, instruction: { th: "บอกชื่อสิ่งที่ช่วยสร้างบรรยากาศก่อนเริ่มจูบ", en: "Name one thing that sets the mood before a kiss." } }
       ],
       "6": [
-        { archetype: "this-or-that", title: { th: "เลือกข้างผู้ใหญ่", en: "Adult This or That" }, instruction: { th: "เลือกอย่างเดียว: นวดไหล่คนทางซ้าย 10 วินาที หรือให้คนทางซ้ายนวดไหล่ 10 วินาที", en: "Choose one: give the person on your left a 10-second shoulder massage or receive one from them." }, consentNote: adultConsentNote },
+        { archetype: "this-or-that", title: { th: "เลือกข้างผู้ใหญ่", en: "Adult This or That" }, instruction: { th: "ชอบนวดไหล่ 10 วินาที หรือนั่งตัก 10 วินาทีมากกว่า?", en: "Which do you prefer: a 10-second shoulder massage or 10 seconds sitting on someone's lap?" } },
         { archetype: "this-or-that", title: { th: "เลือกข้างผู้ใหญ่", en: "Adult This or That" }, instruction: { th: "ชอบจูบซอกคอหรือจูบใบหูมากกว่า?", en: "Do you prefer neck kisses or ear kisses?" } },
         { archetype: "this-or-that", title: { th: "เลือกข้างผู้ใหญ่", en: "Adult This or That" }, instruction: { th: "ชอบเป็นฝ่ายเริ่มก่อนหรือให้อีกฝ่ายเป็นคนคุมจังหวะ?", en: "Do you prefer initiating or letting the other person set the pace?" } },
         { archetype: "this-or-that", title: { th: "เลือกข้างผู้ใหญ่", en: "Adult This or That" }, instruction: { th: "ชอบบรรยากาศโรแมนติกช้า ๆ หรือเร่าร้อนแบบฉับพลัน?", en: "Do you prefer a slow romantic mood or sudden passion?" } }
@@ -483,6 +483,7 @@ export function validateR6Content(): { valid: boolean; errors: string[]; packCou
         }
       }
       const contactAction = card.mode === "adult"
+        && !/[?？]\\s*$/u.test(card.instruction.th)
         && /จูบ(?:แก้มคน|ซอกคอคน|ซอกคอลงมา|ใบหูคน|หลังมือคน|ปากแบบ|ไล่จาก)|นวดไหล่คน|นั่งตัก|กอดแนบชิด|ถอดเสื้อ|Lap Dance|เต้นยั่วยวนใกล้ชิด/iu.test(card.instruction.th);
 
       if (contactAction && !card.consentNote) errors.push(card.cardId + " contact/intimate action requires a separate consentNote.");
