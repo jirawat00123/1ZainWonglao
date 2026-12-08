@@ -528,7 +528,7 @@ function App() {
     const current = session?.games[selectedGameId];
     if (!current || (current.interaction.kind !== "never-have-i-ever" && current.interaction.kind !== "most-likely-to")) return;
     if (current.interaction.mode === "adult") return;
-    const categoryIds = getR3Categories(selectedGameId).map((category) => category.id);
+    const categoryIds = getR3Categories(selectedGameId, "general").map((category) => category.id);
     const allSelected = categoryIds.every((categoryId) => current.selectedCategories.includes(categoryId));
     updateR3Setup({ selectedCategories: allSelected ? [] : categoryIds });
   }
@@ -960,42 +960,42 @@ function App() {
                         </button>
                       </div>
                     </div>
-                    <div className={`r3-setup-section r3-category-selection ${isAdultR3Mode(currentGameState) ? "is-disabled" : ""}`}>
-                      <div className="section-heading compact-heading">
-                        <strong>{getText(language, "เลือกหมวดหมู่ (เลือกได้หลายหมวด)", "Choose categories (multi-select)")}</strong>
-                        <button type="button" className="button subtle test-button" onClick={selectAllR3Categories}
-                          disabled={isAdultR3Mode(currentGameState)}>
-                          {getR3Categories(currentGame.id).every((category) => currentGameState.selectedCategories.includes(category.id))
-                            ? getText(language, "ยกเลิกทั้งหมด", "Deselect all")
-                            : getText(language, "เลือกทั้งหมด", "Select all")}
-                        </button>
+                    {isAdultR3Mode(currentGameState) ? (
+                      <div className="r3-setup-section r3-category-selection-note" role="status">
+                        <p>{getText(language, "โหมด 18+ สุ่มรวมทุกหมวดสุดแซ่บ", "18+ shuffles prompts from every spicy category.")}</p>
                       </div>
-                      <div className="r3-category-grid" aria-disabled={isAdultR3Mode(currentGameState)}>
-                        {getR3Categories(currentGame.id).map((category) => {
-                          const selected = currentGameState.selectedCategories.includes(category.id);
-                          return (
-                            <button key={category.id} type="button"
-                              className={`r3-category-option ${selected ? "selected" : ""}`}
-                              aria-pressed={selected}
-                              disabled={isAdultR3Mode(currentGameState)}
-                              onClick={() => toggleR3Category(category.id)}>
-                              <span>{category.icon}</span>
-                              <strong>{category.label[language]}</strong>
-                              <small>{selected ? "✓" : "+"}</small>
-                            </button>
-                          );
-                        })}
+                    ) : (
+                      <div className="r3-setup-section r3-category-selection">
+                        <div className="section-heading compact-heading">
+                          <strong>{getText(language, "เลือกหมวดหมู่ (เลือกได้หลายหมวด)", "Choose categories (multi-select)")}</strong>
+                          <button type="button" className="button subtle test-button" onClick={selectAllR3Categories}>
+                            {getR3Categories(currentGame.id, "general").every((category) => currentGameState.selectedCategories.includes(category.id))
+                              ? getText(language, "ยกเลิกทั้งหมด", "Deselect all")
+                              : getText(language, "เลือกทั้งหมด", "Select all")}
+                          </button>
+                        </div>
+                        <div className="r3-category-grid">
+                          {getR3Categories(currentGame.id, "general").map((category) => {
+                            const selected = currentGameState.selectedCategories.includes(category.id);
+                            return (
+                              <button key={category.id} type="button"
+                                className={\`r3-category-option \${selected ? "selected" : ""}\`}
+                                aria-pressed={selected}
+                                onClick={() => toggleR3Category(category.id)}>
+                                <span>{category.icon}</span>
+                                <strong>{category.label[language]}</strong>
+                                <small>{selected ? "✓" : "+"}</small>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {currentGameState.selectedCategories.length === 0 && (
+                          <p className="r3-category-selection-note is-warning" role="status">
+                            {getText(language, "กรุณาเลือกอย่างน้อย 1 หมวดหมู่เพื่อเริ่มเกม", "Select at least one category to start the game.")}
+                          </p>
+                        )}
                       </div>
-                      {isAdultR3Mode(currentGameState) ? (
-                        <p className="r3-category-selection-note" role="status">
-                          {getText(language, "18+ ใช้คลังเนื้อหาทั้งหมด", "18+ uses the full adult content pool.")}
-                        </p>
-                      ) : currentGameState.selectedCategories.length === 0 ? (
-                        <p className="r3-category-selection-note is-warning" role="status">
-                          {getText(language, "กรุณาเลือกอย่างน้อย 1 หมวดหมู่เพื่อเริ่มเกม", "Select at least one category to start the game.")}
-                        </p>
-                      ) : null}
-                    </div>
+                    )}
                     <p className="difficulty-description">
                       {isAdultR3Mode(currentGameState)
                         ? getText(language, "โหมด 18+ แยกจาก General ต้องยืนยันว่าผู้ร่วมเล่นทุกคนอายุ 20 ปีขึ้นไปก่อนเริ่ม", "Exclusive 18+ is separate from General. Everyone must confirm they are 20+ before play.")
@@ -1196,11 +1196,6 @@ function App() {
                   <p className="modal-voluntary">{getText(language,
                     "ทุกคนชี้พร้อมกัน คนที่ถูกชี้มากที่สุดอาจรับ 1 ช็อตตามข้อตกลงของวง หากเสมอให้กลุ่มตัดสินกันเอง แอปไม่เก็บผลโหวต",
                     "Everyone points at once. The person with the most votes may take one agreed shot under your group's rules. The group settles ties; the app records no votes.")}</p>
-                )}
-                {isAdultR3Mode(currentGameState) && (
-                  <p className="modal-voluntary adult-mode-warning">{getText(language,
-                    "โหมด Exclusive 18+ สำหรับผู้ร่วมเล่นอายุ 20 ปีขึ้นไป ทุกคำถามเป็นทางเลือกส่วนบุคคล สามารถไม่ตอบได้",
-                    "Exclusive 18+ is for participants aged 20 and above. Every prompt is optional; anyone may pass.")}</p>
                 )}
               </>
             )}
