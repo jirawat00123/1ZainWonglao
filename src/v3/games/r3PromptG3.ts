@@ -440,7 +440,7 @@ export const G3_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ใครมีโอกาสมากที่สุดที่จะหนีออกจากปาร์ตี้ไปมีอะไรกัน","Who is most likely to sneak away from a party to have sex?"],
     ["ใครมีโอกาสมากที่สุดที่จะมีเซ็กซ์ในรถหลังออกจากผับ","Who is most likely to have sex in a car after leaving a club?"],
     ["ใครมีโอกาสมากที่สุดที่จะกล้าจูบคนที่แอบเล็งต่อหน้าทุกคน","Who is most likely to kiss their secret crush right in front of everyone?"],
-    ["ใครมีโอกาสมากที่สุดที่จะมี ONS ในห้องน้ำของคลับ","Who is most likely to have a one-night stand in a club bathroom?"],
+    ["ใครมีโอกาสมากที่สุดที่จะมีเซ็กซ์ในห้อง VIP ของคลับ","Who is most likely to hook up in a club's VIP lounge?"],
     ["ใครมีโอกาสมากที่สุดที่จะเต้นยั่วบนตักกลางงานปาร์ตี้","Who is most likely to give a lap dance in the middle of a party?"],
     ["ใครมีโอกาสมากที่สุดที่จะมีเซ็กซ์กับคนที่เจอในทริปคืนเดียว","Who is most likely to hook up with someone they meet on a one-night trip?"],
     ["ใครมีโอกาสมากที่สุดที่จะจัดปาร์ตี้ส่วนตัวที่มีเกมถอดเสื้อผ้า","Who is most likely to host a private party with stripping games?"],
