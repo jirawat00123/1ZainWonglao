@@ -183,7 +183,9 @@ const GENERATED_R7_CONTENT: R7DeepTalkRecord[] = [
   ...(["basic","medium","high"] as const).flatMap((difficulty) => buildPack("adult", difficulty))
 ];
 
-const APPROVED_ANCHORS_BY_ID = new Map(APPROVED_SAMPLE_ANCHORS.map((anchor) => [anchor.id, anchor]));
+const APPROVED_ANCHORS_BY_ID = new Map<string, ApprovedSampleAnchor>(
+  APPROVED_SAMPLE_ANCHORS.map((anchor) => [anchor.id, anchor] as const)
+);
 
 export const R7_DEEP_TALK_CONTENT: R7DeepTalkRecord[] = GENERATED_R7_CONTENT.map((record) => {
   const anchor = APPROVED_ANCHORS_BY_ID.get(record.id);
