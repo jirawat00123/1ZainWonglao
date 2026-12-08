@@ -36,7 +36,7 @@ export default function NeverHaveIeverGame({
     item.gameId === "never-have-i-ever" && item.id === currentContentId
   );
   const category = currentRecord
-    ? getR3Categories("never-have-i-ever").find((item) => item.id === currentRecord.category)
+    ? getR3Categories("never-have-i-ever", mode).find((item) => item.id === currentRecord.category)
     : undefined;
 
   useEffect(() => {
