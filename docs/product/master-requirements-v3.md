@@ -4,8 +4,8 @@
 - **Document status:** Approved baseline and amendment; implementation contracts are defined in Phase R0/R1
 - **Application model:** Local-first, single-device party-game web application
 - **Languages:** Thai and English
-- **Active game scope:** G1, G2, G3, G4, G7, G8, G9
-- **Temporarily disabled:** G5 Quiz and G6 Charades
+- **Active game scope:** G1, G2, G3, G4, G8, G9
+- **Temporarily disabled / hidden:** G5 Quiz, G6 Charades and G7 Reaction Test
 
 ## 1. Product vision
 
@@ -149,7 +149,7 @@ Removing a Skip control does not authorize the app to compel real-world particip
 - Maintain separate unused-content pools for Truth and Dare within G4 so consuming one type does not consume the other type’s entries.
 - Proposed Truth categories: Self & Thoughts; Life Experiences; Secrets; Love; Feelings; Friends & Social; 18+.
 - Proposed Dare categories: Performance & Gestures; Funny Challenges; Group Interaction; Creativity; Party Challenges; Social & Mobile; 18+.
-- Social/mobile challenges that access personal accounts or private data must be simulated by default or require the account owner’s affirmative consent before any real action.
+- Real social/mobile challenges are allowed when the device/account owner opens and selects the exact content, reviews it, and personally confirms any final send/post action. The app must not access private content automatically.
 - Do not reuse social/mobile provocation challenges in G9.
 
 ### G5 — Quiz (temporarily disabled)
@@ -216,14 +216,24 @@ Removing a Skip control does not authorize the app to compel real-world particip
 
 ## 5. Content and interaction boundaries
 
-- The product is intended for adults and may retain a mature party theme.
-- The app must not coerce people into drinking or participating in physical/social activities.
-- Do not provide or encode tasks that require rapid or excessive alcohol consumption, chugging, repeated shots, drinking competitions, or continuing to consume until someone else stops.
-- Drink-related prompts must not specify dangerous quantities, require intoxication, or remove a person’s ability to decline. No penalty is attached to declining a real-world activity.
-- Tasks involving bodily contact require affirmative consent from everyone involved.
-- Access to private photos, messages, search history, contacts, calls, or social accounts must never be automatic. Use a simulated challenge or require the account owner’s explicit consent.
-- Do not include social-media or ex-partner provocation content in G9.
-- 18+ content requires a warning and explicit category confirmation. Participation remains voluntary at the level of each activity.
+Project-wide safety and editorial details are governed by the owner-approved V3 Master Safety & Editorial Standard 1.0:
+
+- Master rules: `docs/product/master-safety-rules-and-editorial-specification.md`
+- Game-specific editorial rules: `docs/product/game-specific-editorial-rules.md`
+- Release checklist: `docs/product/content-safety-qa-checklist.md`
+
+The following baseline boundaries apply across active games and future games:
+
+- Alcohol-related prompts are allowed as voluntary, moderate party-game options (for example, a sip, one agreed ordinary shot, a paired toast or one appropriately sized serving). A participant may choose a non-alcoholic alternative, water, pause or a different prompt without an in-app penalty.
+- Do not author forced drinking, chugging, rapid/repeated shots, drinking races/competitions, bottle or oversized-container completion, dangerous quantities, continuous drinking or drinking-to-intoxication mechanics.
+- Real-device and social-media tasks are allowed. The device/account owner must open the service, select the exact content, review it and personally confirm any reveal/send/post action. No automatic access, scraping, secret recording or exposure of third-party private information is allowed.
+- Physical contact, intimate touch, exposure and couple activities require specific, affirmative and ongoing consent from every person directly involved. Anyone may stop without pressure or penalty. Age confirmation, relationship status, silence or alcohol use does not imply consent.
+- Adult mode requires a warning and explicit confirmation that all participants are at least 20 years old before Adult content is revealed. The confirmation is not blanket consent.
+- Do not include racism, religious hatred, disability-based insults, body-shaming, protected-trait harassment, coercion, blackmail, humiliation, retaliation, non-consensual activity or dangerous physical tasks.
+- General and Adult content must remain strictly isolated. No cross-mode, cross-game or cross-difficulty fallback is allowed.
+- The app is a facilitator only; it does not force, verify, track or punish real-world drinking or participation.
+
+For game-shaped editorial details and release checks, follow the three documents above. These rules do not add player/team management, scores, a backend or cross-device functionality to V3.
 
 ## 6. Out of scope for V3 active scope
 
