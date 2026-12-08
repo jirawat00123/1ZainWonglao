@@ -433,7 +433,7 @@ export const G3_PROMPT_GROUPS: R3RawPromptGroup[] = [
   { gameId:"g3", mode:"adult", difficulty:"high", category:"wild-party", prompts:[
     ["ใครมีโอกาสมากที่สุดที่จะเต้น Lap Dance ให้คนที่ชอบต่อหน้าวง","Who is most likely to lap-dance for their crush in front of everyone?"],
     ["ใครมีโอกาสมากที่สุดที่จะเคยแอบมีอะไรกันในห้องน้ำร้านเหล้า","Who is most likely to have secretly hooked up in a bar bathroom?"],
-    ["ใครมีโอกาสมากที่สุดที่จะมี ONS กับคนที่เพิ่งเจอในคืนนั้น","Who is most likely to have an ONS with someone they just met?"],
+    ["ใครมีโอกาสมากที่สุดที่จะมี ONS กับคนที่เจอในผับ","Who is most likely to hook up with a stranger after a night out?"],
     ["ใครมีโอกาสมากที่สุดที่จะเล่น Strip Poker จนถอดหมด","Who is most likely to play strip poker until they're completely undressed?"],
     ["ใครมีโอกาสมากที่สุดที่จะจูบกับใครในปาร์ตี้ก่อนงานเลิก","Who is most likely to make out with someone at this party?"],
     ["ใครมีโอกาสมากที่สุดที่จะเคยมีเซ็กซ์ในห้องพักพนักงานของร้าน","Who is most likely to have hooked up in a bar's staff room?"],
