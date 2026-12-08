@@ -1,3 +1,9 @@
+import {
+  R4_GENERAL_TRUTH_CATEGORY_IDS,
+  R4_GENERAL_DARE_CATEGORY_IDS,
+  type TruthOrDareInteraction
+} from "./games/r4TruthDareTypes";
+
 // Games available for new V3 play / legacy migration.
 export const ACTIVE_GAME_IDS = [
   "random-wheel",
@@ -49,7 +55,7 @@ export type GameInteractionState =
   | RandomWheelInteraction
   | { kind: "never-have-i-ever"; mode: PromptContentMode; phase: "ready" | "transitioning" | "displayed"; transitionStartedAt: string | null }
   | { kind: "most-likely-to"; mode: PromptContentMode; phase: "idle" | "entering" | "reading" | "countdown" | "point"; countdownValue: 3 | 2 | 1 | null; promptStartedAt: string | null; phaseStartedAt: string | null }
-  | { kind: "truth-or-dare"; mode: "truth-only" | "dare-only" | "random-mix"; activePool: "truth" | "dare" | null; revealState: "hidden" | "revealed" }
+  | TruthOrDareInteraction
   | { kind: "reaction-test"; phase: "ready" | "waiting" | "signal" | "result"; signalStartedAt: string | null; resultPosition: { x: number; y: number } | null }
   | { kind: "kings-cup"; deckOrder: string[]; drawnCardIds: string[]; currentCardId: string | null; phase: "deck-ready" | "card-revealed" }
   | { kind: "deep-talk-couples"; context: "couples" | "dating" | "friends" | "friend-group" | "open-to-all"; depth: "getting-to-know-you" | "reflective" | "deep" | "intimate"; revealState: "hidden" | "revealed" };
@@ -125,7 +131,25 @@ export function createDefaultInteraction(gameId: GameId): GameInteractionState {
     case "most-likely-to":
       return { kind: "most-likely-to", mode: "general", phase: "idle", countdownValue: null, promptStartedAt: null, phaseStartedAt: null };
     case "truth-or-dare":
-      return { kind: "truth-or-dare", mode: "random-mix", activePool: null, revealState: "hidden" };
+      return {
+        kind: "truth-or-dare",
+        contentPackVersion: 2,
+        mode: "general",
+        playStyle: "random-mix",
+        phase: "ready",
+        activePool: null,
+        exhaustedPools: [],
+        remainingPool: null,
+        selectedCategoriesByPool: {
+          truth: [...R4_GENERAL_TRUTH_CATEGORY_IDS],
+          dare: [...R4_GENERAL_DARE_CATEGORY_IDS]
+        },
+        mixContinuation: "balanced",
+        truthCycle: 1,
+        dareCycle: 1,
+        currentCardSnapshot: null,
+        revealStartedAt: null
+      };
     case "reaction-test":
       return { kind: "reaction-test", phase: "ready", signalStartedAt: null, resultPosition: null };
     case "kings-cup":
@@ -139,7 +163,7 @@ export function createDefaultGameState(gameId: GameId, difficulty: Difficulty): 
   const now = new Date().toISOString();
   return {
     gameId,
-    contentPackVersion: gameId === "never-have-i-ever" || gameId === "most-likely-to" ? 2 : undefined,
+    contentPackVersion: gameId === "never-have-i-ever" || gameId === "most-likely-to" || gameId === "truth-or-dare" ? 2 : undefined,
     difficulty,
     status: "setup",
     selectedCategories: gameId === "never-have-i-ever"
