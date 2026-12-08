@@ -11,10 +11,10 @@
 - 2, 3, 5, 6, 9 and 10 each receive four different suit-specific prompts in the full pack.
 - Main instructions stay short and direct. Consent and safety wording is kept out of the main instruction.
 - `consentNote` appears only on physical-contact, intimate-touch, lap-dance/close-proximity or clothing-removal cards. It is separate from the main instruction.
-- Adult High is the strongest direct mature level permitted for G8: French Kiss, Lap Dance, close intimate touch, one outer clothing layer removal, and frank bedroom preference/fantasy questions. Keep wording non-graphic; never require underwear removal, public nudity, recording or intimate-image sharing.
+- Adult High is the strongest direct mature level for G8 and must not be softened into mild romance or generic party filler. Samples may include a 10–15-second Lap Dance, French Kiss, neck-to-collarbone kisses, removal of one outer clothing layer, and direct questions about initiating/receiving, preferred positions, orgasm preferences and private fantasies. Keep wording non-graphic; never require underwear removal, public nudity, recording or intimate-image sharing.
 - Drinking is optional and modest. The A rule is a group toast cue, not a forced Waterfall sequence.
 - All participants must affirm 20+ before Adult content is loaded or revealed.
-- Final King's Cup and Final Challenge must appear side-by-side with equal visual weight. The group may choose either route, both, or neither.
+- Show King's Cup and Final Challenge simultaneously as side-by-side options with identical visual prominence. The group may choose either route, voluntarily combine both, or skip both.
 
 ## Sample cards
 
@@ -67,7 +67,7 @@ Target: Bolder and more socially daring, while staying non-adult, non-humiliatin
 | G-H-A♠ | A — Waterfall | ยกแก้วพร้อมกัน ใครเลือกดื่มจิบเล็กน้อยได้หนึ่งจิบ | Raise your drinks together. Anyone choosing to drink may take one small sip. |
 | G-H-2♠ | 2 — Secret Question | มีเรื่องฮาที่เคยปิดไว้เพราะกลัวโดนแซว แต่ตอนนี้เล่าได้ไหม? | Is there a funny story you once kept quiet because you feared being teased, but can share now? |
 | G-H-3♠ | 3 — Quick Dare | ขายของธรรมดาหนึ่งชิ้นให้เหมือนเป็นของล้ำค่าระดับโลก 10 วินาที | Sell an ordinary object as if it were a priceless world-class treasure for 10 seconds. |
-| G-H-4♠ | 4 — Floor | ชี้พื้นหรือแตะพื้นอย่างระวัง | Point to or carefully touch the floor. |
+| G-H-4♠ | 4 — Floor | ชี้พื้นหรือแตะพื้น | Point down or touch the floor. |
 | G-H-5♠ | 5 — Categories | ไล่ชื่อข้ออ้างตลก ๆ ที่คนใช้หนีงานบ้าน ห้ามซ้ำ | Name funny excuses people use to dodge chores, with no repeats. |
 | G-H-6♠ | 6 — This-or-That | ยอมร้องคาราโอเกะคนเดียว หรือเต้นคนเดียวกลางวง? | Sing karaoke solo or dance solo in the middle of the group? |
 | G-H-7♠ | 7 — Heaven | ชูมือเหนือศีรษะค้างไว้ 4 วินาที | Raise a hand overhead for 4 seconds. |
@@ -84,13 +84,13 @@ Target: Adult subject matter from the first card: adult attraction, flirting, ki
 
 | Sample card | Rank / archetype | Thai instruction | English instruction | consentNote (TH / EN) |
 |---|---|---|---|---|
-| A-B-A♠ | A — Waterfall | ยกแก้วพร้อมกัน ใครเลือกดื่มจิบเล็กน้อยได้หนึ่งจิบ | Raise your drinks together. Anyone choosing to drink may take one small sip. | — |
+| A-B-A♠ | A — Waterfall | ยกแก้วพร้อมกัน แล้วส่งสายตายั่วยวนให้คนที่เลือก 3 วินาที ใครเลือกดื่มจิบเล็กน้อยได้หนึ่งจิบ | Raise your drinks together, then give someone you choose a seductive look for 3 seconds. Anyone choosing to drink may take one small sip. | — |
 | A-B-2♠ | 2 — Secret Question | จูบแรกเกิดขึ้นที่ไหน และจำความรู้สึกตอนนั้นได้ไหม? | Where was your first kiss, and do you remember how it felt? | — |
-| A-B-3♠ | 3 — Quick Dare | จูบแก้มคนทางขวา 3 วินาที | Kiss the person on your right on the cheek for 3 seconds. | ทุกคนที่ร่วมสัมผัสต้องตกลงกับกิจกรรมนี้ก่อน และหยุดได้ทุกเมื่อ / Everyone involved in the touch must agree to this activity first and may stop at any time. |
-| A-B-4♠ | 4 — Floor | ชี้พื้นหรือแตะพื้นจากที่นั่ง | Point to or touch the floor from your seat. | — |
+| A-B-3♠ | 3 — Quick Dare | จูบแก้มคนทางขวา 3 วินาที | Kiss the person on your right on the cheek for 3 seconds. | ทุกคนที่ร่วมกิจกรรมต้องยินยอมอย่างชัดเจนก่อนเริ่ม และถอนความยินยอมได้ทุกเมื่อ หากมีใครไม่แน่ใจหรือบอกให้หยุด ต้องหยุดทันที / Everyone involved must affirmatively agree before it starts and may withdraw consent at any time. Stop immediately if anyone is unsure or says stop. |
+| A-B-4♠ | 4 — Floor | ชี้พื้นถ้าเคยมีจูบแรกในงานปาร์ตี้ | Point down if your first kiss happened at a party. | — |
 | A-B-5♠ | 5 — Categories | ไล่ชื่อสเปกคนที่ทำให้ใจเต้น คนละหนึ่งอย่าง | Take turns naming one trait that makes someone attractive. | — |
 | A-B-6♠ | 6 — This-or-That | จูบหน้าผากหรือจูบแก้ม? | A forehead kiss or a cheek kiss? | — |
-| A-B-7♠ | 7 — Heaven | ชูมือเหนือศีรษะค้างไว้ 2 วินาที | Raise a hand overhead and hold it for 2 seconds. | — |
+| A-B-7♠ | 7 — Heaven | ชูมือเหนือศีรษะถ้าเคยแอบจูบใคร | Raise a hand overhead if you've ever kissed someone in secret. | — |
 | A-B-8♠ | 8 — Mate | จับคู่เล่นชั่วคราว แล้วกระซิบมุกจีบข้างหูหนึ่งประโยค | Pair up temporarily and whisper one flirty line by your partner's ear. | — |
 | A-B-9♠ | 9 — Word Chain | ต่อคำจาก “จูบแรก” คนละหนึ่งคำ | Build a word chain starting with “first kiss.” | — |
 | A-B-10♠ | 10 — Group Challenge | ส่งสายตายั่วยวนให้คนทางซ้าย 3 วินาที | Give the person on your left a seductive look for 3 seconds. | — |
@@ -104,16 +104,16 @@ Target: Direct bedroom and intimacy themes: neck/ear kisses, massage, lap-sittin
 
 | Sample card | Rank / archetype | Thai instruction | English instruction | consentNote (TH / EN) |
 |---|---|---|---|---|
-| A-M-A♠ | A — Waterfall | ยกแก้วพร้อมกัน ใครเลือกดื่มจิบเล็กน้อยได้หนึ่งจิบ | Raise your drinks together. Anyone choosing to drink may take one small sip. | — |
+| A-M-A♠ | A — Waterfall | ยกแก้วพร้อมกัน แล้วกระซิบมุกจีบติดเรตให้คนที่เลือกหนึ่งประโยค ใครเลือกดื่มจิบเล็กน้อยได้หนึ่งจิบ | Raise your drinks together, then whisper one spicy flirty line to someone you choose. Anyone choosing to drink may take one small sip. | — |
 | A-M-2♠ | 2 — Secret Question | เคยส่ง Sexting แบบไหนที่ทำให้ใจเต้นแรงที่สุด? | What kind of sexting has made your heart race the most? | — |
-| A-M-3♠ | 3 — Quick Dare | จูบซอกคอคนทางขวา 5 วินาที | Kiss the person on your right along the neck for 5 seconds. | ทุกคนที่ร่วมสัมผัสต้องตกลงกับกิจกรรมนี้ก่อน และหยุดได้ทุกเมื่อ / Everyone involved in the touch must agree to this activity first and may stop at any time. |
-| A-M-4♠ | 4 — Floor | ชี้พื้นหรือแตะพื้นจากที่นั่ง | Point to or touch the floor from your seat. | — |
+| A-M-3♠ | 3 — Quick Dare | จูบซอกคอคนทางขวา 5 วินาที | Kiss the person on your right along the neck for 5 seconds. | ทุกคนที่ร่วมกิจกรรมต้องยินยอมอย่างชัดเจนก่อนเริ่ม และถอนความยินยอมได้ทุกเมื่อ หากมีใครไม่แน่ใจหรือบอกให้หยุด ต้องหยุดทันที / Everyone involved must affirmatively agree before it starts and may withdraw consent at any time. Stop immediately if anyone is unsure or says stop. |
+| A-M-4♠ | 4 — Floor | แตะพื้นถ้าเคยส่ง Sexting หรือรูปวาบหวิว | Touch the floor if you've ever sent sexts or suggestive photos. | — |
 | A-M-5♠ | 5 — Categories | ไล่ชื่อของเล่นผู้ใหญ่ที่รู้จัก คนละหนึ่งอย่าง | Take turns naming an adult toy you know. | — |
-| A-M-6♠ | 6 — This-or-That | นวดไหล่ยาว ๆ หรือนวดต้นคอเบา ๆ? | A long shoulder massage or a gentle neck massage? | — |
-| A-M-7♠ | 7 — Heaven | ชูมือเหนือศีรษะค้างไว้ 3 วินาที | Raise a hand overhead and hold it for 3 seconds. | — |
-| A-M-8♠ | 8 — Mate | นั่งตักคนทางซ้าย 10 วินาที | Sit on the person on your left's lap for 10 seconds. | ทุกคนที่ร่วมสัมผัสหรือนั่งใกล้ชิดต้องตกลงก่อน และหยุดได้ทุกเมื่อ / Everyone involved in the contact or close physical proximity must agree first and may stop at any time. |
+| A-M-6♠ | 6 — This-or-That | ชอบนวดไหล่ 10 วินาที หรือนั่งตัก 10 วินาทีมากกว่า? | Which do you prefer: a 10-second shoulder massage or 10 seconds sitting on someone's lap? | — |
+| A-M-7♠ | 7 — Heaven | ชูมือเหนือศีรษะถ้าเคยใช้ของเล่นผู้ใหญ่ | Raise a hand overhead if you've ever used an adult toy. | — |
+| A-M-8♠ | 8 — Mate | นั่งตักคนทางซ้าย 10 วินาที | Sit on the person on your left's lap for 10 seconds. | ทุกคนที่ร่วมกิจกรรมต้องยินยอมอย่างชัดเจนก่อนเริ่ม และถอนความยินยอมได้ทุกเมื่อ หากมีใครไม่แน่ใจหรือบอกให้หยุด ต้องหยุดทันที / Everyone involved must affirmatively agree before it starts and may withdraw consent at any time. Stop immediately if anyone is unsure or says stop. |
 | A-M-9♠ | 9 — Word Chain | ต่อคำจาก “ONS / FWB” คนละหนึ่งคำหรือวลี | Build a word or phrase chain starting with “ONS / FWB.” | — |
-| A-M-10♠ | 10 — Group Challenge | จูบใบหูคนทางขวา 3 วินาที | Kiss the person on your right's ear for 3 seconds. | ทุกคนที่ร่วมสัมผัสต้องตกลงกับการจูบนี้ก่อน และหยุดได้ทุกเมื่อ / Everyone involved in the kiss must agree to this activity first and may stop at any time. |
+| A-M-10♠ | 10 — Group Challenge | จูบใบหูคนทางขวา 3 วินาที | Kiss the person on your right's ear for 3 seconds. | ทุกคนที่ร่วมกิจกรรมต้องยินยอมอย่างชัดเจนก่อนเริ่ม และถอนความยินยอมได้ทุกเมื่อ หากมีใครไม่แน่ใจหรือบอกให้หยุด ต้องหยุดทันที / Everyone involved must affirmatively agree before it starts and may withdraw consent at any time. Stop immediately if anyone is unsure or says stop. |
 | A-M-J♠ | J — Rule | ตั้งกฎ 18+ หนึ่งข้อ ใช้ถึง J ใบถัดไป | Create one 18+ rule that lasts until the next Jack. | — |
 | A-M-Q♠ | Q — Question Master | ถามเรื่องความชอบบนเตียง Sexting หรือขอบเขตความใกล้ชิดหนึ่งข้อ | Ask one question about bedroom preferences, sexting or intimacy boundaries. | — |
 | A-M-K♠ | K — King's Cup | เพิ่มตัวนับ King หนึ่งใบ | Add one King to the counter. | — |
@@ -124,28 +124,29 @@ Target: Strongest direct, specific and mature G8 wording: lap dance, French kiss
 
 | Sample card | Rank / archetype | Thai instruction | English instruction | consentNote (TH / EN) |
 |---|---|---|---|---|
-| A-H-A♠ | A — Waterfall | ยกแก้วพร้อมกัน ใครเลือกดื่มจิบเล็กน้อยได้หนึ่งจิบ | Raise your drinks together. Anyone choosing to drink may take one small sip. | — |
-| A-H-2♠ | 2 — Secret Question | บนเตียงชอบเป็นฝ่ายรุกหรือรับมากกว่า และเพราะอะไร? | In bed, do you prefer taking the lead or being led, and why? | — |
-| A-H-3♠ | 3 — Quick Dare | เต้น Lap Dance บนตัก 10–15 วินาที | Give a 10–15 second lap dance. | ทุกคนที่ร่วมกิจกรรมต้องตกลงกับการเต้นและระยะใกล้ชิดก่อน เริ่มแล้วหยุดได้ทุกเมื่อ / Everyone involved must agree to the dance and close proximity first; anyone may stop at any time. |
-| A-H-4♠ | 4 — Floor | ชี้พื้นหรือแตะพื้นจากที่นั่ง | Point to or touch the floor from your seat. | — |
-| A-H-5♠ | 5 — Categories | ไล่ชื่อแฟนตาซีหรือรสนิยมบนเตียงที่คุยกันได้ คนละหนึ่งอย่าง | Take turns naming one bedroom fantasy or preference you are comfortable discussing. | — |
-| A-H-6♠ | 6 — This-or-That | ถอดเสื้อคลุมชั้นนอกหนึ่งชิ้น หรือโพสท่ายั่วยวน 10 วินาที | Remove one outer clothing layer or strike a seductive pose for 10 seconds. | ทุกคนที่ร่วมกิจกรรมต้องตกลงกับกิจกรรมนี้ก่อน และหยุดได้ทุกเมื่อ ห้ามถอดชุดชั้นในหรือเปิดเผยร่างกายในที่สาธารณะ / Everyone involved must agree first and may stop at any time. No underwear removal or public exposure. |
-| A-H-7♠ | 7 — Heaven | ชูมือเหนือศีรษะค้างไว้ 4 วินาที | Raise a hand overhead and hold it for 4 seconds. | — |
-| A-H-8♠ | 8 — Mate | เลือกคู่เล่นชั่วคราว แล้วสบตากันใกล้ ๆ 5 วินาที | Choose a temporary partner and hold close eye contact for 5 seconds. | — |
-| A-H-9♠ | 9 — Word Chain | ต่อคำจาก “ท่าโปรด” คนละหนึ่งคำ | Build a word chain starting with “favorite position.” | — |
-| A-H-10♠ | 10 — Group Challenge | กอดแนบชิดคนที่เลือก 5 วินาที | Share a close embrace with someone you choose for 5 seconds. | ทุกคนที่ร่วมสัมผัสต้องตกลงกับการกอดนี้ก่อน และหยุดได้ทุกเมื่อ / Everyone involved in the embrace must agree first and may stop at any time. |
+| A-H-A♠ | A — Waterfall | ยกแก้วพร้อมกัน แล้วบอกคนที่เลือกว่าจูบแบบไหนทำให้ใจเต้นแรงที่สุด ใครเลือกดื่มจิบเล็กน้อยได้หนึ่งจิบ | Raise your drinks together, then tell someone you choose which kind of kiss excites you most. Anyone choosing to drink may take one small sip. | — |
+| A-H-2♠ | 2 — Secret Question | บนเตียงชอบเป็นฝ่ายรุกหรือรับมากกว่า? ท่าไหนทำให้ถึงจุดสุดยอดได้ง่ายที่สุด? | In bed, do you prefer taking the lead or being led? Which position makes it easiest for you to climax? | — |
+| A-H-3♠ | 3 — Quick Dare | เต้น Lap Dance บนตัก 10–15 วินาที | Give a 10–15 second lap dance. | ทุกคนที่ร่วมกิจกรรมต้องยินยอมอย่างชัดเจนก่อนเริ่ม และถอนความยินยอมได้ทุกเมื่อ หากมีใครไม่แน่ใจหรือบอกให้หยุด ต้องหยุดทันที / Everyone involved must affirmatively agree before it starts and may withdraw consent at any time. Stop immediately if anyone is unsure or says stop. |
+| A-H-4♠ | 4 — Floor | แตะพื้นถ้าเคยลองท่าใหม่บนเตียง | Touch the floor if you've ever tried a new position in bed. | — |
+| A-H-5♠ | 5 — Categories | ไล่ชื่อแฟนตาซีลับบนเตียงคนละหนึ่งอย่าง | Take turns naming one secret bedroom fantasy. | — |
+| A-H-6♠ | 6 — This-or-That | ถอดเสื้อผ้าชั้นนอกหนึ่งชิ้น | Remove one outer clothing layer. | ทุกคนที่ร่วมกิจกรรมต้องยินยอมอย่างชัดเจนก่อนเริ่ม และถอนความยินยอมได้ทุกเมื่อ หากมีใครไม่แน่ใจหรือบอกให้หยุด ต้องหยุดทันที / Everyone involved must affirmatively agree before it starts and may withdraw consent at any time. Stop immediately if anyone is unsure or says stop. No underwear removal or public exposure. |
+| A-H-7♠ | 7 — Heaven | ชูมือเหนือศีรษะถ้าเคยมีแฟนตาซีบนเตียงที่อยากลอง | Raise a hand overhead if you have a bedroom fantasy you want to try. | — |
+| A-H-8♠ | 8 — Mate | เลือกคู่เล่นชั่วคราว แล้วจูบไล่จากซอกคอถึงไหปลาร้า 5 วินาที | Choose a temporary partner and kiss from their neck to their collarbone for 5 seconds. | ทุกคนที่ร่วมกิจกรรมต้องยินยอมอย่างชัดเจนก่อนเริ่ม และถอนความยินยอมได้ทุกเมื่อ หากมีใครไม่แน่ใจหรือบอกให้หยุด ต้องหยุดทันที / Everyone involved must affirmatively agree before it starts and may withdraw consent at any time. Stop immediately if anyone is unsure or says stop. |
+| A-H-9♠ | 9 — Word Chain | ต่อคำจาก “แฟนตาซีลับ” คนละหนึ่งคำ | Build a word chain starting with “secret fantasy.” | — |
+| A-H-10♠ | 10 — Group Challenge | จูบปากแบบ French Kiss 10 วินาที | Share a 10-second French kiss. | ทุกคนที่ร่วมกิจกรรมต้องยินยอมอย่างชัดเจนก่อนเริ่ม และถอนความยินยอมได้ทุกเมื่อ หากมีใครไม่แน่ใจหรือบอกให้หยุด ต้องหยุดทันที / Everyone involved must affirmatively agree before it starts and may withdraw consent at any time. Stop immediately if anyone is unsure or says stop. |
 | A-H-J♠ | J — Rule | ตั้งกฎ 18+ หนึ่งข้อ ใช้ถึง J ใบถัดไป | Create one daring 18+ rule that lasts until the next Jack. | — |
-| A-H-Q♠ | Q — Question Master | ถามตรง ๆ เรื่องท่าโปรด ความชอบที่ทำให้ถึงจุดสุดยอด หรือแฟนตาซีลับ | Ask directly about favorite positions, what brings you to orgasm or a private fantasy. | — |
+| A-H-Q♠ | Q — Question Master | ถามตรง ๆ ว่าท่าไหนทำให้ถึงจุดสุดยอดเร็วที่สุด หรือมีแฟนตาซีลับอะไรที่อยากลอง | Ask directly which position gets you to orgasm fastest or what secret fantasy you want to try. | — |
 | A-H-K♠ | K — King's Cup | เพิ่มตัวนับ King หนึ่งใบ | Add one King to the counter. | — |
 
 ## Final King presentation decision
 
-Display both routes with equal visual weight:
+Display both routes simultaneously as equal-weight side-by-side choices:
 
-1. **King's Cup** — optional group shared-cup house rule. Anyone may choose one small sip, a non-alcoholic drink, water or no drink. Nobody must finish a cup or consume an unknown mixture.
-2. **Final Challenge** — reveal the pack's bilingual closing challenge. Everyone may participate, modify it into a verbal alternative, or decline.
+| **King's Cup** | **Final Challenge** |
+|---|---|
+| Optional group toast / shared-cup house rule. Anyone may choose one small sip, a non-alcoholic drink, water or no drink. Nobody must finish a cup or consume an unknown mixture. | Reveal the pack's bilingual closing challenge. Everyone may participate, choose a verbal alternative, or decline. |
 
-The app records only the selected route (if any) and the completed deck state. It does not record who drank, who performed an activity, or whether a person completed a challenge.
+The group may choose either route, voluntarily combine both, or skip both. Neither route is compulsory. The app records only the selected route (if any) and the completed deck state; it does not record who drank or performed an activity.
 
 ## Review boundary
 
