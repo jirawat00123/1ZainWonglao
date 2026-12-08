@@ -233,8 +233,8 @@ export function normalizeR4GameState(game: GameSessionState): GameSessionState {
       ...game,
       contentPackVersion: R4_CONTENT_PACK_VERSION,
       adultModeAcknowledged,
-      currentContentId: compatible && validCurrentCard && currentCardSnapshot ? currentCardSnapshot.id : null,
-      currentContentSnapshot: compatible && validCurrentCard && currentCardSnapshot?.pool === "truth" ? currentCardSnapshot.prompt : null,
+      currentContentId: needsSafetyReset ? null : validCurrentCard && currentCardSnapshot ? currentCardSnapshot.id : null,
+      currentContentSnapshot: needsSafetyReset ? null : validCurrentCard && currentCardSnapshot?.pool === "truth" ? currentCardSnapshot.prompt : null,
       usedContentByPool,
       interaction: needsSafetyReset
         ? { ...normalizedInteraction, phase: "ready", activePool: null, exhaustedPools: [], remainingPool: null, currentCardSnapshot: null, revealStartedAt: null }
