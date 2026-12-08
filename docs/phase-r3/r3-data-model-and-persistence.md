@@ -27,7 +27,7 @@ interface R3ContentRecord {
 }
 ```
 
-The actual implementation may align names with existing V3 types, but must retain these semantic dimensions. Category IDs are game-specific. Content IDs are globally unique and stable.
+The actual implementation may align names with existing V3 types, but must retain these semantic dimensions. Each game has a separate category catalog for General and Adult; category IDs must be valid only in their own mode. Content IDs are globally unique and stable.
 
 ## 2. Game state
 
@@ -71,10 +71,12 @@ Persist the timestamp, not just a React interval counter. Calculate elapsed time
 ## 3. Pool and no-repeat service
 
 Pool dimensions:
-`gameId + mode + difficulty + selectedCategories[]`
+`gameId + mode + difficulty + selectedCategories[]` for General.
+
+For Adult, the selected pool is `gameId + adult + difficulty + all Adult categories`; the caller must not pass General categories or use General records.
 
 Selection:
-1. Build the union of all records matching the selected game, mode, difficulty and selected categories.
+1. Require an exact game ID, mode and difficulty match. For General, union only the selected General categories. For Adult, union every Adult category for that game and difficulty.
 2. Filter out IDs in that game's `usedContentIds`.
 3. Select one eligible record using unbiased randomness where available.
 4. Persist the selected ID, content snapshot and updated used list before exposing the result.
@@ -115,7 +117,8 @@ For G2:
 
 - The existing V3 model already has placeholder G2/G3 interaction discriminants, but they do not yet contain mode, complete timed phases or the adult acknowledgement contract.
 - Extend the V3 types and add a defensive migration/defaulting path for existing Party Sessions created before R3.
-- Do not discard G1, G4, G7, G8 or G9 state.
+- Do not discard G1, G4, G8 or G9 state. G7 Reaction Test is hidden from the active catalogue but its legacy session type remains readable.
 - Preserve Party Session schema compatibility and avoid a broad destructive database reset.
+- `GameSessionState.contentPackVersion` identifies the G2/G3 registry version. When a stored G2/G3 state does not match the current content-pack version, clear only that game's stale prompt snapshot and used-content history, return it to Setup, and preserve that game's mode, difficulty, General category selection and adult acknowledgement. Do not reset other game state.
 - Add tests for old session records with missing new optional fields.
 - If a schema version increment is required, document it and test the upgrade path from the currently released V3 shape.
