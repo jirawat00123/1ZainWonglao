@@ -148,24 +148,24 @@ test("multi-category selection unions only records from the selected categories"
 });
 
 test("draw uses eligible unused records only, never repeats, then reports exhaustion", () => {
-  const records = R7_DEEP_TALK_CONTENT.filter((record) =>
-    record.mode === "general"
-    && record.difficulty === "basic"
-    && record.contexts.includes("open-to-all")
-    && record.depth === "getting-to-know-you"
-    && record.categoryId === "g9-general-getting-to-know-you"
-  );
   const config = selection({
-    selectedCategories: ["g9-general-getting-to-know-you"]
+    selectedCategories: ["g9-general-getting-to-know-you", "g9-general-memories-experiences"]
   });
-  assert.equal(records.length, 1);
-  const first = drawR7NextRecord(config, [], () => 0, records);
+  const records = getR7EligibleRecords(config);
+  assert.ok(records.length > 1);
+
+  const first = drawR7NextRecord(config, [], () => 0);
   assert.equal(first.kind, "drawn");
   if (first.kind !== "drawn") return;
-  assert.equal(first.record.id, records[0].id);
+  assert.ok(records.some((record) => record.id === first.record.id));
 
-  const second = drawR7NextRecord(config, [first.record.id], () => 0, records);
-  assert.deepEqual(second, { kind: "exhausted" });
+  const second = drawR7NextRecord(config, [first.record.id], () => 0);
+  assert.equal(second.kind, "drawn");
+  if (second.kind !== "drawn") return;
+  assert.notEqual(second.record.id, first.record.id);
+
+  const exhausted = drawR7NextRecord(config, records.map((record) => record.id), () => 0);
+  assert.deepEqual(exhausted, { kind: "exhausted" });
 });
 
 test("pack-version migration resets only stale G9 state and keeps other games intact", () => {
