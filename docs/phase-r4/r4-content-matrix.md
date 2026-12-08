@@ -148,7 +148,7 @@ Runtime / build validation must check:
 - No exact duplicate Thai or English prompts within the same pool.
 - No duplicate normalized instruction or semantic near-duplicate within the same type/mode where detected by editorial QA.
 - Correct game, mode, pool, difficulty and category membership.
-- General Dare has no `consentNote` and does not contain physical-contact tasks.
+- General Dare has no `consentNote` or task-specific note/footer. General rules acknowledgement covers voluntary participation and contact boundaries; no task may presume agreement or compel contact.
 - Truth has no `consentNote`.
 - Adult Dare `consentNote` appears only for direct physical-contact / intimate-touch / disrobing records.
 - Duration is positive and only present when the prompt has a timed requirement.
