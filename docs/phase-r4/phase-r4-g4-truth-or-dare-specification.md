@@ -7,7 +7,7 @@
 - Branch: `feature/v3-phase-r4-g4-truth-or-dare`
 - Owner decisions: confirmed 2026-12-08
 - Sample status: approved with editorial amendments confirmed 2026-12-08
-- Implementation status: specification baseline; gameplay and full content pack not yet implemented
+- Implementation status: 600 bilingual content records and typed static registry authored; gameplay not implemented; semantic editorial review, owner approval and UAT remain pending
 - Release model: local-first, single-device, bilingual Thai / English
 
 ## 1. Objective
