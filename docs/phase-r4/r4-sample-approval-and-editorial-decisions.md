@@ -9,7 +9,7 @@
 - Thai language: Passed.
 - English language: Passed.
 - Overall tone: Passed; use the approved sample tone for the complete pack.
-- Adult High intensity: increase to the strongest approved R4 intensity; make prompts direct and specific, not vague or euphemistic.
+- Adult Basic must be adult from the first record; Adult Medium adds direct bedroom, touch, kissing, massage, sexual desire and adult-toy topics; Adult High reaches the strongest direct, specific and non-graphic intensity approved for R4.
 
 ## 2. Mandatory editorial amendments
 
@@ -36,9 +36,9 @@ If a physical-contact reminder is required, store it in a separate optional `con
 - Adult Truth has no consent note.
 - Adult Dare main instructions must still use concise positional targets.
 
-## 3. Adult High writing direction
+## 3. Adult intensity and Thai writing direction
 
-Adult High is the most intense R4 level:
+Adult Basic is adult in subject matter from the first item, with no General-style filler. Medium adds direct bedroom, touch, massage, kissing, sexting and adult-toy topics. Adult High is the most intense R4 level:
 - Truth directly asks about sexual preferences, erogenous zones, ONS / FWB experiences, bedroom dynamics and private fantasies.
 - Dare names a concrete action, target position and duration where appropriate.
 - Avoid broad wording such as “ทำท่าเซ็กซี่สุดมั่น” when a specific action is approved and suitable.
@@ -51,14 +51,14 @@ Adult High is the most intense R4 level:
 - TH: `บนเตียงชอบเป็นฝ่ายรุกหรือฝ่ายรับ?`
 - EN: `In bed, do you prefer taking the lead or letting your partner lead?`
 
-- TH: `จุดไหนบนร่างกายที่ทำให้คุณเสียวที่สุดเวลาโดนสัมผัส?`
+- TH: `จุดไหนบนร่างกายที่ไวต่อสัมผัสที่สุด และชอบให้สัมผัสแบบไหน?`
 - EN: `What's your most sensitive erogenous zone when touched?`
 
 ### Adult High Dare
 
 - TH instruction: `จูบซอกคอคนทางขวา 10 วินาที`
 - EN instruction: `Kiss the person on your right on the neck for 10 seconds.`
-- TH consent note: `ทุกฝ่ายต้องยินยอมก่อนเริ่ม และหยุดได้ทันที`
+- TH consent note: `ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที`
 - EN consent note: `Everyone involved must agree, and the activity can stop at any time.`
 
 - TH instruction: `เต้น Lap Dance บนตักคนที่นั่งตรงข้าม 15 วินาที`
@@ -72,9 +72,9 @@ Adult High is the most intense R4 level:
 - EN: `Challenge someone in the group to 3 rounds of rock-paper-scissors. If you lose, do a silly dance for 5 seconds.`
 - No note/footer is shown.
 
-## 5. Applied V3 Master Safety Standard 1.0
+## 5. Applied V3 Master Safety Standard 1.1
 
-This section records how the Master Safety Rules merged on 2026-12-08 apply to the already-approved R4 sample and future 600-record pack.
+This section records how the Master Safety Rules 1.1 amendment on 2026-12-08 applies to R4 and the 600-record pack.
 
 ### Alcohol
 - Voluntary, moderate drink prompts are permitted where appropriate: optional sip, one agreed ordinary shot, paired toast/drink or one appropriately sized individual serving.
@@ -87,10 +87,13 @@ This section records how the Master Safety Rules merged on 2026-12-08 apply to t
 - Another participant may help draft/type only with the owner's permission; the owner must review and press Send.
 - Do not expose third-party private content without permission, secretly record, or prompt harassment / unwanted contact. Never prompt contact after a block or clear no-contact request.
 
-### Adult, couples and consent
+### Adult intensity, couples and consent
+- Adult Basic must be adult from the first item; Medium explicitly covers bedroom situations, intimate touch, kissing, massage and sexual desire; High may directly cover sexting, adult toys, intimate preferences and the approved consensual dares.
+- Thai prompt wording is colloquial and direct: do not use “คุณ” or polite ending particles, and remove unnecessary softening words. Keep refusal, pause and consent language.
 - Adult content requires all participants to affirm they are at least 20 before reveal.
 - G4 Adult includes Romantic, Intimate and Sensual couple-oriented records within the existing five Adult categories and the approved 600-record total. No new Adult category or play style is added.
-- Physical contact, intimate touch or disrobing/exposure requires specific, affirmative and ongoing agreement from every person involved.
+- Physical contact, intimate touch, lap dance, French kiss, lap sitting or disrobing/exposure requires specific, affirmative and ongoing agreement from every person involved.
+- Clothing removal is limited to one outer layer, never underwear; no public nudity or recording.
 - The one short consent note remains separate from the main instruction and appears only for qualifying Adult Dare tasks.
 - No forced participation, coercion, non-consensual activity, exposure, secret recording or distribution of intimate material is allowed.
 
