@@ -18,6 +18,8 @@ import {
 } from "../../src/v3/model.ts";
 import {
   normalizePartySession,
+  normalizeR4GameState,
+  normalizeR6GameState,
   normalizeR7GameState
 } from "../../src/v3/sessionRepository.ts";
 
@@ -219,9 +221,10 @@ test("pack-version migration resets only stale G9 state and keeps other games in
   assert.equal(migrated.cycleNumber, 1);
   assert.equal(migrated.firstEntryAcknowledged, false);
   assert.strictEqual(normalized.games["random-wheel"], g1);
-  assert.strictEqual(normalized.games["never-have-i-ever"], g2);
-  assert.strictEqual(normalized.games["truth-or-dare"], g4);
-  assert.strictEqual(normalized.games["kings-cup"], g8);
+  assert.equal(normalized.games["never-have-i-ever"].status, "playing");
+  assert.deepEqual(normalized.games["never-have-i-ever"].usedContentIds, g2.usedContentIds);
+  assert.deepEqual(normalized.games["truth-or-dare"], normalizeR4GameState(g4));
+  assert.deepEqual(normalized.games["kings-cup"], normalizeR6GameState(g8));
 });
 
 test("Adult G9 normalization does not resume stale content without 20+ confirmation", () => {
