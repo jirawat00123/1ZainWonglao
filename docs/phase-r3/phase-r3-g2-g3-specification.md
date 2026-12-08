@@ -6,7 +6,7 @@
 - Scope: G2 and G3 gameplay, content packs, game-specific setup, interaction and persistence
 - Delivery: One feature branch and one pull request; G2 and G3 have separate implementation and UAT gates
 - Product model: Local-first, single-device, one shared device operated by people physically present
-- Status: **Approved requirements; implementation not yet complete**
+- Status: **Requirements approved; G2/G3 content and mode redesign implemented on the feature branch; CI, editorial sign-off and UAT pending**
 
 ## 1. Product boundaries inherited from V3
 
@@ -242,35 +242,38 @@ Technical timing rules:
 
 ## 12. Owner-approved refinement — category behavior and timed feedback (2026-12-07)
 
-## 13. Owner-approved content and mode refinement — 2026-12-08
-
-- All G2/G3 prompts are short, direct and natural to read aloud in one breath, in both Thai and English.
-- Adult has separate dedicated category catalogs rather than reusing General category names.
-- Adult Basic is mature from the first prompt; Medium is more direct about sexual experience and preferences; High names concrete scenarios rather than using vague wording.
-- G2 and G3 are question / group-voting games. Do not append consent disclaimers to each prompt. Present the 20+ / adult-mode overview when Adult is selected in Setup.
-- Physical Dare games such as G4 keep a short, task-specific consent reminder only when a Dare involves contact with another person.
-- Adult Setup hides General category selectors and displays “โหมด 18+ สุ่มรวมทุกหมวดสุดแซ่บ”.
-- The 780-record distribution is 390 General + 390 Adult. G2: 180 General + 180 Adult; G3: 210 General + 210 Adult. General has 10 per category/difficulty, G2 Adult 12, G3 Adult 14.
-- The G2/G3 registry uses a content-pack version. A stale pre-version G2/G3 session is returned to Setup with only that game's prompt snapshot and no-repeat history reset. Other game state is preserved.
-
 ### Setup and content pools
+
 - General category selection has a toggle-all action: it selects all when not all are selected and clears all when all are selected.
 - Clearing all is allowed temporarily in Setup, but General cannot start until at least one category is selected.
 - The last General selection is retained while Exclusive 18+ is selected and restored when switching back to General.
 - In Exclusive 18+, hide all General category controls and show **“โหมด 18+ สุ่มรวมทุกหมวดสุดแซ่บ”**.
 - Each game has five dedicated Adult categories with category IDs and labels distinct from General. The gameplay card shows the correct Adult category tag.
 - Exclusive 18+ samples uniformly from the combined five-category Adult pool for the selected game and difficulty. Adult and General records remain isolated.
-- General keeps the game's original category selector and multi-category union behavior.
-- Adult category counts preserve the approved game totals: G2 has 12 records per Adult category/difficulty; G3 has 14. General remains 10 per General category/difficulty.
+- Content totals remain 780: General 390 and Adult 390. General has 10 records per category/difficulty; G2 Adult has 12 and G3 Adult has 14.
 
 ### G2 card reveal feedback
+
 - The card is the only interaction surface for drawing the first and subsequent statements; remove the duplicate Next / “ข้อความถัดไป” button.
 - Reveal sequence: shuffle motion, brief suspense pause with subtle shake, then card-flip reveal.
 - A short dedicated shuffle/reveal sound and gentle haptic feedback accompany the animation when enabled and supported.
 
 ### G3 timed audio feedback
+
 - The five-second reading period keeps the question visible without a displayed numeric countdown or progress meter. Play five soft ticks, one per second.
 - The visible 3–2–1 countdown uses a separate sound cue set. The cue for 1 is stronger than 3 and 2.
 - Play a distinct confirmation effect when POINT / ชี้เลย! appears. POINT remains until Next.
 - All cues use the shared Sound Effects switch and volume; they do not affect the Music Player's independent volume.
 - Timed cues use the persisted phase timestamp. On Resume, expired cues are not replayed in a burst.
+
+## 13. Owner-approved content and mode refinement (2026-12-08)
+
+- Keep every G2/G3 prompt short, direct and natural to read aloud in one breath in both Thai and English.
+- General and Adult have separate category catalogs. An Adult record must never be displayed with a General category label.
+- Adult Basic is mature Adult content from the first prompt; Medium is more direct about sexual experience and preferences; High names concrete behaviors and scenarios rather than using vague wording.
+- Use conversational party language, natural English, slang and profanity where appropriate. Avoid formal or translated-sounding phrasing.
+- G2 and G3 are question / group-vote games. Do not append consent disclaimers to individual G2/G3 questions.
+- Present the Adult / 20+ overview at the point Adult is selected in Setup. Mode acknowledgement is not blanket consent to answer or perform an activity.
+- For physical Dare games such as G4, add a short, task-specific consent reminder only when the Dare involves physical contact or another person.
+- Adult Setup hides General category selectors and displays **“โหมด 18+ สุ่มรวมทุกหมวดสุดแซ่บ”**.
+- The G2/G3 registry has a content-pack version. A stale pre-version G2/G3 session is returned to Setup with only that game's prompt snapshot and no-repeat history reset. Other game state is preserved.
