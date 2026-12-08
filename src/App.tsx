@@ -727,7 +727,7 @@ function App() {
       updatedAt: new Date().toISOString()
     };
     commitSession({ ...session, games: { ...session.games, "kings-cup": nextState } });
-    void playGameSound("kings-cup", current.interaction.finalKingPending ? "success" : "confirm", preferences);
+    void playGameSound("kings-cup", current.interaction.finalKingPending ? "success" : "action", preferences);
   }
 
   function selectG8FinalRoute(route: R6FinalRoute): void {
