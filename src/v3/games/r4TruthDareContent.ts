@@ -106,7 +106,7 @@ export function validateR4TruthDareContent(records: R4ContentRecord[] = R4_TRUTH
     if (exactTextSet.has(textKey)) errors.push(`Duplicate localized text in the same mode/pool: ${record.id}`);
     exactTextSet.add(textKey);
 
-    if (record.consentNote && !(record.mode === "adult" && record.pool === "dare")) {
+    if (record.pool === "dare" && record.consentNote && record.mode !== "adult") {
       errors.push(`consentNote is only allowed on Adult Dare: ${record.id}`);
     }
   }
