@@ -1095,7 +1095,7 @@ function App() {
       <footer className="site-footer">
         <span>1ZainWonglao · V3.1</span>
         <span>{getText(language, "Party Session บนอุปกรณ์นี้", "Local Party Session on this device")}</span>
-        <span>{savedGameCount} / 7 {getText(language, "เกมที่ตั้งค่าแล้ว", "games configured")}</span>
+        <span>{savedGameCount} / {GAMES.length} {getText(language, "เกมที่ตั้งค่าแล้ว", "games configured")}</span>
       </footer>
 
       {settingsOpen && (
