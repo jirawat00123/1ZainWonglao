@@ -70,11 +70,11 @@ export function drawNextR4Card(input: R4DrawInput): R4DrawResult {
     return { kind: "drawn", pool: "dare", card: toSnapshot(dare[checkedIndex(randomIndex, dare.length)]) };
   }
   if (input.mixContinuation === "truth-only") {
-    if (truth.length === 0) return { kind: "exhausted", exhaustedPools: ["truth"], remainingPool: dare.length > 0 ? "dare" : null };
+    if (truth.length === 0) return { kind: "exhausted", exhaustedPools: ["truth"], remainingPool: null };
     return { kind: "drawn", pool: "truth", card: toSnapshot(truth[checkedIndex(randomIndex, truth.length)]) };
   }
   if (input.mixContinuation === "dare-only") {
-    if (dare.length === 0) return { kind: "exhausted", exhaustedPools: ["dare"], remainingPool: truth.length > 0 ? "truth" : null };
+    if (dare.length === 0) return { kind: "exhausted", exhaustedPools: ["dare"], remainingPool: null };
     return { kind: "drawn", pool: "dare", card: toSnapshot(dare[checkedIndex(randomIndex, dare.length)]) };
   }
   if (truth.length === 0 && dare.length === 0) {
