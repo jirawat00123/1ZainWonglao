@@ -46,7 +46,7 @@ The Start Game control remains disabled until all required selections are valid.
 - Only General records and the selected General category IDs may enter the eligible pool.
 - Truth and Dare have distinct category selectors.
 - General categories are never mixed with Adult records.
-- General Dare prompts do not show a note/footer. General Dare authoring must therefore avoid physical-contact tasks.
+- General Dare prompts never show a task-specific note/footer. The Setup rules acknowledgement carries the general participation / contact reminder; any real-world interaction remains voluntary and cannot assume another person's agreement.
 
 ### Adult / Exclusive 18+
 
