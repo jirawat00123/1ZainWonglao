@@ -72,11 +72,30 @@ Adult High is the most intense R4 level:
 - EN: `Challenge someone in the group to 3 rounds of rock-paper-scissors. If you lose, do a silly dance for 5 seconds.`
 - No note/footer is shown.
 
-## 5. Preserved project-wide boundaries
+## 5. Applied V3 Master Safety Standard 1.0
 
-These editorial approvals do not override the approved V3 Master Requirements:
-- No forced participation, coercion, non-consensual physical contact or exposure.
-- No forced drinking, chugging, whole-glass / bottle completion, repeated or rapid shots, drinking competitions or dangerous quantities.
-- Optional drink-related tasks must allow refusal or a non-alcoholic alternative.
-- Social / Mobile tasks must be simulated or voluntarily performed by the account owner; never require automatic access to another person's private information.
-- Adult mode uses the existing 20+ confirmation rule.
+This section records how the Master Safety Rules merged on 2026-12-08 apply to the already-approved R4 sample and future 600-record pack.
+
+### Alcohol
+- Voluntary, moderate drink prompts are permitted where appropriate: optional sip, one agreed ordinary shot, paired toast/drink or one appropriately sized individual serving.
+- No forced consumption, chugging, rapid/repeated shots, drinking races/competitions, bottle/pitcher/oversized-container completion, dangerous quantities, intoxication goal or continuous drinking.
+- A non-alcoholic option, water, pause or different prompt remains acceptable. Declining never creates an in-app penalty.
+
+### Real-device / Social & Mobile
+- Real use of LINE, Instagram, Facebook, TikTok and the photo library is permitted; Simulation is not mandatory.
+- The device/account owner opens the service, selects the exact content, reviews it and personally confirms the reveal / send / publish action.
+- Another participant may help draft/type only with the owner's permission; the owner must review and press Send.
+- Do not expose third-party private content without permission, secretly record, or prompt harassment / unwanted contact. Never prompt contact after a block or clear no-contact request.
+
+### Adult, couples and consent
+- Adult content requires all participants to affirm they are at least 20 before reveal.
+- G4 Adult includes Romantic, Intimate and Sensual couple-oriented records within the existing five Adult categories and the approved 600-record total. No new Adult category or play style is added.
+- Physical contact, intimate touch or disrobing/exposure requires specific, affirmative and ongoing agreement from every person involved.
+- The one short consent note remains separate from the main instruction and appears only for qualifying Adult Dare tasks.
+- No forced participation, coercion, non-consensual activity, exposure, secret recording or distribution of intimate material is allowed.
+
+### Core safeguards
+- No racism, religious hatred, disability-based insults, body-shaming or protected-trait harassment.
+- General and Adult catalogs remain strictly isolated.
+- These standards do not change the approved Truth/Dare setup, 50:50 Random Mix, no-repeat histories or 600-record count.
+
