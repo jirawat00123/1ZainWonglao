@@ -17,13 +17,11 @@ export type R7DrawResult = { kind: "drawn"; record: R7DeepTalkRecord } | { kind:
 export function getR7EligibleRecords(selection: R7Selection, records: readonly R7DeepTalkRecord[] = R7_DEEP_TALK_CONTENT): R7DeepTalkRecord[] {
   if (!selection.selectedCategories.length) return [];
   if (selection.mode === "adult" && !selection.adultModeAcknowledged) return [];
-  if (selection.mode === "adult" && selection.selectedCategories.includes("g9-adult-18-plus") && !selection.adult18PlusAcknowledged) {
-    return records.filter((r) => r.mode === "adult" && r.categoryId !== "g9-adult-18-plus"
-      && r.difficulty === selection.difficulty && r.depth === selection.depth
-      && r.contexts.includes(selection.context) && selection.selectedCategories.includes(r.categoryId));
-  }
   const validCategories = new Set(R7_CATEGORY_CATALOG[selection.mode].map((category) => category.id));
   if (selection.selectedCategories.some((id) => !validCategories.has(id))) return [];
+  if (selection.mode === "adult"
+    && selection.selectedCategories.includes("g9-adult-18-plus")
+    && !selection.adult18PlusAcknowledged) return [];
   return records.filter((record) =>
     record.gameId === "deep-talk-couples"
     && record.mode === selection.mode
