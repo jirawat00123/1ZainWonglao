@@ -481,7 +481,7 @@ export const G3_PROMPT_GROUPS: R3RawPromptGroup[] = [
   { gameId:"g3", mode:"adult", difficulty:"high", category:"secret-fantasies", prompts:[
     ["ใครมีโอกาสมากที่สุดที่จะอยากลอง Threesome กับคนที่ไว้ใจ","Who is most likely to want a threesome with people they trust?"],
     ["ใครมีโอกาสมากที่สุดที่จะเคยคิดถึงเซ็กซ์กับคนในวงนี้","Who is most likely to fantasize about sex with someone here?"],
-    ["ใครมีโอกาสมากที่สุดที่จะอยากลองมีเซ็กซ์กับคนสองคนในคืนเดียว","Who is most likely to want to sleep with two people in one night?"],
+    ["ใครมีโอกาสมากที่สุดที่จะจินตนาการถึงเซ็กซ์บนระเบียง","Who is most likely to fantasize about having sex on a balcony?"],
     ["ใครมีโอกาสมากที่สุดที่จะอยากถ่ายคลิปเสียวกับแฟนเก็บไว้","Who is most likely to make a private sex video with a partner?"],
     ["ใครมีโอกาสมากที่สุดที่จะอยากลองเซ็กซ์แบบ Roleplay ที่แรงขึ้น","Who is most likely to want to try a more daring role-play scene?"],
     ["ใครมีโอกาสมากที่สุดที่จะจินตนาการถึงการเห็นแฟนมีอะไรกับคนอื่น","Who is most likely to fantasize about watching their partner with someone else?"],
