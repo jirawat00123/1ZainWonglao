@@ -50,7 +50,8 @@ function makeG8SessionState(mode, difficulty, drawnCount, phase = "card-revealed
   const drawnCardIds = deckOrder.slice(0, drawnCount);
   const currentCardId = drawnCardIds.at(-1) ?? null;
   const currentCard = currentCardId ? getR6CardById(currentCardId) : null;
-  const interaction = {\n    ...base.interaction,
+  const interaction = {
+    ...base.interaction,
     contentPackVersion: R6_CONTENT_PACK_VERSION,
     mode,
     phase,
