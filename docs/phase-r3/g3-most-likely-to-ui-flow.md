@@ -2,7 +2,7 @@
 
 - Phase: R3
 - Game ID: `most-likely-to`
-- Baseline: Phase R3 owner decisions confirmed 2026-12-07
+- Baseline: Phase R3 owner decisions confirmed 2026-12-08
 - Status: Implemented on the Phase R3 feature branch; manual UAT pending
 
 ## 1. Setup
@@ -13,14 +13,14 @@
 4. Selecting Exclusive 18+ requires a blocking 20+ self-confirmation and adult-content warning before Start. No adult text may appear before confirmation.
 5. Select Basic / Medium / High.
 6. In General, select one or more of the seven G3 categories. Select All toggles between selecting all and clearing all; at least one General category is required to start.
-7. In Exclusive 18+, the category section stays visible but greyed out and disabled with “18+ ใช้คลังเนื้อหาทั้งหมด”. The adult pool combines all adult categories, and switching back to General restores the earlier General selection.
+7. In Exclusive 18+, hide all General category selectors and show “โหมด 18+ สุ่มรวมทุกหมวดสุดแซ่บ”. The Adult pool combines all five dedicated G3 Adult categories, and switching back to General restores the earlier General selection.
 8. Show the selected mode, difficulty, concise rules and difficulty description in the existing centered acknowledgement flow.
 9. Start opens the G3 gameplay screen.
 
 ## 2. Six-stage round flow
 
 ### Stage 1 — Prompt entry
-- Draw one unused prompt from the selected mode + difficulty + selected-category pool.
+- Draw one unused prompt using exact game + mode + difficulty filtering. General uses the selected General categories; Adult combines all five G3 Adult categories.
 - Persist prompt ID and the bilingual content snapshot.
 - Run a short, polished entry animation. Do not begin the five-second reading clock until the animation has completed.
 
@@ -95,6 +95,8 @@ English:
 - Sound Effects and Haptics are optional according to existing app settings; visual countdown remains sufficient without sound or vibration.
 
 ## 6. Resume behavior
+
+- The current R3 content-pack version is stored with G3 Session state. When an older version is loaded, return G3 to Setup and clear only G3's stale prompt snapshot and used-content history.
 
 - Restore exact current prompt and mode/difficulty/category configuration.
 - Restore the exact phase:
