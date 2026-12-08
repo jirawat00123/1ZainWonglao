@@ -235,6 +235,7 @@ test("Compatible persisted Adult card resumes only after the 20+ acknowledgement
   assert.equal(unconfirmed.status, "setup");
   assert.equal(unconfirmed.adultModeAcknowledged, false);
   assert.equal(unconfirmed.currentContentId, null);
+  assert.equal(unconfirmed.currentContentSnapshot, null);
   assert.equal(unconfirmed.interaction.currentCardSnapshot, null);
   assert.equal(unconfirmed.interaction.phase, "ready");
   assert.deepEqual(unconfirmed.usedContentByPool, confirmed.usedContentByPool);
