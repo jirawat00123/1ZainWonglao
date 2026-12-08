@@ -1,7 +1,7 @@
 # Game-specific Editorial Rules
 
-- Standard: V3 Master Safety & Editorial Standard 1.1
-- Owner decisions: 2026-12-08; Adult intensity and Thai-language amendment: 2026-12-08
+- Standard: V3 Master Safety & Editorial Standard 1.2
+- Owner decisions: 2026-12-08; Adult intensity, concise main instructions and G8 close-out amendment: 2026-12-08
 - Scope: G1, G2, G3, G4, G8 and G9
 - These rules supplement, and may not weaken, docs/product/master-safety-rules-and-editorial-specification.md.
 
@@ -101,7 +101,7 @@
 - Use one standard 52-card deck with 13 ranks × four suits; no Jokers.
 - Use the approved R6 Hybrid mapping: A, 4, 7, 8, J, Q and K are rank-level core rules shared by all four suits; 2, 3, 5, 6, 9 and 10 carry suit-specific prompts that must be distinct within the deck.
 - Six packs are maintained independently: General Basic / Medium / High and Adult Basic / Medium / High. Each pack contains 52 physical card IDs and Thai / English wording.
-- The fourth King opens the Final King's Cup / Final Challenge close-out. The two routes must be presented with equal visual weight. The group decides in person; neither drinking nor performing a challenge is compulsory.
+- The fourth King opens the Final King's Cup / Final Challenge close-out. Show both routes simultaneously as side-by-side choices with the same size, emphasis and visual weight. The group decides in person; it may choose either route, voluntarily combine both, or skip both. Neither drinking nor performing a challenge is compulsory.
 - No player roster, partner assignment, score ledger, drinking tracker, answer collection or completion verification.
 
 ### Rank mapping
@@ -116,11 +116,11 @@
 ### Adult content progression
 - **Adult Basic:** must be unmistakably adult from the first card. Suitable themes include first-kiss stories, adult attraction, preferred kisses, cheek/forehead kisses, flirtatious whispers and seductive eye contact. Do not use General-style filler.
 - **Adult Medium:** move into direct bedroom/intimacy topics such as neck/ear kissing, shoulder massage, consensual lap-sitting, sexting, suggestive-photo boundaries, adult-toy preferences, ONS/FWB experiences and adult relationship preferences.
-- **Adult High:** use the strongest direct, specific, unsoftened mature language permitted for G8. Examples may include a 10–15 second lap dance, a French kiss, kissing along the neck/collarbone, removing one outer clothing layer, and direct questions about bedroom preferences, initiating/receiving, preferred positions, arousal or private fantasies. Questions may discuss orgasm preferences/experiences directly, but without graphic narration. Every record remains non-graphic and non-coercive.
+- **Adult High:** use the strongest direct, specific and unsoftened mature language permitted for G8; do not hold back by replacing high-intensity content with mild eye contact, vague romance or generic party filler. Examples include a 10–15-second lap dance, a French kiss, kissing from the neck to the collarbone, removing one outer clothing layer, and direct questions about taking the lead/being led, preferred positions, what brings a person to orgasm more readily, sexting, adult-toy preferences and private fantasies. Adult High sample cards must visibly demonstrate this level. Keep wording non-graphic and non-coercive; every physical, intimate-proximity or clothing-removal task receives its separate `consentNote`.
 
 ### Main-instruction and consent-note style
 - Keep the main instruction short, natural and direct; generally one breath when read aloud.
-- Do not add consent conditions, lengthy safety caveats or phrases such as "ที่ตกลงร่วมกัน" / "only if everyone agrees" to the main instruction.
+- Keep all consent conditions, lengthy safety caveats and phrases such as "ที่ตกลงร่วมกัน" / "only if everyone agrees" out of the main instruction; place the activity-specific reminder only in `consentNote`.
 - Put consent reminders only in a separate `consentNote`, and only for a card involving physical contact, intimate touch, a lap dance / close physical proximity or clothing removal.
 - Do not add a blanket consent footer to verbal questions, categories, non-contact dares or drink-only optional prompts.
 - Never use "คนที่ยินยอม" / "someone who agrees" in the main instruction.
