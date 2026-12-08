@@ -42,7 +42,7 @@ export default function MostLikelyToGame({
     item.gameId === "most-likely-to" && item.id === currentContentId
   );
   const category = currentRecord
-    ? getR3Categories("most-likely-to", mode).find((item) => item.id === currentRecord.category)
+    ? getR3Categories("most-likely-to", currentRecord.mode).find((item) => item.id === currentRecord.category)
     : undefined;
 
   useEffect(() => {
