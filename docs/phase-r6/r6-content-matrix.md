@@ -1,6 +1,6 @@
 # Phase R6 — G8 Content Matrix & QA Contract
 
-- **Status:** Six 52-card bilingual packs authored and registered; structural validator and CI tests pass; manual semantic-near-duplicate and final owner editorial review remain open
+- **Status:** Six 52-card bilingual packs (312 physical records) are registered; 78 bilingual samples were owner-approved on 2026-12-08; the registry is aligned to the approved Adult progression and Standard 1.2; structural/CI rerun, semantic near-duplicate and full bilingual review remain open
 - **Total:** 6 packs × 52 physical card records = 312 card records
 - **Every record:** Thai + English
 - **Modes:** General / Adult
@@ -31,7 +31,7 @@ Each pack has four suits for every rank.
 | 5 | ♠ ♥ ♦ ♣ | 4 | Four distinct Categories prompts |
 | 6 | ♠ ♥ ♦ ♣ | 4 | Four distinct This-or-That prompts |
 | 7 | ♠ ♥ ♦ ♣ | 4 | Shared Heaven core rule |
-| 8 | ♠ ♥ ♦ ♣ | 4 | Shared Mate core rule |
+| 8 | ♠ ♥ ♦ ♣ | 4 | Shared Mate rule within each pack; paired action varies by mode/difficulty and is identical across all four suits |
 | 9 | ♠ ♥ ♦ ♣ | 4 | Four distinct Word / Association Chain prompts |
 | 10 | ♠ ♥ ♦ ♣ | 4 | Four distinct Group Challenge prompts |
 | J | ♠ ♥ ♦ ♣ | 4 | Shared Rule core rule |
@@ -52,16 +52,20 @@ The 7 core ranks create 7 text templates per pack, each linked to four physical 
 | 5 | Categories | Category/topic + verbal chain instruction |
 | 6 | This-or-That | Two balanced options + optional explain prompt |
 | 7 | Heaven | Safe group cue |
-| 8 | Mate | Temporary mutually agreed pair + paired short prompt |
+| 8 | Mate | Temporary mutually agreed pair + pack-specific paired prompt; Adult Basic = flirty whisper, Adult Medium = 10-second lap-sit, Adult High = 5-second neck-to-collarbone kiss |
 | 9 | Word / Association Chain | Seed word/topic + chain rule |
 | 10 | Group Challenge | One short collective challenge; no app-managed order |
 | J | Rule | Harmless rule proposal + expiry point |
 | Q | Question Master | Temporary role rule ending at next Q |
 | K | King's Cup | King tally + shared-cup reminder + Final Challenge payload |
 
-The mapping for ranks 2, 3, 5, 6, 9 and 10 is proposed in this phase and remains subject to product-owner sample approval.
+The product owner approved the 13-rank Hybrid mapping and 78 bilingual sample cards on 2026-12-08. The ♠ examples in the sample file are the editorial baseline for the corresponding pack/rank records.
 
 ## 4. Suit uniqueness and core reuse
+
+- Core ranks remain shared within the four suits of each pack. A mode/difficulty may define its own pack-level core text, but all four suits of that rank must reuse the same `contentKey`, instruction and `consentNote`.
+- G8 Adult Mate (rank 8) is difficulty-specific at pack level: Adult Basic uses a flirty whisper by the partner's ear (no touch); Adult Medium uses 10-second lap-sitting; Adult High uses a neck-to-collarbone kiss. Medium and High require `consentNote` on every suit card because rank 8 is a shared core rule.
+- A/4/7 retain the shared Waterfall / Floor / Heaven mechanics; their presence in an Adult deck is not cross-mode content fallback.
 
 - Every physical card has a unique stable `cardId`, for example `r6-adult-medium-5-hearts`.
 - The four suits of one core rank in a pack share the exact same `contentKey` and localized instruction. The card IDs and suits remain distinct.
@@ -76,9 +80,9 @@ The mapping for ranks 2, 3, 5, 6, 9 and 10 is proposed in this phase and remains
 | General Basic | Light, easy, friendly; clear rules and quick low-risk verbal tasks |
 | General Medium | More playful, memorable, expressive and mildly challenging; remains non-adult |
 | General High | Bolder / more socially daring but still non-adult, non-humiliating and physically safe |
-| Adult Basic | Unmistakably adult from the first card; light adult attraction, relationship, intimacy-preference and consensual sensual themes |
-| Adult Medium | More direct adult secrets and intimacy preferences; optional consensual close-contact tasks |
-| Adult High | Strongest direct, specific mature content permitted for G8; non-graphic, consensual and non-coercive |
+| Adult Basic | Adult-specific prompts start with first-kiss experiences, adult attraction, kissing preferences, cheek/forehead kisses, flirty whispers and seductive eye contact; no General-style prompt fallback |
+| Adult Medium | Direct bedroom topics: neck/ear kisses, shoulder massage, lap-sitting, sexting, suggestive-photo boundaries, adult toys, ONS/FWB and adult relationship preferences |
+| Adult High | Strongest direct and unsoftened mature content: lap dance, French kiss, neck-to-collarbone kisses, one outer clothing layer removal, preferred positions, orgasm preferences and private fantasies; non-graphic and non-coercive |
 
 Adult label: Adult / 18+. Access gate: every participant must explicitly affirm 20+ before any Adult pack can be loaded or previewed. The gate is stricter than the UI label by project policy.
 
@@ -123,7 +127,7 @@ Exact-duplicate checks must explicitly exclude declared core-rank suit reuse by 
 ## 8. Editorial / safety review
 
 Review all 312 card records against:
-- V3 Master Safety & Editorial Standard 1.1.
+- V3 Master Safety & Editorial Standard 1.2.
 - The G8 section in `docs/product/game-specific-editorial-rules.md`.
 - `docs/product/content-safety-qa-checklist.md`.
 
