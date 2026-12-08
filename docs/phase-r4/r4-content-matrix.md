@@ -97,6 +97,21 @@ Required fields:
 | Adult Medium | Direct questions about adult history, preferences and intimate experiences | Specific flirtatious or intimate actions; contact note when applicable |
 | Adult High | Most direct questions about sexual preferences, ONS/FWB, erogenous zones and fantasies | Specific, bold, consensual intimate dares; note only when direct physical contact or exposure is involved |
 
+### Couple-oriented Adult content
+
+- Include Romantic, Intimate and Sensual couple-oriented records in the existing Adult Truth and Adult Dare content.
+- For G4, distribute appropriate couple-oriented records across the existing five Adult categories for the relevant pool. They are automatically included in the complete Adult pool and do not create a sixth category or a separate play mode.
+- Couple-oriented records count within the existing 600-record target and must follow the same Basic / Medium / High, bilingual, consent and privacy review.
+- Adult High should be direct and vivid without graphic sexual descriptions, coercion or presumed consent.
+
+### Real-device / Social & Mobile content
+
+- Real LINE, Instagram, Facebook, TikTok and photo-library challenges are allowed; Simulation is not mandatory.
+- The device/account owner must open the service, select the exact content, review it and personally confirm the final reveal / send / publish action.
+- A friend may help draft or type only with the owner's permission; the owner reviews and presses Send.
+- Do not automatically access or store private content. Do not expose another person's private chat or image without their permission.
+- Never prompt secret recording, harassment, unwanted contact or messaging after a block / clear no-contact request.
+
 ## 5. Approved editorial decisions (2026-12-08)
 
 1. Sample Thai and English quality passed.
@@ -108,7 +123,7 @@ Required fields:
 7. Truth prompts do not contain consent suffixes.
 8. Use the concise R3 language standard: conversational, one-breath prompts, natural Thai and idiomatic English.
 9. Adult mode requires 20+ confirmation. General and Adult catalogs are strictly isolated.
-10. Drink-related prompts are optional only; no coercion, forced intoxication, chugging, whole-glass / bottle completion, repeated or rapid shots, drinking competitions or dangerous quantities.
+10. Voluntary moderate drink prompts are allowed, including an optional sip, one agreed ordinary shot, paired toast/drink or one appropriately sized individual serving. No forced consumption, chugging, rapid/repeated shots, drinking races/competitions, bottle/pitcher/oversized-container completion, dangerous quantities, intoxication goal or continuous drinking.
 
 ## 6. Approved revised examples
 
@@ -152,6 +167,9 @@ Runtime / build validation must check:
 - Truth has no `consentNote`.
 - Adult Dare `consentNote` appears only for direct physical-contact / intimate-touch / disrobing records.
 - Duration is positive and only present when the prompt has a timed requirement.
-- No records require coercion, non-consensual contact, private-account access, dangerous drinking or forced participation.
+- No records require coercion, non-consensual contact, automatic private-account access, dangerous drinking or forced participation.
+- Real-device challenges must be owner-controlled: the owner selects and reviews the exact content and personally performs the reveal / send / publish action.
+- Third-party private information must not be exposed without the relevant person's permission.
+- Couple-oriented Adult records remain within the five existing Adult categories and the 600-record target.
 
 Exact duplicate validation is not a substitute for semantic review. The product owner must review the full pack before final acceptance.
