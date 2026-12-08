@@ -300,7 +300,7 @@ export const G2_PROMPT_GROUPS: R3RawPromptGroup[] = [
   { gameId:"g2", mode:"adult", difficulty:"high", category:"spicy-confessions", prompts:[
     ["ฉันไม่เคยมีเซ็กซ์ผ่านวิดีโอคอลกับคนคุย","I've never had steamy video sex with someone I was seeing."],
     ["ฉันไม่เคยถ่ายคลิปเสียวกับคนคุยโดยตกลงกันก่อน","I've never made a sexy video with a partner after agreeing together."],
-    ["ฉันไม่เคยมีเซ็กซ์กับคนที่เพิ่งรู้จักกันในคืนเดียว","I've never had sex with someone I met that same night."],
+    ["ฉันไม่เคยมีเซ็กซ์กับคนที่รู้จักจากงานแต่ง","I've never hooked up with someone I met at a wedding."],
     ["ฉันไม่เคยมีบัญชีลับไว้คุยเรื่องเซ็กซ์กับคนแปลกหน้า","I've never had a secret account for talking about sex with strangers."],
     ["ฉันไม่เคยลองส่งข้อความเสียวแบบบรรยายตรง ๆ","I've never sent a sext with very explicit details."],
     ["ฉันไม่เคยส่งข้อความเสียวเข้ากลุ่มแชตผิดกลุ่ม","I've never sent a dirty text to the wrong group chat."],
