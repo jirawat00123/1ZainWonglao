@@ -1,6 +1,6 @@
 # Phase R7 — G9 Deep Talk Specification
 
-- **Status:** Initial implementation specification prepared from the approved V3 master requirements; owner sample review and UAT are pending.
+- **Status:** The 24 bilingual sample prompts were approved on 2026-12-08 and embedded into the runtime packs; 300 bilingual records, initial G9 engine/session/UI integration and automated tests are on the feature branch; final QA and UAT are pending.
 - **Branch:** `feature/v3-phase-r7-g9-deep-talk`
 - **Base:** `main` after Phase R6 / PR #15 merge
 - **Game:** G9 — Deep Talk
@@ -144,8 +144,8 @@ A participant may remain silent, decline to answer or pause without being pressu
 
 ## 9. Acceptance gates
 
-- [ ] Owner approves the R7 setup model, 5 contexts, separate difficulty/depth dimensions and the mode/category contract.
-- [ ] Owner approves the bilingual sample prompts and Adult intensity progression.
+- [ ] Owner approves the complete R7 setup model, 5 contexts, separate difficulty/depth dimensions and the mode/category contract.
+- [x] Owner approves the 24 bilingual sample prompts and Adult sample progression on 2026-12-08.
 - [ ] General / Adult / 18+ isolation and all exact filters pass automated validation.
 - [ ] Minimum content quantity and context/depth coverage pass.
 - [ ] Duplicate ID, exact duplicate and semantic near-duplicate reviews pass.
@@ -156,3 +156,8 @@ A participant may remain silent, decline to answer or pause without being pressu
 - [ ] Cross-game regression preserves G1, G2, G3, G4 and G8.
 - [ ] Product owner explicitly accepts Phase R7 before merge.
 - [ ] Release tag remains a separate approval.
+
+
+## 10. Owner-approved sample baseline
+
+The product owner approved 24 bilingual sample prompts on 2026-12-08. The exact Thai/English texts, contexts, categories and depth metadata from those samples are embedded in the first four records of each corresponding mode/difficulty pack. The remaining content records remain subject to full editorial, duplicate and safety review.
