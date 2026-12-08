@@ -113,7 +113,7 @@ Target: Direct bedroom and intimacy themes: neck/ear kisses, massage, lap-sittin
 | A-M-7♠ | 7 — Heaven | ชูมือเหนือศีรษะค้างไว้ 3 วินาที | Raise a hand overhead and hold it for 3 seconds. | — |
 | A-M-8♠ | 8 — Mate | นั่งตักคนทางซ้าย 10 วินาที | Sit on the person on your left's lap for 10 seconds. | ทุกคนที่ร่วมสัมผัสหรือนั่งใกล้ชิดต้องตกลงก่อน และหยุดได้ทุกเมื่อ / Everyone involved in the contact or close physical proximity must agree first and may stop at any time. |
 | A-M-9♠ | 9 — Word Chain | ต่อคำจาก “ONS / FWB” คนละหนึ่งคำหรือวลี | Build a word or phrase chain starting with “ONS / FWB.” | — |
-| A-M-10♠ | 10 — Group Challenge | นวดไหล่คนทางขวา 10 วินาที | Massage the person on your right's shoulders for 10 seconds. | ทุกคนที่ร่วมสัมผัสต้องตกลงกับกิจกรรมนี้ก่อน และหยุดได้ทุกเมื่อ / Everyone involved in the touch must agree to this activity first and may stop at any time. |
+| A-M-10♠ | 10 — Group Challenge | จูบใบหูคนทางขวา 3 วินาที | Kiss the person on your right's ear for 3 seconds. | ทุกคนที่ร่วมสัมผัสต้องตกลงกับการจูบนี้ก่อน และหยุดได้ทุกเมื่อ / Everyone involved in the kiss must agree to this activity first and may stop at any time. |
 | A-M-J♠ | J — Rule | ตั้งกฎ 18+ หนึ่งข้อ ใช้ถึง J ใบถัดไป | Create one 18+ rule that lasts until the next Jack. | — |
 | A-M-Q♠ | Q — Question Master | ถามเรื่องความชอบบนเตียง Sexting หรือขอบเขตความใกล้ชิดหนึ่งข้อ | Ask one question about bedroom preferences, sexting or intimacy boundaries. | — |
 | A-M-K♠ | K — King's Cup | เพิ่มตัวนับ King หนึ่งใบ | Add one King to the counter. | — |
@@ -133,7 +133,7 @@ Target: Strongest direct, specific and mature G8 wording: lap dance, French kiss
 | A-H-7♠ | 7 — Heaven | ชูมือเหนือศีรษะค้างไว้ 4 วินาที | Raise a hand overhead and hold it for 4 seconds. | — |
 | A-H-8♠ | 8 — Mate | เลือกคู่เล่นชั่วคราว แล้วสบตากันใกล้ ๆ 5 วินาที | Choose a temporary partner and hold close eye contact for 5 seconds. | — |
 | A-H-9♠ | 9 — Word Chain | ต่อคำจาก “ท่าโปรด” คนละหนึ่งคำ | Build a word chain starting with “favorite position.” | — |
-| A-H-10♠ | 10 — Group Challenge | จูบปากแบบ French Kiss 10 วินาที | Share a 10-second French kiss. | ทุกคนที่ร่วมสัมผัสต้องตกลงกับการจูบนี้ก่อน และหยุดได้ทุกเมื่อ / Everyone involved in the kiss must agree to this activity first and may stop at any time. |
+| A-H-10♠ | 10 — Group Challenge | กอดแนบชิดคนที่เลือก 5 วินาที | Share a close embrace with someone you choose for 5 seconds. | ทุกคนที่ร่วมสัมผัสต้องตกลงกับการกอดนี้ก่อน และหยุดได้ทุกเมื่อ / Everyone involved in the embrace must agree first and may stop at any time. |
 | A-H-J♠ | J — Rule | ตั้งกฎ 18+ หนึ่งข้อ ใช้ถึง J ใบถัดไป | Create one daring 18+ rule that lasts until the next Jack. | — |
 | A-H-Q♠ | Q — Question Master | ถามตรง ๆ เรื่องท่าโปรด ความชอบที่ทำให้ถึงจุดสุดยอด หรือแฟนตาซีลับ | Ask directly about favorite positions, what brings you to orgasm or a private fantasy. | — |
 | A-H-K♠ | K — King's Cup | เพิ่มตัวนับ King หนึ่งใบ | Add one King to the counter. | — |
