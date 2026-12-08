@@ -24,7 +24,7 @@ A local-first, single-device party-game web app. One shared device presents rand
 | R3 | G2 Never Have I Ever and G3 Most Likely To | Accepted; full owner UAT and CI passed; merged via PR #12 on 2026-12-08; release tag `v3.0-r3` |
 | R4 | G4 Truth or Dare | Accepted; 600 bilingual records, implementation, automated tests and owner-reported Windows/iPhone UAT passed; merged via PR #13 on 2026-12-08 |
 | R5 | G7 Reaction Test | Paused / hidden from the active catalogue |
-| R6 | G8 King's Cup | Requirement and sample specification in preparation; implementation has not started |
+| R6 | G8 King's Cup | 78 bilingual samples approved on 2026-12-08; six 52-card packs aligned to approved samples and Standard 1.2; version-2 registry and consent validator updated on the feature branch; refreshed CI pending after a transient npm Vite tarball 404; full editorial review and device UAT pending |
 | R7 | G9 Deep Talk | Planned |
 | R8 | Content completion and integration | Planned |
 
@@ -53,6 +53,20 @@ Phase R4 was accepted by the product owner and merged into `main` on 2026-12-08 
 - Implementation plan / UAT: `docs/phase-r4/r4-implementation-plan-and-uat.md`
 - Merged PR: https://github.com/jirawat00123/1ZainWonglao/pull/13
 - Merge commit: https://github.com/jirawat00123/1ZainWonglao/commit/2a9e003185cb7a81718005022d0141f5318adebc
+
+
+## Phase R6 — G8 King's Cup
+
+Phase R6 is implemented on `feature/v3-phase-r6-g8-kings-cup` and remains unmerged. The branch contains six bilingual 52-card packs (General / Adult × Basic / Medium / High; 312 physical card records), a Hybrid registry with seven shared core-rule ranks and 24 suit-specific prompts per pack, Fisher–Yates shuffle and one-card no-repeat draw, King 1–4 handling, an equal-weight Final King's Cup / Final Challenge screen, Adult 20+ gating, responsive G8 gameplay and G8-only IndexedDB session normalization. The product owner approved all 78 bilingual sample cards on 2026-12-08. The full registry has now been aligned to those examples and Master Safety Standard 1.2; its content-pack version is 2 and the validator checks separate consent-note requirements. A refreshed CI run is pending after a GitHub Actions npm install returned 404 while fetching the Vite tarball. Full semantic/editorial/safety review, Windows Chrome and iPhone Safari UAT, final full-implementation acceptance and merge remain pending.
+
+- Specification: `docs/phase-r6/phase-r6-g8-kings-cup-specification.md`
+- UI / interaction flow: `docs/phase-r6/g8-kings-cup-ui-flow.md`
+- Content matrix: `docs/phase-r6/r6-content-matrix.md`
+- Data model / persistence: `docs/phase-r6/r6-data-model-and-persistence.md`
+- Sample cards: `docs/phase-r6/r6-sample-cards-for-owner-review.md`
+- Implementation plan / UAT: `docs/phase-r6/r6-implementation-plan-and-uat.md`
+- Draft PR: https://github.com/jirawat00123/1ZainWonglao/pull/15
+
 
 ## Safety & Editorial Standards
 

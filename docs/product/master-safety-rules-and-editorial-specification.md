@@ -2,8 +2,8 @@
 
 - Project: 1ZainWonglao
 - Standard: V3 Master Safety & Editorial Standard
-- Version: 1.1
-- Owner decisions: 2026-12-08; intensity and Thai-language amendment: 2026-12-08
+- Version: 1.2
+- Owner decisions: 2026-12-08; Adult intensity, concise main instructions and G8 close-out amendment: 2026-12-08
 - Repository status: amended project standard; effective in the repository after review and merge
 - Scope: active V3 games G1, G2, G3, G4, G8 and G9, plus future games formally added to the active catalogue
 - Language standard: Thai and English
@@ -112,13 +112,13 @@ The game app must not automatically open private content, scrape messages, enume
 
 ### 5.2 Adult editorial range
 
-Adult content may be frank, mature, direct and playful. Every Adult difficulty must be recognizably adult from its first record; difficulty changes intensity and specificity, not whether the content is adult. For G4, apply the following progression:
+Adult content must be recognizably adult from the first record. Difficulty controls directness, specificity and intensity; it must not turn Adult Basic into General-style filler. The project's target is the strongest mature wording that remains non-graphic, voluntary, consensual and lawful.
 
-- **Adult Basic:** adult subject matter from the first item. Use clear questions and light adult actions about kissing, flirtation, sexual preferences, consensual intimacy and adult relationship experiences. Do not mix in General-style questions, generic party prompts or soft non-adult tasks.
-- **Adult Medium:** be more explicit about bedroom situations, intimate touch, kissing, massage, sexual desires and preferences. Specific consensual physical dares may include close contact or sitting on a partner's lap for a stated short duration.
-- **Adult High:** use the most direct ordinary vocabulary and the highest approved specificity. Questions may explore sexual preferences, sexting, adult toys, intimate experiences and fantasies. Dares may include a lap dance, French kiss, close intimate touch or removing one outer clothing layer where the G4 rules and consent safeguards allow it.
+- **Adult Basic:** clearly adult from the first item. It may include first-kiss and adult relationship questions, attraction, flirting, cheek/forehead kisses, seductive eye contact and a close-ear flirtatious whisper.
+- **Adult Medium:** direct bedroom and intimacy themes. It may address neck/ear kissing, massage, consensual lap-sitting, sexting, suggestive-photo boundaries, adult-toy preferences, ONS/FWB experiences and other adult relationship preferences. Physical actions require an activity-specific consent note.
+- **Adult High:** use the strongest direct, specific and unsoftened mature language the individual game's mechanics can carry. Do not self-censor or downgrade an Adult High card into vague romance, eye contact, hand-holding or generic party filler. For G4 and G8, approved content may include a 10–15-second lap dance, French kissing, neck-to-collarbone kisses, removal of one outer clothing layer, and direct questions about initiating/receiving, preferred positions, arousal, what brings a person to orgasm more readily, sexting, adult-toy preferences and private fantasies. G8 must use this range boldly and directly while keeping each instruction compatible with its card rank. Physical contact, intimate proximity or clothing removal must carry the separate consent note required by the game's rules.
 
-The intensity ladder does not remove any safety boundary. Keep sexual descriptions non-graphic; do not write pornographic step-by-step sexual instructions or graphic anatomical detail. A clothing-removal prompt may refer only to one outer clothing layer, never underwear, and must not require public nudity, recording or image sharing. Physical or intimate actions require specific, affirmative and ongoing consent from everyone directly involved. Any participant may decline or stop without pressure, shame or an in-app penalty.
+"Strongest intensity" does not mean graphic sexual narration, pornographic step-by-step instructions, explicit anatomical detail, coercion or unsafe activity. Clothing removal is limited to one outer clothing layer, never underwear; no public nudity, recording or intimate-image capture/sharing. Physical or intimate actions require specific, affirmative and ongoing consent from everyone directly involved. Anyone may decline or stop without pressure, shame or an in-app penalty. Age confirmation is not consent.
 
 ### 5.3 Consent for real-world activities
 
@@ -133,7 +133,7 @@ Consent must be affirmative, informed, specific to the activity, freely given an
 
 ### 5.4 Consent-note presentation
 
-Use a concise, separate consent note only when the task itself involves direct physical contact, intimate touch or disrobing/exposure, according to the game's editorial rules.
+Use a concise, separate consent note only when the main instruction itself calls for direct physical contact, intimate touch, close-proximity lap dance, or disrobing/exposure, according to the game's editorial rules. Keep consent wording out of the main instruction so it stays short and natural; the consent note does not imply that the activity is automatically approved.
 
 - Do not weaken or lengthen the main instruction with awkward consent phrasing.
 - Do not use the phrase **"คนที่ยินยอม"** or **"someone who agrees"** in the main instruction.
@@ -186,8 +186,8 @@ Political or religious debate/provocation must not be used as a party-game penal
 
 - **General Basic / Medium / High:** retain the game's approved General progression and non-adult boundaries.
 - **Adult Basic:** clearly adult from the first record; never use General questions, generic party prompts or non-adult filler.
-- **Adult Medium:** more direct about bedroom situations, intimate touch, kissing, massage, sexual desires and preferences.
-- **Adult High:** the strongest approved intensity and specificity for the game, including direct questions about sexual preferences, sexting, adult toys and fantasies, and consensual intimate dares where supported. Never more coercive, dangerous, graphic or privacy-invasive.
+- **Adult Medium:** direct bedroom/intimacy themes, including kissing, massage, sexting, suggestive-photo boundaries, adult-toy preferences, ONS/FWB and consensual close-contact actions where the game supports them.
+- **Adult High:** use the strongest directness and specificity permitted for the individual game, without softening the content into mild romance or generic party filler. For G4/G8 this may include a 10–15-second lap dance, French kiss, neck-to-collarbone kisses, one outer clothing layer removal, and frank questions about taking the lead/being led, preferred positions, what brings a person to orgasm more readily, sexting, adult-toy preferences and private fantasies. G8 Adult High should make this intensity unmistakable from the sample cards onward. Keep all wording non-graphic, voluntary, consensual and safe.
 
 ### 8.3 Content quality
 

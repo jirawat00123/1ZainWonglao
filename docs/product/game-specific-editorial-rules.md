@@ -1,7 +1,7 @@
 # Game-specific Editorial Rules
 
-- Standard: V3 Master Safety & Editorial Standard 1.1
-- Owner decisions: 2026-12-08; Adult intensity and Thai-language amendment: 2026-12-08
+- Standard: V3 Master Safety & Editorial Standard 1.2
+- Owner decisions: 2026-12-08; Adult intensity, concise main instructions and G8 close-out amendment: 2026-12-08
 - Scope: G1, G2, G3, G4, G8 and G9
 - These rules supplement, and may not weaken, docs/product/master-safety-rules-and-editorial-specification.md.
 
@@ -97,21 +97,42 @@
 
 ## 6. G8 — King's Cup
 
-### Content shape
-- Use the approved virtual 52-card deck and one documented V3 house-rule mapping. Do not claim the mapping is universal.
-- Keep the card rank/suit identity model intact; difficulty changes the instruction variant, not the number or identity of cards.
-- No player roster, team assignment, score ledger or drinking tracker.
+### Deck and core mechanics
+- Use one standard 52-card deck with 13 ranks × four suits; no Jokers.
+- Use the approved R6 Hybrid mapping: A, 4, 7, 8, J, Q and K are rank-level core rules shared by all four suits; 2, 3, 5, 6, 9 and 10 carry suit-specific prompts that must be distinct within the deck.
+- Six packs are maintained independently: General Basic / Medium / High and Adult Basic / Medium / High. Each pack contains 52 physical card IDs and Thai / English wording.
+- The fourth King opens the Final King's Cup / Final Challenge close-out. Show both routes simultaneously as side-by-side choices with the same size, emphasis and visual weight. The group decides in person; it may choose either route, voluntarily combine both, or skip both. Neither drinking nor performing a challenge is compulsory.
+- No player roster, partner assignment, score ledger, drinking tracker, answer collection or completion verification.
+
+### Rank mapping
+- **A — Waterfall:** group toast cue only. A person who chooses to drink may take at most one small voluntary sip and stop immediately. Never create a compulsory continuous sequence, drinking race, chugging or wait-until-someone-stops rule.
+- **4 — Floor:** point down or touch the floor only if comfortable and steady. No sudden movement, diving or racing.
+- **7 — Heaven:** raise a hand; no climbing, jumping or unsafe reaching.
+- **8 — Mate:** participants may mutually choose a temporary partner for this card's prompt. The application never selects or stores a partner.
+- **J — Rule:** propose one harmless short-lived group rule. The group may reject it. It cannot compel drinking, contact, disclosure, humiliation or unsafe actions.
+- **Q — Question Master:** a temporary in-person role ending/transferring at the next Q. Answers are always optional and the app stores no identity.
+- **K — King's Cup:** King 1–3 increments only a deck-level King count. King 4 opens the final close-out screen. Neither the count nor the final route records who drank or performed an activity.
+
+### Adult content progression
+- **Adult Basic:** must be unmistakably adult from the first card. Suitable themes include first-kiss stories, adult attraction, preferred kisses, cheek/forehead kisses, flirtatious whispers and seductive eye contact. Do not use General-style filler.
+- **Adult Medium:** move into direct bedroom/intimacy topics such as neck/ear kissing, shoulder massage, consensual lap-sitting, sexting, suggestive-photo boundaries, adult-toy preferences, ONS/FWB experiences and adult relationship preferences.
+- **Adult High:** use the strongest direct, specific and unsoftened mature language permitted for G8; do not hold back by replacing high-intensity content with mild eye contact, vague romance or generic party filler. Examples include a 10–15-second lap dance, a French kiss, kissing from the neck to the collarbone, removing one outer clothing layer, and direct questions about taking the lead/being led, preferred positions, what brings a person to orgasm more readily, sexting, adult-toy preferences and private fantasies. Adult High sample cards must visibly demonstrate this level. Keep wording non-graphic and non-coercive; every physical, intimate-proximity or clothing-removal task receives its separate `consentNote`.
+
+### Main-instruction and consent-note style
+- Keep the main instruction short, natural and direct; generally one breath when read aloud.
+- Keep all consent conditions, lengthy safety caveats and phrases such as "ที่ตกลงร่วมกัน" / "only if everyone agrees" out of the main instruction; place the activity-specific reminder only in `consentNote`.
+- Put consent reminders only in a separate `consentNote`, and only for a card involving physical contact, intimate touch, a lap dance / close physical proximity or clothing removal.
+- Do not add a blanket consent footer to verbal questions, categories, non-contact dares or drink-only optional prompts.
+- Never use "คนที่ยินยอม" / "someone who agrees" in the main instruction.
+- A consentNote must say that every person involved must affirmatively agree to that specific activity first, may withdraw at any time, and the action stops immediately if anyone is unsure or says stop.
+- Clothing removal is strictly limited to one outer clothing layer, never underwear. No public nudity, recording or intimate-image capture/sharing.
+- A relationship, prior intimacy, friendship, Adult acknowledgement, silence or drinking does not imply consent.
 
 ### Alcohol
-- A card may offer an optional sip, one agreed ordinary shot, paired toast or other modest single-serving house rule when suitable.
-- Never author chugging, rapid/repeated shots, drinking races, bottle/oversized-container completion, forced consumption or dangerous quantities.
-- Make a non-alcoholic alternative, pause or different action acceptable. No in-app penalty for declining.
-
-### Adult and physical activities
-- Adult card variants may include mature romantic, intimate or sensual actions for consenting adults when compatible with the card mechanic.
-- Any card task involving direct contact, intimate touch or disrobing/exposure must display a concise, separate consent reminder.
-- Do not require public exposure, recording, sharing intimate media or any action involving a person who has not agreed.
-
+- Drinking remains optional and modest. At most one small sip may be suggested; water, non-alcoholic drinks, pause or declining entirely are always acceptable.
+- No shared-cup completion requirement, unknown/large mixture, forced consumption, rapid/repeated shots, chugging, race, intoxication target or in-app penalty.
+- The app never tracks, verifies, rewards or punishes alcohol consumption.
+ 
 ## 7. G9 — Deep Talk
 
 ### Content shape

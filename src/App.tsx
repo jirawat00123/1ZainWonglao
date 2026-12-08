@@ -5,8 +5,12 @@ import RandomWheelGame from "./components/games/RandomWheelGame";
 import NeverHaveIeverGame from "./components/games/NeverHaveIeverGame";
 import MostLikelyToGame from "./components/games/MostLikelyToGame";
 import TruthOrDareGame from "./components/games/TruthOrDareGame";
+import KingsCupGame from "./components/games/KingsCupGame";
 import { drawNextR4Card as selectNextR4Card } from "./v3/games/r4TruthDareEngine";
 import type { R4Mode, TruthOrDareInteraction } from "./v3/games/r4TruthDareTypes";
+import { shuffleR6Deck, drawR6NextCard } from "./v3/games/r6KingsCupEngine";
+import { R6_CONTENT_PACK_VERSION } from "./v3/games/r6KingsCupContent";
+import type { KingsCupInteraction, R6FinalRoute, R6Mode } from "./v3/games/r6KingsCupTypes";
 import { getR3Categories } from "./v3/games/r3PromptContent";
 import { drawNextR3Prompt as selectNextR3Prompt } from "./v3/games/r3PromptEngine";
 import type { RandomWheelOutcome } from "./v3/games/randomWheelContent";
@@ -73,6 +77,10 @@ function getText(language: Language, th: string, en: string): string {
 
 function isAdultTruthOrDareMode(state: GameSessionState): boolean {
   return state.interaction.kind === "truth-or-dare" && state.interaction.mode === "adult";
+}
+
+function isAdultKingsCupMode(state: GameSessionState): boolean {
+  return state.interaction.kind === "kings-cup" && state.interaction.mode === "adult";
 }
 
 function difficultyLabel(difficulty: Difficulty, language: Language): string {
@@ -219,14 +227,32 @@ function App() {
           spinDurationMs: null,
           revealStartedAt: null
         }
-      : current.interaction;
+      : current.interaction.kind === "kings-cup"
+        ? {
+            ...current.interaction,
+            contentPackVersion: R6_CONTENT_PACK_VERSION,
+            phase: "deck-ready" as const,
+            deckOrder: [],
+            drawnCardIds: [],
+            currentCardId: null,
+            currentCardSnapshot: null,
+            kingCount: 0,
+            questionMasterActive: false,
+            finalKingPending: false,
+            finalRoute: null,
+            deckCycle: current.interaction.deckCycle + (current.interaction.deckOrder.length > 0 ? 1 : 0),
+            transitionStartedAt: null
+          }
+        : current.interaction;
     const nextState: GameSessionState = {
       ...current,
       difficulty,
-      currentContentId: current.gameId === "random-wheel" ? null : current.currentContentId,
-      currentContentSnapshot: current.gameId === "random-wheel" ? null : current.currentContentSnapshot,
-      usedContentIds: current.gameId === "random-wheel" ? [] : current.usedContentIds,
-      cycleNumber: current.gameId === "random-wheel" ? 1 : current.cycleNumber,
+      currentContentId: current.gameId === "random-wheel" || current.gameId === "kings-cup" ? null : current.currentContentId,
+      currentContentSnapshot: current.gameId === "random-wheel" || current.gameId === "kings-cup" ? null : current.currentContentSnapshot,
+      usedContentIds: current.gameId === "random-wheel" || current.gameId === "kings-cup" ? [] : current.usedContentIds,
+      cycleNumber: current.gameId === "random-wheel" || current.gameId === "kings-cup"
+        ? current.interaction.kind === "kings-cup" ? current.interaction.deckCycle : 1
+        : current.cycleNumber,
       interaction: nextInteraction,
       firstEntryAcknowledged: false,
       acknowledgedDifficulty: null,
@@ -269,7 +295,8 @@ function App() {
       ((currentGameState.gameId === "never-have-i-ever" || currentGameState.gameId === "most-likely-to")
         && (currentGameState.interaction.kind === "never-have-i-ever" || currentGameState.interaction.kind === "most-likely-to")
         && isAdultR3Mode(currentGameState)
-        || currentGameState.gameId === "truth-or-dare" && isAdultTruthOrDareMode(currentGameState))
+        || currentGameState.gameId === "truth-or-dare" && isAdultTruthOrDareMode(currentGameState)
+        || currentGameState.gameId === "kings-cup" && isAdultKingsCupMode(currentGameState))
       && !currentGameState.adultModeAcknowledged
     ) {
       setAdultConsentTarget(currentGameState.gameId);
@@ -284,9 +311,33 @@ function App() {
     if (!session || !selectedGameId) return;
     const current = session.games[selectedGameId];
     if (!current) return;
+    const nextInteraction = current.interaction.kind === "kings-cup"
+      ? {
+          ...current.interaction,
+          contentPackVersion: R6_CONTENT_PACK_VERSION,
+          phase: "deck-ready" as const,
+          deckOrder: shuffleR6Deck(current.interaction.mode, current.difficulty),
+          drawnCardIds: [],
+          currentCardId: null,
+          currentCardSnapshot: null,
+          kingCount: 0,
+          questionMasterActive: false,
+          finalKingPending: false,
+          finalRoute: null,
+          transitionStartedAt: null
+        }
+      : current.interaction.kind === "random-wheel"
+        ? current.interaction
+        : current.interaction;
     const nextState: GameSessionState = {
       ...current,
+      contentPackVersion: current.gameId === "kings-cup" ? R6_CONTENT_PACK_VERSION : current.contentPackVersion,
       status: "playing",
+      currentContentId: current.gameId === "kings-cup" ? null : current.currentContentId,
+      currentContentSnapshot: current.gameId === "kings-cup" ? null : current.currentContentSnapshot,
+      usedContentIds: current.gameId === "kings-cup" ? [] : current.usedContentIds,
+      cycleNumber: current.interaction.kind === "kings-cup" ? nextInteraction.kind === "kings-cup" ? nextInteraction.deckCycle : 1 : current.cycleNumber,
+      interaction: nextInteraction,
       firstEntryAcknowledged: true,
       acknowledgedDifficulty: current.difficulty,
       updatedAt: new Date().toISOString()
@@ -308,7 +359,8 @@ function App() {
       ((selectedGameId === "never-have-i-ever" || selectedGameId === "most-likely-to")
         && (saved.interaction.kind === "never-have-i-ever" || saved.interaction.kind === "most-likely-to")
         && saved.interaction.mode === "adult"
-        || selectedGameId === "truth-or-dare" && isAdultTruthOrDareMode(saved))
+        || selectedGameId === "truth-or-dare" && isAdultTruthOrDareMode(saved)
+        || selectedGameId === "kings-cup" && isAdultKingsCupMode(saved))
       && !saved.adultModeAcknowledged
     ) {
       setAdultConsentTarget(selectedGameId);
@@ -519,6 +571,8 @@ function App() {
       updateR3Setup({ mode: "adult", adultModeAcknowledged: true });
     } else if (adultConsentTarget === "truth-or-dare") {
       updateR4Setup({ mode: "adult", adultModeAcknowledged: true });
+    } else if (adultConsentTarget === "kings-cup") {
+      updateR6Setup({ mode: "adult", adultModeAcknowledged: true });
     }
     setAdultConsentOpen(false);
     setAdultConsentTarget(null);
@@ -557,6 +611,136 @@ function App() {
       return;
     }
     updateR4Setup({ mode: "general" });
+  }
+
+  function updateR6Setup(patch: Partial<KingsCupInteraction> & { adultModeAcknowledged?: boolean }): void {
+    if (!session || selectedGameId !== "kings-cup") return;
+    const current = session.games["kings-cup"];
+    if (!current || current.interaction.kind !== "kings-cup") return;
+    const { adultModeAcknowledged, ...interactionPatch } = patch;
+    if (current.status === "playing" && adultModeAcknowledged !== true) return;
+    const modeChanged = interactionPatch.mode !== undefined && interactionPatch.mode !== current.interaction.mode;
+    const nextInteraction: KingsCupInteraction = {
+      ...current.interaction,
+      ...interactionPatch,
+      contentPackVersion: R6_CONTENT_PACK_VERSION,
+      ...(modeChanged ? {
+        phase: "deck-ready",
+        deckOrder: [],
+        drawnCardIds: [],
+        currentCardId: null,
+        currentCardSnapshot: null,
+        kingCount: 0,
+        questionMasterActive: false,
+        finalKingPending: false,
+        finalRoute: null,
+        transitionStartedAt: null
+      } : {})
+    };
+    const nextState: GameSessionState = {
+      ...current,
+      contentPackVersion: R6_CONTENT_PACK_VERSION,
+      adultModeAcknowledged: interactionPatch.mode === "general"
+        ? false
+        : adultModeAcknowledged ?? current.adultModeAcknowledged,
+      currentContentId: modeChanged ? null : current.currentContentId,
+      currentContentSnapshot: modeChanged ? null : current.currentContentSnapshot,
+      usedContentIds: modeChanged ? [] : current.usedContentIds,
+      interaction: nextInteraction,
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({ ...session, games: { ...session.games, "kings-cup": nextState } });
+  }
+
+  function requestR6Mode(mode: R6Mode): void {
+    const current = session?.games["kings-cup"];
+    if (!current || current.interaction.kind !== "kings-cup") return;
+    if (mode === "adult") {
+      if (current.interaction.mode === "adult" && current.adultModeAcknowledged) return;
+      if (current.adultModeAcknowledged) {
+        updateR6Setup({ mode: "adult" });
+        return;
+      }
+      setAdultConsentTarget("kings-cup");
+      setAdultConsentOpen(true);
+      return;
+    }
+    updateR6Setup({ mode: "general" });
+  }
+
+  function drawNextG8Card(): void {
+    if (!session || selectedGameId !== "kings-cup") return;
+    const current = session.games["kings-cup"];
+    if (!current || current.interaction.kind !== "kings-cup" || current.status !== "playing") return;
+    if (current.interaction.mode === "adult" && !current.adultModeAcknowledged) {
+      setAdultConsentTarget("kings-cup");
+      setAdultConsentOpen(true);
+      return;
+    }
+    if (current.interaction.phase !== "deck-ready" && current.interaction.phase !== "card-revealed") return;
+
+    const result = drawR6NextCard(current.interaction.deckOrder, current.interaction.drawnCardIds);
+    if (!result) {
+      notify(getText(language, "สำรับนี้ไม่อยู่ในสถานะที่ถูกต้อง กรุณาเริ่มเกมใหม่", "This deck is in an invalid state. Please start a new game."), "warning");
+      return;
+    }
+    const now = new Date().toISOString();
+    const nextInteraction: KingsCupInteraction = {
+      ...current.interaction,
+      phase: "revealing",
+      drawnCardIds: result.drawnCardIds,
+      currentCardId: result.card.cardId,
+      currentCardSnapshot: result.card,
+      kingCount: result.kingCount,
+      questionMasterActive: result.questionMasterActive,
+      finalKingPending: result.finalKing,
+      finalRoute: null,
+      transitionStartedAt: now
+    };
+    const nextState: GameSessionState = {
+      ...current,
+      contentPackVersion: R6_CONTENT_PACK_VERSION,
+      currentContentId: result.card.cardId,
+      currentContentSnapshot: result.card.instruction,
+      usedContentIds: [...current.usedContentIds, result.card.cardId],
+      cycleNumber: current.interaction.deckCycle,
+      interaction: nextInteraction,
+      updatedAt: now
+    };
+    // Persist the consumed card and current snapshot before allowing another draw.
+    commitSession({ ...session, activeGameId: "kings-cup", games: { ...session.games, "kings-cup": nextState } });
+    void playGameSound("kings-cup", "reveal", preferences);
+    if (preferences.hapticsEnabled) {
+      if (hapticsSupport.supported) triggerHaptic(24);
+      triggerVisualFeedback();
+    }
+  }
+
+  function completeG8Reveal(): void {
+    if (!session || selectedGameId !== "kings-cup") return;
+    const current = session.games["kings-cup"];
+    if (!current || current.interaction.kind !== "kings-cup" || current.interaction.phase !== "revealing") return;
+    const phase = current.interaction.finalKingPending ? "final-king" : "card-revealed";
+    const nextState: GameSessionState = {
+      ...current,
+      interaction: { ...current.interaction, phase, transitionStartedAt: null },
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({ ...session, games: { ...session.games, "kings-cup": nextState } });
+    void playGameSound("kings-cup", current.interaction.finalKingPending ? "success" : "action", preferences);
+  }
+
+  function selectG8FinalRoute(route: R6FinalRoute): void {
+    if (!session || selectedGameId !== "kings-cup") return;
+    const current = session.games["kings-cup"];
+    if (!current || current.interaction.kind !== "kings-cup" || current.interaction.phase !== "final-king") return;
+    const nextState: GameSessionState = {
+      ...current,
+      interaction: { ...current.interaction, phase: "deck-complete", finalKingPending: false, finalRoute: route },
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({ ...session, games: { ...session.games, "kings-cup": nextState } });
+    void playGameSound("kings-cup", "success", preferences);
   }
 
   function drawNextG4Card(): void {
@@ -1049,14 +1233,16 @@ function App() {
               />
             ) : currentGameState.status === "setup" ? (
               <div className="game-settings-card">
-                <div className="section-heading compact-heading">
-                  <div>
-                    <span className="eyebrow">{getText(language, "ตั้งค่าก่อนเริ่ม", "BEFORE YOU START")}</span>
-                    <h2>{getText(language, "เลือกระดับความยาก", "Choose difficulty")}</h2>
-                  </div>
-                  <span className="session-state-tag">{getText(language, "ตั้งค่าเฉพาะเกมนี้", "This game only")}</span>
-                </div>
-                <div className="difficulty-options">
+                {currentGame.id !== "kings-cup" && (
+                  <>
+                    <div className="section-heading compact-heading">
+                      <div>
+                        <span className="eyebrow">{getText(language, "ตั้งค่าก่อนเริ่ม", "BEFORE YOU START")}</span>
+                        <h2>{getText(language, "เลือกระดับความยาก", "Choose difficulty")}</h2>
+                      </div>
+                      <span className="session-state-tag">{getText(language, "ตั้งค่าเฉพาะเกมนี้", "This game only")}</span>
+                    </div>
+                    <div className="difficulty-options">
                   {([
                     ["basic", getText(language, "พื้นฐาน", "Basic")],
                     ["medium", getText(language, "ปานกลาง", "Medium")],
@@ -1067,8 +1253,26 @@ function App() {
                       {currentGameState.difficulty === value && <b>✓</b>}
                     </button>
                   ))}
-                </div>
-                <p className="difficulty-description">{currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</p>
+                    </div>
+                    <p className="difficulty-description">{currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</p>
+                  </>
+                )}
+                {currentGame.id === "kings-cup" && currentGameState.interaction.kind === "kings-cup" && (
+                  <KingsCupGame
+                    language={language}
+                    difficulty={currentGameState.difficulty}
+                    interaction={currentGameState.interaction}
+                    adultModeAcknowledged={currentGameState.adultModeAcknowledged}
+                    isPlaying={false}
+                    onModeRequest={requestR6Mode}
+                    onDifficultyChange={changeGameDifficulty}
+                    onStart={startGame}
+                    onDrawNext={drawNextG8Card}
+                    onRevealComplete={completeG8Reveal}
+                    onFinalRoute={selectG8FinalRoute}
+                    onExit={requestExitCurrentGame}
+                  />
+                )}
                 {currentGame.id === "random-wheel" && currentGameState.interaction.kind === "random-wheel" && (
                   <div className="random-wheel-setup-controls">
                     <div className="wheel-mode-picker" role="group" aria-label={getText(language, "เลือกโหมดเนื้อหา", "Choose content mode")}>
@@ -1188,9 +1392,11 @@ function App() {
                     </p>
                   </div>
                 )}
-                <button className="button primary start-game-button" onClick={startGame} disabled={!hasValidCategorySelection()}>
-                  {getText(language, hasValidCategorySelection() ? "เริ่มเกม" : "เลือกอย่างน้อย 1 หมวด", hasValidCategorySelection() ? "Start game" : "Select at least one category")} →
-                </button>
+                {currentGame.id !== "kings-cup" && (
+                  <button className="button primary start-game-button" onClick={startGame} disabled={!hasValidCategorySelection()}>
+                    {getText(language, hasValidCategorySelection() ? "เริ่มเกม" : "เลือกอย่างน้อย 1 หมวด", hasValidCategorySelection() ? "Start game" : "Select at least one category")} →
+                  </button>
+                )}
               </div>
             ) : (
               <>
@@ -1246,6 +1452,21 @@ function App() {
                     onEntryComplete={completeG3Entry}
                     onPhaseChange={updateG3TimedPhase}
                     onRestartCycle={restartR3CycleAndDraw}
+                    onExit={requestExitCurrentGame}
+                  />
+                ) : currentGame.id === "kings-cup" && currentGameState.interaction.kind === "kings-cup" ? (
+                  <KingsCupGame
+                    language={language}
+                    difficulty={currentGameState.difficulty}
+                    interaction={currentGameState.interaction}
+                    adultModeAcknowledged={currentGameState.adultModeAcknowledged}
+                    isPlaying={true}
+                    onModeRequest={requestR6Mode}
+                    onDifficultyChange={changeGameDifficulty}
+                    onStart={startGame}
+                    onDrawNext={drawNextG8Card}
+                    onRevealComplete={completeG8Reveal}
+                    onFinalRoute={selectG8FinalRoute}
                     onExit={requestExitCurrentGame}
                   />
                 ) : (
@@ -1360,7 +1581,13 @@ function App() {
             <p>{currentGame.rules[language]}</p>
             <div className="modal-difficulty">
               <strong>{getText(language, "ระดับความยาก", "Selected difficulty")}: {difficultyLabel(currentGameState.difficulty, language)}</strong>
-              <span>{currentGameState.interaction.kind === "truth-or-dare" && currentGameState.interaction.mode === "adult"
+              <span>{currentGameState.interaction.kind === "kings-cup" && currentGameState.interaction.mode === "adult"
+                ? currentGameState.difficulty === "basic"
+                  ? getText(language, "เนื้อหาผู้ใหญ่ตั้งแต่ใบแรก: สเปก จูบแรก การจีบ และความใกล้ชิด", "Adult themes from card one: attraction, first kisses, flirting and intimacy.")
+                  : currentGameState.difficulty === "medium"
+                    ? getText(language, "เจาะเรื่องบนเตียง Sexting ของเล่นผู้ใหญ่ และความใกล้ชิดมากขึ้น", "Direct bedroom topics, sexting, adult toys and closer intimacy.")
+                    : getText(language, "เข้มข้นและตรงประเด็นที่สุด: Lap Dance, French Kiss สัมผัสใกล้ชิด และคำถามเรื่องรสนิยมบนเตียง โดยไม่บรรยายโจ่งแจ้ง", "The strongest direct mature level: lap dances, French kisses, close intimacy and frank bedroom preferences, without graphic description.")
+                : currentGameState.interaction.kind === "truth-or-dare" && currentGameState.interaction.mode === "adult"
                 ? currentGameState.difficulty === "basic"
                   ? getText(language, "เนื้อหา Adult ชัดเจนตั้งแต่ข้อแรก ทั้งเรื่องจูบ ความใกล้ชิด ความชอบ และประสบการณ์ผู้ใหญ่", "Adult subject matter from the very first card: kissing, intimacy, preferences and adult relationship experiences.")
                   : currentGameState.difficulty === "medium"
@@ -1391,6 +1618,24 @@ function App() {
                   <p className="modal-voluntary adult-mode-warning">{getText(language,
                     "โหมด Adult แสดงป้าย 18+ แต่ผู้ร่วมเล่นทุกคนต้องยืนยันว่าอายุ 20 ปีขึ้นไป เนื้อหา Adult แยกจาก General และการยืนยันอายุไม่ใช่การยินยอมให้ทำกิจกรรมใด",
                     "Adult is labelled 18+, but every participant must confirm they are at least 20. Adult content is isolated from General, and age confirmation is not consent to any activity.")}</p>
+                )}
+              </>
+            )}
+            {currentGameState.gameId === "kings-cup" && currentGameState.interaction.kind === "kings-cup" && (
+              <>
+                <p className="modal-voluntary">{getText(language,
+                  "สำรับมี 52 ใบ สับหนึ่งครั้ง จั่วทีละใบโดยไม่ซ้ำ ไพ่ A, 4, 7, 8, J, Q และ K ใช้กติกาหลัก ส่วน 2, 3, 5, 6, 9 และ 10 เป็นโจทย์แยกตามดอก ไพ่ King ใบที่ 4 เปิดหน้าจอปิดสำรับ",
+                  "The deck has 52 cards, shuffled once and drawn without repeats. A, 4, 7, 8, J and Q use core rules; 2, 3, 5, 6, 9 and 10 have suit-specific prompts. The fourth King opens the deck finale.")}</p>
+                <p className="modal-voluntary">{getText(language,
+                  "การดื่มเป็นทางเลือกเสมอ จิบเล็กน้อย น้ำ เครื่องดื่มไม่มีแอลกอฮอล์ หรือไม่ดื่มเลยก็ได้ ไม่มีการบังคับหรือบันทึกว่าใครดื่ม",
+                  "Drinking is always optional. A small sip, water, a non-alcoholic drink or no drink are all acceptable. The app never records who drinks.")}</p>
+                <p className="modal-voluntary">{getText(language,
+                  "ภารกิจสัมผัสตัวหรือใกล้ชิดต้องตกลงเป็นรายกิจกรรมจากทุกฝ่าย และหยุดได้ทันที เสื้อผ้าถอดได้เฉพาะชั้นนอกหนึ่งชิ้น ไม่รวมชุดชั้นใน",
+                  "Every physical or intimate activity requires specific agreement from everyone involved and may be stopped at any time. Clothing removal is limited to one outer layer, never underwear.")}</p>
+                {currentGameState.interaction.mode === "adult" && (
+                  <p className="modal-voluntary adult-mode-warning">{getText(language,
+                    "ป้าย Adult / 18+ แต่ผู้ร่วมเล่นทุกคนต้องยืนยันอายุ 20 ปีขึ้นไปก่อนเปิดเนื้อหา การยืนยันอายุไม่ใช่การยินยอมให้ทำภารกิจ",
+                    "Adult is labelled 18+, but everyone must confirm they are at least 20 before content is revealed. Age confirmation is not consent to any activity.")}</p>
                 )}
               </>
             )}

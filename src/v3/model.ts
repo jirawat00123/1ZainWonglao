@@ -3,6 +3,7 @@ import {
   R4_GENERAL_DARE_CATEGORY_IDS,
   type TruthOrDareInteraction
 } from "./games/r4TruthDareTypes";
+import type { KingsCupInteraction } from "./games/r6KingsCupTypes";
 
 // Games available for new V3 play / legacy migration.
 export const ACTIVE_GAME_IDS = [
@@ -57,7 +58,7 @@ export type GameInteractionState =
   | { kind: "most-likely-to"; mode: PromptContentMode; phase: "idle" | "entering" | "reading" | "countdown" | "point"; countdownValue: 3 | 2 | 1 | null; promptStartedAt: string | null; phaseStartedAt: string | null }
   | TruthOrDareInteraction
   | { kind: "reaction-test"; phase: "ready" | "waiting" | "signal" | "result"; signalStartedAt: string | null; resultPosition: { x: number; y: number } | null }
-  | { kind: "kings-cup"; deckOrder: string[]; drawnCardIds: string[]; currentCardId: string | null; phase: "deck-ready" | "card-revealed" }
+  | KingsCupInteraction
   | { kind: "deep-talk-couples"; context: "couples" | "dating" | "friends" | "friend-group" | "open-to-all"; depth: "getting-to-know-you" | "reflective" | "deep" | "intimate"; revealState: "hidden" | "revealed" };
 
 export interface GameSessionState {
@@ -153,7 +154,22 @@ export function createDefaultInteraction(gameId: GameId): GameInteractionState {
     case "reaction-test":
       return { kind: "reaction-test", phase: "ready", signalStartedAt: null, resultPosition: null };
     case "kings-cup":
-      return { kind: "kings-cup", deckOrder: [], drawnCardIds: [], currentCardId: null, phase: "deck-ready" };
+      return {
+        kind: "kings-cup",
+        contentPackVersion: 1,
+        mode: "general",
+        phase: "deck-ready",
+        deckOrder: [],
+        drawnCardIds: [],
+        currentCardId: null,
+        currentCardSnapshot: null,
+        kingCount: 0,
+        questionMasterActive: false,
+        finalKingPending: false,
+        finalRoute: null,
+        deckCycle: 1,
+        transitionStartedAt: null
+      };
     case "deep-talk-couples":
       return { kind: "deep-talk-couples", context: "open-to-all", depth: "getting-to-know-you", revealState: "hidden" };
   }
@@ -163,7 +179,7 @@ export function createDefaultGameState(gameId: GameId, difficulty: Difficulty): 
   const now = new Date().toISOString();
   return {
     gameId,
-    contentPackVersion: gameId === "never-have-i-ever" || gameId === "most-likely-to" || gameId === "truth-or-dare" ? 2 : undefined,
+    contentPackVersion: gameId === "never-have-i-ever" || gameId === "most-likely-to" || gameId === "truth-or-dare" ? 2 : gameId === "kings-cup" ? 1 : undefined,
     difficulty,
     status: "setup",
     selectedCategories: gameId === "never-have-i-ever"
