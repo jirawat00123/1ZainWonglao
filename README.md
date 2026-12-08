@@ -24,8 +24,8 @@ A local-first, single-device party-game web app. One shared device presents rand
 | R3 | G2 Never Have I Ever and G3 Most Likely To | Accepted; full owner UAT and CI passed; merged via PR #12 on 2026-12-08; release tag `v3.0-r3` |
 | R4 | G4 Truth or Dare | Accepted; 600 bilingual records, implementation, automated tests and owner-reported Windows/iPhone UAT passed; merged via PR #13 on 2026-12-08 |
 | R5 | G7 Reaction Test | Paused / hidden from the active catalogue |
-| R6 | G8 King's Cup | 78 bilingual samples approved on 2026-12-08; six 52-card packs aligned to approved samples and Standard 1.2; version-2 registry and consent validator updated on the feature branch; refreshed CI pending after a transient npm Vite tarball 404; full editorial review and device UAT pending |
-| R7 | G9 Deep Talk | Planned |
+| R6 | G8 King's Cup | Accepted; owner confirmed 312-card review, semantic review, local tests / typecheck / build and real-gameplay UAT passed; merged via PR #15 on 2026-12-08. Latest GitHub Actions attempt stopped at npm install on a Vite tarball E404; no release tag created |
+| R7 | G9 Deep Talk | In progress on `feature/v3-phase-r7-g9-deep-talk`; specification, UI flow, content matrix, data/persistence contract and 24 bilingual sample prompts prepared for owner review |
 | R8 | Content completion and integration | Planned |
 
 
@@ -57,7 +57,7 @@ Phase R4 was accepted by the product owner and merged into `main` on 2026-12-08 
 
 ## Phase R6 — G8 King's Cup
 
-Phase R6 is implemented on `feature/v3-phase-r6-g8-kings-cup` and remains unmerged. The branch contains six bilingual 52-card packs (General / Adult × Basic / Medium / High; 312 physical card records), a Hybrid registry with seven shared core-rule ranks and 24 suit-specific prompts per pack, Fisher–Yates shuffle and one-card no-repeat draw, King 1–4 handling, an equal-weight Final King's Cup / Final Challenge screen, Adult 20+ gating, responsive G8 gameplay and G8-only IndexedDB session normalization. The product owner approved all 78 bilingual sample cards on 2026-12-08. The full registry has now been aligned to those examples and Master Safety Standard 1.2; its content-pack version is 2 and the validator checks separate consent-note requirements. A refreshed CI run is pending after a GitHub Actions npm install returned 404 while fetching the Vite tarball. Full semantic/editorial/safety review, Windows Chrome and iPhone Safari UAT, final full-implementation acceptance and merge remain pending.
+Phase R6 was accepted by the product owner on 2026-12-08 and merged into `main` through PR #15 using Squash Merge. The release includes six bilingual 52-card packs (General / Adult × Basic / Medium / High; 312 physical card records), the Hybrid rank mapping, Fisher–Yates shuffle, sequential no-repeat draw, King 1–4 handling, Final King's Cup / Final Challenge close-out, Adult 20+ gating, responsive gameplay and G8-only persistence normalization. The owner confirmed the 78 samples, full 312-card review, semantic review, local automated tests, typecheck, production build and real-gameplay UAT passed. The latest GitHub Actions attempt stopped at `npm install` with an npm `E404` for the Vite tarball before tests ran; this is documented as a registry/install issue, not a green CI run. No release tag was created.
 
 - Specification: `docs/phase-r6/phase-r6-g8-kings-cup-specification.md`
 - UI / interaction flow: `docs/phase-r6/g8-kings-cup-ui-flow.md`
@@ -68,9 +68,20 @@ Phase R6 is implemented on `feature/v3-phase-r6-g8-kings-cup` and remains unmerg
 - Draft PR: https://github.com/jirawat00123/1ZainWonglao/pull/15
 
 
+## Phase R7 — G9 Deep Talk
+
+Phase R7 has started on `feature/v3-phase-r7-g9-deep-talk`. Initial specification, UI flow, content matrix, data/persistence contract and 24 bilingual sample prompts are prepared for owner review. The implementation will retain the existing G9 Session foundation and keep five conversation contexts, three independent difficulty levels, four independent depth levels, separate General / Adult pools and the optional 18+ category with its own acknowledgement.
+
+- Specification: `docs/phase-r7/phase-r7-g9-deep-talk-specification.md`
+- UI / interaction flow: `docs/phase-r7/g9-deep-talk-ui-flow.md`
+- Content matrix: `docs/phase-r7/r7-content-matrix.md`
+- Data model / persistence: `docs/phase-r7/r7-data-model-and-persistence.md`
+- Sample prompts: `docs/phase-r7/r7-sample-prompts-for-owner-review.md`
+- Implementation plan / UAT: `docs/phase-r7/r7-implementation-plan-and-uat.md`
+
 ## Safety & Editorial Standards
 
-The owner-approved V3 Master Safety & Editorial Standard 1.1 is maintained in three levels:
+The owner-approved V3 Master Safety & Editorial Standard 1.2 is maintained in three levels:
 
 1. Master rules: `docs/product/master-safety-rules-and-editorial-specification.md`
 2. Game-specific rules for G1, G2, G3, G4, G8 and G9: `docs/product/game-specific-editorial-rules.md`
