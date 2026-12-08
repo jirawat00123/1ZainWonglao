@@ -36,10 +36,13 @@ export default function TruthOrDareGame({
     if (interaction.phase === "revealing") {
       setFlipped(true);
       const delay = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? 40 : 720;
+      const startedAt = interaction.revealStartedAt ? Date.parse(interaction.revealStartedAt) : Number.NaN;
+      const elapsed = Number.isFinite(startedAt) ? Math.max(0, Date.now() - startedAt) : 0;
+      const remaining = Math.max(40, delay - elapsed);
       const timer = window.setTimeout(() => {
         onFlipComplete();
         busy.current = false;
-      }, delay);
+      }, remaining);
       return () => window.clearTimeout(timer);
     }
     if (interaction.phase === "displayed" || interaction.phase === "pool-exhausted") {
