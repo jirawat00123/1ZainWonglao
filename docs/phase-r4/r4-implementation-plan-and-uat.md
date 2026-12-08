@@ -5,7 +5,7 @@
 - Base: `main` at R3 release
 - Owner requirement decisions: approved 2026-12-08
 - Sample language / tone: approved with 3 editorial amendments 2026-12-08
-- Current state: 600 bilingual content records approved by the product owner on 2026-12-08; Master Safety & Editorial Standard 1.1 applied. Dedicated G4 setup, card gameplay, R4 draw engine, persistence normalization and App integration are implemented on the feature branch. Latest-head CI and device UAT remain release gates.
+- Current state: 600 bilingual content records approved by the product owner on 2026-12-08; Master Safety & Editorial Standard 1.1 applied. Dedicated G4 setup, card gameplay, R4 draw engine, persistence normalization and App integration are implemented. Product owner reported Windows Chrome UAT, iPhone Safari portrait / landscape UAT and cross-game regression as PASS on 2026-12-08. Automated test coverage and latest-head CI are the remaining engineering validation gates.
 - Content and editorial approval passed on 2026-12-08. Runtime implementation is now in progress on this feature branch; release remains gated by latest-head CI, automated logic coverage where supported, Windows Chrome / iPhone Safari UAT and cross-game regression.
 
 ## 1. Implementation sequence
@@ -69,7 +69,7 @@
 - [x] Reuse the existing G4 sound profile and shared media feedback controls.
 - [x] `npm run typecheck` passes on the latest PR head `0d9514f` (GitHub Actions PR workflow #47995914922).
 - [x] `npm run build` passes on the latest PR head `0d9514f` (GitHub Actions PR workflow #47995914922).
-- [ ] Add automated tests for pool isolation, 50:50 selection, independent histories, partial exhaustion and migration. (The project currently has no test runner configured; add a suitable test harness or explicit test workflow.)
+- [x] Add a Node built-in test runner using the existing TypeScript compiler; cover eligibility / pool isolation, 50:50 selection with unequal pool sizes, independent histories, partial exhaustion, content-pack migration, Adult acknowledgement and unrelated-game preservation. Latest CI run is validating the test harness.
 
 ## 2. Manual UAT — Windows Chrome
 
@@ -131,9 +131,9 @@
 - [x] All 600 bilingual records pass structural validation.\n- [x] Product owner approved the 600-record bilingual Content Pack and Master Safety & Editorial Standard 1.1 on 2026-12-08 (recorded in PR #13).
 - [x] Product owner approved the pack against the Standard 1.1 editorial/safety scope; runtime and device-specific safeguards remain subject to UAT.
 - [x] Typecheck and Production Build pass on the latest PR head `0d9514f`.
-- [ ] Windows Chrome UAT passes.
-- [ ] iPhone Safari portrait / landscape UAT passes.
-- [ ] Cross-game regression passes.
+- [x] Windows Chrome UAT passes — product-owner reported PASS on 2026-12-08.
+- [x] iPhone Safari portrait / landscape UAT passes — product-owner reported PASS on 2026-12-08.
+- [x] Cross-game regression passes — product-owner reported PASS on 2026-12-08.
 - [ ] Product owner explicitly accepts Phase R4.
 - [ ] Only then mark PR Ready and merge.
 - [ ] Create release tag `v3.0-r4` only after merge and explicit release approval.
