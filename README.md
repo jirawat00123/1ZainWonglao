@@ -24,7 +24,7 @@ A local-first, single-device party-game web app. One shared device presents rand
 | R3 | G2 Never Have I Ever and G3 Most Likely To | Accepted; full owner UAT and CI passed; merged via PR #12 on 2026-12-08; release tag `v3.0-r3` |
 | R4 | G4 Truth or Dare | Accepted; 600 bilingual records, implementation, automated tests and owner-reported Windows/iPhone UAT passed; merged via PR #13 on 2026-12-08 |
 | R5 | G7 Reaction Test | Paused / hidden from the active catalogue |
-| R6 | G8 King's Cup | Draft specification and 78 bilingual sample cards prepared on a feature branch; awaiting owner review; implementation has not started |
+| R6 | G8 King's Cup | Six bilingual 52-card packs (312 physical cards), dedicated setup/gameplay, G8 persistence and automated tests implemented on a feature branch; CI passed 19/19 tests, Typecheck and Production Build; manual device UAT and owner acceptance pending |
 | R7 | G9 Deep Talk | Planned |
 | R8 | Content completion and integration | Planned |
 
@@ -57,14 +57,15 @@ Phase R4 was accepted by the product owner and merged into `main` on 2026-12-08 
 
 ## Phase R6 — G8 King's Cup
 
-Phase R6 is being prepared on `feature/v3-phase-r6-g8-kings-cup`. The current draft defines six 52-card bilingual packs (General / Adult × Basic / Medium / High), a Hybrid deck with seven shared core-rule ranks and six suit-unique prompt ranks, a King 4/4 finale, and G8-only persistence. Thirteen representative rank samples per pack (78 bilingual examples) are ready for product-owner review. **No G8 runtime implementation or final 312-card pack has started.** The proposed rank archetypes and samples remain pending owner approval.
+Phase R6 is implemented on `feature/v3-phase-r6-g8-kings-cup` and remains unmerged. The branch contains six bilingual 52-card packs (General / Adult × Basic / Medium / High; 312 physical card records), a Hybrid registry with seven shared core-rule ranks and 24 suit-specific prompts per pack, Fisher–Yates shuffle and one-card no-repeat draw, King 1–4 handling, an equal-weight Final King's Cup / Final Challenge screen, Adult 20+ gating, responsive G8 gameplay and G8-only IndexedDB session normalization. GitHub Actions Push run #48012376241 passed 19/19 automated tests (8 R4 + 11 R6), Typecheck and Production Build on 2026-12-08. Windows Chrome / iPhone Safari UAT, semantic editorial review, final owner acceptance and merge remain pending.
 
 - Specification: `docs/phase-r6/phase-r6-g8-kings-cup-specification.md`
 - UI / interaction flow: `docs/phase-r6/g8-kings-cup-ui-flow.md`
 - Content matrix: `docs/phase-r6/r6-content-matrix.md`
 - Data model / persistence: `docs/phase-r6/r6-data-model-and-persistence.md`
-- Sample cards for owner review: `docs/phase-r6/r6-sample-cards-for-owner-review.md`
+- Sample cards: `docs/phase-r6/r6-sample-cards-for-owner-review.md`
 - Implementation plan / UAT: `docs/phase-r6/r6-implementation-plan-and-uat.md`
+- Draft PR: https://github.com/jirawat00123/1ZainWonglao/pull/15
 
 
 ## Safety & Editorial Standards
