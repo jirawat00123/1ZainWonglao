@@ -406,7 +406,7 @@ export function getR6CardById(id: string): R6CardSnapshot | null {
 }
 
 function normalizeText(value: string): string {
-  return value.normalize("NFC").toLowerCase().replace(/\\s+/g, " ").trim();
+  return value.normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim();
 }
 
 export function validateR6Content(): { valid: boolean; errors: string[]; packCounts: Record<string, number> } {
