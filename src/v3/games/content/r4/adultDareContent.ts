@@ -935,12 +935,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "วางมือที่เอว",
-      "en": "Hand at the Waist"
+      "th": "แนบฝ่ามือกับแก้ม",
+      "en": "Palm Against Your Cheek"
     },
     "instruction": {
-      "th": "วางมือที่เอวคนรักอย่างนุ่มนวลแล้วสบตา 5 วินาที",
-      "en": "Rest your hand gently on your partner's waist while making eye contact for 5 seconds."
+      "th": "จับมือคนรักแล้วแนบฝ่ามือของเขากับแก้มคุณเบา ๆ 5 วินาที",
+      "en": "Take your partner's hand and gently place their palm against your cheek for 5 seconds."
     },
     "durationSeconds": 5,
     "consentNote": {
@@ -1102,12 +1102,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "เดินเข้าหาอย่างมั่นใจ",
-      "en": "Confident Approach"
+      "th": "เปิดฉากเดตในฝัน",
+      "en": "Set the Dream-Date Scene"
     },
     "instruction": {
-      "th": "เดินเข้าหาคนรักช้า ๆ พร้อมสบตา แล้วหยุดในระยะที่สบายใจ",
-      "en": "Walk slowly toward your partner with eye contact, stopping at a comfortable distance."
+      "th": "เล่าฉากเปิดเดตในฝันของคุณ 3 ประโยคด้วยน้ำเสียงชวนใจเต้น",
+      "en": "Describe the opening of your dream date in three heart-racing sentences."
     }
   },
   {
@@ -1869,14 +1869,14 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "touch-tease",
     "title": {
-      "th": "นวดต้นคอ",
-      "en": "Nape Massage"
+      "th": "สัมผัสแนวไหปลาร้า",
+      "en": "Collarbone Trace"
     },
     "instruction": {
-      "th": "นวดต้นคอคนรักเบา ๆ 10 วินาที",
-      "en": "Give your partner a gentle nape massage for 10 seconds."
+      "th": "ใช้ปลายนิ้วไล้ตามแนวไหปลาร้าของคนรักอย่างแผ่วเบา 5 วินาที",
+      "en": "Gently trace along your partner's collarbone with one fingertip for 5 seconds."
     },
-    "durationSeconds": 10,
+    "durationSeconds": 5,
     "consentNote": {
       "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
       "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
@@ -2028,12 +2028,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "สบตาพร้อมยิ้มยั่ว",
-      "en": "Teasing Eye Contact"
+      "th": "กระซิบคำท้าแสนซน",
+      "en": "Whisper a Playful Challenge"
     },
     "instruction": {
-      "th": "สบตาคนรักพร้อมยิ้มมุมปาก 12 วินาที",
-      "en": "Hold eye contact with your partner and give a teasing half-smile for 12 seconds."
+      "th": "กระซิบคำท้าเชิงหยอกล้อให้คนรัก แล้วเปิดโอกาสให้อีกฝ่ายตอบกลับด้วยประโยคที่มั่นใจ",
+      "en": "Whisper a teasing challenge to your partner, then invite them to answer with a confident line."
     },
     "durationSeconds": 12
   },
@@ -2522,14 +2522,18 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "เต้นใกล้ชิด",
-      "en": "Intimate Slow Dance"
+      "th": "หมุนตัวคู่กัน",
+      "en": "Hand-in-Hand Turn"
     },
     "instruction": {
-      "th": "เต้นช้า ๆ กับคนรัก 20 วินาทีในระยะที่ทั้งคู่ยินดี",
-      "en": "Slow-dance with your partner for 20 seconds at a distance you both welcome."
+      "th": "จับมือคนรักแล้วหมุนตัวช้า ๆ ไปด้วยกันหนึ่งรอบ ก่อนหยุดสบตากัน",
+      "en": "Hold your partner's hand and slowly turn together once, then stop and meet each other's eyes."
     },
-    "durationSeconds": 20
+    "durationSeconds": 10,
+    "consentNote": {
+      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
+      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+    }
   },
   {
     "id": "g4-adult-dare-high-group-partner-dares-007",
