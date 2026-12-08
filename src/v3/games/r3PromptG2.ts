@@ -298,7 +298,7 @@ export const G2_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ฉันไม่เคยบอกความต้องการทางเพศของตัวเองแบบตรง ๆ","I've never been completely blunt about my sexual needs."]
   ]},
   { gameId:"g2", mode:"adult", difficulty:"high", category:"spicy-confessions", prompts:[
-    ["ฉันไม่เคยส่งคลิปส่วนตัวตอนมีอารมณ์ให้คนรักโดยยินยอมทั้งคู่","I've never sent an intimate video to a partner with both of us fully agreeing."],
+    ["ฉันไม่เคยมีเซ็กซ์ผ่านวิดีโอคอลกับคนคุย","I've never had steamy video sex with someone I was seeing."],
     ["ฉันไม่เคยถ่ายคลิปเสียวกับคนคุยโดยตกลงกันก่อน","I've never made a sexy video with a partner after agreeing together."],
     ["ฉันไม่เคยมีเซ็กซ์กับคนที่เพิ่งรู้จักกันในคืนเดียว","I've never had sex with someone I met that same night."],
     ["ฉันไม่เคยมีความลับเรื่องเซ็กซ์ที่ไม่มีใครในแก๊งรู้","I've never had a sex secret that nobody in my group knows about."],
