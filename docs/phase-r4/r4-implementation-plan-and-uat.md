@@ -5,7 +5,7 @@
 - Base: `main` at R3 release
 - Owner requirement decisions: approved 2026-12-08
 - Sample language / tone: approved with 3 editorial amendments 2026-12-08
-- Current state: planning / content authoring baseline
+- Current state: 600 bilingual content records and typed structural registry authored; semantic editorial / owner review, runtime integration, gameplay, CI and UAT remain pending
 - Do not begin gameplay implementation until the 600-record bilingual content pack and runtime contract have passed structural and editorial review.
 
 ## 1. Implementation sequence
@@ -28,16 +28,16 @@
 - [x] 600-record content matrix and category distribution rules.
 - [x] Card Flip UI / interaction flow.
 - [x] Persistence / migration contract.
-- [ ] Produce the complete 600-record Thai / English content pack.
-- [ ] Run structural registry validation (totals, mode, pool, difficulty, category, bilingual fields, unique IDs and exact duplicates).
+- [x] Produce the complete 600-record Thai / English content pack (150 records in each General Truth, General Dare, Adult Truth and Adult Dare segment).
+- [x] Add the typed R4 registry and reusable structural validator; read-back validation confirms totals, category distribution, bilingual fields, unique IDs and no exact normalized duplicates.
 - [ ] Run semantic editorial review for category fit, variety, concise Thai, idiomatic English and difficulty intensity.
-- [ ] Complete Adult / physical-contact / alcohol-related safety review against the V3 Master Safety Rules.
-- [ ] Review G4 Adult couple-oriented Romantic / Intimate / Sensual records within the existing five Adult categories and 600-record target.
-- [ ] Review real-device / Social & Mobile records for owner-controlled selection, review and final reveal / send action, plus third-party privacy.
+- [x] Review authored Adult Dare contact-note placement, voluntary drink prompts and Social / Mobile owner-control rules against the V3 Master Safety Rules; final owner checklist review remains pending.
+- [x] Include couple-oriented Romantic / Intimate / Sensual records within the existing five Adult categories and 600-record target; complete product-owner editorial acceptance remains pending.
+- [x] Author Social / Mobile records with device/account-owner selection, review and final-action control; third-party privacy safeguards are included.
 
 ### R4-C — Content runtime and G4 Setup
 
-- [ ] Create typed Truth and Dare records and the G4 content registry.
+- [x] Create typed Truth and Dare content records, four separated packs and the versioned G4 aggregate registry.
 - [ ] Implement strict mode + pool + difficulty + category filtering using `sharedContent.ts` where applicable.
 - [ ] Implement General multi-category selection separately for Truth / Dare.
 - [ ] Implement Adult automatic all-category pools with 20+ confirmation.
@@ -128,8 +128,8 @@
 
 ## 5. Acceptance and release
 
-- [ ] All 600 bilingual records have passed structural validation and owner editorial approval.
-- [ ] All 600 records pass docs/product/content-safety-qa-checklist.md, including alcohol, privacy, Adult 20+, consent and core safeguarded-content checks.
+- [x] All 600 bilingual records pass structural validation.\n- [ ] Product owner completes semantic editorial and full content-safety review of all 600 records.
+- [ ] Product owner confirms all 600 records against `docs/product/content-safety-qa-checklist.md`, including alcohol, privacy, Adult 20+, consent and core safeguarded-content checks.
 - [ ] Typecheck and Production Build pass on the latest PR head.
 - [ ] Windows Chrome UAT passes.
 - [ ] iPhone Safari portrait / landscape UAT passes.
