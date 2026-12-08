@@ -112,6 +112,20 @@ test("18+ records require both Adult 20+ and separate category acknowledgement",
   assert.ok(unlocked.every((record) => record.contexts.every((context) => context === "couples" || context === "dating")));
 });
 
+test("couples-only intimacy categories do not leak into friend contexts", () => {
+  const generalIntimate = R7_DEEP_TALK_CONTENT.filter((record) =>
+    record.mode === "general" && record.categoryId === "g9-general-romance-intimacy"
+  );
+  const adultIntimate = R7_DEEP_TALK_CONTENT.filter((record) =>
+    record.mode === "adult" && ["g9-adult-romance-intimacy", "g9-adult-18-plus"].includes(record.categoryId)
+  );
+  assert.ok(generalIntimate.length > 0);
+  assert.ok(adultIntimate.length > 0);
+  assert.ok([...generalIntimate, ...adultIntimate].every((record) =>
+    record.contexts.every((context) => context === "couples" || context === "dating")
+  ));
+});
+
 test("context, difficulty and depth are exact filters", () => {
   const records = getR7EligibleRecords(selection({
     context: "friends",
