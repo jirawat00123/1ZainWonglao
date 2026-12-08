@@ -6,8 +6,8 @@ A local-first, single-device party-game web app. One shared device presents rand
 
 ## V3 active product scope
 
-- Active games: G1 Random Wheel, G2 Never Have I Ever, G3 Most Likely To, G4 Truth or Dare, G7 Reaction Test, G8 King's Cup, and G9 Deep Talk.
-- Temporarily disabled: G5 Quiz and G6 Charades. Disabled games are not included in the V3 playable catalogue.
+- Active games: G1 Random Wheel, G2 Never Have I Ever, G3 Most Likely To, G4 Truth or Dare, G8 King's Cup, and G9 Deep Talk.
+- Temporarily hidden / inactive: G5 Quiz, G6 Charades, and G7 Reaction Test. They are not included in the active V3 catalogue; legacy G7 session typing remains so older local data stays readable.
 - One Party Session can contain multiple games. Each game retains independent difficulty, current content and interaction state. G1 uses independent category/task random draws and allows repeats; it does not use no-repeat history.
 - No accounts, login, rooms, backend, cloud sync, cross-device multiplayer, player roster, player/team turns, in-app voting, scores, rankings, Skip controls, or player-specific results.
 - Thai and English content are stored together on every content item.
@@ -21,12 +21,28 @@ A local-first, single-device party-game web app. One shared device presents rand
 | R0 | Requirement and architecture revision | Accepted and merged to `main` |
 | R1 | Single-device foundation | Accepted, UAT passed, merged to `main` |
 | R2 | G1 Random Wheel | Accepted; owner manual UAT passed; CI passed; merged to `main` via PR #11 on 2026-12-07 (`32115875…`) |
-| R3 | G2 Never Have I Ever and G3 Most Likely To | Planned |
-| R4 | G4 Truth or Dare | Planned |
-| R5 | G7 Reaction Test | Planned |
-| R6 | G8 King's Cup | Planned |
-| R7 | G9 Deep Talk | Planned |
+| R3 | G2 Never Have I Ever and G3 Most Likely To | Revised 780-record bilingual packs and separate General/Adult catalogs authored on the feature branch; CI and owner UAT pending |
+| R4 | G4 Truth or Dare | Planned; will adopt the shared General/Adult content contract |
+| R5 | G7 Reaction Test | Paused / hidden from the active catalogue |
+| R6 | G8 King's Cup | Planned; will adopt the shared content contract where applicable |
+| R7 | G9 Deep Talk | Planned; will adopt separate General/Adult prompt pools |
 | R8 | Content completion and integration | Planned |
+
+
+
+## Phase R3 — G2 & G3
+
+The Phase R3 content and mode decisions were updated and confirmed on 2026-12-08. G2 and G3 are developed together in one branch / PR, while their implementations and UAT remain independently verifiable. Both games use strictly isolated General and Adult pools (20+ confirmation), dedicated Adult category catalogs, and Basic / Medium / High difficulty. General retains 10 prompts per category/difficulty; Adult uses 12 per category/difficulty in G2 and 14 in G3, preserving 780 total bilingual records (360 G2 + 420 G3). Adult Setup hides General category selectors and combines every Adult category into one pool.
+
+- Product specification: `docs/phase-r3/phase-r3-g2-g3-specification.md`
+- G2 UI / interaction flow: `docs/phase-r3/g2-never-have-i-ever-ui-flow.md`
+- G3 UI / interaction flow: `docs/phase-r3/g3-most-likely-to-ui-flow.md`
+- Content matrix and editorial QA: `docs/phase-r3/r3-content-matrix.md`
+- Data model / persistence contract: `docs/phase-r3/r3-data-model-and-persistence.md`
+- Shared General / Adult schema and future G4/G8/G9 contract: `docs/phase-r3/r3-shared-content-schema-and-mode-contract.md`
+- Implementation plan / UAT: `docs/phase-r3/r3-implementation-plan-and-uat.md`
+
+The Phase R3 feature branch now contains new bilingual prompt packs in `src/v3/games/r3PromptG2.ts` and `r3PromptG3.ts`, a typed registry with dedicated General / Adult category catalogs, strict mode/difficulty/game filtering, exact-duplicate and pack-count validation, G2/G3 Setup presentation changes, and a per-game content-pack version migration that clears only stale G2/G3 prompts/history. The new packs total G2 360 (180 General + 180 Adult) and G3 420 (210 General + 210 Adult). Adult counts are G2 12 and G3 14 per Adult category/difficulty; General remains 10. The shared schema contract for future G4/G8/G9 work is documented. The current PR head must pass fresh GitHub Actions Typecheck and Production Build; owner editorial acceptance and Windows/iPhone UAT are still pending.
 
 ## V3 implementation baseline
 
@@ -78,4 +94,4 @@ The product owner performs browser UAT. Each implementation Phase uses its own f
 
 - No teams in any V3 game.
 - Drinking-related penalties use shots only, subject to each game's explicit limits, participant consent, and the right to decline or pause.
-- R2 applies the revised implementation to G1 only. G2–G9 must not be changed as part of this G1 rework.
+- R2 applied the revised implementation to G1 only. G2/G3 are handled separately in R3; future G4/G8/G9 work follows the shared contract. G5/G6/G7 remain inactive / hidden for now.

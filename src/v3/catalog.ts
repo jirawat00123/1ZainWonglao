@@ -29,12 +29,12 @@ export const GAMES: GameDefinition[] = [
     emoji: "🙋",
     accent: "coral",
     name: { th: "ฉันไม่เคย...", en: "Never Have I Ever" },
-    description: { th: "เปิดการ์ดข้อความ แล้วแลกเปลี่ยนประสบการณ์กันในวง", en: "Reveal a statement and share experiences around the group." },
-    rules: { th: "แสดงข้อความทีละใบ ทุกคนตอบสนองกันด้วยตัวเอง ไม่มีการบันทึกคำตอบหรือระบุตัวบุคคล", en: "One statement appears at a time. People respond in person; the app records no answers or identities." },
+    description: { th: "แตะการ์ดเปิดประโยคชวนแฉ ใครเคยทำอาจจิบตามกติกาวง", en: "Tap to reveal a confession-worthy statement. Anyone who has done it may sip by group agreement." },
+    rules: { th: "เปิดข้อความทีละใบ ใครที่เคยทำอาจจิบหรือรับ 1 ช็อตตามข้อตกลงของวง ทุกคนปฏิเสธได้ แอปไม่บันทึกคำตอบหรือระบุตัวบุคคล", en: "Reveal one statement at a time. Anyone who has done it may take a sip or one agreed shot. Anyone can pass; the app records no answers or identities." },
     difficultyDescriptions: {
-      basic: { th: "เรื่องทั่วไปและประสบการณ์ในชีวิตประจำวัน", en: "Everyday life and common experiences." },
-      medium: { th: "เรื่องส่วนตัวและประสบการณ์ที่ลึกขึ้น", en: "More personal experiences and stories." },
-      high: { th: "เรื่องที่เปิดเผยตัวตนและความทรงจำมากขึ้น", en: "More revealing personal stories and memories." }
+      basic: { th: "เรื่องปั่น ๆ ฮา ๆ ในชีวิตประจำวันและพฤติกรรมตอนปาร์ตี้", en: "Funny everyday chaos and the way people act at a party." },
+      medium: { th: "เรื่องส่วนตัว ความลับ ความสัมพันธ์ และวีรกรรมแสบ ๆ ที่เพื่อนชอบแซว", en: "Personal stories, secrets, relationships and the wild moments friends love to roast." },
+      high: { th: "ความลับและความจริงที่กล้าเปิดเผย พร้อมเรื่องวัดใจที่ทำให้ทั้งวงร้องว้าว", en: "Private truths and bold revelations that make the whole group go wow." }
     }
   },
   {
@@ -42,12 +42,12 @@ export const GAMES: GameDefinition[] = [
     emoji: "👉",
     accent: "violet",
     name: { th: "ใครมีโอกาสมากที่สุด", en: "Most Likely To" },
-    description: { th: "อ่านสถานการณ์แล้วให้ทุกคนชี้เลือกกันในชีวิตจริง", en: "Read a scenario and let everyone point in person." },
-    rules: { th: "หลังแสดงข้อความจะมีเวลาคิดและนับถอยหลัง 3–2–1 การชี้เลือกเกิดขึ้นในวง แอปไม่เก็บคะแนนหรือผลโหวต", en: "A short thinking period and 3–2–1 countdown follow each prompt. The group points in person; no votes or scores are collected." },
+    description: { th: "เปิดสถานการณ์ให้ทุกคนอ่าน นับถอยหลัง แล้วชี้เลือกกันในวง", en: "Read a scenario, count down, then point at someone in the group." },
+    rules: { th: "แสดงสถานการณ์ให้อ่าน 5 วินาที แล้วนับ 3–2–1 ก่อนขึ้นคำว่า ชี้เลย! คนที่ถูกชี้มากที่สุดอาจรับ 1 ช็อตตามข้อตกลงของวง หากเสมอให้กลุ่มตัดสินกันเอง แอปไม่เก็บผลโหวต", en: "Show each scenario for five seconds, then count down 3–2–1 before POINT. The person pointed to most may take one agreed shot under the group's rules. The group settles ties; no votes are stored." },
     difficultyDescriptions: {
-      basic: { th: "สถานการณ์สบาย ๆ ในชีวิตประจำวัน", en: "Light, everyday scenarios." },
-      medium: { th: "สถานการณ์ที่สะท้อนนิสัยและความสัมพันธ์", en: "Scenarios about personality and relationships." },
-      high: { th: "สถานการณ์สมมติที่ชวนคิดและคาดเดามากขึ้น", en: "More thought-provoking hypothetical scenarios." }
+      basic: { th: "สถานการณ์ปั่น ๆ ฮา ๆ ในชีวิตประจำวันและพฤติกรรมตอนปาร์ตี้", en: "Funny everyday chaos and party behavior." },
+      medium: { th: "สถานการณ์ส่วนตัว ความลับ ความสัมพันธ์ และวีรกรรมแสบ ๆ", en: "Personal scenarios, secrets, relationships and cheeky stories." },
+      high: { th: "สถานการณ์วัดใจที่เปิดเผยความจริงและชวนให้เพื่อนแซว", en: "Daring scenarios that reveal bold truths and give the group plenty to tease about." }
     }
   },
   {
@@ -61,19 +61,6 @@ export const GAMES: GameDefinition[] = [
       basic: { th: "คำถามและกิจกรรมเบา ๆ", en: "Light questions and activities." },
       medium: { th: "คำถามและกิจกรรมที่ต้องเปิดใจมากขึ้น", en: "More expressive questions and activities." },
       high: { th: "คำถามและกิจกรรมที่เข้มข้นขึ้น โดยยังเลือกปฏิเสธได้", en: "More intense prompts while keeping every real-world choice voluntary." }
-    }
-  },
-  {
-    id: "reaction-test",
-    emoji: "⚡",
-    accent: "green",
-    name: { th: "ทดสอบปฏิกิริยา", en: "Reaction Test" },
-    description: { th: "วางนิ้วบนหน้าจอแล้วตอบสนองเมื่อสัญญาณปรากฏ", en: "Place fingers on the screen and react when the signal appears." },
-    rules: { th: "ใช้นิ้วหลายจุดบนอุปกรณ์จอสัมผัส สัญญาณจะสุ่มเวลา ผู้ที่ปล่อยนิ้วช้าที่สุดจะแสดงตำแหน่งบนหน้าจอโดยไม่ระบุชื่อ", en: "Multiple touch points are supported on touch devices. The signal timing is randomized; the slowest release location is highlighted without identifying anyone." },
-    difficultyDescriptions: {
-      basic: { th: "สัญญาณชัดเจนและจังหวะคาดเดาง่ายกว่า", en: "Clearer signals and gentler timing." },
-      medium: { th: "สัญญาณและช่วงเวลาหลากหลายขึ้น", en: "More varied signals and timing." },
-      high: { th: "สัญญาณซับซ้อนและจังหวะตอบสนองยากขึ้น", en: "More complex signals and tighter reaction timing." }
     }
   },
   {

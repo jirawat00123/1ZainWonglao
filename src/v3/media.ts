@@ -248,3 +248,55 @@ export function dispatchFeedback(
   }
   return true;
 }
+
+
+export type R3PromptSoundCue =
+  | "g2-card"
+  | "g3-reading-tick"
+  | "g3-countdown-3"
+  | "g3-countdown-2"
+  | "g3-countdown-1"
+  | "g3-point";
+
+/** Dedicated R3 cues use shared SFX controls and never affect Music Player volume. */
+export async function playR3PromptCue(cue: R3PromptSoundCue, preferences: AppPreferences): Promise<boolean> {
+  if (!preferences.soundEffectsEnabled || preferences.soundEffectsVolume <= 0) return false;
+  const context = getAudioContext();
+  if (!context) return false;
+  try {
+    if (context.state === "suspended") await context.resume();
+    if (context.state !== "running") return false;
+    const now = context.currentTime + 0.012;
+    const peak = Math.max(0.001, Math.min(0.18, preferences.soundEffectsVolume * 0.095));
+    switch (cue) {
+      case "g2-card":
+        scheduleTone(context, 430, "square", now, 0.035, peak * 0.28);
+        scheduleTone(context, 490, "square", now + 0.12, 0.035, peak * 0.32);
+        scheduleTone(context, 455, "square", now + 0.24, 0.035, peak * 0.28);
+        scheduleTone(context, 530, "square", now + 0.36, 0.04, peak * 0.34);
+        scheduleTone(context, 620, "triangle", now + 0.78, 0.13, peak * 0.62, 760);
+        scheduleTone(context, 880, "sine", now + 1.02, 0.2, peak * 0.72);
+        break;
+      case "g3-reading-tick":
+        scheduleTone(context, 1_020, "sine", now, 0.035, peak * 0.3, 760);
+        break;
+      case "g3-countdown-3":
+        scheduleTone(context, 560, "triangle", now, 0.12, peak * 0.68);
+        break;
+      case "g3-countdown-2":
+        scheduleTone(context, 690, "triangle", now, 0.13, peak * 0.76);
+        break;
+      case "g3-countdown-1":
+        scheduleTone(context, 900, "square", now, 0.2, peak * 1.05, 1_080);
+        break;
+      case "g3-point":
+        scheduleTone(context, 620, "triangle", now, 0.2, peak * 0.92, 780);
+        scheduleTone(context, 930, "sine", now + 0.045, 0.27, peak * 0.72, 1_180);
+        scheduleTone(context, 1_240, "sine", now + 0.12, 0.18, peak * 0.42);
+        break;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
