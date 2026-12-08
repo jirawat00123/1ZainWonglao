@@ -535,7 +535,9 @@ function App() {
     if (current.status === "playing" && !isSafetyAcknowledgementOnly) return;
     const nextState: GameSessionState = {
       ...current,
-      adultModeAcknowledged: adultModeAcknowledged ?? current.adultModeAcknowledged,
+      adultModeAcknowledged: patch.mode === "general"
+        ? false
+        : adultModeAcknowledged ?? current.adultModeAcknowledged,
       interaction: { ...current.interaction, ...interactionPatch },
       updatedAt: new Date().toISOString()
     };
