@@ -393,7 +393,7 @@ export const G2_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ฉันไม่เคยมีเซ็กซ์กับดีเจหรือบาร์เทนเดอร์หลังร้านปิด","I've never hooked up with a DJ or bartender after closing time."],
     ["ฉันไม่เคยถอดเสื้อเต้นบนฟลอร์ต่อหน้าคนทั้งร้าน","I've never taken my top off and danced in front of the whole club."],
     ["ฉันไม่เคยมีเซ็กซ์ในบ้านเพื่อนระหว่างงานปาร์ตี้","I've never hooked up at a friend's place during a party."],
-    ["ฉันไม่เคยจบปาร์ตี้ด้วยการตื่นขึ้นมาข้างคนที่เพิ่งเจอ","I've never ended a party by waking up next to someone I had just met."]
+    ["ฉันไม่เคยมีอะไรกับคนที่เป็นเจ้าภาพปาร์ตี้","I've never hooked up with the person hosting the party."]
   ]},
   { gameId:"g2", mode:"adult", difficulty:"basic", category:"secret-fantasies", prompts:[
     ["ฉันไม่เคยจินตนาการถึงเซ็กซ์กับคนที่ไม่ใช่แฟน","I've never fantasized about having sex with someone who wasn't my partner."],
