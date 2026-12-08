@@ -3,7 +3,7 @@
 - **Branch:** `feature/v3-phase-r6-g8-kings-cup`
 - **Scope:** G8 King's Cup only
 - **Base:** current `main` after R4 merge and README status correction
-- **Status:** Documentation and sample review only; runtime implementation has not started
+- **Status:** Six bilingual content packs, runtime setup/gameplay, G8 persistence and 11 R6 automated tests are implemented on the feature branch; combined R4/R6 CI passed 19/19 tests, Typecheck and Production Build; manual UAT and final owner acceptance remain pending
 - **Release:** Separate release-tag approval required after merge
 
 ## 1. Repository audit and baseline
@@ -15,7 +15,8 @@
 - [x] Correct README phase status and record R4 merge commit.
 - [x] Create the R6 feature branch from updated main.
 - [x] Draft G8 specification, UI flow, content matrix and persistence contract.
-- [ ] Product-owner approval of rank mapping and 78 sample card examples.
+- [x] Owner-confirmed Hybrid rank groups and prompt archetypes; owner-requested Adult intensity and separate consent-note editorial changes applied to samples.
+- [ ] Final owner read-back of the revised 78 sample examples and full 312-card pack.
 
 ## 2. R6-A — Specification approval
 
@@ -33,67 +34,67 @@
 
 Only begin after sample approval.
 
-- [ ] Author six packs: General Basic / Medium / High and Adult Basic / Medium / High.
-- [ ] Produce exactly 52 physical card records per pack, 312 total.
-- [ ] Reuse each core rank's same rule across its four suits inside each pack.
-- [ ] Author four different suit-specific prompts for each of ranks 2, 3, 5, 6, 9 and 10 in every pack.
-- [ ] Add one pack-specific Final Challenge payload to the K rule; it is not an extra physical card.
+- [x] Author six packs: General Basic / Medium / High and Adult Basic / Medium / High (312 bilingual physical card records).
+- [x] Produce exactly 52 physical card records per pack, 312 total.
+- [x] Reuse each core rank's same rule across its four suits inside each pack.
+- [x] Author four suit-specific prompts for each of ranks 2, 3, 5, 6, 9 and 10 in every pack.
+- [x] Add one pack-specific Final Challenge payload to the K rule; it is not an extra physical card.
 - [ ] Validate unique IDs, rank/suit completeness, content keys, 24 prompt uniqueness per pack and bilingual equivalence.
 - [ ] Review exact duplicates with a declared exemption only for core-rank suit reuse.
 - [ ] Complete semantic near-duplicate review manually.
 - [ ] Complete Thai / English editorial review and G8 safety review.
-- [ ] Add a reusable typed content registry / validator.
+- [x] Add a reusable typed content registry / validator.
 
 ## 4. R6-C — Runtime and setup
 
-- [ ] Extend the existing G8 interaction in `src/v3/model.ts`; do not replace V3 Session architecture.
-- [ ] Add the six-pack G8 content registry and strict mode/difficulty filters.
-- [ ] Build the setup flow: Mode → Difficulty → Rules explanation → Adult 20+ acknowledgement (Adult only) → Start.
+- [x] Extend the existing G8 interaction in `src/v3/model.ts`; do not replace V3 Session architecture.
+- [x] Add the six-pack G8 content registry and strict mode/difficulty filters.
+- [x] Build the setup flow: Mode → Difficulty → Rules explanation → Adult 20+ acknowledgement (Adult only) → Start.
 - [ ] Add Resume / Start New for saved G8 state.
-- [ ] Create a shuffled 52-card physical deck using a reliable Fisher–Yates shuffle.
+- [x] Create a shuffled 52-card physical deck using a Fisher–Yates shuffle.
 - [ ] Persist the full deck order before enabling gameplay.
 - [ ] Do not add category selectors, player roster, player turns, teams, score, skip or drinking tracker.
 
 ## 5. R6-D — Gameplay and card mechanics
 
-- [ ] Build a dedicated responsive King's Cup component and styles.
-- [ ] Implement shuffle / card-flip animation, one-card-per-action and rapid-tap protection.
-- [ ] Show card rank, suit, title and localized instruction.
-- [ ] Show a clear remaining-card counter and a King counter.
-- [ ] Implement all seven core rank rules (A, 4, 7, 8, J, Q, K).
-- [ ] Implement six prompt-rank archetypes (2, 3, 5, 6, 9, 10).
-- [ ] Implement Question Master activity as a non-identity deck-level state; it transfers/resets at the next Q.
-- [ ] On King 1–3, increment the King counter and continue the deck.
-- [ ] On King 4, open Final King's Cup / Final Challenge and disable further draws.
-- [ ] Support King's Cup and Final Challenge routes, with optional/non-alcoholic/no-drink choice respected.
+- [x] Build a dedicated responsive King's Cup component and styles.
+- [x] Implement card-flip reveal animation, one-card-per-action and repeated-tap protection.
+- [x] Show card rank, suit, title and localized instruction.
+- [x] Show a remaining-card counter and a King counter.
+- [x] Implement all seven core rank rules (A, 4, 7, 8, J, Q, K).
+- [x] Implement six prompt-rank archetypes (2, 3, 5, 6, 9, 10).
+- [x] Implement Question Master activity as a non-identity deck-level state.
+- [x] On King 1–3, increment the King counter and continue the deck.
+- [x] On King 4, open Final King's Cup / Final Challenge and disable further draws.
+- [x] Support King's Cup and Final Challenge routes with equal visual weight; no-activity choice also available.
 - [ ] Do not record participant names, drink consumption, personal answers or challenge completion.
 
 ## 6. R6-E — Persistence and migration
 
-- [ ] Extend the existing G8 normalizer in the V3 session repository.
-- [ ] Persist deck order, drawn IDs, current card snapshot, King count, Q status, final route and animation phase.
-- [ ] Resume after refresh at the same card, with the same remaining deck and King count.
+- [x] Extend the existing G8 normalizer in the V3 session repository.
+- [x] Persist deck order, drawn IDs, current card snapshot, King count, Q status, final route and reveal phase.
+- [x] Resume after refresh at the same card, with the same remaining deck and King count (automated normalizer coverage).
 - [ ] Ensure language change only re-localizes the current card.
-- [ ] On a G8 content-pack version incompatibility, reset G8 only.
+- [x] On a G8 content-pack version incompatibility, reset G8 only.
 - [ ] Preserve G1/G2/G3/G4/G9 state and history.
-- [ ] Verify Adult gate prevents content preview/reveal before 20+ acknowledgement.
-- [ ] Verify switching to General clears Adult acknowledgement.
+- [x] Automated test verifies the Adult gate clears an unacknowledged current card before Resume.
+- [x] General mode selection clears the Adult acknowledgement in setup.
 
 ## 7. R6-F — Automated validation and CI
 
-- [ ] Validate all six packs: 52 cards and all 13 ranks × four suits.
-- [ ] Validate core contentKey reuse and prompt rank/suit uniqueness.
-- [ ] Test strict General / Adult / difficulty filtering.
-- [ ] Test shuffle permutation and deterministic deck consumption.
-- [ ] Test rapid double draw / one-card atomicity.
-- [ ] Test remaining counter and King counter consistency.
-- [ ] Test first, second, third and fourth King behavior.
-- [ ] Test final route persistence and that no 53rd draw is possible.
-- [ ] Test Question Master activation and transfer.
-- [ ] Test Resume and G8-only content-pack migration.
-- [ ] Test unrelated game-state preservation.
-- [ ] Test Adult acknowledgement before any Adult data is exposed.
-- [ ] Run `npm test`, `npm run typecheck` and `npm run build` in GitHub Actions.
+- [x] Validate all six packs: 52 cards and all 13 ranks × four suits.
+- [x] Validate core contentKey reuse and prompt rank/suit uniqueness.
+- [x] Test strict General / Adult / difficulty filtering.
+- [x] Test shuffle permutation and deterministic deck consumption.
+- [x] Engine exposes one-card prefix-only draw and rejects invalid history; browser interaction still requires UAT.
+- [x] Test remaining counter and King counter consistency.
+- [x] Test King tally through the fourth King and final-draw guard.
+- [x] Test final route persistence and verify the engine rejects a draw after King 4.
+- [x] Test/implement Question Master deck-level activation without player identity storage.
+- [x] Test Resume and G8-only content-pack migration.
+- [x] Test unrelated game-state preservation.
+- [x] Test Adult acknowledgement before any Adult card snapshot can Resume.
+- [x] Run `npm test`, `npm run typecheck` and `npm run build` in GitHub Actions; latest Push run #48012376241 passed (19/19 tests, Typecheck and Production Build).
 
 ## 8. Manual UAT — Windows Chrome
 
