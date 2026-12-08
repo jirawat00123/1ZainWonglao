@@ -3,7 +3,7 @@
 - **Branch:** `feature/v3-phase-r7-g9-deep-talk`
 - **Scope:** G9 Deep Talk only
 - **Base:** `main` after Phase R6 merge
-- **Status:** Initial specification and content matrix prepared; sample approval, implementation and UAT remain open
+- **Status:** 24 bilingual sample prompts approved on 2026-12-08; 300 bilingual content records, typed schema, strict selection engine, G9-only persistence normalization and initial setup/gameplay integration are implemented; automated validation and device UAT remain pending
 - **Release:** Separate release-tag approval required after merge
 
 ## 1. Repository audit
@@ -22,14 +22,15 @@
 - [ ] Owner approves all five contexts.
 - [ ] Owner approves 11 General categories and 12 separate Adult categories.
 - [ ] Owner approves the independent Basic / Medium / High and four-step depth dimensions.
-- [ ] Owner approves bilingual sample prompts and Adult High directness.
-- [ ] Record approved sample baseline before full content authoring.
+- [x] Owner approved all 24 bilingual sample prompts and Adult High direction on 2026-12-08.
+- [x] Record approved sample baseline and embed the 24 exact samples in the corresponding runtime packs.
 
 ## 3. R7-B — Content packs
 
-- [ ] Implement typed R7 content schema and category/context catalogs.
-- [ ] Author at least 50 prompts per mode × difficulty pack; increase if required for filter coverage.
-- [ ] Ensure every context × depth combination has eligible prompts in all six packs.
+- [x] Implement typed R7 content schema and separate General / Adult category/context catalogs.
+- [x] Create six 50-record packs (300 bilingual records total), including the 24 exact owner-approved sample anchors.
+- [x] Add explicit context allow-lists, including Couples / Dating-only intimacy and 18+ records.
+- [ ] Run registry validation to verify every context × depth combination and the final selected-category pool coverage.
 - [ ] Run stable-ID, bilingual, category, context, mode and difficulty validation.
 - [ ] Complete exact duplicate review.
 - [ ] Complete semantic near-duplicate review across Thai and English.
@@ -37,34 +38,30 @@
 
 ## 4. R7-C — Engine and session integration
 
-- [ ] Add strict eligibility filtering for mode, context, difficulty, depth and multi-category union.
-- [ ] Add no-repeat draw and explicit exhaustion outcomes.
-- [ ] Persist prompt ID and bilingual snapshot before display.
-- [ ] Add R7 pack version and G9-only migration.
-- [ ] Preserve unrelated game state during G9 Start New, Resume and migration.
-- [ ] Language switching keeps the same prompt ID.
+- [x] Add strict eligibility filtering for mode, context, difficulty, depth and multi-category union.
+- [x] Add no-repeat draw and explicit exhaustion outcomes.
+- [x] Persist prompt ID and bilingual snapshot before display.
+- [x] Add R7 pack version and G9-only migration.
+- [x] Preserve unrelated game state during G9 Start New, Resume and migration.
+- [x] Keep language switching on the same persisted bilingual prompt snapshot.
+- [ ] Verify all persistence and cross-game cases with the automated suite and local UAT.
 
 ## 5. R7-D — Setup and gameplay UI
 
-- [ ] Add independent mode, context, difficulty, depth and category controls.
-- [ ] Add Adult 20+ gate and separate 18+ category acknowledgement.
-- [ ] Add centered difficulty/depth explanation modal.
-- [ ] Add one-prompt-at-a-time gameplay card and Next question control.
-- [ ] Add Resume / Start New choice.
-- [ ] Add explicit pool-exhaustion dialog.
+- [x] Add independent mode, context, difficulty, depth and category controls.
+- [x] Add Adult 20+ gate and separate 18+ category acknowledgement.
+- [x] Add the centered pre-game explanation modal with separate difficulty and depth explanations.
+- [x] Add one-prompt-at-a-time gameplay card and Next question control.
+- [x] Reuse shared Resume / Start New behavior.
+- [x] Add explicit pool-exhaustion state with restart or exit.
 - [ ] Support Thai / English, reduced motion and responsive layout.
 - [ ] Keep Music Player, SFX, Haptics and Full Screen shared services unchanged.
 
 ## 6. R7-E — Automated QA
 
-- [ ] Validate registry counts and all context × depth filter combinations.
-- [ ] Validate exact mode/category isolation and adult acknowledgements.
-- [ ] Test multi-category union and strict exact filtering.
-- [ ] Test no-repeat, pool exhaustion and explicit cycle restart.
-- [ ] Test prompt snapshot and language switching.
-- [ ] Test refresh / Resume determinism.
-- [ ] Test G9-only migration and preservation of G1/G2/G3/G4/G8.
-- [ ] Run `npm test`, `npm run typecheck` and `npm run build`.
+- [x] Add tests for registry counts, exact filtering, multi-category union, no-repeat, exhaustion, acknowledgement gates and G9-only migration.
+- [ ] Run the R7 automated tests and verify context/depth coverage.
+- [ ] Run `npm test`, `npm run typecheck` and `npm run build` locally.
 
 ## 7. Manual UAT
 
@@ -96,9 +93,10 @@
 
 ## 8. Acceptance and merge gate
 
-- [ ] Owner approves sample prompts and R7 rules.
+- [x] Owner approves the 24 bilingual sample prompts on 2026-12-08.
+- [ ] Owner approves the full R7 setup/content specification.
 - [ ] All 6 mode/difficulty packs pass quantity and filter coverage.
-- [ ] Structural, bilingual, duplicate, semantic and safety reviews pass.
+- [ ] Structural, bilingual, exact duplicate, semantic near-duplicate and safety reviews pass for all 300 records.
 - [ ] Automated tests, Typecheck and Production Build pass.
 - [ ] Windows Chrome UAT passes.
 - [ ] iPhone Safari portrait / landscape UAT passes.
@@ -106,3 +104,8 @@
 - [ ] Product owner explicitly accepts Phase R7.
 - [ ] Only then mark the implementation PR Ready and merge.
 - [ ] Create a release tag only after merge and separate explicit release approval.
+
+
+## Owner approval boundary
+
+The owner approved the 24 bilingual sample prompts on 2026-12-08. Those exact sample records are included as the first four IDs in each of the six packs. This does not mark the remaining 276 records, semantic review, automated tests, Windows/iPhone UAT or Phase R7 as accepted.
