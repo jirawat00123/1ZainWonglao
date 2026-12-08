@@ -13,7 +13,7 @@ import { shuffleR6Deck, drawR6NextCard } from "./v3/games/r6KingsCupEngine";
 import { R6_CONTENT_PACK_VERSION } from "./v3/games/r6KingsCupContent";
 import type { KingsCupInteraction, R6FinalRoute, R6Mode } from "./v3/games/r6KingsCupTypes";
 import { R7_CATEGORY_CATALOG, R7_CONTENT_PACK_VERSION, R7_CONTEXTS, R7_DEPTHS, R7_DIFFICULTY_DESCRIPTIONS } from "./v3/games/r7DeepTalkTypes";
-import type { DeepTalkInteraction, R7Context, R7Depth, R7Mode } from "./v3/games/r7DeepTalkTypes";
+import type { DeepTalkInteraction, R7Mode } from "./v3/games/r7DeepTalkTypes";
 import { drawR7NextRecord, getR7EligibleRecords } from "./v3/games/r7DeepTalkEngine";
 import { getR3Categories } from "./v3/games/r3PromptContent";
 import { drawNextR3Prompt as selectNextR3Prompt } from "./v3/games/r3PromptEngine";
@@ -236,7 +236,7 @@ function App() {
           revealStartedAt: null
         }
       : current.interaction.kind === "deep-talk-couples"
-        ? { ...current.interaction, revealState: "hidden" as const, adult18PlusAcknowledged: false }
+        ? { ...current.interaction, revealState: "hidden" as const }
         : current.interaction.kind === "kings-cup"
         ? {
             ...current.interaction,
