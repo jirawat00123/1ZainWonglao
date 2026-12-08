@@ -12,7 +12,7 @@ import type { R4Mode, TruthOrDareInteraction } from "./v3/games/r4TruthDareTypes
 import { shuffleR6Deck, drawR6NextCard } from "./v3/games/r6KingsCupEngine";
 import { R6_CONTENT_PACK_VERSION } from "./v3/games/r6KingsCupContent";
 import type { KingsCupInteraction, R6FinalRoute, R6Mode } from "./v3/games/r6KingsCupTypes";
-import { R7_CATEGORY_CATALOG, R7_CONTENT_PACK_VERSION } from "./v3/games/r7DeepTalkTypes";
+import { R7_CATEGORY_CATALOG, R7_CONTENT_PACK_VERSION, R7_CONTEXTS, R7_DEPTHS, R7_DIFFICULTY_DESCRIPTIONS } from "./v3/games/r7DeepTalkTypes";
 import type { DeepTalkInteraction, R7Context, R7Depth, R7Mode } from "./v3/games/r7DeepTalkTypes";
 import { drawR7NextRecord, getR7EligibleRecords } from "./v3/games/r7DeepTalkEngine";
 import { getR3Categories } from "./v3/games/r3PromptContent";
@@ -1389,8 +1389,7 @@ function App() {
                 onContextChange={(context) => updateR7Setup({ context })}
                 onDifficultyChange={changeGameDifficulty}
                 onDepthChange={(depth) => updateR7Setup({ depth })}
-                onCategoriesChange={(selectedCategories) => updateR7Setup({ selectedCategories })}
-                onAdult18PlusAcknowledged={(adult18PlusAcknowledged) => updateR7Setup({ adult18PlusAcknowledged })}
+                onCategoriesChange={(selectedCategories) => updateR7Setup({ selectedCategories, adult18PlusAcknowledged: selectedCategories.includes("g9-adult-18-plus") })}
                 onStart={startGame}
                 onDrawNext={drawNextG9Prompt}
                 onRestartCycle={restartG9Cycle}
@@ -1651,7 +1650,6 @@ function App() {
                     onDifficultyChange={changeGameDifficulty}
                     onDepthChange={(depth) => updateR7Setup({ depth })}
                     onCategoriesChange={(selectedCategories) => updateR7Setup({ selectedCategories })}
-                    onAdult18PlusAcknowledged={(adult18PlusAcknowledged) => updateR7Setup({ adult18PlusAcknowledged })}
                     onStart={startGame}
                     onDrawNext={drawNextG9Prompt}
                     onRestartCycle={restartG9Cycle}
@@ -1769,23 +1767,26 @@ function App() {
             <p>{currentGame.rules[language]}</p>
             <div className="modal-difficulty">
               <strong>{getText(language, "ระดับความยาก", "Selected difficulty")}: {difficultyLabel(currentGameState.difficulty, language)}</strong>
-              <span>{currentGameState.interaction.kind === "kings-cup" && currentGameState.interaction.mode === "adult"
-                ? currentGameState.difficulty === "basic"
-                  ? getText(language, "เนื้อหาผู้ใหญ่ตั้งแต่ใบแรก: สเปก จูบแรก การจีบ และความใกล้ชิด", "Adult themes from card one: attraction, first kisses, flirting and intimacy.")
-                  : currentGameState.difficulty === "medium"
-                    ? getText(language, "เจาะเรื่องบนเตียง Sexting ของเล่นผู้ใหญ่ และความใกล้ชิดมากขึ้น", "Direct bedroom topics, sexting, adult toys and closer intimacy.")
-                    : getText(language, "เข้มข้นและตรงประเด็นที่สุด: Lap Dance, French Kiss สัมผัสใกล้ชิด และคำถามเรื่องรสนิยมบนเตียง โดยไม่บรรยายโจ่งแจ้ง", "The strongest direct mature level: lap dances, French kisses, close intimacy and frank bedroom preferences, without graphic description.")
-                : currentGameState.interaction.kind === "truth-or-dare" && currentGameState.interaction.mode === "adult"
-                ? currentGameState.difficulty === "basic"
-                  ? getText(language, "เนื้อหา Adult ชัดเจนตั้งแต่ข้อแรก ทั้งเรื่องจูบ ความใกล้ชิด ความชอบ และประสบการณ์ผู้ใหญ่", "Adult subject matter from the very first card: kissing, intimacy, preferences and adult relationship experiences.")
-                  : currentGameState.difficulty === "medium"
-                    ? getText(language, "เจาะเรื่องบนเตียง การสัมผัส จูบ นวด ความต้องการทางเพศ และความชอบส่วนตัวมากขึ้น", "More direct bedroom topics, intimate touch, kissing, massage, sexual desires and personal preferences.")
-                    : getText(language, "ระดับเข้มข้นที่สุด ถามตรงเรื่องความชอบ จินตนาการ sexting และกิจกรรมใกล้ชิดแบบสมัครใจ โดยไม่ใช้คำบรรยายโจ่งแจ้ง", "The most direct level: preferences, fantasies, sexting and consensual intimate dares, while remaining non-graphic.")
-                : currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</span>
+              <span>{currentGameState.interaction.kind === "deep-talk-couples"
+                ? R7_DIFFICULTY_DESCRIPTIONS[currentGameState.interaction.mode][currentGameState.difficulty][language]
+                : currentGameState.interaction.kind === "kings-cup" && currentGameState.interaction.mode === "adult"
+                  ? currentGameState.difficulty === "basic"
+                    ? getText(language, "เนื้อหาผู้ใหญ่ตั้งแต่ใบแรก: สเปก จูบแรก การจีบ และความใกล้ชิด", "Adult themes from card one: attraction, first kisses, flirting and intimacy.")
+                    : currentGameState.difficulty === "medium"
+                      ? getText(language, "เจาะเรื่องบนเตียง Sexting ของเล่นผู้ใหญ่ และความใกล้ชิดมากขึ้น", "Direct bedroom topics, sexting, adult toys and closer intimacy.")
+                      : getText(language, "เข้มข้นและตรงประเด็นที่สุด: Lap Dance, French Kiss สัมผัสใกล้ชิด และคำถามเรื่องรสนิยมบนเตียง โดยไม่บรรยายโจ่งแจ้ง", "The strongest direct mature level: lap dances, French kisses, close intimacy and frank bedroom preferences, without graphic description.")
+                  : currentGameState.interaction.kind === "truth-or-dare" && currentGameState.interaction.mode === "adult"
+                    ? currentGameState.difficulty === "basic"
+                      ? getText(language, "เนื้อหา Adult ชัดเจนตั้งแต่ข้อแรก ทั้งเรื่องจูบ ความใกล้ชิด ความชอบ และประสบการณ์ผู้ใหญ่", "Adult subject matter from the very first card: kissing, intimacy, preferences and adult relationship experiences.")
+                      : currentGameState.difficulty === "medium"
+                        ? getText(language, "เจาะเรื่องบนเตียง การสัมผัส จูบ นวด ความต้องการทางเพศ และความชอบส่วนตัวมากขึ้น", "More direct bedroom topics, intimate touch, kissing, massage, sexual desires and personal preferences.")
+                        : getText(language, "ระดับเข้มข้นที่สุด ถามตรงเรื่องความชอบ จินตนาการ sexting และกิจกรรมใกล้ชิดแบบสมัครใจ โดยไม่ใช้คำบรรยายโจ่งแจ้ง", "The most direct level: preferences, fantasies, sexting and consensual intimate dares, while remaining non-graphic.")
+                    : currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</span>
             </div>
             {currentGameState.gameId === "deep-talk-couples" && currentGameState.interaction.kind === "deep-talk-couples" && (
               <>
-                <p className="modal-voluntary">{getText(language, "บริบท: " + currentGameState.interaction.context + " · ระดับความลึก: " + currentGameState.interaction.depth, "Context: " + currentGameState.interaction.context + " · Depth: " + currentGameState.interaction.depth)}</p>
+                <p className="modal-voluntary">{getText(language, "บริบท: ", "Context: ")}{R7_CONTEXTS.find((item) => item.id === currentGameState.interaction.context)?.label[language]} · {R7_DEPTHS.find((item) => item.id === currentGameState.interaction.depth)?.label[language]}</p>
+                <p className="modal-voluntary">{R7_DEPTHS.find((item) => item.id === currentGameState.interaction.depth)?.description[language]}</p>
                 <p className="modal-voluntary">{getText(language, "คำถามเป็นเรื่องชวนสนทนา ทุกคนเลือกตอบหรือเงียบได้ ไม่มีการเก็บคำตอบ ชื่อ คะแนน หรือผลประเมินความสัมพันธ์", "Prompts are conversation starters. Anyone may answer or stay quiet. No answers, names, scores or relationship evaluations are collected.")}</p>
                 {currentGameState.interaction.mode === "adult" && <p className="modal-voluntary adult-mode-warning">{getText(language, "ผู้ร่วมเล่นทุกคนต้องยืนยันอายุ 20 ปีขึ้นไป หมวด 18+ ต้องยืนยันแยกต่างหาก การยืนยันไม่ใช่ข้อผูกมัดให้ตอบ", "Everyone must confirm they are at least 20. The 18+ category requires separate acknowledgement. Neither confirmation obligates anyone to answer.")}</p>}
               </>
