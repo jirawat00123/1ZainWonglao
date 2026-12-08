@@ -2,7 +2,7 @@
 
 - Branch: `feature/v3-phase-r3-g2-g3-gameplay`
 - Scope: G2 Never Have I Ever + G3 Most Likely To
-- Status: Owner approved the revised Sample; G2/G3 now have 780 newly authored bilingual prompts, separate General/Adult category catalogs, strict mode pools and pack-version migration. Automated validation, owner editorial approval and device UAT remain pending.
+- Status: Owner approved the revised sample; G2/G3 contain 780 bilingual prompts, separate General/Adult category catalogs, strict mode pools and pack-version migration. Automated Typecheck and Production Build have passed. On 2026-12-08, the owner reported the G2/G3 test result as passed. The report did not itemize every checklist row or device, so iPhone Safari and cross-game regression remain unconfirmed.
 
 ## 1. Implementation sequence
 
@@ -212,3 +212,15 @@ Do not use the legacy V2 `src/components/GamePlayBoard.tsx` as the V3 gameplay s
 - [ ] The same migration preserves G1, G4, G8 and G9 states and leaves legacy G7 records readable.
 - [ ] No Adult category ID is accepted for General, and no General category ID is accepted for Adult.
 - [ ] No pool can return a record with a mismatched game, mode or difficulty.
+
+
+## 11. Owner UAT result — 2026-12-08
+
+- [x] Owner reported the G2 and G3 test result as **Passed**.
+- [ ] Individual checklist rows above remain unmarked because the owner provided an overall pass, not item-by-item results.
+- [ ] iPhone Safari portrait / landscape UAT remains unconfirmed.
+- [ ] Cross-game regression for G1, G4, G8 and G9 remains unconfirmed.
+- [ ] Product-owner editorial approval of all 780 records remains unconfirmed.
+- [ ] Explicit approval to merge remains required.
+
+**Interpretation:** This records the owner's positive G2/G3 test report without treating unreported device checks, regression checks or the 780-record editorial review as completed.
