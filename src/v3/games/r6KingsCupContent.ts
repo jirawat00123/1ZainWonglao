@@ -1,6 +1,6 @@
 import type { Difficulty, LocalizedText } from "../model";
 import type { R6Archetype, R6CardSnapshot, R6Mode, R6Rank, R6Suit } from "./r6KingsCupTypes";
-import { R6_SUITS, R6_RANKS } from "./r6KingsCupTypes";
+import { R6_SUITS } from "./r6KingsCupTypes";
 
 export const R6_CONTENT_PACK_VERSION = 1;
 
