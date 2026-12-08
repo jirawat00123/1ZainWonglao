@@ -25,7 +25,7 @@ If a physical-contact reminder is required, store it in a separate optional `con
 ### 2.2 General Dare
 
 - General Dare cards have no note/footer at all.
-- General Dare authoring must avoid physical-contact tasks so that the card does not require a task-specific note.
+- General Dare cards never show a task-specific note/footer. The Setup rules acknowledgement carries the general voluntary-participation / contact reminder; no task may presume agreement or compel contact.
 - Keep only the task title, instruction, concise detail and duration when relevant.
 
 ### 2.3 Adult Dare contact notes
