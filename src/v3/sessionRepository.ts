@@ -63,16 +63,31 @@ function normalizeR3GameState(game: GameSessionState): GameSessionState {
     const selectedCategories = game.selectedCategories?.length
       ? game.selectedCategories
       : ["life-experiences", "love-relationships", "friends-social", "party-lifestyle", "funny-embarrassing", "secrets-personal-stories"];
-    return {
+    const mode = legacy.mode === "adult" ? "adult" : "general";
+    const needsContentReset = game.contentPackVersion !== 2;
+    const normalized: GameSessionState = {
       ...game,
+      contentPackVersion: 2,
       selectedCategories,
       adultModeAcknowledged: game.adultModeAcknowledged ?? false,
       interaction: {
         kind: "never-have-i-ever",
-        mode: legacy.mode === "adult" ? "adult" : "general",
-        phase: legacy.phase === "displayed" || legacy.cardState === "revealed" ? "displayed" : "ready",
-        transitionStartedAt: legacy.transitionStartedAt ?? null
+        mode,
+        phase: needsContentReset ? "ready" : legacy.phase === "displayed" || legacy.cardState === "revealed" ? "displayed" : "ready",
+        transitionStartedAt: needsContentReset ? null : legacy.transitionStartedAt ?? null
       }
+    };
+    if (!needsContentReset) return normalized;
+    return {
+      ...normalized,
+      status: "setup",
+      currentContentId: null,
+      currentContentSnapshot: null,
+      usedContentIds: [],
+      cycleNumber: 1,
+      firstEntryAcknowledged: false,
+      acknowledgedDifficulty: null,
+      updatedAt: new Date().toISOString()
     };
   }
   if (game.gameId === "most-likely-to") {
@@ -96,20 +111,35 @@ function normalizeR3GameState(game: GameSessionState): GameSessionState {
           : legacyPhase === "entering"
             ? "entering"
             : "idle";
-    return {
+    const mode = legacy.mode === "adult" ? "adult" : "general";
+    const needsContentReset = game.contentPackVersion !== 2;
+    const normalized: GameSessionState = {
       ...game,
+      contentPackVersion: 2,
       selectedCategories,
       adultModeAcknowledged: game.adultModeAcknowledged ?? false,
       interaction: {
         kind: "most-likely-to",
-        mode: legacy.mode === "adult" ? "adult" : "general",
-        phase,
-        countdownValue: phase === "countdown"
+        mode,
+        phase: needsContentReset ? "idle" : phase,
+        countdownValue: needsContentReset ? null : phase === "countdown"
           ? (legacy.countdownValue === 1 || legacy.countdownValue === 2 ? legacy.countdownValue : 3)
           : null,
-        promptStartedAt: legacy.promptStartedAt ?? null,
-        phaseStartedAt: legacy.phaseStartedAt ?? (phase === "reading" || phase === "countdown" ? legacy.promptStartedAt ?? null : null)
+        promptStartedAt: needsContentReset ? null : legacy.promptStartedAt ?? null,
+        phaseStartedAt: needsContentReset ? null : legacy.phaseStartedAt ?? (phase === "reading" || phase === "countdown" ? legacy.promptStartedAt ?? null : null)
       }
+    };
+    if (!needsContentReset) return normalized;
+    return {
+      ...normalized,
+      status: "setup",
+      currentContentId: null,
+      currentContentSnapshot: null,
+      usedContentIds: [],
+      cycleNumber: 1,
+      firstEntryAcknowledged: false,
+      acknowledgedDifficulty: null,
+      updatedAt: new Date().toISOString()
     };
   }
   return game;
