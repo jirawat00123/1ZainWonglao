@@ -62,6 +62,11 @@ interface R4CardSnapshot {
 
 The runtime registry validates exact game + mode + pool + difficulty + category membership. There is no fallback across modes or pools.
 
+Editorial data rules:
+- G4 couple-oriented Romantic / Intimate / Sensual Adult records use the existing five Adult category IDs and are included in the normal Adult pool. They do not require a new Couple mode, pool, category selector or player/partner assignment field.
+- Social / Mobile records may describe real app actions, but the application does not perform them. The device/account owner selects the content and performs the final reveal / send / publish action outside the game UI.
+- consentNote is reserved for qualifying Adult Dare records involving direct physical contact, intimate touch or disrobing / exposure; it is not a blanket footer.
+
 ## 3. Game interaction state
 
 Expand the existing G4 interaction instead of introducing a separate game or database.
