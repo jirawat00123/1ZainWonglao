@@ -584,16 +584,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "ถอดเสื้อคลุมชั้นนอก",
-      "en": "Outer-Layer Reveal"
+      "th": "เปิดตัวแบบมั่นใจ",
+      "en": "Confident Entrance"
     },
     "instruction": {
-      "th": "ถอดเสื้อคลุมชั้นนอกหนึ่งชิ้นแล้วเลือกสวมกลับได้ทันที",
-      "en": "Remove one outer layer of clothing, and you may put it back on at any time."
-    },
-    "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "จับชายเสื้อคลุมแล้วหมุนตัวเปิดตัวเหมือนเดินเข้างานแฟชั่น โดยไม่ต้องถอดเสื้อผ้า",
+      "en": "Hold the edge of your jacket and make a fashion-show entrance without removing any clothing."
     }
   },
   {
@@ -701,18 +697,14 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "กอดอบอุ่น",
-      "en": "Warm Hug"
+      "th": "คำชมที่ทำให้ใจเต้น",
+      "en": "Heart-Racing Compliment"
     },
     "instruction": {
-      "th": "กอดคนรักหรือคนทางซ้ายอย่างอบอุ่น 10 วินาที",
-      "en": "Give your partner or the person on your left a warm hug for 10 seconds."
+      "th": "สบตาคนรักแล้วบอกคุณสมบัติหนึ่งอย่างที่ทำให้คุณรู้สึกหลงใหล",
+      "en": "Look into your partner's eyes and name one quality that makes you feel captivated."
     },
-    "durationSeconds": 10,
-    "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
-    }
+    "durationSeconds": 10
   },
   {
     "id": "g4-adult-dare-basic-group-partner-dares-003",
@@ -1062,14 +1054,13 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "seduction-bold-moves",
     "title": {
-      "th": "เต้นยั่วในจังหวะช้า",
-      "en": "Slow Tease Dance"
+      "th": "วางแผนค่ำคืนชวนหลง",
+      "en": "Plan a Captivating Evening"
     },
     "instruction": {
-      "th": "เต้นยั่วยวนช้า ๆ 12 วินาทีโดยไม่สัมผัสใคร",
-      "en": "Perform a slow, seductive dance for 12 seconds without touching anyone."
-    },
-    "durationSeconds": 12
+      "th": "บอก 3 อย่างที่คุณจะเตรียมเพื่อทำให้ค่ำคืนกับคนรักพิเศษและน่าจดจำ",
+      "en": "Name three things you'd prepare to make an evening with your partner special and memorable."
+    }
   },
   {
     "id": "g4-adult-dare-medium-seduction-bold-moves-002",
@@ -1355,12 +1346,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "จิบหรือพักได้",
-      "en": "Sip or Take a Break"
+      "th": "ชนแก้วแล้วพัก",
+      "en": "Toast and Pause"
     },
     "instruction": {
-      "th": "เลือกจิบเครื่องดื่มที่สบายใจหนึ่งครั้ง ดื่มน้ำ หรือพักได้ตามต้องการ",
-      "en": "Take one sip of a drink you're comfortable with, have water, or pause as you wish."
+      "th": "ยกแก้วเครื่องดื่มที่คุณเลือกขึ้นชนแก้วพร้อมคำอวยพรหนึ่งประโยค โดยไม่จำเป็นต้องดื่ม",
+      "en": "Raise your chosen drink for a toast with one short wish; drinking is not required."
     }
   },
   {
@@ -1387,16 +1378,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "ถอดเสื้อคลุมชั้นนอก",
-      "en": "Remove an Outer Layer"
+      "th": "เผยลุคเดตในฝัน",
+      "en": "Dream Date Look"
     },
     "instruction": {
-      "th": "ถอดเสื้อคลุมชั้นนอกหนึ่งชิ้นแล้วเลือกสวมกลับได้ทุกเมื่อ",
-      "en": "Remove one outer layer of clothing, and you may put it back on at any time."
-    },
-    "consentNote": {
-      "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
-      "en": "Everyone involved must clearly agree first, and anyone may stop at any time."
+      "th": "บรรยายชุดที่คุณอยากใส่ในเดตที่ทำให้รู้สึกมั่นใจและมีเสน่ห์ที่สุด",
+      "en": "Describe the outfit you'd wear on a date to feel your most confident and attractive."
     }
   },
   {
@@ -1613,12 +1600,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "จูบไหล่",
-      "en": "Shoulder Kiss"
+      "th": "จูบขมับอย่างอ่อนโยน",
+      "en": "Gentle Temple Kiss"
     },
     "instruction": {
-      "th": "จูบไหล่คนรักเบา ๆ หนึ่งครั้ง",
-      "en": "Give your partner one gentle kiss on the shoulder."
+      "th": "จูบขมับคนรักเบา ๆ หนึ่งครั้ง",
+      "en": "Give your partner one gentle kiss on the temple."
     },
     "consentNote": {
       "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
@@ -1633,14 +1620,13 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "เต้นคู่แนบชิด",
-      "en": "Close Slow Dance"
+      "th": "กระซิบความรู้สึก",
+      "en": "Whisper Your Feelings"
     },
     "instruction": {
-      "th": "เต้นช้า ๆ กับคนรัก 15 วินาทีในระยะที่ทั้งคู่ยินดี",
-      "en": "Slow-dance with your partner for 15 seconds at a distance you both welcome."
-    },
-    "durationSeconds": 15
+      "th": "กระซิบบอกคนรักหนึ่งประโยคว่าช่วงเวลาแบบไหนทำให้คุณรู้สึกใกล้ชิดที่สุด",
+      "en": "Whisper one sentence to your partner about what makes you feel closest to them."
+    }
   },
   {
     "id": "g4-adult-dare-medium-group-partner-dares-006",
@@ -2433,12 +2419,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "จูบไหล่คนรัก",
-      "en": "Partner's Shoulder Kiss"
+      "th": "จูบฝ่ามืออย่างแผ่วเบา",
+      "en": "Soft Palm Kiss"
     },
     "instruction": {
-      "th": "จูบไหล่คนรักอย่างนุ่มนวลหนึ่งครั้ง",
-      "en": "Give your partner one gentle kiss on the shoulder."
+      "th": "จูบฝ่ามือคนรักหนึ่งครั้ง แล้วค่อย ๆ วางมือลงอย่างนุ่มนวล",
+      "en": "Give your partner one gentle kiss on the palm, then softly lower their hand."
     },
     "consentNote": {
       "th": "ทุกฝ่ายต้องยินยอมอย่างชัดเจนก่อนเริ่ม และทุกคนหยุดได้ทันที",
