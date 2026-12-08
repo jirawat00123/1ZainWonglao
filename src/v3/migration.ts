@@ -89,7 +89,7 @@ export function migrateLegacyPartySession(legacy: unknown): PartySessionV3 | nul
   }
 
   // Disabled legacy games are deliberately excluded from the V3 active session.
-  if (session.activeGameId && !ACTIVE_GAME_IDS.includes(session.activeGameId)) {
+  if (session.activeGameId && !ACTIVE_GAME_IDS.some((activeGameId) => activeGameId === session.activeGameId)) {
     session.activeGameId = null;
   }
 
