@@ -20,29 +20,48 @@ A local-first, single-device party-game web app. One shared device presents rand
 |---|---|---|
 | R0 | Requirement and architecture revision | Accepted and merged to `main` |
 | R1 | Single-device foundation | Accepted, UAT passed, merged to `main` |
-| R2 | G1 Random Wheel | Accepted; owner manual UAT passed; CI passed; merged to `main` via PR #11 on 2026-12-07 (`32115875…`) |
-| R3 | G2 Never Have I Ever and G3 Most Likely To | Revised 780-record bilingual packs and separate General/Adult catalogs authored on the feature branch; CI and owner UAT pending |
-| R4 | G4 Truth or Dare | Planned; will adopt the shared General/Adult content contract |
+| R2 | G1 Random Wheel | Accepted; owner manual UAT passed; CI passed; merged via PR #11 on 2026-12-07 |
+| R3 | G2 Never Have I Ever and G3 Most Likely To | Accepted; full owner UAT and CI passed; merged via PR #12 on 2026-12-08; release tag `v3.0-r3` |
+| R4 | G4 Truth or Dare | In progress on `feature/v3-phase-r4-g4-truth-or-dare`; requirements and sample approved; 600-record bilingual pack and gameplay implementation pending (Draft PR #13) |
 | R5 | G7 Reaction Test | Paused / hidden from the active catalogue |
-| R6 | G8 King's Cup | Planned; will adopt the shared content contract where applicable |
-| R7 | G9 Deep Talk | Planned; will adopt separate General/Adult prompt pools |
+| R6 | G8 King's Cup | Planned |
+| R7 | G9 Deep Talk | Planned |
 | R8 | Content completion and integration | Planned |
 
 
 
 ## Phase R3 — G2 & G3
 
-The Phase R3 content and mode decisions were updated and confirmed on 2026-12-08. G2 and G3 are developed together in one branch / PR, while their implementations and UAT remain independently verifiable. Both games use strictly isolated General and Adult pools (20+ confirmation), dedicated Adult category catalogs, and Basic / Medium / High difficulty. General retains 10 prompts per category/difficulty; Adult uses 12 per category/difficulty in G2 and 14 in G3, preserving 780 total bilingual records (360 G2 + 420 G3). Adult Setup hides General category selectors and combines every Adult category into one pool.
+Phase R3 is accepted and merged into `main`. G2 and G3 deliver 780 bilingual prompts (360 G2 + 420 G3), separate General / Adult pools, dedicated Adult category catalogs, strict filtering, no-repeat history and content-pack version migration. The product owner confirmed full UAT acceptance on 2026-12-08. PR #12 was merged on 2026-12-08 and release tag `v3.0-r3` was created and verified.
 
-- Product specification: `docs/phase-r3/phase-r3-g2-g3-specification.md`
+- Specification: `docs/phase-r3/phase-r3-g2-g3-specification.md`
 - G2 UI / interaction flow: `docs/phase-r3/g2-never-have-i-ever-ui-flow.md`
 - G3 UI / interaction flow: `docs/phase-r3/g3-most-likely-to-ui-flow.md`
-- Content matrix and editorial QA: `docs/phase-r3/r3-content-matrix.md`
-- Data model / persistence contract: `docs/phase-r3/r3-data-model-and-persistence.md`
-- Shared General / Adult schema and future G4/G8/G9 contract: `docs/phase-r3/r3-shared-content-schema-and-mode-contract.md`
+- Content matrix: `docs/phase-r3/r3-content-matrix.md`
+- Data model / persistence: `docs/phase-r3/r3-data-model-and-persistence.md`
+- Shared General / Adult schema contract: `docs/phase-r3/r3-shared-content-schema-and-mode-contract.md`
 - Implementation plan / UAT: `docs/phase-r3/r3-implementation-plan-and-uat.md`
 
-The Phase R3 feature branch now contains new bilingual prompt packs in `src/v3/games/r3PromptG2.ts` and `r3PromptG3.ts`, a typed registry with dedicated General / Adult category catalogs, strict mode/difficulty/game filtering, exact-duplicate and pack-count validation, G2/G3 Setup presentation changes, and a per-game content-pack version migration that clears only stale G2/G3 prompts/history. The new packs total G2 360 (180 General + 180 Adult) and G3 420 (210 General + 210 Adult). Adult counts are G2 12 and G3 14 per Adult category/difficulty; General remains 10. The shared schema contract for future G4/G8/G9 work is documented. The current PR head must pass fresh GitHub Actions Typecheck and Production Build; owner editorial acceptance and Windows/iPhone UAT are still pending.
+## Phase R4 — G4 Truth or Dare
+
+Phase R4 is in progress on `feature/v3-phase-r4-g4-truth-or-dare`. The product owner approved the setup order, Truth / Dare / Random Mix behavior, 50:50 balanced Mix, separate General and Adult catalogs, 20+ age gate, 600 bilingual-record target, Card Flip interaction and editorial standards on 2026-12-08. The 600-record pack and playable G4 implementation are still pending. PR #13 remains Draft; do not merge until content review, implementation, CI, Windows/iPhone UAT and explicit owner acceptance pass.
+
+- Product specification: `docs/phase-r4/phase-r4-g4-truth-or-dare-specification.md`
+- Content matrix and QA: `docs/phase-r4/r4-content-matrix.md`
+- UI / interaction flow: `docs/phase-r4/g4-truth-or-dare-ui-flow.md`
+- Data model / persistence: `docs/phase-r4/r4-data-model-and-persistence.md`
+- Implementation plan / UAT: `docs/phase-r4/r4-implementation-plan-and-uat.md`
+- Draft PR: https://github.com/jirawat00123/1ZainWonglao/pull/13
+
+## Safety & Editorial Standards
+
+The owner-approved V3 Master Safety & Editorial Standard 1.0 is maintained in three levels:
+
+1. Master rules: `docs/product/master-safety-rules-and-editorial-specification.md`
+2. Game-specific rules for G1, G2, G3, G4, G8 and G9: `docs/product/game-specific-editorial-rules.md`
+3. Release QA gate: `docs/product/content-safety-qa-checklist.md`
+
+The standard permits voluntary, moderate alcohol-related party prompts and real-device/social-media challenges controlled by the device/account owner. It retains safeguards against dangerous or pressured drinking, privacy violations, non-consensual activities, harassment and unsafe tasks. Adult content requires an explicit 20+ confirmation for all participants. General and Adult content pools remain strictly isolated. Future active games inherit the master rules and require their own game-specific editorial section.
 
 ## V3 implementation baseline
 
@@ -93,5 +112,8 @@ The product owner performs browser UAT. Each implementation Phase uses its own f
 ## V3-wide gameplay standards
 
 - No teams in any V3 game.
-- Drinking-related penalties use shots only, subject to each game's explicit limits, participant consent, and the right to decline or pause.
-- R2 applied the revised implementation to G1 only. G2/G3 are handled separately in R3; future G4/G8/G9 work follows the shared contract. G5/G6/G7 remain inactive / hidden for now.
+- Drinking-related prompts may be included as voluntary, moderate options; dangerous, forced, rapid or competitive drinking mechanics remain prohibited.
+- Real-device and social-media challenges may be performed in the actual service only under the device/account owner's direct control and confirmation.
+- Physical/intimate activities require specific, ongoing consent from everyone involved.
+- General and Adult content remain strictly isolated; Adult requires explicit 20+ confirmation from all participants.
+- R2 applied the revised implementation to G1 only. G2/G3 are accepted in R3; R4/R6/R7 cover G4/G8/G9. G5/G6/G7 remain inactive / hidden.
