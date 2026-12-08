@@ -9,7 +9,7 @@ export interface DeepTalkInteraction {
   mode: R7Mode;
   context: R7Context;
   depth: R7Depth;
-  revealState: "hidden" | "revealed";
+  revealState: "hidden" | "revealed" | "pool-exhausted";
   adult18PlusAcknowledged: boolean;
 }
 
