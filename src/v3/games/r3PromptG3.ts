@@ -298,7 +298,7 @@ export const G3_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ใครมีโอกาสมากที่สุดที่จะมีเซ็กซ์นอกห้องนอนเป็นประจำ","Who is most likely to have sex outside the bedroom on a regular basis?"],
     ["ใครมีโอกาสมากที่สุดที่จะชอบสลับบทบาทรุกกับรับ","Who is most likely to enjoy switching between dominant and submissive roles?"],
     ["ใครมีโอกาสมากที่สุดที่จะเล่าจินตนาการบนเตียงให้แฟนฟังหมดเปลือก","Who is most likely to share every bedroom fantasy with their partner?"],
-    ["ใครมีโอกาสมากที่สุดที่จะเคยมีเซ็กซ์สามคน","Who is most likely to have had a threesome?"],
+    ["ใครมีโอกาสมากที่สุดที่จะเคยถึงจุดสุดยอดหลายครั้งในคืนเดียว","Who is most likely to have had multiple orgasms in one night?"],
     ["ใครมีโอกาสมากที่สุดที่จะบอกตรง ๆ ว่าชอบแบบไหนบนเตียง","Who is most likely to say exactly what they want without holding back?"],
     ["ใครมีโอกาสมากที่สุดที่จะมีประสบการณ์บนเตียงที่เพื่อนคาดไม่ถึง","Who is most likely to have a bedroom experience nobody would expect?"]
   ]},
