@@ -67,9 +67,9 @@
 - [x] Integrate G4 component into `App.tsx`.
 - [x] Extend game rules / 20+ Adult acknowledgement for G4.
 - [x] Reuse the existing G4 sound profile and shared media feedback controls.
-- [x] Automated unit tests pass: 8 tests, 8 passed, 0 failed.
-- [x] Typecheck and Production Build pass on PR head `aec50cd` (GitHub Actions Push workflow #48000763351, 2026-12-08).
-- [x] Add Node's built-in test runner through the `tsx` TypeScript execution tool; cover eligibility / pool isolation, 50:50 selection with unequal pool sizes, independent histories, partial exhaustion, content-pack migration, Adult acknowledgement and unrelated-game preservation. CI passed all 8 tests on 2026-12-08.
+- [x] Automated unit tests pass: 8 tests, 8 passed, 0 failed on latest PR head `c15c6c3`.
+- [x] Typecheck and Production Build pass on latest PR head `c15c6c3` (GitHub Actions Push run #48000886110 and PR run #48000892219, 2026-12-08).
+- [x] Add Node's built-in test runner through the `tsx` TypeScript execution tool; cover eligibility / mode-pool isolation, 50:50 selection with unequal pool sizes, independent no-repeat histories, partial / full exhaustion, content-pack migration, Adult acknowledgement and unrelated-game preservation. Latest CI passed all 8 tests on 2026-12-08.
 
 ## 2. Manual UAT — Windows Chrome
 
