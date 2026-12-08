@@ -3,7 +3,7 @@
 - **Branch:** `feature/v3-phase-r6-g8-kings-cup`
 - **Scope:** G8 King's Cup only
 - **Base:** current `main` after R4 merge and README status correction
-- **Status:** Six bilingual content packs, runtime setup/gameplay, G8 persistence and 11 R6 automated tests are implemented on the feature branch; combined R4/R6 CI passed 19/19 tests, Typecheck and Production Build; manual UAT and final owner acceptance remain pending
+- **Status:** Six bilingual 52-card packs and G8 runtime are implemented; the product owner approved the 78 sample cards on 2026-12-08; Adult pack content and Mate core rules have been aligned to the approved samples; content pack version is now 2; full editorial/semantic review, refreshed CI and device UAT remain pending
 - **Release:** Separate release-tag approval required after merge
 
 ## 1. Repository audit and baseline
@@ -15,8 +15,9 @@
 - [x] Correct README phase status and record R4 merge commit.
 - [x] Create the R6 feature branch from updated main.
 - [x] Draft G8 specification, UI flow, content matrix and persistence contract.
-- [x] Owner-confirmed Hybrid rank groups and prompt archetypes; owner-requested Adult intensity and separate consent-note editorial changes applied to samples.
-- [ ] Final owner read-back of the revised 78 sample examples and full 312-card pack.
+- [x] Owner-approved Hybrid rank groups, prompt archetypes and revised 78 bilingual sample cards on 2026-12-08; Adult intensity and separate consent-note rules are recorded in Standard 1.2.
+- [x] Align the registered 312-card pack and all six ♠ sample anchors with the approved Adult progression and shared-core-rank rules.
+- [ ] Full semantic near-duplicate, Thai/English equivalence and safety review of all 312 physical card records.
 
 ## 2. R6-A — Specification approval
 
@@ -26,20 +27,20 @@
 - [x] Document all 13 rank archetypes and proposed mappings for 2 / 3 / 5 / 6 / 9 / 10.
 - [x] Document King count, fourth-King final screen and two optional closing routes.
 - [x] Document safety constraints against forced drinking and unsafe physical activity.
-- [ ] Owner approves or revises the six prompt-rank archetypes.
-- [ ] Owner approves all six sample pack tones and bilingual examples.
-- [ ] Lock the final content count and any editorial changes resulting from sample review.
+- [x] Product owner approved the prompt-rank archetypes and all six sample pack tones / bilingual examples on 2026-12-08.
+- [x] Lock six packs × 52 physical cards = 312 records, with 28 core-rank card entries and 24 unique suit-specific prompts per pack.
+- [x] Apply sample-review amendments to the full registry and bump the G8 content-pack version to 2.
 
 ## 3. R6-B — Complete content packs
 
-Only begin after sample approval.
+The 78 sample cards were approved on 2026-12-08. The six-pack registry had already been drafted before approval; this pass aligns its Adult content, core-rank Mate variants, consent-note text and matching ♠ sample anchors to the approved editorial direction.
 
 - [x] Author six packs: General Basic / Medium / High and Adult Basic / Medium / High (312 bilingual physical card records).
 - [x] Produce exactly 52 physical card records per pack, 312 total.
 - [x] Reuse each core rank's same rule across its four suits inside each pack.
 - [x] Author four suit-specific prompts for each of ranks 2, 3, 5, 6, 9 and 10 in every pack.
 - [x] Add one pack-specific Final Challenge payload to the K rule; it is not an extra physical card.
-- [ ] Validate unique IDs, rank/suit completeness, content keys, 24 prompt uniqueness per pack and bilingual equivalence.
+- [ ] Validate unique IDs, rank/suit completeness, content keys, 24 prompt uniqueness per pack and bilingual equivalence after the version-2 content alignment.
 - [ ] Review exact duplicates with a declared exemption only for core-rank suit reuse.
 - [ ] Complete semantic near-duplicate review manually.
 - [ ] Complete Thai / English editorial review and G8 safety review.
@@ -143,8 +144,8 @@ Only begin after sample approval.
 
 ## 11. Acceptance and merge gate
 
-- [ ] Owner approves rank archetypes and samples before full content authoring.
-- [ ] Owner approves the full content registry after bilingual/editorial/safety review.
+- [x] Owner approved rank archetypes and samples on 2026-12-08.
+- [ ] Owner approves the full version-2 content registry after bilingual/editorial/safety review.
 - [ ] Structural and semantic QA pass.
 - [ ] Automated tests pass.
 - [ ] Typecheck and Production Build pass.
