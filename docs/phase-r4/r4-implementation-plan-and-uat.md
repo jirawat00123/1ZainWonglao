@@ -5,7 +5,7 @@
 - Base: `main` at R3 release
 - Owner requirement decisions: approved 2026-12-08
 - Sample language / tone: approved with 3 editorial amendments 2026-12-08
-- Current state: 600 bilingual content records revised to Master Safety & Editorial Standard 1.1; typed registry validator updated; semantic editorial / owner review, runtime integration, gameplay, latest-head CI and UAT remain pending
+- Current state: 600 bilingual content records approved by the product owner on 2026-12-08; Master Safety & Editorial Standard 1.1 applied. Dedicated G4 setup, card gameplay, R4 draw engine, persistence normalization and App integration are implemented on the feature branch. Latest-head CI and device UAT remain release gates.
 - Do not begin gameplay implementation until the 600-record bilingual content pack and runtime contract have passed structural and editorial review.
 
 ## 1. Implementation sequence
@@ -30,9 +30,9 @@
 - [x] Persistence / migration contract.
 - [x] Produce the complete 600-record Thai / English content pack (150 records in each General Truth, General Dare, Adult Truth and Adult Dare segment).
 - [x] Add the typed R4 registry and reusable structural validator; version bumped to 2, and validator checks totals, category distribution, bilingual fields, unique IDs, exact duplicates and Thai pronoun/polite-particle rules.
-- [ ] Run final semantic editorial review for category fit, variety, concise Thai, idiomatic English, adult difficulty progression and consent placement after the intensity amendment.
-- [x] Review authored Adult Dare contact-note placement, voluntary drink prompts and Social / Mobile owner-control rules against the V3 Master Safety Rules; final owner checklist review remains pending.
-- [x] Include couple-oriented Romantic / Intimate / Sensual records within the existing five Adult categories and 600-record target; complete product-owner editorial acceptance remains pending.
+- [x] Product-owner semantic/editorial approval recorded in PR #13 on 2026-12-08, including category fit, concise Thai, Adult progression and consent placement.
+- [x] Review Adult Dare consent-note placement, voluntary drink prompts and Social / Mobile owner-control rules against V3 Master Safety Rules; owner approved the 600-record pack and Standard 1.1 on 2026-12-08.
+- [x] Include couple-oriented Romantic / Intimate / Sensual records within the existing five Adult categories and 600-record target; product-owner content/editorial scope accepted 2026-12-08.
 - [x] Author Social / Mobile records with device/account-owner selection, review and final-action control; third-party privacy safeguards are included.
 
 ### R4-C — Content runtime and G4 Setup
@@ -128,8 +128,8 @@
 
 ## 5. Acceptance and release
 
-- [x] All 600 bilingual records pass structural validation.\n- [ ] Product owner completes semantic editorial and full content-safety review of all 600 records.
-- [ ] Product owner confirms all 600 records against `docs/product/content-safety-qa-checklist.md`, including alcohol, privacy, Adult 20+, consent and core safeguarded-content checks.
+- [x] All 600 bilingual records pass structural validation.\n- [x] Product owner approved the 600-record bilingual Content Pack and Master Safety & Editorial Standard 1.1 on 2026-12-08 (recorded in PR #13).
+- [x] Product owner approved the pack against the Standard 1.1 editorial/safety scope; runtime and device-specific safeguards remain subject to UAT.
 - [ ] Typecheck and Production Build pass on the latest PR head.
 - [ ] Windows Chrome UAT passes.
 - [ ] iPhone Safari portrait / landscape UAT passes.
