@@ -38,7 +38,7 @@ Persistent elements:
 - Mode and difficulty label.
 - Current playing card, with rank and suit clearly visible.
 - One prominent **Draw Card** control.
-- Remaining-card counter (for example, **12/52 drawn** or **40/52 remaining**; choose one clear convention and use it consistently).
+- Remaining-card counter in the format **51/52 remaining** immediately after the first draw; show remaining first and keep the denominator fixed at 52.
 - King count (0/4 through 4/4).
 - Optional help/rules control that can be opened without drawing.
 - Shared SFX / Haptics follow app settings.
