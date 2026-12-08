@@ -1253,7 +1253,6 @@ function App() {
                       {currentGameState.difficulty === value && <b>✓</b>}
                     </button>
                   ))}
-                </div>
                     </div>
                     <p className="difficulty-description">{currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</p>
                   </>
