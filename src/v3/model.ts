@@ -1,4 +1,5 @@
-export const ACTIVE_GAME_IDS = [
+// Session IDs include temporarily inactive legacy games so older local records remain readable.
+export const SESSION_GAME_IDS = [
   "random-wheel",
   "never-have-i-ever",
   "most-likely-to",
@@ -8,7 +9,7 @@ export const ACTIVE_GAME_IDS = [
   "deep-talk-couples"
 ] as const;
 
-export type GameId = (typeof ACTIVE_GAME_IDS)[number];
+export type GameId = (typeof SESSION_GAME_IDS)[number];
 export type Difficulty = "basic" | "medium" | "high";
 export type Language = "th" | "en";
 export type LocalizedText = { th: string; en: string };
@@ -50,6 +51,8 @@ export type GameInteractionState =
 
 export interface GameSessionState {
   gameId: GameId;
+  /** Content registry version; only G2/G3 use this to invalidate stale prompt snapshots. */
+  contentPackVersion?: number;
   difficulty: Difficulty;
   status: GameStatus;
   selectedCategories: string[];
@@ -131,6 +134,7 @@ export function createDefaultGameState(gameId: GameId, difficulty: Difficulty): 
   const now = new Date().toISOString();
   return {
     gameId,
+    contentPackVersion: gameId === "never-have-i-ever" || gameId === "most-likely-to" ? 2 : undefined,
     difficulty,
     status: "setup",
     selectedCategories: gameId === "never-have-i-ever"
@@ -153,7 +157,7 @@ export function createDefaultGameState(gameId: GameId, difficulty: Difficulty): 
 }
 
 export function isGameId(value: unknown): value is GameId {
-  return typeof value === "string" && (ACTIVE_GAME_IDS as readonly string[]).includes(value);
+  return typeof value === "string" && (SESSION_GAME_IDS as readonly string[]).includes(value);
 }
 
 export function isDifficulty(value: unknown): value is Difficulty {
