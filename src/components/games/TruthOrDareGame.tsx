@@ -124,6 +124,19 @@ export default function TruthOrDareGame({
                 </button>
               ))}
             </div>
+            <p className="r4-difficulty-explainer">
+              {interaction.mode === "adult"
+                ? difficulty === "basic"
+                  ? text(language, "เนื้อหา Adult ชัดเจนตั้งแต่ข้อแรก ทั้งเรื่องจูบ ความใกล้ชิด ความชอบ และประสบการณ์ผู้ใหญ่", "Adult subject matter from the very first card: kissing, intimacy, preferences and adult relationship experiences.")
+                  : difficulty === "medium"
+                    ? text(language, "เจาะเรื่องบนเตียง การสัมผัส จูบ นวด ความต้องการทางเพศ และความชอบส่วนตัวมากขึ้น", "More direct bedroom topics, intimate touch, kissing, massage, sexual desires and personal preferences.")
+                    : text(language, "ระดับเข้มข้นที่สุด ถามตรงเรื่องความชอบ จินตนาการ sexting และกิจกรรมใกล้ชิดแบบสมัครใจ โดยไม่ใช้คำบรรยายโจ่งแจ้ง", "The most direct level: preferences, fantasies, sexting and consensual intimate dares, while remaining non-graphic.")
+                : difficulty === "basic"
+                  ? text(language, "คำถามเข้าใจง่ายและคำท้าสนุก ๆ ที่เริ่มเล่นได้ทันที", "Easy-to-follow questions and playful dares.")
+                  : difficulty === "medium"
+                    ? text(language, "เรื่องส่วนตัวและกิจกรรมที่ท้าทายให้เปิดใจมากขึ้น", "More personal prompts and challenges that invite openness.")
+                    : text(language, "คำถามและคำท้าที่กล้า เปิดเผย และท้าทายขึ้น", "Bolder, more revealing questions and challenges.")}
+            </p>
           </div>
         </div>
 
@@ -209,7 +222,6 @@ export default function TruthOrDareGame({
   }
 
   const snapshot = interaction.currentCardSnapshot;
-  const isRevealed = interaction.phase === "displayed" || interaction.phase === "revealing" || interaction.phase === "pool-exhausted";
   const category = snapshot ? R4_CATEGORY_CATALOG[snapshot.mode][snapshot.pool].find((item) => item.id === snapshot.category) : null;
   const poolName = snapshot?.pool === "truth" ? text(language, "จริง · TRUTH", "TRUTH · จริง") : text(language, "กล้า · DARE", "DARE · กล้า");
   const difficultyName = difficulty === "basic" ? text(language, "พื้นฐาน", "Basic") : difficulty === "medium" ? text(language, "ปานกลาง", "Medium") : text(language, "สูง", "High");
