@@ -1,7 +1,7 @@
 # Phase R6 — G8 King's Cup Specification
 
-- **Status:** Draft implementation and content pack authored; CI passed; owner editorial review and device UAT pending
-- **Baseline:** V3.0 + V3.1 and V3 Master Safety & Editorial Standard 1.1
+- **Status:** 78 bilingual sample cards approved by the product owner on 2026-12-08; six 52-card packs aligned to the approved samples and Standard 1.2; automated QA/CI rerun pending; full editorial review and device UAT remain open
+- **Baseline:** V3.0 + V3.1 and V3 Master Safety & Editorial Standard 1.2
 - **Game:** G8 — King's Cup
 - **Branch:** `feature/v3-phase-r6-g8-kings-cup`
 - **Target:** Six versioned 52-card content packs (312 physical card records)
@@ -71,7 +71,7 @@ Each physical card has its own stable card ID, rank and suit. The four physical 
 | A | Waterfall | Group raises drinks together. Anyone choosing to drink may take at most one small, voluntary sip and may stop at any time. No sequence lock, race, chugging or waiting for another person to stop. |
 | 4 | Floor | Everyone points toward the floor or touches it only if comfortable and steady. No running, diving or sudden movement. |
 | 7 | Heaven | Raise a hand above the head. No climbing, jumping onto furniture or reaching unsafe places. |
-| 8 | Mate | Participants may choose a temporary partner by mutual agreement for this card's short paired prompt only. The app does not assign or persist a partner. |
+| 8 | Mate | Participants may choose a temporary partner in person by mutual agreement for this card's short paired prompt only. The app does not assign or persist a partner. The paired prompt is pack-specific: General uses a short friendly pair task; Adult Basic uses a flirty whisper, Adult Medium uses 10-second lap-sitting, and Adult High uses a 5-second neck-to-collarbone kiss. The four suits in each pack share the same exact Mate rule and applicable consentNote. |
 | J | Rule | The drawer proposes one harmless, short house rule. It applies only while the group remembers it, until another J or the final King. The group may reject or replace it. It cannot require alcohol, contact, disclosure, humiliation or unsafe action. |
 | Q | Question Master | The drawer becomes the temporary Question Master until the next Q. They may ask one concise group question at a time. Answering is voluntary; silence or declining has no penalty. No player identity is stored. |
 | K | King's Cup | Increment the deck-level King count. Kings 1–3 show the count and the shared-cup house-rule reminder. King 4 opens the Final King's Cup / Final Challenge screen and ends the deck. |
@@ -80,7 +80,7 @@ The Waterfall rule is deliberately a safer V3 adaptation, not a forced tradition
 
 ### 4.2 Prompt-rank archetypes — owner-confirmed for R6
 
-The following mapping provides six distinct prompt mechanics. It is a proposed R6 house-rule mapping and is subject to owner review of the sample cards.
+The following mapping provides six distinct prompt mechanics. The product owner approved the 13-rank Hybrid mapping and the 78 bilingual sample cards on 2026-12-08.
 
 | Rank | Prompt archetype | Typical content |
 |---|---|---|
@@ -95,6 +95,8 @@ The exact prompt for each prompt rank and suit must differ within that 52-card d
 
 ## 5. Difficulty contract
 
+Adult Basic / Medium / High content progression applies to the Adult-specific prompt records and the Adult Mate rule. The shared Waterfall (A), Floor (4) and Heaven (7) mechanics remain stable across General and Adult packs by design; they are core game mechanics, not General fallback cards.
+
 Difficulty changes wording intensity, social boldness and the complexity of the instruction. It never changes the card count, rank/suit identity, no-repeat rule or deck flow.
 
 ### General
@@ -103,9 +105,9 @@ Difficulty changes wording intensity, social boldness and the complexity of the 
 - **High:** bolder and more socially daring while remaining non-adult, non-humiliating and physically safe.
 
 ### Adult
-- **Basic:** clearly adult from the first card: flirtation, adult attraction, consensual kissing preferences, adult relationship experiences and light sensual choices. No General-style filler.
-- **Medium:** more direct adult secrets, intimacy preferences, sensual prompts and consensual close-contact tasks.
-- **High:** the strongest direct and specific mature wording approved for G8, including bold adult questions and consensual intimate/sensual challenges; always non-graphic and non-coercive.
+- **Basic:** Adult-specific prompts start with adult attraction, first-kiss experiences, kissing preferences, flirty whispers, seductive eye contact and adult relationship experiences. The shared A/4/7 house-rule mechanics remain the same across modes and are not fallback content; Adult-specific intensity is carried by the Adult prompt ranks and the pack-specific Mate rule.
+- **Medium:** direct bedroom and intimacy topics, including sexting, suggestive-photo experiences and privacy boundaries, adult-toy preferences, ONS/FWB, neck/ear kisses, shoulder massage and 10-second lap-sitting. Actual physical tasks use a separate activity-specific `consentNote`.
+- **High:** the strongest direct, specific and unsoftened mature G8 content. Include lap dance, French kiss, neck-to-collarbone kisses, one outer clothing layer removal, preferred positions, taking the lead/being led, orgasm preferences and private fantasies. Do not dilute Adult High into mild romance or generic party filler. Keep content non-graphic and non-coercive; contact, intimate proximity and clothing-removal actions require the separate `consentNote`.
 
 All Adult content is behind the explicit 20+ confirmation. Adult difficulty does not weaken consent, privacy or physical-safety requirements.
 
@@ -122,7 +124,7 @@ All Adult content is behind the explicit 20+ confirmation. Adult difficulty does
 
 ## 7. Editorial, alcohol and safety constraints
 
-Apply Standard 1.1 and the G8 section of `docs/product/game-specific-editorial-rules.md`.
+Apply Standard 1.2 and the G8 section of `docs/product/game-specific-editorial-rules.md`.
 
 - Thai is natural, concise party language; never use `คุณ`, polite ending particles (`ครับ`, `ค่ะ`, `คะ`) or unnecessary softening.
 - English must be idiomatic and equivalent in meaning, intensity, target and safety conditions.
@@ -141,8 +143,8 @@ Apply Standard 1.1 and the G8 section of `docs/product/game-specific-editorial-r
 ## 8. Acceptance gates
 
 The R6 implementation cannot be marked Ready or merged until:
-- The product owner approves the proposed rank archetypes, all six sample decks and the complete content matrix.
-- The six 52-card packs pass structural validation and semantic near-duplicate review.
+- [x] Product owner approved the Hybrid rank archetypes and 78 bilingual sample cards on 2026-12-08. The approved examples are the editorial baseline for the full registry.
+- The six 52-card packs pass structural validation, bilingual editorial review and semantic near-duplicate review.
 - General / Adult isolation, 20+ gate, suit uniqueness, core-rank reuse, King tally, final King and no-repeat tests pass.
 - Typecheck and Production Build pass.
 - Windows Chrome and iPhone Safari portrait / landscape UAT pass.
