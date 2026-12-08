@@ -104,7 +104,7 @@ export function validateR3PromptRegistry(records: R3PromptRecord[] = R3_PROMPTS)
   const expectedCounts = new Map<string, number>();
 
   const normalize = (value: string): string =>
-    value.normalize("NFKC").replace(/\\s+/g, " ").trim().toLocaleLowerCase("en-US");
+    value.normalize("NFKC").replace(/\s+/g, " ").trim().toLocaleLowerCase("en-US");
 
   for (const item of records) {
     if (seenIds.has(item.id)) errors.push("Duplicate ID: " + item.id);
