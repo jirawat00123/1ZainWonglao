@@ -84,13 +84,13 @@ Target: Adult subject matter from the first card: adult attraction, flirting, ki
 
 | Sample card | Rank / archetype | Thai instruction | English instruction | consentNote (TH / EN) |
 |---|---|---|---|---|
-| A-B-A♠ | A — Waterfall | ยกแก้วพร้อมกัน แล้วส่งสายตายั่วยวนให้คนที่เลือก 3 วินาที ใครเลือกดื่มจิบเล็กน้อยได้หนึ่งจิบ | Raise your drinks together, then give someone you choose a seductive look for 3 seconds. Anyone choosing to drink may take one small sip. | — |
+| A-B-A♠ | A — Waterfall | ยกแก้วพร้อมกัน ใครเลือกดื่มจิบเล็กน้อยได้หนึ่งจิบ | Raise your drinks together. Anyone choosing to drink may take one small sip. | — |
 | A-B-2♠ | 2 — Secret Question | จูบแรกเกิดขึ้นที่ไหน และจำความรู้สึกตอนนั้นได้ไหม? | Where was your first kiss, and do you remember how it felt? | — |
 | A-B-3♠ | 3 — Quick Dare | จูบแก้มคนทางขวา 3 วินาที | Kiss the person on your right on the cheek for 3 seconds. | ทุกคนที่ร่วมกิจกรรมต้องยินยอมอย่างชัดเจนก่อนเริ่ม และถอนความยินยอมได้ทุกเมื่อ หากมีใครไม่แน่ใจหรือบอกให้หยุด ต้องหยุดทันที / Everyone involved must affirmatively agree before it starts and may withdraw consent at any time. Stop immediately if anyone is unsure or says stop. |
-| A-B-4♠ | 4 — Floor | ชี้พื้นถ้าเคยมีจูบแรกในงานปาร์ตี้ | Point down if your first kiss happened at a party. | — |
+| A-B-4♠ | 4 — Floor | ชี้พื้นหรือแตะพื้นจากที่นั่ง | Point to or touch the floor from your seat. | — |
 | A-B-5♠ | 5 — Categories | ไล่ชื่อสเปกคนที่ทำให้ใจเต้น คนละหนึ่งอย่าง | Take turns naming one trait that makes someone attractive. | — |
 | A-B-6♠ | 6 — This-or-That | จูบหน้าผากหรือจูบแก้ม? | A forehead kiss or a cheek kiss? | — |
-| A-B-7♠ | 7 — Heaven | ชูมือเหนือศีรษะถ้าเคยแอบจูบใคร | Raise a hand overhead if you've ever kissed someone in secret. | — |
+| A-B-7♠ | 7 — Heaven | ชูมือเหนือศีรษะค้างไว้ 2 วินาที | Raise a hand overhead and hold it for 2 seconds. | — |
 | A-B-8♠ | 8 — Mate | จับคู่เล่นชั่วคราว แล้วกระซิบมุกจีบข้างหูหนึ่งประโยค | Pair up temporarily and whisper one flirty line by your partner's ear. | — |
 | A-B-9♠ | 9 — Word Chain | ต่อคำจาก “จูบแรก” คนละหนึ่งคำ | Build a word chain starting with “first kiss.” | — |
 | A-B-10♠ | 10 — Group Challenge | ส่งสายตายั่วยวนให้คนทางซ้าย 3 วินาที | Give the person on your left a seductive look for 3 seconds. | — |
@@ -104,12 +104,12 @@ Target: Direct bedroom and intimacy themes: neck/ear kisses, massage, lap-sittin
 
 | Sample card | Rank / archetype | Thai instruction | English instruction | consentNote (TH / EN) |
 |---|---|---|---|---|
-| A-M-A♠ | A — Waterfall | ยกแก้วพร้อมกัน แล้วกระซิบมุกจีบติดเรตให้คนที่เลือกหนึ่งประโยค ใครเลือกดื่มจิบเล็กน้อยได้หนึ่งจิบ | Raise your drinks together, then whisper one spicy flirty line to someone you choose. Anyone choosing to drink may take one small sip. | — |
+| A-M-A♠ | A — Waterfall | ยกแก้วพร้อมกัน ใครเลือกดื่มจิบเล็กน้อยได้หนึ่งจิบ | Raise your drinks together. Anyone choosing to drink may take one small sip. | — |
 | A-M-2♠ | 2 — Secret Question | เคยส่ง Sexting แบบไหนที่ทำให้ใจเต้นแรงที่สุด? | What kind of sexting has made your heart race the most? | — |
 | A-M-3♠ | 3 — Quick Dare | จูบซอกคอคนทางขวา 5 วินาที | Kiss the person on your right along the neck for 5 seconds. | ทุกคนที่ร่วมกิจกรรมต้องยินยอมอย่างชัดเจนก่อนเริ่ม และถอนความยินยอมได้ทุกเมื่อ หากมีใครไม่แน่ใจหรือบอกให้หยุด ต้องหยุดทันที / Everyone involved must affirmatively agree before it starts and may withdraw consent at any time. Stop immediately if anyone is unsure or says stop. |
 | A-M-4♠ | 4 — Floor | แตะพื้นถ้าเคยส่ง Sexting หรือรูปวาบหวิว | Touch the floor if you've ever sent sexts or suggestive photos. | — |
 | A-M-5♠ | 5 — Categories | ไล่ชื่อของเล่นผู้ใหญ่ที่รู้จัก คนละหนึ่งอย่าง | Take turns naming an adult toy you know. | — |
-| A-M-6♠ | 6 — This-or-That | เลือกอย่างเดียว: นวดไหล่คนทางซ้าย 10 วินาที หรือให้คนทางซ้ายนวดไหล่ 10 วินาที | Choose one: give the person on your left a 10-second shoulder massage or receive one from them. | ทุกคนที่ร่วมกิจกรรมต้องยินยอมอย่างชัดเจนก่อนเริ่ม และถอนความยินยอมได้ทุกเมื่อ หากมีใครไม่แน่ใจหรือบอกให้หยุด ต้องหยุดทันที / Everyone involved must affirmatively agree before it starts and may withdraw consent at any time. Stop immediately if anyone is unsure or says stop. |
+| A-M-6♠ | 6 — This-or-That | ชอบนวดไหล่ 10 วินาที หรือนั่งตัก 10 วินาทีมากกว่า? | Which do you prefer: a 10-second shoulder massage or 10 seconds sitting on someone's lap? | — |
 | A-M-7♠ | 7 — Heaven | ชูมือเหนือศีรษะถ้าเคยใช้ของเล่นผู้ใหญ่ | Raise a hand overhead if you've ever used an adult toy. | — |
 | A-M-8♠ | 8 — Mate | นั่งตักคนทางซ้าย 10 วินาที | Sit on the person on your left's lap for 10 seconds. | ทุกคนที่ร่วมกิจกรรมต้องยินยอมอย่างชัดเจนก่อนเริ่ม และถอนความยินยอมได้ทุกเมื่อ หากมีใครไม่แน่ใจหรือบอกให้หยุด ต้องหยุดทันที / Everyone involved must affirmatively agree before it starts and may withdraw consent at any time. Stop immediately if anyone is unsure or says stop. |
 | A-M-9♠ | 9 — Word Chain | ต่อคำจาก “ONS / FWB” คนละหนึ่งคำหรือวลี | Build a word or phrase chain starting with “ONS / FWB.” | — |
@@ -124,7 +124,7 @@ Target: Strongest direct, specific and mature G8 wording: lap dance, French kiss
 
 | Sample card | Rank / archetype | Thai instruction | English instruction | consentNote (TH / EN) |
 |---|---|---|---|---|
-| A-H-A♠ | A — Waterfall | ยกแก้วพร้อมกัน แล้วบอกคนที่เลือกว่าจูบแบบไหนทำให้ใจเต้นแรงที่สุด ใครเลือกดื่มจิบเล็กน้อยได้หนึ่งจิบ | Raise your drinks together, then tell someone you choose which kind of kiss excites you most. Anyone choosing to drink may take one small sip. | — |
+| A-H-A♠ | A — Waterfall | ยกแก้วพร้อมกัน ใครเลือกดื่มจิบเล็กน้อยได้หนึ่งจิบ | Raise your drinks together. Anyone choosing to drink may take one small sip. | — |
 | A-H-2♠ | 2 — Secret Question | บนเตียงชอบเป็นฝ่ายรุกหรือรับมากกว่า? ท่าไหนทำให้ถึงจุดสุดยอดได้ง่ายที่สุด? | In bed, do you prefer taking the lead or being led? Which position makes it easiest for you to climax? | — |
 | A-H-3♠ | 3 — Quick Dare | เต้น Lap Dance บนตัก 10–15 วินาที | Give a 10–15 second lap dance. | ทุกคนที่ร่วมกิจกรรมต้องยินยอมอย่างชัดเจนก่อนเริ่ม และถอนความยินยอมได้ทุกเมื่อ หากมีใครไม่แน่ใจหรือบอกให้หยุด ต้องหยุดทันที / Everyone involved must affirmatively agree before it starts and may withdraw consent at any time. Stop immediately if anyone is unsure or says stop. |
 | A-H-4♠ | 4 — Floor | แตะพื้นถ้าเคยลองท่าใหม่บนเตียง | Touch the floor if you've ever tried a new position in bed. | — |
