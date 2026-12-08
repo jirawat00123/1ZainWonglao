@@ -348,6 +348,9 @@ export function normalizeR6GameState(game: GameSessionState): GameSessionState {
   if (!historyIsValid || !finalStateIsValid || !completeStateIsValid || !emptyStateIsValid) return resetState();
 
   const finalKingPending = phase === "revealing" && derivedKingCount === 4 && currentCard?.rank === "K";
+  const normalizedPhase: R6Phase = derivedKingCount === 4 && currentCard?.rank === "K" && phase === "card-revealed"
+    ? "final-king"
+    : phase;
   const currentSnapshot = currentCard ? {
     cardId: currentCard.cardId,
     packId: currentCard.packId,
@@ -375,7 +378,7 @@ export function normalizeR6GameState(game: GameSessionState): GameSessionState {
       kind: "kings-cup",
       contentPackVersion: R6_CONTENT_PACK_VERSION,
       mode,
-      phase,
+      phase: normalizedPhase,
       deckOrder,
       drawnCardIds,
       currentCardId,
