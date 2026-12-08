@@ -77,7 +77,7 @@
 - [ ] G2: statements use the approved "I have never..." form; no response tracking or forced disclosure.
 - [ ] G3: prompts remain group-facing; no in-app vote/name/result collection or humiliation.
 - [ ] G4: Truth/Dare pools and histories are independent; Adult Basic is adult from the first record; Adult Medium / High match the revised bedroom, touch, kissing, massage, sexting and adult-toy progression; General Dare has no footer; only qualifying Adult Dare contact/intimate-touch/clothing-removal tasks have one concise consent note.
-- [ ] G8: the 52-card model remains intact; optional drink rules are moderate; physical/intimate tasks include the required consent reminder.
+- [ ] G8: each mode/difficulty pack contains exactly 52 physical cards with 13 ranks × four suits; A/4/7/8/J/Q/K reuse the declared core rule across suits; 2/3/5/6/9/10 have four distinct suit-specific prompts each; General and Adult remain isolated; Adult is blocked until every participant confirms 20+; Adult Basic is unmistakably adult, Medium and High follow the approved directness ladder; concise main instructions keep consent wording only in separate `consentNote` fields for contact/intimate-touch/lap-dance/clothing-removal cards; clothing removal is one outer layer only; the fourth King ends the deck; King's Cup and Final Challenge are equally presented; optional drinking stays modest and never compulsory.
 - [ ] G9: Couples is a dedicated relationship context/content pool; General/Adult remain separate; it stays conversation-focused.
 - [ ] Future games: a game-specific editorial section and QA cases are approved before content authoring.
 
