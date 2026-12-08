@@ -483,8 +483,8 @@ export function validateR6Content(): { valid: boolean; errors: string[]; packCou
         }
       }
       const contactAction = card.mode === "adult"
-        && (card.archetype === "quick-dare" || card.archetype === "group-challenge" || card.archetype === "mate")
-        && /จูบ|นวด|นั่งตัก|กอดแนบชิด|ถอดเสื้อ|เต้นยั่วยวนใกล้ชิด/u.test(card.instruction.th);
+        && /จูบ(?:แก้มคน|ซอกคอคน|ซอกคอลงมา|ใบหูคน|หลังมือคน|ปากแบบ|ไล่จาก)|นวดไหล่คน|นั่งตัก|กอดแนบชิด|ถอดเสื้อ|Lap Dance|เต้นยั่วยวนใกล้ชิด/iu.test(card.instruction.th);
+
       if (contactAction && !card.consentNote) errors.push(card.cardId + " contact/intimate action requires a separate consentNote.");
       if (card.rank !== "K" && card.finalChallenge) errors.push(card.cardId + " has a Final Challenge outside the King rank.");
       if (card.rank === "K" && !card.finalChallenge) errors.push(card.cardId + " is missing the pack Final Challenge.");
