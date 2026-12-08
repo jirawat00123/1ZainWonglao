@@ -101,6 +101,12 @@ test("18+ records require both Adult 20+ and separate category acknowledgement",
     adultModeAcknowledged: true,
     adult18PlusAcknowledged: false
   })), []);
+  assert.deepEqual(getR7EligibleRecords(selection({
+    mode: "adult",
+    selectedCategories: [...R7_CATEGORY_CATALOG.adult.filter((item) => item.id !== id).slice(0, 2).map((item) => item.id), id],
+    adultModeAcknowledged: true,
+    adult18PlusAcknowledged: false
+  })), []);
 
   const unlocked = getR7EligibleRecords(selection({
     mode: "adult",
