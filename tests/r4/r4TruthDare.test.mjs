@@ -15,7 +15,7 @@ const compiledFiles = new Set();
 
 function resolveImportedSource(importer, specifier) {
   const requested = resolve(dirname(importer), specifier);
-  const withoutJsExtension = requested.replace(/\\.(?:mjs|cjs|js)$/u, "");
+  const withoutJsExtension = requested.replace(/\.(?:mjs|cjs|js)$/u, "");
   const candidates = [
     requested,
     `${withoutJsExtension}.ts`,
@@ -23,7 +23,7 @@ function resolveImportedSource(importer, specifier) {
     `${withoutJsExtension}.js`,
     join(withoutJsExtension, "index.ts")
   ];
-  return candidates.find((candidate) => existsSync(candidate) && /\\.tsx?$/u.test(candidate)) ?? null;
+  return candidates.find((candidate) => existsSync(candidate) && /\.tsx?$/u.test(candidate)) ?? null;
 }
 
 function compileTypeScript(sourcePath) {
@@ -32,7 +32,7 @@ function compileTypeScript(sourcePath) {
     throw new Error(`Test compiler refused to read outside the repository: ${absoluteSource}`);
   }
 
-  const outputRelative = relative(projectRoot, absoluteSource).replace(/\\.tsx?$/u, ".js");
+  const outputRelative = relative(projectRoot, absoluteSource).replace(/\.tsx?$/u, ".js");
   const outputPath = join(buildRoot, outputRelative);
   if (compiledFiles.has(absoluteSource)) return outputPath;
   compiledFiles.add(absoluteSource);
@@ -58,7 +58,7 @@ function compileTypeScript(sourcePath) {
   writeFileSync(outputPath, result.outputText, "utf8");
 
   // Compile the relative TypeScript dependencies used by the emitted CommonJS modules.
-  const imports = [...result.outputText.matchAll(/require\\(["']([^"']+)["']\\)/gu)];
+  const imports = [...result.outputText.matchAll(/require\(["']([^"']+)["']\)/gu)];
   for (const match of imports) {
     const specifier = match[1];
     if (!specifier || !specifier.startsWith(".")) continue;
