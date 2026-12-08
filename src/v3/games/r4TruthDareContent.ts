@@ -4,7 +4,7 @@ import { ADULT_TRUTH_CONTENT } from "./content/r4/adultTruthContent";
 import { GENERAL_DARE_CONTENT } from "./content/r4/generalDareContent";
 import { ADULT_DARE_CONTENT } from "./content/r4/adultDareContent";
 
-export const R4_CONTENT_PACK_VERSION = 1;
+export const R4_CONTENT_PACK_VERSION = 2;
 
 export const R4_TRUTH_OR_DARE_CONTENT: R4ContentRecord[] = [
   ...GENERAL_TRUTH_CONTENT,
@@ -85,6 +85,14 @@ export function validateR4TruthDareContent(records: R4ContentRecord[] = R4_TRUTH
     categoryCounts.set(categoryKey, (categoryCounts.get(categoryKey) || 0) + 1);
 
     let textKey: string;
+    const thaiFields = record.pool === "truth"
+      ? [record.prompt.th]
+      : [record.title.th, record.instruction.th, ...(record.consentNote ? [record.consentNote.th] : [])];
+    for (const localizedThai of thaiFields) {
+      if (localizedThai.includes("คุณ")) errors.push(`Thai content must not use the second-person pronoun "คุณ": ${record.id}`);
+      if (/(ครับ|ค่ะ|คะ|จ้า|จ๊ะ)/u.test(localizedThai)) errors.push(`Remove Thai polite ending particles from content: ${record.id}`);
+    }
+
     if (record.pool === "truth") {
       if (!record.prompt.th.trim() || !record.prompt.en.trim()) errors.push(`Empty Truth localization: ${record.id}`);
       textKey = `${record.mode}:truth:${normalizeText(record.prompt.th)}|${normalizeText(record.prompt.en)}`;
@@ -98,7 +106,7 @@ export function validateR4TruthDareContent(records: R4ContentRecord[] = R4_TRUTH
     if (exactTextSet.has(textKey)) errors.push(`Duplicate localized text in the same mode/pool: ${record.id}`);
     exactTextSet.add(textKey);
 
-    if (record.pool === "dare" && record.consentNote && record.mode !== "adult") {
+    if (record.consentNote && !(record.mode === "adult" && record.pool === "dare")) {
       errors.push(`consentNote is only allowed on Adult Dare: ${record.id}`);
     }
   }
