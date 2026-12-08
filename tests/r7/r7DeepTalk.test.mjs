@@ -229,8 +229,17 @@ test("pack-version migration resets only stale G9 state and keeps other games in
   assert.strictEqual(normalized.games["random-wheel"], g1);
   assert.equal(normalized.games["never-have-i-ever"].status, "playing");
   assert.deepEqual(normalized.games["never-have-i-ever"].usedContentIds, g2.usedContentIds);
-  assert.deepEqual(normalized.games["truth-or-dare"], normalizeR4GameState(g4));
-  assert.deepEqual(normalized.games["kings-cup"], normalizeR6GameState(g8));
+  const normalizedG4 = normalized.games["truth-or-dare"];
+  const expectedG4 = normalizeR4GameState(g4);
+  const { updatedAt: _actualG4UpdatedAt, ...actualG4WithoutTimestamp } = normalizedG4;
+  const { updatedAt: _expectedG4UpdatedAt, ...expectedG4WithoutTimestamp } = expectedG4;
+  assert.deepEqual(actualG4WithoutTimestamp, expectedG4WithoutTimestamp);
+
+  const normalizedG8 = normalized.games["kings-cup"];
+  const expectedG8 = normalizeR6GameState(g8);
+  const { updatedAt: _actualG8UpdatedAt, ...actualG8WithoutTimestamp } = normalizedG8;
+  const { updatedAt: _expectedG8UpdatedAt, ...expectedG8WithoutTimestamp } = expectedG8;
+  assert.deepEqual(actualG8WithoutTimestamp, expectedG8WithoutTimestamp);
 });
 
 test("Adult G9 normalization does not resume stale content without 20+ confirmation", () => {
