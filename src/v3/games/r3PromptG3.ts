@@ -394,7 +394,7 @@ export const G3_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ใครมีโอกาสมากที่สุดที่จะเคยมี FWB กับเพื่อนสนิท","Who is most likely to have FWB with a close friend?"],
     ["ใครมีโอกาสมากที่สุดที่จะยอมรับว่าเคยนอนกับคนที่ไม่ควรนอนด้วย","Who is most likely to admit they've slept with someone they shouldn't have?"],
     ["ใครมีโอกาสมากที่สุดที่จะมีเซ็กซ์กับคนสองคนช่วงเดียวกัน","Who is most likely to have slept with two people during the same period?"],
-    ["ใครมีโอกาสมากที่สุดที่จะกล้าบอกจำนวน ONS ของตัวเองกลางวง","Who is most likely to reveal their one-night-stand count to the group?"],
+    ["ใครมีโอกาสมากที่สุดที่จะเก็บรายชื่อคนที่เคย Hook Up ไว้ในมือถือ","Who is most likely to keep a list of past hookups on their phone?"],
     ["ใครมีโอกาสมากที่สุดที่จะกลับไปหา FWB ทั้งที่ตั้งใจจะเลิก","Who is most likely to return to an FWB after saying it's over?"],
     ["ใครมีโอกาสมากที่สุดที่จะเคยแอบแซ่บกับคนในวงนี้ถ้ามีโอกาส","Who is most likely to hook up with someone in this group if they got the chance?"]
   ]},
