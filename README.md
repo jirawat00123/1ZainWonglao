@@ -55,7 +55,7 @@ Phase R4 is in progress on `feature/v3-phase-r4-g4-truth-or-dare`. The product o
 
 ## Safety & Editorial Standards
 
-The owner-approved V3 Master Safety & Editorial Standard 1.0 is maintained in three levels:
+The owner-approved V3 Master Safety & Editorial Standard 1.1 is maintained in three levels:
 
 1. Master rules: `docs/product/master-safety-rules-and-editorial-specification.md`
 2. Game-specific rules for G1, G2, G3, G4, G8 and G9: `docs/product/game-specific-editorial-rules.md`
