@@ -129,7 +129,7 @@ Target: Strongest direct, specific and mature G8 wording: lap dance, French kiss
 | A-H-3♠ | 3 — Quick Dare | เต้น Lap Dance บนตัก 10–15 วินาที | Give a 10–15 second lap dance. | ทุกคนที่ร่วมกิจกรรมต้องตกลงกับการเต้นและระยะใกล้ชิดก่อน เริ่มแล้วหยุดได้ทุกเมื่อ / Everyone involved must agree to the dance and close proximity first; anyone may stop at any time. |
 | A-H-4♠ | 4 — Floor | ชี้พื้นหรือแตะพื้นจากที่นั่ง | Point to or touch the floor from your seat. | — |
 | A-H-5♠ | 5 — Categories | ไล่ชื่อแฟนตาซีหรือรสนิยมบนเตียงที่คุยกันได้ คนละหนึ่งอย่าง | Take turns naming one bedroom fantasy or preference you are comfortable discussing. | — |
-| A-H-6♠ | 6 — This-or-That | ชอบเป็นฝ่ายเริ่มเกมบนเตียง หรือให้อีกฝ่ายเป็นคนคุมจังหวะ? | Do you prefer initiating in bed or letting the other person set the pace? | — |
+| A-H-6♠ | 6 — This-or-That | ถอดเสื้อคลุมชั้นนอกหนึ่งชิ้น หรือโพสท่ายั่วยวน 10 วินาที | Remove one outer clothing layer or strike a seductive pose for 10 seconds. | ทุกคนที่ร่วมกิจกรรมต้องตกลงกับกิจกรรมนี้ก่อน และหยุดได้ทุกเมื่อ ห้ามถอดชุดชั้นในหรือเปิดเผยร่างกายในที่สาธารณะ / Everyone involved must agree first and may stop at any time. No underwear removal or public exposure. |
 | A-H-7♠ | 7 — Heaven | ชูมือเหนือศีรษะค้างไว้ 4 วินาที | Raise a hand overhead and hold it for 4 seconds. | — |
 | A-H-8♠ | 8 — Mate | เลือกคู่เล่นชั่วคราว แล้วสบตากันใกล้ ๆ 5 วินาที | Choose a temporary partner and hold close eye contact for 5 seconds. | — |
 | A-H-9♠ | 9 — Word Chain | ต่อคำจาก “ท่าโปรด” คนละหนึ่งคำ | Build a word chain starting with “favorite position.” | — |
