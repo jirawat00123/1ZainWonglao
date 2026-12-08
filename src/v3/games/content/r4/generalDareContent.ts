@@ -1387,12 +1387,12 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "party-challenges",
     "title": {
-      "th": "จิบหรือพัก",
-      "en": "Sip or Pause"
+      "th": "ชนแก้วแบบไม่ต้องจิบ",
+      "en": "Toast Without Sipping"
     },
     "instruction": {
-      "th": "เลือกจิบเครื่องดื่มที่คุณสบายใจหนึ่งครั้ง ดื่มน้ำ หรือพักก็ได้",
-      "en": "Take one sip of a drink you're comfortable with, have water, or simply pause."
+      "th": "ยกแก้วเครื่องดื่มที่คุณเลือกแล้วกล่าวคำอวยพรสั้น ๆ โดยไม่ต้องจิบ",
+      "en": "Raise a drink of your choice and give a short toast without taking a sip."
     }
   },
   {
