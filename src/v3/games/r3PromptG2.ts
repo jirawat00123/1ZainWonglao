@@ -343,7 +343,7 @@ export const G2_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ฉันไม่เคยมี ONS มากกว่าหนึ่งครั้งในเดือนเดียว","I've never had more than one one-night stand in the same month."],
     ["ฉันไม่เคยมีเซ็กซ์กับแฟนเก่าทั้งที่อีกฝ่ายมีแฟนใหม่แล้ว","I've never slept with an ex who was already seeing someone else."],
     ["ฉันไม่เคยมี FWB กับคนที่อยู่ในแก๊งเพื่อนเดียวกัน","I've never had a friends-with-benefits setup with someone in my own friend group."],
-    ["ฉันไม่เคยมีเซ็กซ์กับคนที่เพิ่งเจอกันในคืนนั้น","I've never had sex with someone I met that same night."],
+    ["ฉันไม่เคยมีเซ็กซ์กับแฟนเก่าหลังบังเอิญเจอกันในปาร์ตี้","I've never hooked up with an ex after running into them at a party."],
     ["ฉันไม่เคยแอบมีอะไรกับคนคุยเก่าตอนเดินทางด้วยกัน","I've never secretly hooked up with an old fling while travelling together."],
     ["ฉันไม่เคยมีความสัมพันธ์แบบไม่ผูกมัดกับหลายคนในช่วงเดียวกัน","I've never had casual no-strings-attached flings with several people at once."],
     ["ฉันไม่เคยมีเซ็กซ์กับคนที่เคยเป็นเพื่อนสนิทของแฟนเก่า","I've never slept with someone who used to be my ex's close friend."],
