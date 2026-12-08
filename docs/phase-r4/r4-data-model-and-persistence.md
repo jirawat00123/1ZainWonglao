@@ -111,4 +111,4 @@ Use the existing `usedContentByPool` arrays for independent no-repeat histories.
 
 ## 6. Content-pack version
 
-Use an explicit G4 R4 content-pack version (initial value 1). Increment it when a future release changes prompt IDs / category membership incompatibly. A pack update must reset only G4's stale state as defined above.
+Use an explicit G4 R4 content-pack version. The current authored pack is version 2 (version 1 was the initial 600-record pack before the Adult intensity / Thai editorial amendment on 2026-12-08). Increment it when a future release changes prompt IDs / category membership incompatibly. A pack update must reset only G4's stale state as defined above.
