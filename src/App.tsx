@@ -979,7 +979,7 @@ function App() {
                             const selected = currentGameState.selectedCategories.includes(category.id);
                             return (
                               <button key={category.id} type="button"
-                                className={\`r3-category-option \${selected ? "selected" : ""}\`}
+                                className={"r3-category-option " + (selected ? "selected" : "")}
                                 aria-pressed={selected}
                                 onClick={() => toggleR3Category(category.id)}>
                                 <span>{category.icon}</span>
