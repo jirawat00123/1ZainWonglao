@@ -390,7 +390,7 @@ export const G2_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ฉันไม่เคยมีเซ็กซ์ในห้องพักโรงแรมหลังปาร์ตี้","I've never had sex in a hotel room after a party."],
     ["ฉันไม่เคยหนีออกจากงานไปมีอะไรกับคนที่แอบเล็งไว้","I've never slipped out of a party to hook up with someone I'd had my eye on."],
     ["ฉันไม่เคยมีเซ็กซ์ในรถระหว่างกลับจากปาร์ตี้","I've never had sex in a car on the way back from a party."],
-    ["ฉันไม่เคยมี ONS กับคนที่เจอในผับ","I've never had a one-night stand with someone I met at a club."],
+    ["ฉันไม่เคยมีเซ็กซ์กับดีเจหรือบาร์เทนเดอร์หลังร้านปิด","I've never hooked up with a DJ or bartender after closing time."],
     ["ฉันไม่เคยเล่นเกมถอดเสื้อผ้าจนเหลือแต่ชุดชั้นใน","I've never played a stripping game until I was left in my underwear."],
     ["ฉันไม่เคยมีเซ็กซ์ในบ้านเพื่อนระหว่างงานปาร์ตี้","I've never hooked up at a friend's place during a party."],
     ["ฉันไม่เคยจบปาร์ตี้ด้วยการตื่นขึ้นมาข้างคนที่เพิ่งเจอ","I've never ended a party by waking up next to someone I had just met."]
