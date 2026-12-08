@@ -12,7 +12,7 @@ The 600 bilingual records are now authored on the R4 feature branch and exported
 - `src/v3/games/content/r4/generalDareContent.ts` — 150 records
 - `src/v3/games/content/r4/adultTruthContent.ts` — 150 records
 - `src/v3/games/content/r4/adultDareContent.ts` — 150 records
-- `src/v3/games/r4TruthDareContent.ts` — versioned aggregate export and reusable structural validator (`R4_CONTENT_PACK_VERSION = 1`)
+- `src/v3/games/r4TruthDareContent.ts` — versioned aggregate export and reusable structural validator (`R4_CONTENT_PACK_VERSION = 2`)
 
 Read-back structural QA against the committed source files: **PASS**.
 
@@ -22,7 +22,8 @@ Read-back structural QA against the committed source files: **PASS**.
 - General categories contain 8 or 9 records per difficulty and exactly 25 records per category across Basic / Medium / High.
 - 600 globally unique IDs; no exact normalized localized prompt duplicates within the same mode/type.
 - No empty Thai / English fields; no non-positive duration values.
-- No misplaced `consentNote`; General Dare has zero notes. Adult Dare currently has 41 records with a note, restricted to physical-contact / intimate-touch / clothing-removal tasks.
+- No Thai content uses “คุณ” or polite ending particles; unnecessary softening words have been removed from Adult Dare instructions.
+- No misplaced `consentNote`; General Dare has zero notes. Adult Dare currently has 57 records with a note, restricted to direct contact / intimate-touch / lap-dance / clothing-removal tasks.
 
 This is structural QA, not final editorial acceptance. Semantic variety, category fit, nuance between difficulty levels, natural Thai / English, and the full safety checklist still require a complete human review and product-owner approval. The one-off similarity screen is advisory and does not certify the absence of semantic near-duplicates. Typecheck / Production Build CI must also pass on the latest PR head.
 
@@ -156,14 +157,14 @@ Required fields:
 
 ### Adult High Truth
 
-- TH: `จุดไหนบนร่างกายที่ทำให้คุณเสียวที่สุดเวลาโดนสัมผัส?`
+- TH: `จุดไหนบนร่างกายที่ไวต่อสัมผัสที่สุด และชอบให้สัมผัสแบบไหน?`
 - EN: `What's your most sensitive erogenous zone when touched?`
 
 ### Adult High Dare — contact note separated from the main command
 
 - TH instruction: `จูบซอกคอคนทางขวา 10 วินาที`
 - EN instruction: `Kiss the person on your right on the neck for 10 seconds.`
-- TH consent note: `ทุกฝ่ายต้องยินยอมก่อนเริ่ม และหยุดได้ทันที`
+- TH consent note: `ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที`
 - EN consent note: `Everyone involved must agree, and the activity can stop at any time.`
 
 ## 7. ID and validation convention
