@@ -5,6 +5,7 @@ import {
   type DeepTalkInteraction, type R7Context, type R7Mode
 } from "../../v3/games/r7DeepTalkTypes";
 import { getR7EligibleRecords } from "../../v3/games/r7DeepTalkEngine";
+import { getR7DeepTalkRecord } from "../../v3/games/r7DeepTalkContent";
 import "./DeepTalkGame.css";
 
 interface DeepTalkGameProps {
@@ -23,7 +24,6 @@ interface DeepTalkGameProps {
   onDifficultyChange: (difficulty: Difficulty) => void;
   onDepthChange: (depth: DeepTalkInteraction["depth"]) => void;
   onCategoriesChange: (categories: string[]) => void;
-  onAdult18PlusAcknowledged: (acknowledged: boolean) => void;
   onStart: () => void;
   onDrawNext: () => void;
   onRestartCycle: () => void;
@@ -36,12 +36,13 @@ export default function DeepTalkGame({
   language, difficulty, interaction, selectedCategories, adultModeAcknowledged,
   currentContentId, currentContentSnapshot, usedContentIds, cycleNumber, isPlaying,
   onModeRequest, onContextChange, onDifficultyChange, onDepthChange,
-  onCategoriesChange, onAdult18PlusAcknowledged, onStart, onDrawNext, onRestartCycle, onExit
+  onCategoriesChange, onStart, onDrawNext, onRestartCycle, onExit
 }: DeepTalkGameProps) {
   const [confirm18PlusOpen, setConfirm18PlusOpen] = useState(false);
   const categories = R7_CATEGORY_CATALOG[interaction.mode];
   const adult18PlusId = "g9-adult-18-plus";
   const has18Plus = interaction.mode === "adult" && selectedCategories.includes(adult18PlusId);
+  const displayedCategoryId = currentContentId ? getR7DeepTalkRecord(currentContentId)?.categoryId : undefined;
 
   const eligible = useMemo(() => getR7EligibleRecords({
     mode: interaction.mode,
@@ -67,7 +68,6 @@ export default function DeepTalkGame({
     }
     const next = selected ? selectedCategories.filter((id) => id !== categoryId) : [...selectedCategories, categoryId];
     onCategoriesChange(next);
-    if (categoryId === adult18PlusId && selected) onAdult18PlusAcknowledged(false);
   }
 
   if (isPlaying) {
@@ -96,7 +96,7 @@ export default function DeepTalkGame({
             <>
               <span className="eyebrow">{t(language, "คำถามชวนคุย", "DEEP TALK PROMPT")}</span>
               <h2>{currentContentSnapshot[language]}</h2>
-              <small>{categories.find((item) => item.id === selectedCategories.find((id) => id === categories.find((cat) => cat.id === id)?.id))?.label[language] ?? t(language, "บทสนทนา", "Conversation")}</small>
+              <small>{categories.find((item) => item.id === displayedCategoryId)?.label[language] ?? t(language, "บทสนทนา", "Conversation")}</small>
             </>
           ) : (
             <>
@@ -216,7 +216,6 @@ export default function DeepTalkGame({
             <div className="r7-actions">
               <button className="button subtle" onClick={() => setConfirm18PlusOpen(false)}>{t(language, "ยกเลิก", "Cancel")}</button>
               <button className="button primary" onClick={() => {
-                onAdult18PlusAcknowledged(true);
                 onCategoriesChange([...selectedCategories, adult18PlusId]);
                 setConfirm18PlusOpen(false);
               }}>{t(language, "ยืนยันเปิดหมวด", "Confirm category")}</button>
