@@ -5,7 +5,7 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { tmpdir } from "node:os";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import ts from "typescript";
+import * as ts from "typescript";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const buildRoot = mkdtempSync(join(tmpdir(), "1zw-r4-unit-tests-"));
