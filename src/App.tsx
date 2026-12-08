@@ -527,9 +527,11 @@ function App() {
   function updateR4Setup(patch: Partial<TruthOrDareInteraction> & { adultModeAcknowledged?: boolean }): void {
     if (!session || selectedGameId !== "truth-or-dare") return;
     const current = session.games["truth-or-dare"];
-    if (!current || current.interaction.kind !== "truth-or-dare" || current.status === "playing") return;
+    if (!current || current.interaction.kind !== "truth-or-dare") return;
     const { adultModeAcknowledged, ...interactionPatch } = patch;
-    const isSafetyAcknowledgementOnly = adultModeAcknowledged === true && Object.keys(interactionPatch).length === 0;
+    const patchKeys = Object.keys(interactionPatch);
+    const isSafetyAcknowledgementOnly = adultModeAcknowledged === true
+      && (patchKeys.length === 0 || patchKeys.length === 1 && interactionPatch.mode === current.interaction.mode);
     if (current.status === "playing" && !isSafetyAcknowledgementOnly) return;
     const nextState: GameSessionState = {
       ...current,
