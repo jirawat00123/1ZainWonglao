@@ -1,6 +1,6 @@
 import type { R4DareRecord } from "../../r4TruthDareTypes";
 
-/** 150 bilingual General Dare records. General Dare has no task-specific consent notes. */
+/** 150 bilingual General Dare records; no task-specific consent notes. */
 export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
   {
     "id": "g4-general-dare-basic-performance-gestures-001",
@@ -404,7 +404,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Favorite Guess"
     },
     "instruction": {
-      "th": "ทายของกินเล่นที่คนในวงหนึ่งคนน่าจะชอบ แล้วให้เจ้าตัวเฉลย",
+      "th": "ทายของกินเล่นที่คนในวงหนึ่งคนน่าจะชอบ แล้วให้เตัวเฉลย",
       "en": "Guess a snack one person in the group might like, then let them reveal the answer."
     }
   },
@@ -416,11 +416,11 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-interaction",
     "title": {
-      "th": "คำขอบคุณรอบวง",
+      "th": "คำขอบรอบวง",
       "en": "Gratitude Round"
     },
     "instruction": {
-      "th": "เริ่มพูดขอบคุณเรื่องเล็ก ๆ หนึ่งอย่าง แล้วชวนคนถัดไปพูดต่อ",
+      "th": "เริ่มพูดขอบเรื่องเล็ก ๆ หนึ่งอย่าง แล้วชวนคนถัดไปพูดต่อ",
       "en": "Share one small thing you're grateful for, then invite the next person to do the same."
     }
   },
@@ -581,7 +581,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Optional Sip"
     },
     "instruction": {
-      "th": "เลือกจิบเครื่องดื่มที่คุณมีสิทธิ์ดื่มตามกฎหมายและสบายใจหนึ่งครั้ง หรือเลือกดื่มน้ำเปล่าแทนก็ได้",
+      "th": "เลือกจิบเครื่องดื่มที่มีสิทธิ์ดื่มตามกฎหมายและสบายใจหนึ่งครั้ง หรือเลือกดื่มน้ำเปล่าแทนก็ได้",
       "en": "Take one sip of a drink you're legally allowed to have and feel comfortable with, or choose water instead."
     }
   },
@@ -678,7 +678,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Mocktail Name"
     },
     "instruction": {
-      "th": "ตั้งชื่อเครื่องดื่มไม่มีแอลกอฮอล์จากสีหรือรสที่คุณชอบ",
+      "th": "ตั้งชื่อเครื่องดื่มไม่มีแอลกอฮอล์จากสีหรือรสที่ชอบ",
       "en": "Name a non-alcoholic drink after a color or flavor you like."
     }
   },
@@ -694,7 +694,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Favorite Photo"
     },
     "instruction": {
-      "th": "เลือกภาพที่คุณถ่ายเองหนึ่งภาพจากเครื่อง แล้วให้กลุ่มดูหลังตรวจว่าไม่มีข้อมูลส่วนตัวของคนอื่น",
+      "th": "เลือกภาพที่ถ่ายเองหนึ่งภาพจากเครื่อง แล้วให้กลุ่มดูหลังตรวจว่าไม่มีข้อมูลส่วนตัวของคนอื่น",
       "en": "Choose one photo you took on your device and show it after checking it contains no private information about others."
     }
   },
@@ -710,7 +710,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Emoji Story Post"
     },
     "instruction": {
-      "th": "ร่างสตอรี่ด้วยอีโมจิ 3 ตัว แล้วเจ้าของบัญชีตรวจและตัดสินใจเองว่าจะโพสต์หรือไม่",
+      "th": "ร่างสตอรี่ด้วยอีโมจิ 3 ตัว แล้วเของบัญชีตรวจและตัดสินใจเองว่าจะโพสต์หรือไม่",
       "en": "Draft a story using three emojis; the account owner reviews it and decides whether to post."
     }
   },
@@ -726,7 +726,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Saved Meme"
     },
     "instruction": {
-      "th": "เปิดมีมที่คุณบันทึกไว้และเลือกแสดงเฉพาะภาพที่ไม่มีข้อมูลส่วนตัวของใคร",
+      "th": "เปิดมีมที่บันทึกไว้และเลือกแสดงเฉพาะภาพที่ไม่มีข้อมูลส่วนตัวของใคร",
       "en": "Open a saved meme and show only one that contains nobody's private information."
     }
   },
@@ -742,7 +742,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Your Own View"
     },
     "instruction": {
-      "th": "เลือกรูปวิวที่คุณถ่ายเองจากคลังภาพมาเล่าเรื่องเบื้องหลัง",
+      "th": "เลือกรูปวิวที่ถ่ายเองจากคลังภาพมาเล่าเรื่องเบื้องหลัง",
       "en": "Choose a landscape photo you took and tell the story behind it."
     }
   },
@@ -758,7 +758,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Wallpaper Switch"
     },
     "instruction": {
-      "th": "เลือกภาพสีสันสดใสเป็นวอลเปเปอร์ชั่วคราวถ้าคุณอยากเปลี่ยน",
+      "th": "เลือกภาพสีสันสดใสเป็นวอลเปเปอร์ชั่วคราวถ้าอยากเปลี่ยน",
       "en": "Choose a bright image as a temporary wallpaper if you'd like a change."
     }
   },
@@ -774,7 +774,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "My Playlist"
     },
     "instruction": {
-      "th": "เปิดเพลย์ลิสต์ที่คุณเลือกเองและแชร์ชื่อเพลงหนึ่งเพลงที่อยากให้ทุกคนฟัง",
+      "th": "เปิดเพลย์ลิสต์ที่เลือกเองและแชร์ชื่อเพลงหนึ่งเพลงที่อยากให้ทุกคนฟัง",
       "en": "Open a playlist you choose and share one song you'd like everyone to hear."
     }
   },
@@ -790,7 +790,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Friendly Emoji"
     },
     "instruction": {
-      "th": "เลือกส่งอีโมจิเชิงบวกให้เพื่อนที่ยินดีรับข้อความ โดยเจ้าของบัญชีตรวจและกดส่งเอง",
+      "th": "เลือกส่งอีโมจิเชิงบวกให้เพื่อนที่ยินดีรับข้อความ โดยเของบัญชีตรวจและกดส่งเอง",
       "en": "Choose a positive emoji to send to a friend who welcomes your messages; the account owner reviews and sends it."
     }
   },
@@ -888,7 +888,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Mirror Move"
     },
     "instruction": {
-      "th": "แสดงท่าทางติดตัวของคุณแบบเกินจริงให้กลุ่มทาย",
+      "th": "แสดงท่าทางติดตัวของตัวเองแบบเกินจริงให้กลุ่มทาย",
       "en": "Exaggerate one of your own signature gestures for the group to guess."
     }
   },
@@ -1100,7 +1100,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Specific Compliment"
     },
     "instruction": {
-      "th": "ชมคนในวงหนึ่งคนด้วยรายละเอียดที่คุณสังเกตเห็นจริง ๆ",
+      "th": "ชมคนในวงหนึ่งคนด้วยรายละเอียดที่สังเกตเห็นจริง ๆ",
       "en": "Give one person a compliment based on a detail you've genuinely noticed."
     }
   },
@@ -1310,7 +1310,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Life Headline"
     },
     "instruction": {
-      "th": "ตั้งพาดหัวข่าวหนึ่งบรรทัดให้ชีวิตของคุณในสัปดาห์นี้",
+      "th": "ตั้งพาดหัวข่าวหนึ่งบรรทัดให้ชีวิตของตัวเองในสัปดาห์นี้",
       "en": "Write a one-line headline for your life this week."
     }
   },
@@ -1391,7 +1391,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Toast Without Sipping"
     },
     "instruction": {
-      "th": "ยกแก้วเครื่องดื่มที่คุณเลือกแล้วกล่าวคำอวยพรสั้น ๆ โดยไม่ต้องจิบ",
+      "th": "ยกแก้วเครื่องดื่มที่เลือกแล้วกล่าวคำอวยพรสั้น ๆ โดยไม่ต้องจิบ",
       "en": "Raise a drink of your choice and give a short toast without taking a sip."
     }
   },
@@ -1503,7 +1503,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Kind Message Draft"
     },
     "instruction": {
-      "th": "ร่างข้อความให้กำลังใจเพื่อนหนึ่งคน เจ้าของบัญชีตรวจและกดส่งเองเฉพาะเมื่ออยากส่ง",
+      "th": "ร่างข้อความให้กำลังใจเพื่อนหนึ่งคน เของบัญชีตรวจและกดส่งเองเฉพาะเมื่ออยากส่ง",
       "en": "Draft an encouraging message to a friend; the account owner reviews and sends it only if they want to."
     }
   },
@@ -1519,7 +1519,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Three Favorite Photos"
     },
     "instruction": {
-      "th": "เลือกภาพที่คุณเป็นเจ้าของ 3 ภาพจากเครื่องและตรวจข้อมูลก่อนเปิดให้กลุ่มดู",
+      "th": "เลือกภาพที่เป็นเของ 3 ภาพจากเครื่องและตรวจข้อมูลก่อนเปิดให้กลุ่มดู",
       "en": "Choose three photos you own and review them for private details before showing the group."
     }
   },
@@ -1535,7 +1535,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Song Story Draft"
     },
     "instruction": {
-      "th": "ทำสตอรี่ร่างพร้อมเพลงที่คุณชอบ แล้วเจ้าของบัญชีตัดสินใจเองว่าจะเผยแพร่หรือไม่",
+      "th": "ทำสตอรี่ร่างพร้อมเพลงที่ชอบ แล้วเของบัญชีตัดสินใจเองว่าจะเผยแพร่หรือไม่",
       "en": "Create a draft story with a song you like; the account owner decides whether to publish it."
     }
   },
@@ -1567,7 +1567,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Caption Challenge"
     },
     "instruction": {
-      "th": "เขียนแคปชันตลกให้ภาพที่คุณเลือกเอง โดยไม่เปิดเผยข้อมูลของคนอื่น",
+      "th": "เขียนแคปชันตลกให้ภาพที่เลือกเอง โดยไม่เปิดเผยข้อมูลของคนอื่น",
       "en": "Write a funny caption for a photo you choose, without exposing anyone else's information."
     }
   },
@@ -1583,7 +1583,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Emoji of the Night"
     },
     "instruction": {
-      "th": "เลือกอีโมจิประจำคืนนี้แล้วตั้งเป็นสถานะชั่วคราวถ้าคุณต้องการ โดยเจ้าของบัญชีกดยืนยันเอง",
+      "th": "เลือกอีโมจิประจำคืนนี้แล้วตั้งเป็นสถานะชั่วคราวถ้าต้องการ โดยเของบัญชีกดยืนยันเอง",
       "en": "Choose tonight's emoji and set it as a temporary status only if you wish; the account owner confirms it."
     }
   },
@@ -1611,11 +1611,11 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "social-mobile",
     "title": {
-      "th": "โพสต์คำขอบคุณ",
+      "th": "โพสต์คำขอบ",
       "en": "Gratitude Draft"
     },
     "instruction": {
-      "th": "ร่างโพสต์ขอบคุณเรื่องเล็ก ๆ ในวันนี้ แล้วตรวจและเลือกเองว่าจะโพสต์จริงหรือไม่",
+      "th": "ร่างโพสต์ขอบเรื่องเล็ก ๆ ในวันนี้ แล้วตรวจและเลือกเองว่าจะโพสต์จริงหรือไม่",
       "en": "Draft a post about one small thing you're grateful for today, then review and decide whether to publish."
     }
   },
@@ -1877,7 +1877,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "One-Star Review"
     },
     "instruction": {
-      "th": "รีวิวตัวเองแบบหนึ่งดาวอย่างขำ ๆ โดยไม่โจมตีรูปร่างหรือคุณค่าของตัวเอง",
+      "th": "รีวิวตัวเองแบบหนึ่งดาวอย่างขำ ๆ โดยไม่โจมตีรูปร่างหรือค่าของตัวเอง",
       "en": "Give yourself a funny one-star review without attacking your body or worth."
     }
   },
@@ -1909,7 +1909,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Nearby Appreciation"
     },
     "instruction": {
-      "th": "บอกคนข้าง ๆ หนึ่งเรื่องที่คุณชื่นชมในตัวเขาอย่างจริงใจ",
+      "th": "บอกคนข้าง ๆ หนึ่งเรื่องที่ชื่นชมในตัวเขาอย่างจริงใจ",
       "en": "Tell the person next to you one thing you genuinely appreciate about them."
     }
   },
@@ -1941,7 +1941,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Name Recall"
     },
     "instruction": {
-      "th": "ทวนชื่อและของโปรดที่คนในวงเคยบอก โดยให้เจ้าตัวช่วยแก้ได้",
+      "th": "ทวนชื่อและของโปรดที่คนในวงเคยบอก โดยให้เตัวช่วยแก้ได้",
       "en": "Recall names and favorite things people in the group have shared, letting them correct you."
     }
   },
@@ -1989,7 +1989,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Lesson Learned"
     },
     "instruction": {
-      "th": "เล่าเรื่องหนึ่งที่คุณเรียนรู้จากเพื่อนในวงโดยไม่เปิดเผยความลับของใคร",
+      "th": "เล่าเรื่องหนึ่งที่เรียนรู้จากเพื่อนในวงโดยไม่เปิดเผยความลับของใคร",
       "en": "Share one thing you've learned from a friend here without revealing anyone's secret."
     }
   },
@@ -2181,7 +2181,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Comfortable Sip"
     },
     "instruction": {
-      "th": "เลือกจิบเครื่องดื่มที่คุณมีสิทธิ์ดื่มตามกฎหมายหนึ่งครั้ง ดื่มน้ำเปล่า หรือข้ามกิจกรรมเครื่องดื่มก็ได้",
+      "th": "เลือกจิบเครื่องดื่มที่มีสิทธิ์ดื่มตามกฎหมายหนึ่งครั้ง ดื่มน้ำเปล่า หรือข้ามกิจกรรมเครื่องดื่มก็ได้",
       "en": "Choose one sip of a drink you're legally allowed to have, have water, or skip the drink activity entirely."
     }
   },
@@ -2294,7 +2294,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Positive Story"
     },
     "instruction": {
-      "th": "ร่างสตอรี่แง่บวกเกี่ยวกับคืนนี้ ตรวจข้อความและภาพ แล้วเจ้าของบัญชีตัดสินใจเองว่าจะโพสต์",
+      "th": "ร่างสตอรี่แง่บวกเกี่ยวกับคืนนี้ ตรวจข้อความและภาพ แล้วเของบัญชีตัดสินใจเองว่าจะโพสต์",
       "en": "Draft a positive story about tonight, review the text and image, and let the account owner decide whether to post."
     }
   },
@@ -2310,7 +2310,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Memory Photo"
     },
     "instruction": {
-      "th": "เลือกภาพที่คุณถ่ายเองหนึ่งภาพและเล่าเรื่องเบื้องหลัง โดยไม่เปิดเผยบุคคลอื่นโดยไม่ได้รับอนุญาต",
+      "th": "เลือกภาพที่ถ่ายเองหนึ่งภาพและเล่าเรื่องเบื้องหลัง โดยไม่เปิดเผยบุคคลอื่นโดยไม่ได้รับอนุญาต",
       "en": "Choose a photo you took and tell its backstory without exposing anyone else without permission."
     }
   },
@@ -2326,7 +2326,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Thoughtful Compliment"
     },
     "instruction": {
-      "th": "ร่างคำชมสั้น ๆ ถึงเพื่อนที่เปิดรับข้อความ เจ้าของบัญชีตรวจและกดส่งเองถ้าต้องการ",
+      "th": "ร่างคำชมสั้น ๆ ถึงเพื่อนที่เปิดรับข้อความ เของบัญชีตรวจและกดส่งเองถ้าต้องการ",
       "en": "Draft a short compliment for a friend who welcomes messages; the account owner reviews and sends it if they wish."
     }
   },
@@ -2358,7 +2358,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Three-Photo Album"
     },
     "instruction": {
-      "th": "สร้างอัลบั้มชั่วคราวจากภาพที่คุณเป็นเจ้าของ 3 ภาพและตรวจทุกภาพก่อนแชร์",
+      "th": "สร้างอัลบั้มชั่วคราวจากภาพที่เป็นเของ 3 ภาพและตรวจทุกภาพก่อนแชร์",
       "en": "Create a temporary album from three photos you own and review each one before sharing."
     }
   },
@@ -2374,7 +2374,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Quote Status"
     },
     "instruction": {
-      "th": "เขียนสถานะสั้น ๆ จากคำคมที่คุณแต่งเองและบันทึกเป็นร่างก่อนเลือกโพสต์",
+      "th": "เขียนสถานะสั้น ๆ จากคำคมที่แต่งเองและบันทึกเป็นร่างก่อนเลือกโพสต์",
       "en": "Write a short status using your own quote and save it as a draft before deciding to post."
     }
   },
@@ -2390,7 +2390,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Group Song Pick"
     },
     "instruction": {
-      "th": "เปิดแอปเพลงแล้วเลือกเพลงหนึ่งเพลงที่คุณคิดว่าแทนบรรยากาศของกลุ่มนี้ได้",
+      "th": "เปิดแอปเพลงแล้วเลือกเพลงหนึ่งเพลงที่คิดว่าแทนบรรยากาศของกลุ่มนี้ได้",
       "en": "Open your music app and choose a song that you think represents this group's vibe."
     }
   },
@@ -2406,7 +2406,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Anonymous Poll Draft"
     },
     "instruction": {
-      "th": "ร่างโพลสาธารณะเกี่ยวกับเมนูหรือเพลงที่ไม่เกี่ยวกับข้อมูลส่วนตัว แล้วให้เจ้าของบัญชีตรวจและยืนยันเอง",
+      "th": "ร่างโพลสาธารณะเกี่ยวกับเมนูหรือเพลงที่ไม่เกี่ยวกับข้อมูลส่วนตัว แล้วให้เของบัญชีตรวจและยืนยันเอง",
       "en": "Draft a public poll about food or music—not personal information—and let the account owner review and confirm it."
     }
   },
@@ -2422,7 +2422,7 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Tonight's Album"
     },
     "instruction": {
-      "th": "สร้างอัลบั้มร่างชื่อ 'คืนนี้' ด้วยภาพที่คุณเป็นเจ้าของและตรวจทุกภาพก่อนเลือกแชร์",
+      "th": "สร้างอัลบั้มร่างชื่อ 'คืนนี้' ด้วยภาพที่เป็นเของและตรวจทุกภาพก่อนเลือกแชร์",
       "en": "Create a draft album called 'Tonight' using photos you own, and review every image before choosing to share."
     }
   }
