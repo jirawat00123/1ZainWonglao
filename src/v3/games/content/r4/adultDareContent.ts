@@ -1,6 +1,6 @@
 import type { R4DareRecord } from "../../r4TruthDareTypes";
 
-/** 150 bilingual Adult Dare records with a progressive adult intensity ladder and consent notes only for contact or clothing-removal actions. */
+/** 150 bilingual Adult Dare records with progressive adult intensity and contact-specific consent notes. */
 export const ADULT_DARE_CONTENT: R4DareRecord[] = [
   {
     "id": "g4-adult-dare-basic-touch-tease-001",
@@ -2486,18 +2486,18 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "French Kiss 10 วินาที",
-      "en": "Ten-Second French Kiss"
+      "th": "จูบแล้วลูบแผ่นหลัง",
+      "en": "Kiss and Caress the Back"
     },
     "instruction": {
-      "th": "จูบ French Kiss กับคนรัก 10 วินาที",
-      "en": "Share a French kiss with your partner for 10 seconds."
+      "th": "จูบปากคนรักหนึ่งครั้งแล้วใช้ฝ่ามือลูบแผ่นหลัง 5 วินาที",
+      "en": "Give your partner one kiss on the lips, then caress their back with your palm for 5 seconds."
     },
     "consentNote": {
       "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
       "en": "Everyone involved must agree to this specific activity first, and anyone may stop at any time."
     },
-    "durationSeconds": 10
+    "durationSeconds": 5
   },
   {
     "id": "g4-adult-dare-high-group-partner-dares-002",
@@ -2549,12 +2549,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "group-partner-dares",
     "title": {
-      "th": "จูบไล้ไหปลาร้า",
-      "en": "Collarbone Kiss and Trace"
+      "th": "สัมผัสต้นขาด้านนอก",
+      "en": "Outer-Thigh Caress"
     },
     "instruction": {
-      "th": "จูบแล้วไล้ปลายนิ้วตามแนวไหปลาร้าคนรัก 10 วินาที",
-      "en": "Kiss and trace your fingertips along your partner's collarbone for 10 seconds."
+      "th": "ใช้ฝ่ามือลูบต้นขาด้านนอกของคนรัก 10 วินาที",
+      "en": "Caress your partner's outer thigh with your palm for 10 seconds."
     },
     "consentNote": {
       "th": "ทุกฝ่ายต้องยินยอมกับกิจกรรมนี้ก่อนเริ่ม และทุกคนหยุดได้ทันที",
