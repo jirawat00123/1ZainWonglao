@@ -169,12 +169,15 @@ Use the same language standard accepted in R3:
 
 ### Adult
 
-- Adult Basic is clearly adult content from its first item; it is not General content with a new label.
-- Adult Medium is more direct about adult relationships, sexual experience, preferences and intimate situations.
-- Adult High is the strongest level: direct, specific, vivid wording about sexual preferences, erogenous zones, ONS/FWB experiences, fantasies and consensual intimate dares. Avoid vague phrases when a concrete scenario is appropriate.
-- Adult includes couple-oriented Romantic, Intimate and Sensual content for consenting adults. For G4, include these records within the existing five Adult Truth / Dare categories and their normal Adult pools; do not add a Couple mode or extra category selector.
-- Couple-oriented content is included in the approved 600-record total, not added on top of it.
-- Adult High does not authorize coercive, non-consensual, exploitative, graphic or privacy-violating tasks.
+- **Basic:** unmistakably adult/18+ from the first item. Truths must concern adult kissing, intimacy, sexual preferences, sexting or adult relationship experiences; Dares use adult flirtation, cheek/forehead kisses, suggestive whispers/gazes or direct attraction compliments. No General-style, generic party or non-adult filler.
+- **Medium:** Truths directly cover bedroom preferences, intimate touch, kissing, massage, sexual desires, sexting and adult-toy preferences/experiences. Dares may include neck/ear kisses, shoulder massage, sitting on a partner's lap for 10 seconds or a teasing dance.
+- **High:** strongest direct, specific and non-graphic level. Truths may explore sexual preferences, sexting, adult toys, ONS/FWB, fantasies and intimate boundaries. Dares may include a 15-second lap dance, a 10-second French kiss, collarbone touch/kiss, a confident bed pose or removal of one outer clothing layer.
+- All Adult content remains behind the explicit 20+ confirmation for every participant, despite the familiar 18+ / Adult label.
+- Adult includes couple-oriented Romantic, Intimate and Sensual content within the existing five Adult Truth / Dare categories and normal pools; do not add a Couple mode or extra category selector.
+- Couple-oriented content remains included within the approved 600-record total.
+- All contact, intimate-touch, lap-dance and clothing-removal activities require a separate consent note and specific, ongoing consent from everyone directly involved. Clothing removal is limited to one outer layer, never underwear, and cannot require public nudity or recording.
+- Do not use the Thai pronoun "คุณ" or polite ending particles in prompt text. Keep concise, colloquial and direct Thai. Retain only safety/choice wording that is necessary and the separate consentNote where required.
+- Greater intensity never authorizes coercion, non-consensual activity, exploitation, graphic sexual descriptions or privacy violations.
 
 ## 10. Dare presentation and consent-note rules
 
