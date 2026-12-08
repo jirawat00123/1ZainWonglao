@@ -581,8 +581,8 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Optional Sip"
     },
     "instruction": {
-      "th": "เลือกเครื่องดื่มที่คุณสบายใจแล้วจิบหนึ่งครั้ง หรือเลือกดื่มน้ำแทนก็ได้",
-      "en": "Take one sip of a drink you're comfortable with, or choose water instead."
+      "th": "เลือกจิบเครื่องดื่มที่คุณมีสิทธิ์ดื่มตามกฎหมายและสบายใจหนึ่งครั้ง หรือเลือกดื่มน้ำเปล่าแทนก็ได้",
+      "en": "Take one sip of a drink you're legally allowed to have and feel comfortable with, or choose water instead."
     }
   },
   {
@@ -2181,8 +2181,8 @@ export const GENERAL_DARE_CONTENT: R4DareRecord[] = [
       "en": "Comfortable Sip"
     },
     "instruction": {
-      "th": "เลือกจิบเครื่องดื่มหนึ่งครั้ง ดื่มน้ำ หรือข้ามกิจกรรมเครื่องดื่มตามที่สบายใจ",
-      "en": "Choose one sip, water, or no drink at all—whatever feels comfortable."
+      "th": "เลือกจิบเครื่องดื่มที่คุณมีสิทธิ์ดื่มตามกฎหมายหนึ่งครั้ง ดื่มน้ำเปล่า หรือข้ามกิจกรรมเครื่องดื่มก็ได้",
+      "en": "Choose one sip of a drink you're legally allowed to have, have water, or skip the drink activity entirely."
     }
   },
   {
