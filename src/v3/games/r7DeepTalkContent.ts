@@ -17,6 +17,12 @@ export interface R7DeepTalkRecord {
 const ALL_CONTEXTS: R7Context[] = ["couples", "dating", "friends", "friend-group", "open-to-all"];
 const DEPTHS: R7Depth[] = ["getting-to-know-you", "reflective", "deep", "intimate"];
 
+function getSupportedContexts(mode: R7Mode, topicIndex: number): R7Context[] {
+  if (mode === "general" && topicIndex === 10) return ["couples", "dating"];
+  if (mode === "adult" && [3, 4, 5, 7, 8, 9, 10, 11].includes(topicIndex)) return ["couples", "dating"];
+  return [...ALL_CONTEXTS];
+}
+
 const TOPICS: Record<R7Mode, string[]> = {
   general: [
     "ช่วงเวลาว่าง / free time", "ความทรงจำ / memories", "ตัวตน / identity", "ความรู้สึก / feelings",
@@ -95,7 +101,7 @@ function buildPack(mode: R7Mode, difficulty: Difficulty): R7DeepTalkRecord[] {
         difficulty,
         categoryId: category.id,
         depth: DEPTHS[formIndex],
-        contexts: mode === "adult" && topicIndex === 11 ? ["couples","dating"] : [...ALL_CONTEXTS],
+        contexts: getSupportedContexts(mode, topicIndex),
         text: { th, en },
         requiresAdultConfirmation: mode === "adult"
       });
