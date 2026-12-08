@@ -1,12 +1,17 @@
-// Session IDs include temporarily inactive legacy games so older local records remain readable.
-export const SESSION_GAME_IDS = [
+// Games available for new V3 play / legacy migration.
+export const ACTIVE_GAME_IDS = [
   "random-wheel",
   "never-have-i-ever",
   "most-likely-to",
   "truth-or-dare",
-  "reaction-test",
   "kings-cup",
   "deep-talk-couples"
+] as const;
+
+// Session IDs also include temporarily inactive legacy games so older local records remain readable.
+export const SESSION_GAME_IDS = [
+  ...ACTIVE_GAME_IDS,
+  "reaction-test"
 ] as const;
 
 export type GameId = (typeof SESSION_GAME_IDS)[number];
