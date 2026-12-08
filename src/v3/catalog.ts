@@ -64,19 +64,6 @@ export const GAMES: GameDefinition[] = [
     }
   },
   {
-    id: "reaction-test",
-    emoji: "⚡",
-    accent: "green",
-    name: { th: "ทดสอบปฏิกิริยา", en: "Reaction Test" },
-    description: { th: "วางนิ้วบนหน้าจอแล้วตอบสนองเมื่อสัญญาณปรากฏ", en: "Place fingers on the screen and react when the signal appears." },
-    rules: { th: "ใช้นิ้วหลายจุดบนอุปกรณ์จอสัมผัส สัญญาณจะสุ่มเวลา ผู้ที่ปล่อยนิ้วช้าที่สุดจะแสดงตำแหน่งบนหน้าจอโดยไม่ระบุชื่อ", en: "Multiple touch points are supported on touch devices. The signal timing is randomized; the slowest release location is highlighted without identifying anyone." },
-    difficultyDescriptions: {
-      basic: { th: "สัญญาณชัดเจนและจังหวะคาดเดาง่ายกว่า", en: "Clearer signals and gentler timing." },
-      medium: { th: "สัญญาณและช่วงเวลาหลากหลายขึ้น", en: "More varied signals and timing." },
-      high: { th: "สัญญาณซับซ้อนและจังหวะตอบสนองยากขึ้น", en: "More complex signals and tighter reaction timing." }
-    }
-  },
-  {
     id: "kings-cup",
     emoji: "🃏",
     accent: "gold",
