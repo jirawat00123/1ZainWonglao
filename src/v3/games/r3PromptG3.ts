@@ -336,7 +336,7 @@ export const G3_PROMPT_GROUPS: R3RawPromptGroup[] = [
   ]},
   { gameId:"g3", mode:"adult", difficulty:"high", category:"spicy-confessions", prompts:[
     ["ใครมีโอกาสมากที่สุดที่จะวนกลับไปนอนกับแฟนเก่าซ้ำ ๆ","Who is most likely to keep going back to an ex for another hookup?"],
-    ["ใครมีโอกาสมากที่สุดที่จะเคยส่งคลิปเสียวให้คนคุย","Who is most likely to have sent a sexy video to someone they were seeing?"],
+    ["ใครมีโอกาสมากที่สุดที่จะสมัครเว็บคอนเทนต์ผู้ใหญ่แบบไม่บอกใคร","Who is most likely to have a secret subscription to adult content?"],
     ["ใครมีโอกาสมากที่สุดที่จะเคยทำคลิปเซ็กซ์กับแฟนโดยตกลงกัน","Who is most likely to make a consensual sex video with a partner?"],
     ["ใครมีโอกาสมากที่สุดที่จะมีความลับเรื่องเซ็กซ์ที่ไม่เคยบอกใคร","Who is most likely to have a sexual secret they've never told anyone?"],
     ["ใครมีโอกาสมากที่สุดที่จะมีเซ็กซ์กับคนมากกว่าหนึ่งคนในคืนเดียว","Who is most likely to sleep with more than one person in one night?"],
