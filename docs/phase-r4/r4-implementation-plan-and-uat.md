@@ -1,0 +1,130 @@
+# Phase R4 — Implementation Plan & UAT
+
+- Branch: `feature/v3-phase-r4-g4-truth-or-dare`
+- Scope: G4 Truth or Dare
+- Base: `main` at R3 release
+- Owner requirement decisions: approved 2026-12-08
+- Sample language / tone: approved with 3 editorial amendments 2026-12-08
+- Current state: planning / content authoring baseline
+- Do not begin gameplay implementation until the 600-record bilingual content pack and runtime contract have passed structural and editorial review.
+
+## 1. Implementation sequence
+
+### R4-A — Repository audit and product baseline
+
+- [x] Confirm G4 exists in the V3 game catalogue.
+- [x] Confirm G4 has a basic placeholder interaction type in the V3 model.
+- [x] Confirm G4 currently renders the generic foundation placeholder, not playable gameplay.
+- [x] Confirm no dedicated G4 component or content registry exists in `src/components/games/` / `src/v3/games/`.
+- [x] Confirm the current Party Session already has independent Truth / Dare history arrays.
+- [x] Create the R4 feature branch from current `main`.
+- [x] Record all owner-approved requirements and sample editorial rules.
+
+### R4-B — Specification and content design
+
+- [x] Product specification and setup sequence.
+- [x] Truth / Dare / Mix pool contract and 50:50 Random Mix rule.
+- [x] General and Adult category catalogs, separated by Truth / Dare.
+- [x] 600-record content matrix and category distribution rules.
+- [x] Card Flip UI / interaction flow.
+- [x] Persistence / migration contract.
+- [ ] Produce the complete 600-record Thai / English content pack.
+- [ ] Run structural registry validation (totals, mode, pool, difficulty, category, bilingual fields, unique IDs and exact duplicates).
+- [ ] Run semantic editorial review for category fit, variety, concise Thai, idiomatic English and difficulty intensity.
+- [ ] Complete Adult / physical-contact / alcohol-related safety review.
+
+### R4-C — Content runtime and G4 Setup
+
+- [ ] Create typed Truth and Dare records and the G4 content registry.
+- [ ] Implement strict mode + pool + difficulty + category filtering using `sharedContent.ts` where applicable.
+- [ ] Implement General multi-category selection separately for Truth / Dare.
+- [ ] Implement Adult automatic all-category pools with 20+ confirmation.
+- [ ] Implement Setup order exactly as approved.
+
+### R4-D — G4 Card Flip gameplay
+
+- [ ] Build the dedicated G4 card component and responsive styles.
+- [ ] Implement one-card draw / flip / reveal / next interaction.
+- [ ] Implement Dare title, instruction, detail, optional duration and conditional consent note.
+- [ ] Add card-flip SFX and optional haptic feedback.
+- [ ] Guard against rapid double taps and duplicate content draws.
+- [ ] Persist selection before animation and restore the same card after refresh.
+
+### R4-E — Random Mix, exhaustion and state safety
+
+- [ ] Enforce 50:50 type selection while both eligible pools have unused records.
+- [ ] Keep Truth and Dare no-repeat histories separate.
+- [ ] Implement type-specific exhaustion modal for Random Mix.
+- [ ] Restart only the selected exhausted type and resume balanced Mix.
+- [ ] Continue remaining type only without clearing its history.
+- [ ] Implement Start New / Resume without changing G1/G2/G3/G8/G9 state.
+- [ ] Add G4 content-pack version migration.
+
+### R4-F — Integration and validation
+
+- [ ] Integrate G4 component into `App.tsx`.
+- [ ] Extend game rules / 20+ Adult acknowledgement for G4.
+- [ ] Add G4 sound profile to shared media feedback.
+- [ ] Run `npm run typecheck`.
+- [ ] Run `npm run build`.
+- [ ] Add automated tests for pool isolation, 50:50 selection, independent histories, partial exhaustion and migration.
+
+## 2. Manual UAT — Windows Chrome
+
+- [ ] Setup follows Mode → Difficulty → Play Style → Categories → Start.
+- [ ] General defaults and Basic default are correct.
+- [ ] Truth Only shows only Truth categories / content.
+- [ ] Dare Only shows only Dare categories / content.
+- [ ] Random Mix shows independent Truth and Dare category selectors.
+- [ ] General multi-category pools combine only the selected categories for the relevant type.
+- [ ] Adult confirmation requires everyone to be 20+ and hides General selectors.
+- [ ] Adult Truth / Dare automatically combine all five categories in their own pool.
+- [ ] Adult content cannot be previewed before confirmation.
+- [ ] Random Mix is 50:50 when both pools are non-empty, regardless of pool size.
+- [ ] Truth / Dare used IDs remain independent; no repeated content during the Party Session.
+- [ ] Exhaustion of one Mix pool offers Restart that type or Continue the other type only.
+- [ ] Restarting one type does not clear the other type's history.
+- [ ] Truth card shows a concise prompt.
+- [ ] Dare card shows title, instruction, optional detail and optional duration without clutter.
+- [ ] General Dare has no note/footer.
+- [ ] Only eligible Adult Dare physical-contact / intimate-touch / exposure records show one short consent note.
+- [ ] No Skip button, participant names, in-app voting, score or penalty controls appear.
+- [ ] Card flip / SFX / Haptics follow app preferences.
+- [ ] Rapid repeated taps cannot draw multiple cards.
+- [ ] Changing language keeps the same record ID.
+- [ ] Resume restores the exact current card and phase.
+- [ ] Start New resets only G4.
+
+## 3. Manual UAT — iPhone Safari
+
+- [ ] Setup controls fit portrait and landscape.
+- [ ] Category controls are touch-accessible and readable.
+- [ ] Card flip works with touch without double draws.
+- [ ] Truth text and Dare details fit portrait and landscape.
+- [ ] Music Player does not cover the card or next-card action.
+- [ ] Adult confirmation and exhaustion modals work by touch.
+- [ ] Refresh / return Home / Resume restores the same card.
+- [ ] SFX remains independent from Music Player volume.
+- [ ] Unsupported haptics falls back without claiming physical vibration.
+- [ ] Reduced motion / browser backgrounding does not corrupt the current card.
+
+## 4. Cross-game regression
+
+- [ ] G4 Truth history and Dare history remain independent.
+- [ ] G4 does not consume G2/G3 content IDs.
+- [ ] Starting / resetting G4 does not change G1, G2, G3, G8 or G9 state.
+- [ ] G1 wheel content and spin behavior remain unchanged.
+- [ ] G2 and G3 content, category modes, timers and histories remain unchanged.
+- [ ] Legacy G7 remains hidden / readable.
+- [ ] Music Player and Sound Effects volume controls remain independent.
+
+## 5. Acceptance and release
+
+- [ ] All 600 bilingual records have passed structural validation and owner editorial approval.
+- [ ] Typecheck and Production Build pass on the latest PR head.
+- [ ] Windows Chrome UAT passes.
+- [ ] iPhone Safari portrait / landscape UAT passes.
+- [ ] Cross-game regression passes.
+- [ ] Product owner explicitly accepts Phase R4.
+- [ ] Only then mark PR Ready and merge.
+- [ ] Create release tag `v3.0-r4` only after merge and explicit release approval.
