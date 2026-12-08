@@ -161,3 +161,8 @@ A participant may remain silent, decline to answer or pause without being pressu
 ## 10. Owner-approved sample baseline
 
 The product owner approved 24 bilingual sample prompts on 2026-12-08. The exact Thai/English texts, contexts, categories and depth metadata from those samples are embedded in the first four records of each corresponding mode/difficulty pack. The remaining content records remain subject to full editorial, duplicate and safety review.
+
+
+## 11. Automated validation record
+
+GitHub Actions Push run #1098 and Pull Request run #1099 both passed on 2026-12-08: 29/29 automated tests, Typecheck and Production Build. This validates the current automated registry/engine/session suite; it does not replace semantic near-duplicate review, full bilingual editorial/safety review or device UAT.
