@@ -115,16 +115,16 @@ Required fields:
 | General Basic | Easy, funny, light facts and stories | Playful, simple, non-contact tasks |
 | General Medium | Personal stories, secrets, relationships | More expressive/social dares, still non-contact |
 | General High | Bold revelations and deeper personal questions | Bolder non-contact performance and creativity |
-| Adult Basic | Clearly adult from the first record | Suggestive adult dares; contact note only if physical contact is involved |
-| Adult Medium | Direct questions about adult history, preferences and intimate experiences | Specific flirtatious or intimate actions; contact note when applicable |
-| Adult High | Most direct questions about sexual preferences, ONS/FWB, erogenous zones and fantasies | Specific, bold, consensual intimate dares; note only when direct physical contact or exposure is involved |
+| Adult Basic | Clearly adult from the first record; kissing, sexting, sexual preferences and adult relationship experiences—not generic romance | Adult flirtation, cheek/forehead kisses, flirty whispers/gazes and direct attraction compliments |
+| Adult Medium | Direct bedroom preferences, intimate touch, kissing, massage, sexual desire, sexting and adult-toy topics | Neck/ear kisses, shoulder massage, sitting on a partner's lap for 10 seconds and teasing dance |
+| Adult High | Strongest direct, specific, non-graphic questions about sexual preferences, sexting, adult toys, ONS/FWB and fantasies | 15-second lap dance, 10-second French kiss, collarbone touch/kiss, confident bed pose or one outer clothing layer removal; consent note for contact/exposure |
 
 ### Couple-oriented Adult content
 
 - Include Romantic, Intimate and Sensual couple-oriented records in the existing Adult Truth and Adult Dare content.
 - For G4, distribute appropriate couple-oriented records across the existing five Adult categories for the relevant pool. They are automatically included in the complete Adult pool and do not create a sixth category or a separate play mode.
 - Couple-oriented records count within the existing 600-record target and must follow the same Basic / Medium / High, bilingual, consent and privacy review.
-- Adult High should be direct and vivid without graphic sexual descriptions, coercion or presumed consent.
+- Adult High should be direct and vivid without graphic sexual descriptions, coercion or presumed consent. All Adult records must use colloquial Thai without the pronoun "คุณ" or polite ending particles; do not remove the safety language that protects a participant's right to decline or stop.
 
 ### Real-device / Social & Mobile content
 
