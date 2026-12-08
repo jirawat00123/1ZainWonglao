@@ -1,14 +1,10 @@
 import type { Difficulty, LocalizedText, PromptContentMode } from "../model";
 import { G2_PROMPT_GROUPS } from "./r3PromptG2";
 import { G3_PROMPT_GROUPS } from "./r3PromptG3";
+import { filterStrictContentPool, type SharedContentRecord } from "./sharedContent";
 
-export interface R3PromptRecord {
-  id: string;
+export interface R3PromptRecord extends SharedContentRecord {
   gameId: "never-have-i-ever" | "most-likely-to";
-  mode: PromptContentMode;
-  difficulty: Difficulty;
-  category: string;
-  text: LocalizedText;
 }
 
 export interface R3CategoryDefinition {
@@ -84,16 +80,12 @@ export function getR3PromptPool(
   difficulty: Difficulty,
   selectedCategories: string[]
 ): R3PromptRecord[] {
-  // General is restricted to selected General categories.
-  // Adult is a separate combined pool across every Adult category for this game.
-  if (mode === "general" && selectedCategories.length === 0) return [];
-  const selected = new Set(selectedCategories);
-  return R3_PROMPTS.filter((item) =>
-    item.gameId === gameId
-    && item.mode === mode
-    && item.difficulty === difficulty
-    && (mode === "adult" || selected.has(item.category))
-  );
+  return filterStrictContentPool(R3_PROMPTS, {
+    gameId,
+    mode,
+    difficulty,
+    selectedCategories
+  });
 }
 
 export function validateR3PromptRegistry(records: R3PromptRecord[] = R3_PROMPTS): string[] {
