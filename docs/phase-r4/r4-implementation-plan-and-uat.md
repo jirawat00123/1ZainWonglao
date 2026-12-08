@@ -134,6 +134,6 @@
 - [x] Windows Chrome UAT passes — product-owner reported PASS on 2026-12-08.
 - [x] iPhone Safari portrait / landscape UAT passes — product-owner reported PASS on 2026-12-08.
 - [x] Cross-game regression passes — product-owner reported PASS on 2026-12-08.
-- [ ] Product owner explicitly accepts Phase R4.
+- [x] Product owner explicitly accepts Phase R4 — approved on 2026-12-08 in the project conversation.
 - [ ] Only then mark PR Ready and merge.
 - [ ] Create release tag `v3.0-r4` only after merge and explicit release approval.
