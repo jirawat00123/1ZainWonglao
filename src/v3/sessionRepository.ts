@@ -2,6 +2,9 @@ import { createDefaultGameState, createNewPartySession, type GameInteractionStat
 import { migrateLegacyPartySession } from "./migration";
 import { R4_CONTENT_PACK_VERSION, R4_TRUTH_OR_DARE_CONTENT } from "./games/r4TruthDareContent";
 import { R4_CATEGORY_CATALOG, type R4GamePhase, type R4Mode, type R4PlayStyle, type R4Pool, type TruthOrDareInteraction } from "./games/r4TruthDareTypes";
+import { R6_CONTENT_PACK_VERSION, getR6CardById } from "./games/r6KingsCupContent";
+import { isValidR6Deck } from "./games/r6KingsCupEngine";
+import type { KingsCupInteraction, R6Mode, R6Phase } from "./games/r6KingsCupTypes";
 
 interface StoredPartySession extends PartySessionV3 {
   key: "active";
@@ -269,6 +272,122 @@ export function normalizeR4GameState(game: GameSessionState): GameSessionState {
   };
 }
 
+
+export function normalizeR6GameState(game: GameSessionState): GameSessionState {
+  if (game.gameId !== "kings-cup") return game;
+
+  const legacy = game.interaction as unknown as Partial<KingsCupInteraction>;
+  const mode: R6Mode = legacy.mode === "adult" ? "adult" : "general";
+  const defaults = createDefaultGameState("kings-cup", game.difficulty);
+  const defaultInteraction = defaults.interaction as KingsCupInteraction;
+  const compatible = game.contentPackVersion === R6_CONTENT_PACK_VERSION && legacy.kind === "kings-cup";
+  const adultModeAcknowledged = mode === "adult" && game.adultModeAcknowledged === true;
+
+  const resetState = (): GameSessionState => ({
+    ...game,
+    contentPackVersion: R6_CONTENT_PACK_VERSION,
+    status: "setup",
+    adultModeAcknowledged,
+    currentContentId: null,
+    currentContentSnapshot: null,
+    usedContentIds: [],
+    usedContentByPool: { truth: [], dare: [] },
+    cycleNumber: 1,
+    firstEntryAcknowledged: false,
+    acknowledgedDifficulty: null,
+    interaction: { ...defaultInteraction, mode, deckCycle: Math.max(1, Number(legacy.deckCycle) || 1) },
+    updatedAt: new Date().toISOString()
+  });
+
+  if (!compatible) return resetState();
+
+  // Adult card text must not survive normalization without the 20+ acknowledgement.
+  if (mode === "adult" && !adultModeAcknowledged) return resetState();
+
+  const deckOrder = Array.isArray(legacy.deckOrder) ? legacy.deckOrder.filter((id): id is string => typeof id === "string") : [];
+  if (deckOrder.length === 0) {
+    return {
+      ...game,
+      contentPackVersion: R6_CONTENT_PACK_VERSION,
+      adultModeAcknowledged,
+      currentContentId: null,
+      currentContentSnapshot: null,
+      interaction: { ...defaultInteraction, mode, deckCycle: Number.isInteger(legacy.deckCycle) && (legacy.deckCycle ?? 0) > 0 ? legacy.deckCycle as number : 1 }
+    };
+  }
+
+  const deckValid = isValidR6Deck(deckOrder, mode, game.difficulty);
+  const drawnCardIds = Array.isArray(legacy.drawnCardIds) ? legacy.drawnCardIds.filter((id): id is string => typeof id === "string") : [];
+  const validDrawHistory = drawnCardIds.length <= 52
+    && new Set(drawnCardIds).size === drawnCardIds.length
+    && drawnCardIds.every((id, index) => deckOrder[index] === id);
+  const currentCardId = typeof legacy.currentCardId === "string" ? legacy.currentCardId : null;
+  const expectedCurrentId = drawnCardIds.length > 0 ? drawnCardIds[drawnCardIds.length - 1] : null;
+  const currentCard = currentCardId ? getR6CardById(currentCardId) : null;
+  const derivedKingCount = drawnCardIds.reduce((count, id) => count + (getR6CardById(id)?.rank === "K" ? 1 : 0), 0);
+  const questionMasterActive = drawnCardIds.some((id) => getR6CardById(id)?.rank === "Q");
+  const finalRoute = legacy.finalRoute === "kings-cup" || legacy.finalRoute === "final-challenge" ? legacy.finalRoute : null;
+  const allowedPhases: R6Phase[] = ["deck-ready", "shuffling", "revealing", "card-revealed", "final-king", "deck-complete"];
+  const phase = allowedPhases.includes(legacy.phase as R6Phase) ? legacy.phase as R6Phase : "deck-ready";
+  const currentIsValid = currentCard !== null
+    && currentCard.cardId === currentCardId
+    && currentCard.packId === "r6-" + mode + "-" + game.difficulty
+    && currentCard.mode === mode
+    && currentCard.difficulty === game.difficulty;
+  const historyIsValid = deckValid
+    && validDrawHistory
+    && (drawnCardIds.length === 0 ? currentCardId === null : currentCardId === expectedCurrentId && currentIsValid);
+  const finalStateIsValid = phase !== "final-king" || (derivedKingCount === 4 && currentCard?.rank === "K" && finalRoute === null);
+  const completeStateIsValid = phase !== "deck-complete" || (derivedKingCount === 4 && currentCard?.rank === "K");
+  const emptyStateIsValid = phase !== "deck-ready" || drawnCardIds.length === 0;
+
+  if (!historyIsValid || !finalStateIsValid || !completeStateIsValid || !emptyStateIsValid) return resetState();
+
+  const finalKingPending = phase === "revealing" && derivedKingCount === 4 && currentCard?.rank === "K";
+  const currentSnapshot = currentCard ? {
+    cardId: currentCard.cardId,
+    packId: currentCard.packId,
+    mode: currentCard.mode,
+    difficulty: currentCard.difficulty,
+    rank: currentCard.rank,
+    suit: currentCard.suit,
+    contentKey: currentCard.contentKey,
+    archetype: currentCard.archetype,
+    title: currentCard.title,
+    instruction: currentCard.instruction,
+    consentNote: currentCard.consentNote,
+    finalChallenge: currentCard.finalChallenge
+  } : null;
+
+  return {
+    ...game,
+    contentPackVersion: R6_CONTENT_PACK_VERSION,
+    adultModeAcknowledged,
+    currentContentId: currentCardId,
+    currentContentSnapshot: currentCard?.instruction ?? null,
+    interaction: {
+      ...defaultInteraction,
+      ...legacy,
+      kind: "kings-cup",
+      contentPackVersion: R6_CONTENT_PACK_VERSION,
+      mode,
+      phase,
+      deckOrder,
+      drawnCardIds,
+      currentCardId,
+      currentCardSnapshot: currentSnapshot,
+      kingCount: derivedKingCount,
+      questionMasterActive,
+      finalKingPending,
+      finalRoute,
+      deckCycle: Number.isInteger(legacy.deckCycle) && (legacy.deckCycle ?? 0) > 0 ? legacy.deckCycle as number : 1,
+      transitionStartedAt: typeof legacy.transitionStartedAt === "string" ? legacy.transitionStartedAt : null
+    },
+    status: game.status,
+    firstEntryAcknowledged: mode === "adult" && !adultModeAcknowledged ? false : game.firstEntryAcknowledged
+  };
+}
+
 export function normalizePartySession(session: PartySessionV3): PartySessionV3 {
   const games = { ...session.games };
   for (const gameId of Object.keys(games) as (keyof typeof games)[]) {
@@ -283,6 +402,8 @@ export function normalizePartySession(session: PartySessionV3): PartySessionV3 {
   }
   const truthOrDare = games["truth-or-dare"];
   if (truthOrDare) games["truth-or-dare"] = normalizeR4GameState(truthOrDare);
+  const kingsCup = games["kings-cup"];
+  if (kingsCup) games["kings-cup"] = normalizeR6GameState(kingsCup);
   return { ...session, games };
 }
 
