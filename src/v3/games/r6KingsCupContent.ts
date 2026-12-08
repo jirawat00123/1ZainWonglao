@@ -254,7 +254,7 @@ const rawPacks: RawPack[] = [
       ],
       "3": [
         { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "จูบแก้มคนทางขวา 3 วินาที", en: "Kiss the person on your right on the cheek for 3 seconds." }, consentNote: adultConsentNote },
-        { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "กระซิบมุกจีบข้างหูคนทางซ้ายหนึ่งประโยค", en: "Whisper one flirty line by the person on your left's ear." }, consentNote: adultConsentNote },
+        { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "กระซิบมุกจีบข้างหูคนทางซ้ายหนึ่งประโยค", en: "Whisper one flirty line by the person on your left's ear." } },
         { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "ส่งสายตายั่วยวนให้คนตรงหน้า 5 วินาที", en: "Give the person across from you a seductive look for 5 seconds." } },
         { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "พูดคำชมเรื่องเสน่ห์ของคนทางขวาหนึ่งประโยค", en: "Give the person on your right one direct compliment about their appeal." } }
       ],
@@ -297,7 +297,7 @@ const rawPacks: RawPack[] = [
       "3": [
         { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "จูบซอกคอคนทางขวา 5 วินาที", en: "Kiss the person on your right along the neck for 5 seconds." }, consentNote: adultConsentNote },
         { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "นวดไหล่คนทางซ้าย 10 วินาที", en: "Massage the person on your left's shoulders for 10 seconds." }, consentNote: adultConsentNote },
-        { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "กระซิบคำชวนใจเต้นข้างหูคนตรงหน้า", en: "Whisper a heart-racing line by the person across from you." }, consentNote: adultConsentNote },
+        { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "กระซิบคำชวนใจเต้นข้างหูคนตรงหน้า", en: "Whisper a heart-racing line by the person across from you." } },
         { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "นั่งตักคนทางซ้าย 10 วินาที", en: "Sit on the person on your left's lap for 10 seconds." }, consentNote: adultConsentNote }
       ],
       "5": [
@@ -340,7 +340,7 @@ const rawPacks: RawPack[] = [
         { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "เต้น Lap Dance บนตัก 10–15 วินาที", en: "Give a 10–15 second lap dance." }, consentNote: adultConsentNote },
         { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "จูบซอกคอลงมาถึงไหปลาร้า 5 วินาที", en: "Kiss along the neck down to the collarbone for 5 seconds." }, consentNote: adultConsentNote },
         { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "นั่งตักคนทางขวา 10 วินาที", en: "Sit on the person on your right's lap for 10 seconds." }, consentNote: adultConsentNote },
-        { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "เต้นยั่วยวนใกล้ชิด 10 วินาที", en: "Do a 10-second close, seductive dance." }, consentNote: adultConsentNote }
+        { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "เต้นยั่วยวน 10 วินาที", en: "Perform a seductive 10-second dance." }, consentNote: adultConsentNote }
       ],
       "5": [
         { archetype: "categories", title: { th: "หมวดหมู่ผู้ใหญ่", en: "Adult Categories" }, instruction: { th: "ไล่ชื่อแฟนตาซีลับบนเตียงคนละหนึ่งอย่าง", en: "Take turns naming one secret bedroom fantasy." } },
@@ -362,7 +362,7 @@ const rawPacks: RawPack[] = [
       ],
       "10": [
         { archetype: "group-challenge", title: { th: "ภารกิจผู้ใหญ่", en: "Adult Group Challenge" }, instruction: { th: "จูบปากแบบ French Kiss 10 วินาที", en: "Share a 10-second French kiss." }, consentNote: adultConsentNote },
-        { archetype: "group-challenge", title: { th: "ภารกิจผู้ใหญ่", en: "Adult Group Challenge" }, instruction: { th: "กระซิบบอกความต้องการผู้ใหญ่ข้างหูคนที่เลือกหนึ่งประโยค", en: "Whisper one adult desire in the ear of someone you choose." }, consentNote: adultConsentNote },
+        { archetype: "group-challenge", title: { th: "ภารกิจผู้ใหญ่", en: "Adult Group Challenge" }, instruction: { th: "กระซิบบอกความต้องการผู้ใหญ่ข้างหูคนที่เลือกหนึ่งประโยค", en: "Whisper one adult desire in the ear of someone you choose." } },
         { archetype: "group-challenge", title: { th: "ภารกิจผู้ใหญ่", en: "Adult Group Challenge" }, instruction: { th: "จูบหลังมือคนที่เลือก 5 วินาที", en: "Kiss the hand of someone you choose for 5 seconds." }, consentNote: adultConsentNote },
         { archetype: "group-challenge", title: { th: "ภารกิจผู้ใหญ่", en: "Adult Group Challenge" }, instruction: { th: "ถอดเสื้อคลุมชั้นนอกหนึ่งชิ้น", en: "Remove one outer clothing layer." }, consentNote: adultClothingConsentNote }
       ]
