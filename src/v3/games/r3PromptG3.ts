@@ -1,4 +1,3 @@
-import type { Difficulty } from "../model";
 import type { R3RawPromptGroup } from "./r3PromptG2";
 
 export const G3_PROMPT_GROUPS: R3RawPromptGroup[] = [
@@ -329,14 +328,14 @@ export const G3_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ใครมีโอกาสมากที่สุดที่จะมีของเล่นผู้ใหญ่ซ่อนอยู่ในห้อง","Who is most likely to have a sex toy hidden in their room?"],
     ["ใครมีโอกาสมากที่สุดที่จะเคยมีเซ็กซ์แบบไม่ผูกมัด","Who is most likely to have had no-strings-attached sex?"],
     ["ใครมีโอกาสมากที่สุดที่จะส่งคลิปเสียวให้แฟนโดยตกลงกันก่อน","Who is most likely to send a sexy video to a partner after agreeing together?"],
-    ["ใครมีโอกาสมากที่สุดที่จะเคยมีเซ็กซ์กับเพื่อนสนิท","Who is most likely to have slept with a close friend?"],
+    ["ใครมีโอกาสมากที่สุดที่จะเคยมีเซ็กซ์กับอดีตเพื่อนร่วมงาน","Who is most likely to have hooked up with a former coworker?"],
     ["ใครมีโอกาสมากที่สุดที่จะมีเรื่องบนเตียงที่ไม่เคยเล่าให้เพื่อนฟัง","Who is most likely to have a bedroom story they've never told their friends?"],
     ["ใครมีโอกาสมากที่สุดที่จะกล้าบอกว่าตัวเองชอบท่าไหน","Who is most likely to admit which sex position they like?"],
     ["ใครมีโอกาสมากที่สุดที่จะเคยซื้อของเล่นผู้ใหญ่ให้แฟน","Who is most likely to have bought a sex toy for a partner?"],
     ["ใครมีโอกาสมากที่สุดที่จะเคยมีเซ็กซ์กับคนที่เพิ่งรู้จัก","Who is most likely to have hooked up with someone they barely knew?"]
   ]},
   { gameId:"g3", mode:"adult", difficulty:"high", category:"spicy-confessions", prompts:[
-    ["ใครมีโอกาสมากที่สุดที่จะเคยมี One-Night Stand เกิน 3 ครั้ง","Who is most likely to have had more than three one-night stands?"],
+    ["ใครมีโอกาสมากที่สุดที่จะวนกลับไปนอนกับแฟนเก่าซ้ำ ๆ","Who is most likely to keep going back to an ex for another hookup?"],
     ["ใครมีโอกาสมากที่สุดที่จะเคยส่งคลิปเสียวให้คนคุย","Who is most likely to have sent a sexy video to someone they were seeing?"],
     ["ใครมีโอกาสมากที่สุดที่จะเคยถ่ายคลิปตอนมีเซ็กซ์โดยตกลงกันทั้งคู่","Who is most likely to have made a sex video with a partner by mutual agreement?"],
     ["ใครมีโอกาสมากที่สุดที่จะมีความลับเรื่องเซ็กซ์ที่ไม่เคยบอกใคร","Who is most likely to have a sexual secret they've never told anyone?"],
@@ -345,16 +344,16 @@ export const G3_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ใครมีโอกาสมากที่สุดที่จะเคยส่งข้อความเสียวให้คนที่ไม่ใช่แฟน","Who is most likely to have sent explicit texts to someone who wasn't their partner?"],
     ["ใครมีโอกาสมากที่สุดที่จะกล้าเล่าประสบการณ์ ONS ให้ทั้งวงฟัง","Who is most likely to share a one-night-stand story with the whole group?"],
     ["ใครมีโอกาสมากที่สุดที่จะมีรูปเปลือยที่ส่งให้คนอื่นหลายคน","Who is most likely to have shared nude photos with more than one person?"],
-    ["ใครมีโอกาสมากที่สุดที่จะเคยมีความสัมพันธ์ลับกับคนมีแฟน","Who is most likely to have had a secret affair with someone who was taken?"],
+    ["ใครมีโอกาสมากที่สุดที่จะเก็บความสัมพันธ์ FWB เป็นความลับจากทุกคน","Who is most likely to keep a friends-with-benefits arrangement secret from everyone?"],
     ["ใครมีโอกาสมากที่สุดที่จะยอมรับว่าตัวเองชอบเซ็กซ์แบบไม่ผูกมัด","Who is most likely to admit they enjoy casual no-strings-attached sex?"],
     ["ใครมีโอกาสมากที่สุดที่จะเปิดเผยจินตนาการทางเพศที่แรงที่สุด","Who is most likely to reveal their wildest sexual fantasy?"],
     ["ใครมีโอกาสมากที่สุดที่จะยอมรับว่าเคยมีเซ็กซ์ในที่สาธารณะ","Who is most likely to admit they've had sex in a public place?"],
     ["ใครมีโอกาสมากที่สุดที่จะสารภาพว่าเคยมีเซ็กซ์กับคนในแก๊ง","Who is most likely to confess they've hooked up with someone in the group?"]
   ]},
   { gameId:"g3", mode:"adult", difficulty:"basic", category:"exes-flings", prompts:[
-    ["ใครมีโอกาสมากที่สุดที่จะทักหาแฟนเก่าตอนดึก","Who is most likely to text an ex late at night?"],
+    ["ใครมีโอกาสมากที่สุดที่จะทักไปหาคนคุยเก่าหลังเที่ยงคืน","Who is most likely to slide into an old fling's DMs after midnight?"],
     ["ใครมีโอกาสมากที่สุดที่จะกลับไปจูบกับคนคุยเก่า","Who is most likely to kiss an old fling again?"],
-    ["ใครมีโอกาสมากที่สุดที่จะมีคนคุยมากกว่าหนึ่งคน","Who is most likely to be talking to more than one person?"],
+    ["ใครมีโอกาสมากที่สุดที่จะเก็บคนสำรองไว้คุยเผื่อแผนแรกพัง","Who is most likely to keep a backup crush on standby?"],
     ["ใครมีโอกาสมากที่สุดที่จะเคยมี ONS","Who is most likely to have had a one-night stand?"],
     ["ใครมีโอกาสมากที่สุดที่จะเคยจูบกับแฟนเก่าหลังเลิกกัน","Who is most likely to have kissed an ex after the breakup?"],
     ["ใครมีโอกาสมากที่สุดที่จะเดตกับคนที่เจอจากแอป","Who is most likely to date someone they met on an app?"],
@@ -371,7 +370,7 @@ export const G3_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ใครมีโอกาสมากที่สุดที่จะเคยมีเซ็กซ์กับแฟนเก่าหลังเลิกกัน","Who is most likely to have slept with an ex after the breakup?"],
     ["ใครมีโอกาสมากที่สุดที่จะมี FWB กับเพื่อนในแก๊ง","Who is most likely to have a friends-with-benefits situation with someone in the group?"],
     ["ใครมีโอกาสมากที่สุดที่จะเคยมี ONS กับคนจากผับ","Who is most likely to have had a one-night stand with someone from a club?"],
-    ["ใครมีโอกาสมากที่สุดที่จะเคยมีเซ็กซ์กับคนที่เพิ่งรู้จัก","Who is most likely to have hooked up with someone they just met?"],
+    ["ใครมีโอกาสมากที่สุดที่จะเปลี่ยนเดตแรกให้จบที่เตียง","Who is most likely to turn a first date into a hookup?"],
     ["ใครมีโอกาสมากที่สุดที่จะเคยคบซ้อน","Who is most likely to have dated two people at the same time?"],
     ["ใครมีโอกาสมากที่สุดที่จะเคยมีเซ็กซ์กับเพื่อนสนิท","Who is most likely to have slept with a close friend?"],
     ["ใครมีโอกาสมากที่สุดที่จะกลับไปมีอะไรกับแฟนเก่าซ้ำ","Who is most likely to hook up with an ex more than once?"],
@@ -436,7 +435,7 @@ export const G3_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ใครมีโอกาสมากที่สุดที่จะเคยแอบมีอะไรกันในห้องน้ำร้านเหล้า","Who is most likely to have secretly hooked up in a bar bathroom?"],
     ["ใครมีโอกาสมากที่สุดที่จะมี ONS กับคนที่เพิ่งเจอในคืนนั้น","Who is most likely to have a one-night stand with someone they just met that night?"],
     ["ใครมีโอกาสมากที่สุดที่จะเล่น Strip Poker จนถอดหมด","Who is most likely to play strip poker until they're completely undressed?"],
-    ["ใครมีโอกาสมากที่สุดที่จะมีเซ็กซ์กับคนในวงนี้ถ้ามีโอกาส","Who is most likely to hook up with someone in this group if they got the chance?"],
+    ["ใครมีโอกาสมากที่สุดที่จะจูบกับใครสักคนในปาร์ตี้ก่อนงานเลิก","Who is most likely to make out with someone at this party before the night is over?"],
     ["ใครมีโอกาสมากที่สุดที่จะเคยมีเซ็กซ์ในห้องพักพนักงานของร้าน","Who is most likely to have hooked up in a bar's staff room?"],
     ["ใครมีโอกาสมากที่สุดที่จะหนีออกจากปาร์ตี้ไปมีอะไรกัน","Who is most likely to sneak away from a party to have sex?"],
     ["ใครมีโอกาสมากที่สุดที่จะมีเซ็กซ์ในรถหลังออกจากผับ","Who is most likely to have sex in a car after leaving a club?"],
@@ -457,7 +456,7 @@ export const G3_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ใครมีโอกาสมากที่สุดที่จะอยากลองใช้เครื่องสั่นกับแฟน","Who is most likely to want to use a vibrator with their partner?"],
     ["ใครมีโอกาสมากที่สุดที่จะอยากลองเซ็กซ์ในที่แปลกใหม่","Who is most likely to want to have sex somewhere unusual?"],
     ["ใครมีโอกาสมากที่สุดที่จะอยากลองชุดคอสตูมบนเตียง","Who is most likely to want to try a bedroom costume?"],
-    ["ใครมีโอกาสมากที่สุดที่จะมีลิสต์เรื่องที่อยากลองบนเตียง","Who is most likely to have a mental list of things to try in bed?"],
+    ["ใครมีโอกาสมากที่สุดที่จะจินตนาการถึงการถูกจับได้ตอนกำลังมีอะไรกัน","Who is most likely to fantasize about getting caught in the act?"],
     ["ใครมีโอกาสมากที่สุดที่จะอยากลองให้แฟนเป็นฝ่ายคุมเกม","Who is most likely to want their partner to take control?"],
     ["ใครมีโอกาสมากที่สุดที่จะอยากลองเปิดไฟระหว่างมีเซ็กซ์","Who is most likely to prefer having the lights on during sex?"],
     ["ใครมีโอกาสมากที่สุดที่จะอยากลองคุยเสียวผ่านโทรศัพท์","Who is most likely to want to try phone sex?"],
@@ -485,7 +484,7 @@ export const G3_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ใครมีโอกาสมากที่สุดที่จะอยากลองมีเซ็กซ์กับคนสองคนในคืนเดียว","Who is most likely to want to sleep with two people in one night?"],
     ["ใครมีโอกาสมากที่สุดที่จะอยากลองถ่ายคลิปเสียวกับแฟนแล้วเก็บเป็นความลับ","Who is most likely to want to make a sexy video with a partner and keep it private?"],
     ["ใครมีโอกาสมากที่สุดที่จะอยากลองเซ็กซ์แบบ Roleplay ที่แรงขึ้น","Who is most likely to want to try a more daring role-play scene?"],
-    ["ใครมีโอกาสมากที่สุดที่จะอยากลองสลับคู่กับคนที่ตกลงกัน","Who is most likely to want to try consensual partner swapping?"],
+    ["ใครมีโอกาสมากที่สุดที่จะจินตนาการถึงการเห็นแฟนมีอะไรกับคนอื่น","Who is most likely to fantasize about watching their partner with someone else?"],
     ["ใครมีโอกาสมากที่สุดที่จะมีจินตนาการทางเพศที่ไม่เคยกล้าบอกแฟน","Who is most likely to have a sexual fantasy they've never dared to tell their partner?"],
     ["ใครมีโอกาสมากที่สุดที่จะอยากลองเซ็กซ์กับคนที่เพิ่งรู้จัก","Who is most likely to want to hook up with someone they've just met?"],
     ["ใครมีโอกาสมากที่สุดที่จะอยากให้คนรักดูตอนตัวเองช่วยตัวเอง","Who is most likely to want their partner to watch them masturbate?"],
