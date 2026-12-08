@@ -2,7 +2,7 @@
 
 - Phase: R3
 - Game ID: `never-have-i-ever`
-- Baseline: Phase R3 owner decisions confirmed 2026-12-07
+- Baseline: Phase R3 owner decisions confirmed 2026-12-08
 - Status: Implemented on the Phase R3 feature branch; manual UAT pending
 
 ## 1. Setup
@@ -15,7 +15,7 @@
 4. For Exclusive 18+, show the blocking 20+ self-confirmation and adult-content warning before allowing Start. Do not fetch or display adult prompts before confirmation.
 5. Select Basic / Medium / High. The difficulty explanation must reflect the approved party tone.
 6. In General, select one or more of the six G2 categories. Select All toggles between selecting every category and clearing all. Clearing all temporarily is allowed, but Start remains disabled until at least one category is selected.
-7. In Exclusive 18+, keep the category section visible but greyed out and disabled with “18+ ใช้คลังเนื้อหาทั้งหมด”. The adult pool combines every adult category; switching back to General restores the previous General selection.
+7. In Exclusive 18+, hide all General category selectors and show “โหมด 18+ สุ่มรวมทุกหมวดสุดแซ่บ”. The Adult pool combines all five dedicated G2 Adult categories; switching back to General restores the previous General selection.
 8. Show the selected mode, difficulty, content-intensity explanation and concise rules.
 9. The first entry / changed configuration uses the existing centered rules acknowledgement modal. Adult acknowledgement is separate and must not be treated as consent to every statement.
 10. Start opens the card gameplay screen.
@@ -24,7 +24,7 @@
 
 Primary visual hierarchy:
 - Large central card as the dominant control.
-- Category icon and category label.
+- Category icon and category label from the current mode's category catalog (General or Adult).
 - Difficulty label.
 - One large bilingual statement in the selected app language.
 - A compact house-rule note below the card.
@@ -75,6 +75,8 @@ English:
 - The floating Music Player remains available and does not overlap the central card or its tap hint.
 
 ## 6. Resume behavior
+
+- The current R3 content-pack version is stored with G2 Session state. When an older version is loaded, return G2 to Setup and clear only G2's stale prompt snapshot and used-content history.
 
 - Resume restores the last selected mode, difficulty, categories, exact statement ID and snapshot.
 - If refresh occurs during a flip animation, restore the already selected statement and complete/reduce the transition; do not select another record.
