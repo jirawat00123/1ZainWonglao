@@ -172,7 +172,9 @@ Use the same language standard accepted in R3:
 - Adult Basic is clearly adult content from its first item; it is not General content with a new label.
 - Adult Medium is more direct about adult relationships, sexual experience, preferences and intimate situations.
 - Adult High is the strongest level: direct, specific, vivid wording about sexual preferences, erogenous zones, ONS/FWB experiences, fantasies and consensual intimate dares. Avoid vague phrases when a concrete scenario is appropriate.
-- Adult High does not authorize coercive, non-consensual, exploitative or privacy-violating tasks.
+- Adult includes couple-oriented Romantic, Intimate and Sensual content for consenting adults. For G4, include these records within the existing five Adult Truth / Dare categories and their normal Adult pools; do not add a Couple mode or extra category selector.
+- Couple-oriented content is included in the approved 600-record total, not added on top of it.
+- Adult High does not authorize coercive, non-consensual, exploitative, graphic or privacy-violating tasks.
 
 ## 10. Dare presentation and consent-note rules
 
@@ -181,28 +183,43 @@ Dare cards contain:
 - Main instruction.
 - Short method/detail when needed.
 - Duration only when the task has a real time limit.
-- One short consent note only for Adult Dare records that involve direct physical contact, intimate touch or disrobing / exposure with another person.
+- One short consent note only for Adult Dare records that involve direct physical contact, intimate touch or disrobing / exposure.
 
-Editorial rules:
+Editorial and participation rules:
 - Do not write “คนที่ยินยอม” / “someone who agrees” in the main instruction. Use a natural positional target such as “คนทางซ้าย”, “คนที่นั่งตรงข้าม” or “อีกฝ่าย”.
-- The main instruction is kept short. If a task needs a contact reminder, place it in its separate `consentNote` field.
-- General Dare records never have a note/footer. To preserve this, General Dare records must not require physical contact.
+- Keep the main instruction short. If a task needs a contact reminder, place it in its separate consentNote field.
+- General Dare records never have a note/footer. General Dare content must not presume physical contact or another person's agreement.
 - Truth records never have consent notes.
-- Adult Dare records with no physical contact have no consent note.
-- The Setup rules overview explains that participation is voluntary and each physical interaction requires agreement. A task-specific note supplements this rule; it does not replace it.
+- Adult Dare records with no direct physical contact, intimate touch or disrobing/exposure have no consent note.
+- A consent note is a reminder, not a substitute for affirmative, specific and ongoing agreement from every person directly involved.
+- Anyone may decline, pause or stop without being pressured, shamed or penalized. Do not start intimate/physical tasks with someone who is incapacitated or too impaired to make a clear decision.
 - No prompt may require non-consensual contact, coercion, secret recording, distribution of intimate material, blackmail, outing, exploitation or disclosure of another person's private information.
 
-## 11. Alcohol-related content boundary
+## 11. Alcohol-related content
 
-Drink-related content may appear as an optional party-game outcome. The app never enforces consumption and does not track or penalize a refusal. Any such record must preserve a clear right to decline or choose a non-alcoholic alternative.
+Voluntary, moderate alcohol-related party prompts are allowed where they fit the G4 mechanic. Suitable examples include an optional sip, one agreed ordinary shot, a paired toast / drink, or one appropriately sized individual serving when the participant is comfortable.
 
-The existing V3 Master Requirements remain controlling:
-- Do not encode chugging, finishing a whole glass / bottle, rapid or repeated shots, drinking competitions, dangerous quantities, or continuing to drink until someone else stops.
-- Do not make intoxication a requirement or a condition for completing a task.
-- If a record mentions a shot or drink, it must be a voluntary, pre-agreed, standard-size option and must not be the only way to complete the task.
-- The group's real-world agreement does not create an app-side obligation.
+Rules:
+- The app may display the prompt normally, but the activity remains voluntary. A participant may choose a non-alcoholic option, water, pause or a different prompt.
+- Declining alcohol never creates an in-app penalty, score deduction, negative label or requirement to explain.
+- Do not author forced consumption, chugging, rapid consumption, repeated / rapid shots, drinking races or competitions.
+- Do not require finishing a bottle, pitcher, oversized container or an unspecified large quantity.
+- Do not require continuous drinking, intoxication, dangerous quantities or drinking until another person stops.
+- Do not make alcohol the only way to avoid a penalty or complete a Dare.
+- The app does not track, verify, reward or punish consumption. The group cannot use the app's prompt to override a participant's choice.
 
-This retains optional party context without contradicting the product-wide safety baseline.
+## 12. Real-device and Social / Mobile challenges
+
+G4 may include real-device challenges involving a photo library, LINE, Instagram, Facebook, TikTok or another service. Simulation is not mandatory, but every action remains under the device/account owner's control.
+
+- The owner opens the service and selects the exact photo, chat excerpt or content to reveal.
+- The owner reviews the material and personally decides whether to show it to the group.
+- For a message challenge, a friend may suggest or type a draft only with the account owner's permission; the owner must review the exact text and personally press Send.
+- Do not automatically open, scrape, enumerate, copy or store private photos, chats, contacts or account data.
+- Permission from the device owner does not automatically permit exposing another person's private messages, photos or sensitive information. Choose, obscure or omit third-party material unless the relevant person has also agreed.
+- Never secretly photograph, record, screenshot or distribute private / intimate material.
+- Do not prompt harassment, threats, impersonation, repeated unwanted contact, or contact with someone who has blocked the participant or clearly requested no contact. Former partners are not an exception.
+- The participant may decline to reveal content or send a message and choose a different prompt without pressure.
 
 ## 12. Card interaction
 
