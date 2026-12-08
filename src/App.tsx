@@ -720,7 +720,7 @@ function App() {
   }
 
   const savedGameCount = useMemo(
-    () => session ? Object.keys(session.games).length : 0,
+    () => session ? GAMES.filter((game) => Boolean(session.games[game.id])).length : 0,
     [session]
   );
 
