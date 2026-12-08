@@ -1,6 +1,6 @@
 # Phase R6 — G8 Content Matrix & QA Contract
 
-- **Status:** Draft for owner approval
+- **Status:** Six 52-card bilingual packs authored and registered; structural validator and CI tests pass; manual semantic-near-duplicate and final owner editorial review remain open
 - **Total:** 6 packs × 52 physical card records = 312 card records
 - **Every record:** Thai + English
 - **Modes:** General / Adult
@@ -140,4 +140,4 @@ Specific G8 rules:
 
 ## 9. Sample review boundary
 
-The accompanying `r6-sample-cards-for-owner-review.md` contains representative examples for all 13 ranks in all six packs. Samples are for tone, difficulty, archetype and safety approval; they are not the full 312-card content pack. The owner must approve the samples before the complete packs are authored.
+The accompanying `r6-sample-cards-for-owner-review.md` contains representative examples for all 13 ranks in all six packs. The implementation branch now contains the full 312-card registry generated from six bilingual pack definitions. Structural CI verifies the count, card identity, core-rank reuse and 24 distinct prompt records per pack. Human editorial review must still check semantic near-duplicates, Thai/English equivalence, category fit, consent-note placement and safety before merge.
