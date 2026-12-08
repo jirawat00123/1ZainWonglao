@@ -349,7 +349,7 @@ const rawPacks: RawPack[] = [
         { archetype: "categories", title: { th: "หมวดหมู่ผู้ใหญ่", en: "Adult Categories" }, instruction: { th: "ไล่ชื่อสิ่งที่ช่วยเพิ่มความเร่าร้อนในบรรยากาศส่วนตัว", en: "Take turns naming things that intensify a private atmosphere." } }
       ],
       "6": [
-        { archetype: "this-or-that", title: { th: "เลือกข้างผู้ใหญ่", en: "Adult This or That" }, instruction: { th: "ถอดเสื้อชั้นนอกหนึ่งชิ้น หรือบอกแฟนตาซีลับบนเตียงหนึ่งอย่าง", en: "Remove one outer clothing layer or share one secret bedroom fantasy." }, consentNote: adultClothingConsentNote, consentNote: adultConsentNote },
+        { archetype: "this-or-that", title: { th: "เลือกข้างผู้ใหญ่", en: "Adult This or That" }, instruction: { th: "ถอดเสื้อชั้นนอกหนึ่งชิ้น หรือบอกแฟนตาซีลับบนเตียงหนึ่งอย่าง", en: "Remove one outer clothing layer or share one secret bedroom fantasy." }, consentNote: adultClothingConsentNote },
         { archetype: "this-or-that", title: { th: "เลือกข้างผู้ใหญ่", en: "Adult This or That" }, instruction: { th: "ชอบเป็นฝ่ายเริ่มเกมบนเตียง หรือให้อีกฝ่ายคุมจังหวะ?", en: "Do you prefer initiating in bed or letting the other person set the pace?" } },
         { archetype: "this-or-that", title: { th: "เลือกข้างผู้ใหญ่", en: "Adult This or That" }, instruction: { th: "ชอบจูบ French Kiss หรือจูบไล้ซอกคอมากกว่า?", en: "Do you prefer a French kiss or kisses along the neck?" } },
         { archetype: "this-or-that", title: { th: "เลือกข้างผู้ใหญ่", en: "Adult This or That" }, instruction: { th: "ชอบบรรยากาศช้า ๆ เร้าอารมณ์ หรือเร่าร้อนแบบไม่ทันตั้งตัว?", en: "Do you prefer a slow build-up or sudden passion?" } }
