@@ -148,7 +148,7 @@ function normalizeR3GameState(game: GameSessionState): GameSessionState {
 }
 
 
-function normalizeR4GameState(game: GameSessionState): GameSessionState {
+export function normalizeR4GameState(game: GameSessionState): GameSessionState {
   if (game.gameId !== "truth-or-dare") return game;
 
   const legacy = game.interaction as unknown as Partial<TruthOrDareInteraction>;
@@ -269,7 +269,7 @@ function normalizeR4GameState(game: GameSessionState): GameSessionState {
   };
 }
 
-function normalizeR3Session(session: PartySessionV3): PartySessionV3 {
+export function normalizePartySession(session: PartySessionV3): PartySessionV3 {
   const games = { ...session.games };
   for (const gameId of Object.keys(games) as (keyof typeof games)[]) {
     const game = games[gameId];
@@ -298,7 +298,7 @@ async function readStoredSession(): Promise<PartySessionV3 | null> {
         return;
       }
       const { key: _key, ...session } = record;
-      resolve(normalizeR3Session(session));
+      resolve(normalizePartySession(session));
     };
     request.onerror = () => reject(request.error ?? new Error("Could not read the saved V3 session."));
     transaction.onabort = () => reject(transaction.error ?? new Error("The V3 session read was aborted."));
