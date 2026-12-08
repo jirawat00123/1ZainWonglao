@@ -2,7 +2,7 @@
 
 - Branch: `feature/v3-phase-r3-g2-g3-gameplay`
 - Scope: G2 Never Have I Ever + G3 Most Likely To
-- Status: Requirements approved; initial G2/G3 model, registry and gameplay components delivered on the feature branch; final validation and UAT pending
+- Status: Owner approved the revised Sample; G2/G3 now have 780 newly authored bilingual prompts, separate General/Adult category catalogs, strict mode pools and pack-version migration. Automated validation, owner editorial approval and device UAT remain pending.
 
 ## 1. Implementation sequence
 
@@ -11,7 +11,7 @@
 - [x] Verify `v3.0-r2` exists and points to the accepted R2 release.
 - [x] Create the R3 branch from the latest `main`.
 - [x] Write the R3 product specification, G2/G3 flows, content matrix and data contract.
-- [ ] Open the Phase R3 Draft PR.
+- [x] Open the Phase R3 Draft PR #12.
 
 ### R3-B — Content model and session migration
 - [x] Add typed General / Adult mode metadata for G2 and G3.
@@ -21,10 +21,13 @@
 - [ ] Add automated tests for mode isolation, multi-category pool composition and independent game histories.
 
 ### R3-C — Content pack authoring and validation
-- [x] Generate six G2 seed packs (General / Adult × Basic / Medium / High), 60 records per pack; editorial review pending.
-- [x] Generate six G3 seed packs (General / Adult × Basic / Medium / High), 70 records per pack; editorial review pending.
+- [x] Author G2 General (180 records) and Adult (180 records) packs. General has 6 categories × 10 records per difficulty; Adult has 5 categories × 12 records per difficulty.
+- [x] Author G3 General (210 records) and Adult (210 records) packs. General has 7 categories × 10 records per difficulty; Adult has 5 categories × 14 records per difficulty.
+- [x] Use mode-specific category catalogs: Adult category IDs do not overlap with General category IDs.
+- [x] Keep G2/G3 prompt wording short, direct and natural in Thai and English; G2/G3 question prompts have no per-prompt consent suffix.
+- [ ] Complete owner editorial approval and final semantic / safety review of all 780 records.
 - [ ] Complete Thai and native-sounding English editorial review of all 780 seed records.
-- [x] Add runtime registry validators for totals, metadata, uniqueness, bilingual fields and category balance.
+- [x] Add runtime registry validators for 780 totals, mode-specific category membership, expected category/difficulty counts, unique IDs, exact duplicate text and bilingual / prompt-format fields.
 - [ ] Complete editorial safety review of all adult and drink-related content.
 
 ### R3-D — G2 gameplay
@@ -44,7 +47,7 @@
 
 ### R3-F — Integration and acceptance
 - [ ] Verify both games independently and in alternating order within one Party Session.
-- [ ] Verify G1 / G4 / G7 / G8 / G9 session state remains intact.
+- [ ] Verify G1 / G4 / G8 / G9 session state remains intact; G7 is hidden from the active catalogue but legacy local session data remains readable.
 - [x] GitHub Actions Typecheck and Production Build passed on branch head `cb5ca1bbe2ab819abf5914fba8be8146b71fdb4a`; rerun after subsequent exhaustion-dialog changes.
 - [ ] Complete G2 and G3 Windows Chrome UAT.
 - [ ] Complete G2 and G3 iPhone Safari UAT in portrait and landscape.
@@ -59,7 +62,9 @@ Likely files (confirm against actual code before editing):
 - `src/v3/model.ts` — typed modes and interaction phases.
 - `src/v3/catalog.ts` — update G2/G3 rules and difficulty descriptions.
 - `src/v3/sessionRepository.ts` and/or a migration helper — backwards-compatible state restoration.
-- `src/v3/games/` — pool selection, content registry, ID and validation helpers.
+- `src/v3/games/r3PromptG2.ts` / `r3PromptG3.ts` — authored bilingual General and Adult prompt packs.
+- `src/v3/games/r3PromptContent.ts` — mode-specific category catalogs, typed registry, strict pool builder and validators.
+- `src/v3/games/r3PromptEngine.ts` — no-repeat selection from exact game + mode + difficulty pool.
 - `src/components/games/` — dedicated G2 and G3 React components.
 - `src/styles.css` and scoped component styles — responsive card / countdown presentation.
 - `docs/phase-r3/` — approved specifications and UAT record.
@@ -89,6 +94,18 @@ Do not use the legacy V2 `src/components/GamePlayBoard.tsx` as the V3 gameplay s
   - G2 prompt and G3 phase survive refresh and resume.
   - G3 timer resumes from its saved timestamp.
   - Language change preserves current content ID.
+
+### Mode / category isolation (G2 and G3)
+
+- [ ] Adult Setup hides all General category controls and shows “โหมด 18+ สุ่มรวมทุกหมวดสุดแซ่บ”.
+- [ ] Adult mode draws from the combined five-category Adult pool for the selected game and difficulty.
+- [ ] Adult category tag shows the record's matching Adult label and icon; no General category label appears on an Adult record.
+- [ ] General Setup shows only General categories; selecting one or more restricts the pool to those categories.
+- [ ] Adult Basic contains mature adult topics, not everyday / lifestyle General prompts.
+- [ ] Adult Medium is more direct about sexual experience, preferences and bedroom topics.
+- [ ] Adult High uses specific scenarios rather than vague “something wild” wording.
+- [ ] G2/G3 question text has no consent disclaimer appended to the end of each prompt; the 20+ overview appears at Adult mode selection.
+- [ ] All General and Adult Thai/English pairs are short and natural to read aloud.
 
 ## 4. Manual UAT — G2 Windows Chrome
 
@@ -149,7 +166,8 @@ Do not use the legacy V2 `src/components/GamePlayBoard.tsx` as the V3 gameplay s
 - [ ] Play G2, switch to G3, then return to G2: both retain separate current prompts and histories.
 - [ ] Start New G2 does not reset G3.
 - [ ] Start New G3 does not reset G2.
-- [ ] G1, G4, G7, G8 and G9 session data remain intact.
+- [ ] G1, G4, G8 and G9 session data remain intact; legacy G7 Session data remains readable even though G7 is hidden from the catalogue.
+- [ ] G5 Quiz, G6 Charades and G7 Reaction Test do not appear in the active Home game catalogue.
 - [ ] Music Player volume remains independent from Sound Effects.
 - [ ] Home-after-refresh and Resume / Start New remain consistent with R1.
 
@@ -180,3 +198,15 @@ Do not use the legacy V2 `src/components/GamePlayBoard.tsx` as the V3 gameplay s
 - [ ] Hear the distinct POINT cue exactly when POINT appears.
 - [ ] Disabling SFX silences every G2/G3 cue; music remains independently audible and adjustable.
 - [ ] Refresh/background/resume does not replay elapsed cues in a burst or restart the phase timer.
+
+
+## 10. Updated Adult content / category UAT — 2026-12-08
+
+- [ ] G2 and G3 Adult each expose exactly five dedicated Adult categories in the registry.
+- [ ] G2 Adult has 12 records per category per difficulty; G3 Adult has 14.
+- [ ] G2 General retains 10 records per category per difficulty across six categories; G3 General retains 10 across seven categories.
+- [ ] G2 remains 360 records and G3 remains 420 records, 780 total.
+- [ ] A saved G2/G3 Session without the new content-pack version returns to Setup with its stale prompt snapshot and used-content history cleared for that game only.
+- [ ] The same migration preserves G1, G4, G8 and G9 states and leaves legacy G7 records readable.
+- [ ] No Adult category ID is accepted for General, and no General category ID is accepted for Adult.
+- [ ] No pool can return a record with a mismatched game, mode or difficulty.
