@@ -25,7 +25,7 @@ A local-first, single-device party-game web app. One shared device presents rand
 | R4 | G4 Truth or Dare | Accepted; 600 bilingual records, implementation, automated tests and owner-reported Windows/iPhone UAT passed; merged via PR #13 on 2026-12-08 |
 | R5 | G7 Reaction Test | Paused / hidden from the active catalogue |
 | R6 | G8 King's Cup | Accepted; owner confirmed 312-card review, semantic review, local tests / typecheck / build and real-gameplay UAT passed; merged via PR #15 on 2026-12-08. Latest GitHub Actions attempt stopped at npm install on a Vite tarball E404; no release tag created |
-| R7 | G9 Deep Talk | In progress on `feature/v3-phase-r7-g9-deep-talk`; specification, UI flow, content matrix, data/persistence contract and 24 bilingual sample prompts prepared for owner review |
+| R7 | G9 Deep Talk | In progress on `feature/v3-phase-r7-g9-deep-talk`; 24 bilingual samples approved; 300 bilingual records, strict filtering/no-repeat engine, G9-only persistence migration and initial responsive setup/gameplay UI implemented; automated QA and device UAT pending |
 | R8 | Content completion and integration | Planned |
 
 
@@ -70,7 +70,7 @@ Phase R6 was accepted by the product owner on 2026-12-08 and merged into `main` 
 
 ## Phase R7 — G9 Deep Talk
 
-Phase R7 has started on `feature/v3-phase-r7-g9-deep-talk`. Initial specification, UI flow, content matrix, data/persistence contract and 24 bilingual sample prompts are prepared for owner review. The implementation will retain the existing G9 Session foundation and keep five conversation contexts, three independent difficulty levels, four independent depth levels, separate General / Adult pools and the optional 18+ category with its own acknowledgement.
+Phase R7 is in progress on `feature/v3-phase-r7-g9-deep-talk`. The product owner approved the 24 bilingual sample prompts on 2026-12-08; those exact samples are embedded into six 50-record packs (300 bilingual records total). The branch contains the G9 specification, UI flow, content matrix, data/persistence contract, strict selection/no-repeat engine, G9-only Session normalization and initial responsive setup/gameplay UI. Automated validation, semantic review, local tests/typecheck/build and device UAT remain pending. The implementation retains the existing G9 Session foundation and keeps five conversation contexts, three independent difficulty levels, four independent depth levels, separate General / Adult pools and the optional 18+ category with its own acknowledgement.
 
 - Specification: `docs/phase-r7/phase-r7-g9-deep-talk-specification.md`
 - UI / interaction flow: `docs/phase-r7/g9-deep-talk-ui-flow.md`
