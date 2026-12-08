@@ -45,6 +45,7 @@ Changing a selection must update the eligible pool preview / category controls w
 - Selecting Adult invokes a blocking 20+ warning / confirmation.
 - After confirmation, hide all General category selectors.
 - Display a concise hint that all Adult Truth categories or all Adult Dare categories are combined automatically.
+- Adult couple-oriented Romantic, Intimate and Sensual records are included inside the existing Adult pools; do not add a Couple selector or category.
 - Random Mix uses the complete Adult Truth catalog and complete Adult Dare catalog as separate pools.
 - Do not preview Adult item text before confirmation.
 
@@ -55,8 +56,10 @@ Show the standard blocking game rules modal on first entry / new setup, followin
 - Random Mix is balanced 50:50 while both pools have unused content.
 - The app does not pick a person; people around the device decide in person.
 - There is no Skip button or app-side penalty tracking. Anyone may decline and the group decides how to continue.
-- Dare involving physical contact requires agreement from everyone involved.
-- Drink-related activities are optional; a non-alcoholic alternative or pause is always available.
+- Dare involving direct physical contact, intimate touch or disrobing / exposure requires specific agreement from everyone involved; anyone may stop at any time.
+- Drink-related prompts may offer a voluntary sip, one agreed ordinary shot, paired toast/drink or one appropriately sized serving. A non-alcoholic alternative, water, pause or different prompt is acceptable.
+- Do not include forced consumption, chugging, rapid/repeated shots, drinking competitions, oversized-container completion, dangerous quantities or intoxication goals.
+- Real-device tasks may use actual apps / photos. The owner opens the service, selects the exact content and personally confirms the reveal / send action; do not access private content automatically or expose another person's private information without permission.
 - For Adult, repeat the 20+ and content-separation summary; the Adult age confirmation is a separate action.
 
 Do not insert repeated consent boilerplate into Truth records or General Dare cards.
