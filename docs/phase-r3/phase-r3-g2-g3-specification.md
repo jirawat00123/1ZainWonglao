@@ -1,7 +1,7 @@
 # Phase R3 — G2 Never Have I Ever & G3 Most Likely To
 
 - Project: 1ZainWonglao
-- Product baseline: V3.0 + V3.1, with Phase R3 owner decisions confirmed 2026-12-07
+- Product baseline: V3.0 + V3.1, with Phase R3 owner decisions confirmed 2026-12-08
 - Branch: `feature/v3-phase-r3-g2-g3-gameplay`
 - Scope: G2 and G3 gameplay, content packs, game-specific setup, interaction and persistence
 - Delivery: One feature branch and one pull request; G2 and G3 have separate implementation and UAT gates
@@ -29,8 +29,9 @@ Deliver both active games together:
 The games may share typed content utilities, mode handling, pool construction, category selection, persistence helpers and common visual primitives. Their gameplay components and acceptance checks remain separate.
 
 Out of scope:
-- Reactivating G5 Quiz or G6 Charades.
-- Rewriting G1, G4, G7, G8 or G9.
+- Activating G5 Quiz, G6 Charades or G7 Reaction Test; these games remain hidden from the active catalogue.
+- Rewriting G1 Random Wheel, whose R2 implementation and content remain unchanged.
+- Changing G4, G8 or G9 gameplay/content in this phase; this phase defines a shared content and mode contract for their future work only.
 - Player roster, device-to-device voting, vote tallying, score calculation, player assignment or team logic.
 - Backend, cloud sync, accounts, rooms or multiplayer.
 - App-side enforcement of drinking, physical activity or disclosure.
@@ -206,7 +207,8 @@ Technical timing rules:
 - Reuse the existing V3 Party Session in IndexedDB database `1zw-v3-party-data`.
 - Keep G2 and G3 state independent in `PartySessionV3.games`.
 - Preserve `currentContentId`, `currentContentSnapshot`, `selectedCategories`, `usedContentIds`, `cycleNumber), mode, difficulty, age-gate acknowledgement and game-specific interaction phase.
-- Use stable content IDs and store a content snapshot in the session so a selected prompt remains readable and stable after a content-pack update.
+- Use stable content IDs and store a content snapshot in the session so a selected prompt remains stable within the same content-pack version.
+- When the R3 content-pack version changes, clear only the affected G2/G3 current prompt snapshot and used-content history, return that game to Setup, and keep its selected mode/difficulty/category settings. Never show a stale snapshot from a superseded content pack.
 - Starting New for G2 resets only G2's state and used-content history. Starting New for G3 resets only G3. Other games and Music Player preferences remain unchanged.
 - A new Party Session continues to follow the existing R1 contract and resets all V3 game states only after confirmation.
 - Refresh always returns Home, restores the Party Session and does not automatically navigate into gameplay.
@@ -233,19 +235,33 @@ Technical timing rules:
 - G3 uses the exact 5-second read, 3–2–1 countdown and persistent POINT stage.
 - Refresh / Resume restores the same prompt and correct interaction phase.
 - Pool exhaustion only resets the chosen game's cycle after explicit user choice.
-- G1, G4, G7, G8 and G9 state remains intact.
+- G1, G4, G8 and G9 state remains intact. Legacy G7 session data remains readable even though G7 is hidden from the active catalogue.
 - Typecheck and Production Build pass on the latest PR head.
 - Product owner completes separate G2 and G3 UAT and explicitly accepts Phase R3 before merge.
 
 
 ## 12. Owner-approved refinement — category behavior and timed feedback (2026-12-07)
 
+## 13. Owner-approved content and mode refinement — 2026-12-08
+
+- All G2/G3 prompts are short, direct and natural to read aloud in one breath, in both Thai and English.
+- Adult has separate dedicated category catalogs rather than reusing General category names.
+- Adult Basic is mature from the first prompt; Medium is more direct about sexual experience and preferences; High names concrete scenarios rather than using vague wording.
+- G2 and G3 are question / group-voting games. Do not append consent disclaimers to each prompt. Present the 20+ / adult-mode overview when Adult is selected in Setup.
+- Physical Dare games such as G4 keep a short, task-specific consent reminder only when a Dare involves contact with another person.
+- Adult Setup hides General category selectors and displays “โหมด 18+ สุ่มรวมทุกหมวดสุดแซ่บ”.
+- The 780-record distribution is 390 General + 390 Adult. G2: 180 General + 180 Adult; G3: 210 General + 210 Adult. General has 10 per category/difficulty, G2 Adult 12, G3 Adult 14.
+- The G2/G3 registry uses a content-pack version. A stale pre-version G2/G3 session is returned to Setup with only that game's prompt snapshot and no-repeat history reset. Other game state is preserved.
+
 ### Setup and content pools
 - General category selection has a toggle-all action: it selects all when not all are selected and clears all when all are selected.
 - Clearing all is allowed temporarily in Setup, but General cannot start until at least one category is selected.
 - The last General selection is retained while Exclusive 18+ is selected and restored when switching back to General.
-- In Exclusive 18+, category controls remain visible, greyed out and disabled, with the message **“18+ ใช้คลังเนื้อหาทั้งหมด”**. Individual category controls and Select All are disabled.
-- Exclusive 18+ ignores General category selection and samples from one combined pool of every adult category for the selected game and difficulty. Adult and General records remain isolated.
+- In Exclusive 18+, hide all General category controls and show **“โหมด 18+ สุ่มรวมทุกหมวดสุดแซ่บ”**.
+- Each game has five dedicated Adult categories with category IDs and labels distinct from General. The gameplay card shows the correct Adult category tag.
+- Exclusive 18+ samples uniformly from the combined five-category Adult pool for the selected game and difficulty. Adult and General records remain isolated.
+- General keeps the game's original category selector and multi-category union behavior.
+- Adult category counts preserve the approved game totals: G2 has 12 records per Adult category/difficulty; G3 has 14. General remains 10 per General category/difficulty.
 
 ### G2 card reveal feedback
 - The card is the only interaction surface for drawing the first and subsequent statements; remove the duplicate Next / “ข้อความถัดไป” button.
