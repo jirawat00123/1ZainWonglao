@@ -89,7 +89,11 @@ export function validateR7Content(records: readonly R7DeepTalkRecord[] = R7_DEEP
 }
 
 export function isR7RecordValid(record: R7DeepTalkRecord): boolean {
-  return validateR7Content([record]).length === 0;
+  if (!record.id || record.gameId !== "deep-talk-couples") return false;
+  if (!record.text.th.trim() || !record.text.en.trim()) return false;
+  if (!record.contexts.length || new Set(record.contexts).size !== record.contexts.length) return false;
+  if (!R7_CATEGORY_CATALOG[record.mode].some((category) => category.id === record.categoryId)) return false;
+  return (record.mode === "adult") === record.requiresAdultConfirmation;
 }
 
 export function defaultR7Interaction(): DeepTalkInteraction {
