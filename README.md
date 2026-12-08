@@ -21,8 +21,8 @@ A local-first, single-device party-game web app. One shared device presents rand
 | R0 | Requirement and architecture revision | Accepted and merged to `main` |
 | R1 | Single-device foundation | Accepted, UAT passed, merged to `main` |
 | R2 | G1 Random Wheel | Accepted; owner manual UAT passed; CI passed; merged to `main` via PR #11 on 2026-12-07 (`32115875…`) |
-| R3 | G2 Never Have I Ever and G3 Most Likely To | Revised 780-record bilingual packs and separate General/Adult catalogs authored on the feature branch; CI and owner UAT pending |
-| R4 | G4 Truth or Dare | Planned; will adopt the shared General/Adult content contract |
+| R3 | G2 Never Have I Ever and G3 Most Likely To | Accepted; UAT and CI passed; merged via PR #12 on 2026-12-08; release tag `v3.0-r3` points to the verified main commit |
+| R4 | G4 Truth or Dare | Requirements and Sample approved; specification / content matrix / UI flow / data model / UAT plan prepared on the R4 feature branch; 600-record pack and implementation in progress |
 | R5 | G7 Reaction Test | Paused / hidden from the active catalogue |
 | R6 | G8 King's Cup | Planned; will adopt the shared content contract where applicable |
 | R7 | G9 Deep Talk | Planned; will adopt separate General/Adult prompt pools |
@@ -32,18 +32,28 @@ A local-first, single-device party-game web app. One shared device presents rand
 
 ## Phase R3 — G2 & G3
 
-The Phase R3 content and mode decisions were updated and confirmed on 2026-12-08. G2 and G3 are developed together in one branch / PR, while their implementations and UAT remain independently verifiable. Both games use strictly isolated General and Adult pools (20+ confirmation), dedicated Adult category catalogs, and Basic / Medium / High difficulty. General retains 10 prompts per category/difficulty; Adult uses 12 per category/difficulty in G2 and 14 in G3, preserving 780 total bilingual records (360 G2 + 420 G3). Adult Setup hides General category selectors and combines every Adult category into one pool.
+Phase R3 is accepted and merged into `main`. G2 and G3 deliver 780 bilingual prompts (360 G2 + 420 G3), separate General / Adult pools, dedicated Adult category catalogs, strict filtering, no-repeat history and content-pack version migration. The product owner confirmed full UAT acceptance on 2026-12-08. Typecheck and Production Build passed on the merge commit and the post-merge documentation commit. PR #12 is merged. Release tag `v3.0-r3` was created and verified against the main release commit.
 
-- Product specification: `docs/phase-r3/phase-r3-g2-g3-specification.md`
+- Specification: `docs/phase-r3/phase-r3-g2-g3-specification.md`
 - G2 UI / interaction flow: `docs/phase-r3/g2-never-have-i-ever-ui-flow.md`
 - G3 UI / interaction flow: `docs/phase-r3/g3-most-likely-to-ui-flow.md`
-- Content matrix and editorial QA: `docs/phase-r3/r3-content-matrix.md`
-- Data model / persistence contract: `docs/phase-r3/r3-data-model-and-persistence.md`
-- Shared General / Adult schema and future G4/G8/G9 contract: `docs/phase-r3/r3-shared-content-schema-and-mode-contract.md`
+- Content matrix: `docs/phase-r3/r3-content-matrix.md`
+- Data model / persistence: `docs/phase-r3/r3-data-model-and-persistence.md`
+- Shared General / Adult schema contract: `docs/phase-r3/r3-shared-content-schema-and-mode-contract.md`
 - Implementation plan / UAT: `docs/phase-r3/r3-implementation-plan-and-uat.md`
 
-The Phase R3 feature branch now contains new bilingual prompt packs in `src/v3/games/r3PromptG2.ts` and `r3PromptG3.ts`, a typed registry with dedicated General / Adult category catalogs, strict mode/difficulty/game filtering, exact-duplicate and pack-count validation, G2/G3 Setup presentation changes, and a per-game content-pack version migration that clears only stale G2/G3 prompts/history. The new packs total G2 360 (180 General + 180 Adult) and G3 420 (210 General + 210 Adult). Adult counts are G2 12 and G3 14 per Adult category/difficulty; General remains 10. The shared schema contract for future G4/G8/G9 work is documented. The current PR head must pass fresh GitHub Actions Typecheck and Production Build; owner editorial acceptance and Windows/iPhone UAT are still pending.
+## Phase R4 — G4 Truth or Dare
 
+Phase R4 is now in progress on `feature/v3-phase-r4-g4-truth-or-dare`. The product owner approved the setup order, Truth / Dare / Random Mix behavior, 50:50 balanced Mix, separate General and Adult category catalogs, 20+ age gate, 600 bilingual-record target, Card Flip interaction, and revised editorial standards on 2026-12-08.
+
+- Product specification: `docs/phase-r4/phase-r4-g4-truth-or-dare-specification.md`
+- Content matrix and QA: `docs/phase-r4/r4-content-matrix.md`
+- UI / interaction flow: `docs/phase-r4/g4-truth-or-dare-ui-flow.md`
+- Data model / persistence: `docs/phase-r4/r4-data-model-and-persistence.md`
+- Implementation plan / UAT: `docs/phase-r4/r4-implementation-plan-and-uat.md`
+
+The current `main` branch only has a placeholder G4 interaction state; there is no dedicated Truth or Dare gameplay component or content registry yet. R4 will create those without changing accepted G1–G3 behavior. Full content authoring and review precede gameplay implementation.
+ 
 ## V3 implementation baseline
 
 Phase R1 provides:
@@ -61,7 +71,7 @@ Phase R1 provides:
 - Full Screen is available from Home only, next to Settings, and is attempted from the user's direct Home control. It is not shown on game pages. iOS detects Safari versus Home Screen Standalone Mode and warns that Party Session storage may be separated.
 - Visible scrollbar tracks are hidden in normal and Full Screen views. Native scrolling remains available when content exceeds the viewport.
 
-R1 provides the shared single-device foundation. G1 R2 has a revised owner-approved specification: six fixed category slices, independent category and task RNG, repeat-allowed draws, and fully separate General / Adult modes. All six G1 content packs—General Basic, General Medium, General High, Adult Basic, Adult Medium and Adult High—are approved (60 bilingual records each). The R2 branch includes the fixed six-slice wheel, independent category/task RNG with repeats allowed, separate General / Adult modes, registry validation, and G1-only legacy-state reset. GitHub Actions Typecheck and Production Build passed on the final feature-branch head `73f379ab5acd2b4f424ac4ec61f92d4894e87180`; the product owner confirmed Phase R2 manual UAT passed on 2026-12-07. PR #11 was merged into `main` on 2026-12-07 with merge commit `321158751e07517658472cf3f6d0febf6e616126`. The former 210-item mixed-pool content and old G1 implementation are superseded and must not be treated as the new G1 production behavior. See `docs/phase-r2/phase-r2-g1-random-wheel.md`, `g1-random-wheel-ui-flow.md`, `g1-random-wheel-content-plan.md`, and `g1-rework-implementation-plan.md`, `general-basic-approved-content-pack.md`, and `general-medium-approved-content-pack.md`, and `general-high-approved-content-pack.md`, and `adult-basic-approved-content-pack.md`, and `adult-medium-approved-content-pack.md`, and `adult-high-approved-content-pack.md`. Other game interfaces and content packs continue in R3–R7.
+R1 provides the shared single-device foundation. G1 R2 has a revised owner-approved specification: six fixed category slices, independent category and task RNG, repeat-allowed draws, and fully separate General / Adult modes. All six G1 content packs—General Basic, General Medium, General High, Adult Basic, Adult Medium and Adult High—are approved (60 bilingual records each). The R2 branch includes the fixed six-slice wheel, independent category/task RNG with repeats allowed, separate General / Adult modes, registry validation, and G1-only legacy-state reset. GitHub Actions Typecheck and Production Build passed on the final feature-branch head `73f379ab5acd2b4f424ac4ec61f92d4894e87180`; the product owner confirmed Phase R2 manual UAT passed on 2026-12-07. PR #11 was merged into `main` on 2026-12-07 with merge commit `321158751e07517658472cf3f6d0febf6e616126`. The former 210-item mixed-pool content and old G1 implementation are superseded and must not be treated as the new G1 production behavior. See `docs/phase-r2/phase-r2-g1-random-wheel.md`, `g1-random-wheel-ui-flow.md`, `g1-random-wheel-content-plan.md`, and `g1-rework-implementation-plan.md`, `general-basic-approved-content-pack.md`, and `general-medium-approved-content-pack.md`, and `general-high-approved-content-pack.md`, and `adult-basic-approved-content-pack.md`, and `adult-medium-approved-content-pack.md`, and `adult-high-approved-content-pack.md`. G4 is implemented in R4; G8 and G9 remain planned for R6 and R7.
 
 ## Browser media notes
 
