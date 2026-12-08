@@ -3,7 +3,7 @@
 - **Branch:** `feature/v3-phase-r7-g9-deep-talk`
 - **Scope:** G9 Deep Talk only
 - **Base:** `main` after Phase R6 merge
-- **Status:** 24 bilingual sample prompts approved on 2026-12-08; 300 bilingual content records, typed schema, strict selection engine, G9-only persistence normalization and initial setup/gameplay integration are implemented; automated validation and device UAT remain pending
+- **Status:** 24 bilingual sample prompts approved on 2026-12-08; 300 bilingual content records, typed schema, strict selection engine, G9-only persistence normalization and initial setup/gameplay integration are implemented; automated tests (29/29), Typecheck and Production Build passed in GitHub Actions on 2026-12-08; full semantic/editorial review and device UAT remain pending
 - **Release:** Separate release-tag approval required after merge
 
 ## 1. Repository audit
@@ -30,7 +30,7 @@
 - [x] Implement typed R7 content schema and separate General / Adult category/context catalogs.
 - [x] Create six 50-record packs (300 bilingual records total), including the 24 exact owner-approved sample anchors.
 - [x] Add explicit context allow-lists, including Couples / Dating-only intimacy and 18+ records.
-- [ ] Run registry validation to verify every context × depth combination and the final selected-category pool coverage.
+- [x] Registry validator and automated tests verify six pack counts, IDs, bilingual text, category metadata, context/depth coverage and strict filters.
 - [ ] Run stable-ID, bilingual, category, context, mode and difficulty validation.
 - [ ] Complete exact duplicate review.
 - [ ] Complete semantic near-duplicate review across Thai and English.
@@ -60,8 +60,10 @@
 ## 6. R7-E — Automated QA
 
 - [x] Add tests for registry counts, exact filtering, multi-category union, no-repeat, exhaustion, acknowledgement gates and G9-only migration.
-- [ ] Run the R7 automated tests and verify context/depth coverage.
-- [ ] Run `npm test`, `npm run typecheck` and `npm run build` locally.
+- [x] GitHub Actions: `npm test` — 29/29 passed on 2026-12-08.
+- [x] GitHub Actions: `npm run typecheck` — passed on 2026-12-08.
+- [x] GitHub Actions: `npm run build` — passed on 2026-12-08.
+- [ ] Product owner runs the same three commands on the local Windows environment.
 
 ## 7. Manual UAT
 
@@ -96,7 +98,7 @@
 - [x] Owner approves the 24 bilingual sample prompts on 2026-12-08.
 - [ ] Owner approves the full R7 setup/content specification.
 - [ ] All 6 mode/difficulty packs pass quantity and filter coverage.
-- [ ] Structural, bilingual, exact duplicate, semantic near-duplicate and safety reviews pass for all 300 records.
+- [ ] Full structural, bilingual editorial, exact duplicate, semantic near-duplicate and safety reviews pass for all 300 records (automated structural and exact duplicate tests are green; manual semantic/editorial review remains open).
 - [ ] Automated tests, Typecheck and Production Build pass.
 - [ ] Windows Chrome UAT passes.
 - [ ] iPhone Safari portrait / landscape UAT passes.
@@ -109,3 +111,8 @@
 ## Owner approval boundary
 
 The owner approved the 24 bilingual sample prompts on 2026-12-08. Those exact sample records are included as the first four IDs in each of the six packs. This does not mark the remaining 276 records, semantic review, automated tests, Windows/iPhone UAT or Phase R7 as accepted.
+
+
+## CI record — 2026-12-08
+
+The latest Push workflow run #1098 and Pull Request workflow run #1099 both completed successfully on commit `631b5c33da41a14285af2984b88dc2b00b3b8278`: 29/29 automated tests, Typecheck and Production Build passed. Manual Windows Chrome, iPhone Safari portrait/landscape and full editorial/safety acceptance remain open.
