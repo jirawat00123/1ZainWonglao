@@ -1,7 +1,7 @@
 # Game-specific Editorial Rules
 
-- Standard: V3 Master Safety & Editorial Standard 1.0
-- Owner decisions: 2026-12-08
+- Standard: V3 Master Safety & Editorial Standard 1.1
+- Owner decisions: 2026-12-08; Adult intensity and Thai-language amendment: 2026-12-08
 - Scope: G1, G2, G3, G4, G8 and G9
 - These rules supplement, and may not weaken, docs/product/master-safety-rules-and-editorial-specification.md.
 
@@ -70,20 +70,30 @@
 - Random Mix remains 50:50 while both eligible pools have unused records.
 - Truth and Dare histories remain independent. Never silently repeat content.
 
+### Adult difficulty ladder
+- Adult Basic is adult/18+ in subject matter from the first record. Do not mix in General-style questions, generic party prompts or non-adult dares.
+- Adult Medium is more direct about bedroom situations, intimate touch, kissing, massage and sexual desires/preferences.
+- Adult High uses the strongest direct, specific and non-graphic wording approved for G4. It may include sexting, adult toys, detailed adult preferences, lap dances, French kissing and one outer-clothing-layer removal, only within the constraints below.
+- All Adult records remain behind the explicit 20+ confirmation gate for every participant.
+
 ### Truth
-- Use direct, concise questions that can be answered voluntarily.
-- Adult Truth may include romantic, intimate, sensual, relationship, experience, preference and fantasy topics.
-- Do not require proof, disclosure of private messages/photos, or an answer. Truth cards do not receive a task-specific consent footer.
+- Use direct, concise questions that can be answered voluntarily. Truth cards have no task-specific consent footer.
+- **Adult Basic:** keep every question unmistakably adult, covering kissing, sexual preferences, sexting, adult intimacy and adult relationship experiences. Do not use generic romance or everyday conversation as filler.
+- **Adult Medium:** ask more directly about bedroom preferences, intimate touch, kissing, massage, sexual desire, sexting and adult-toy experience/preferences.
+- **Adult High:** use direct ordinary words to explore sexual preferences, sexting experiences, adult toys, ONS/FWB, arousal preferences, boundaries and fantasies. Never ask players to display private chats, intimate images or personal media as proof.
+- Answers are voluntary. Do not require proof, disclosure of private messages/photos, or an answer.
 
 ### Dare
-- Use a clear title and main instruction; add short details or duration only when useful.
-- General Dare cards have no task-specific note/footer.
-- Adult Dare may include bold, romantic, intimate and sensual activities for consenting adults, including couple-oriented records. Couple-themed records are included in the existing Adult eligible pool and are drawn normally; no extra Adult category selector is required by this standard.
-- Adult High should be concrete and direct, but non-graphic, non-coercive and within the consent and physical-safety rules.
-- Add one concise, separate consentNote only when a Dare involves direct physical contact, intimate touch or disrobing/exposure. Do not add the note to every Adult Dare.
+- Use a clear title and direct main instruction; add duration only when useful. Thai text must not use "คุณ", polite ending particles or unnecessary softening words.
+- General Dare cards have no task-specific note/footer. General content remains non-adult.
+- **Adult Basic:** use adult-focused but lower-intensity actions such as a cheek/forehead kiss, a flirty whisper, a seductive gaze or a direct compliment about an adult's attractive quality. Do not substitute generic party tasks.
+- **Adult Medium:** use more intimate but non-graphic actions such as a neck/ear kiss, a shoulder massage, sitting on a partner's lap for 10 seconds or a teasing dance. Add a consent note to every action involving contact.
+- **Adult High:** may include a 15-second lap dance, a 10-second French kiss, tracing/kissing along the collarbone, a confident pose on a bed, or removing one outer clothing layer. Contact, lap-dance and clothing-removal tasks require the separate consent note. A clothing-removal task must never refer to underwear or require public nudity.
+- Adult Dare may include couple-oriented records. Couple-themed records remain in the existing five Adult categories and draw from the same Adult pool; no extra category or mode is created.
+- Add one concise, separate consentNote only when a Dare involves direct physical contact, intimate touch, a lap dance with physical proximity, or disrobing/exposure. Do not add the note to non-contact prompts.
 - Use natural positional targets in the main instruction. Never write "คนที่ยินยอม" / "someone who agrees" in the main instruction.
-- A prompt cannot presume that a partner or another person has agreed. Everyone involved must agree before the activity and may stop at any time.
-- Drink-related Dare options remain voluntary and moderate. Do not use drinking as the only alternative to a physical task.
+- A prompt cannot presume that a partner or another person has agreed. Everyone involved must agree before the activity; agreement must be specific to that action and may be withdrawn at any time. Stop immediately if anyone is unsure or withdraws consent.
+- Drink-related Dare options remain voluntary, moderate and legally available to the participant. Do not use drinking as the only alternative to a physical task.
 
 ## 6. G8 — King's Cup
 
