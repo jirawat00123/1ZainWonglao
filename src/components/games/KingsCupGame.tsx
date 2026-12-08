@@ -52,7 +52,8 @@ export default function KingsCupGame({
   onFinalRoute,
   onExit
 }: KingsCupGameProps) {
-  const completionRef = useRef<string | null>(null);
+  const revealCompleteRef = useRef(onRevealComplete);
+  revealCompleteRef.current = onRevealComplete;
   const snapshot = interaction.currentCardSnapshot;
   const remainingCount = Math.max(0, interaction.deckOrder.length - interaction.drawnCardIds.length);
   const suit = snapshot ? SUIT_SYMBOLS[snapshot.suit] : "";
@@ -62,16 +63,10 @@ export default function KingsCupGame({
   const isDeckComplete = interaction.phase === "deck-complete";
 
   useEffect(() => {
-    if (interaction.phase !== "revealing" || !snapshot) {
-      completionRef.current = null;
-      return;
-    }
-    const key = snapshot.cardId;
-    if (completionRef.current === key) return;
-    completionRef.current = key;
-    const timer = window.setTimeout(() => onRevealComplete(), 620);
+    if (interaction.phase !== "revealing" || !snapshot) return;
+    const timer = window.setTimeout(() => revealCompleteRef.current(), 620);
     return () => window.clearTimeout(timer);
-  }, [interaction.phase, snapshot?.cardId, onRevealComplete]);
+  }, [interaction.phase, snapshot?.cardId]);
 
   if (!isPlaying) {
     return (
