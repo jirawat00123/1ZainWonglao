@@ -62,7 +62,7 @@ export type GameInteractionState =
 
 export interface GameSessionState {
   gameId: GameId;
-  /** Content registry version; only G2/G3 use this to invalidate stale prompt snapshots. */
+  /** Content registry version used by G2/G3 and the G4 Truth or Dare pack. */
   contentPackVersion?: number;
   difficulty: Difficulty;
   status: GameStatus;
