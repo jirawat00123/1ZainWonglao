@@ -4,6 +4,7 @@ import {
   type TruthOrDareInteraction
 } from "./games/r4TruthDareTypes";
 import type { KingsCupInteraction } from "./games/r6KingsCupTypes";
+import type { DeepTalkInteraction } from "./games/r7DeepTalkTypes";
 
 // Games available for new V3 play / legacy migration.
 export const ACTIVE_GAME_IDS = [
@@ -59,7 +60,7 @@ export type GameInteractionState =
   | TruthOrDareInteraction
   | { kind: "reaction-test"; phase: "ready" | "waiting" | "signal" | "result"; signalStartedAt: string | null; resultPosition: { x: number; y: number } | null }
   | KingsCupInteraction
-  | { kind: "deep-talk-couples"; context: "couples" | "dating" | "friends" | "friend-group" | "open-to-all"; depth: "getting-to-know-you" | "reflective" | "deep" | "intimate"; revealState: "hidden" | "revealed" };
+  | DeepTalkInteraction;
 
 export interface GameSessionState {
   gameId: GameId;
@@ -171,7 +172,7 @@ export function createDefaultInteraction(gameId: GameId): GameInteractionState {
         transitionStartedAt: null
       };
     case "deep-talk-couples":
-      return { kind: "deep-talk-couples", context: "open-to-all", depth: "getting-to-know-you", revealState: "hidden" };
+      return { kind: "deep-talk-couples", mode: "general", context: "open-to-all", depth: "getting-to-know-you", revealState: "hidden", adult18PlusAcknowledged: false };
   }
 }
 
@@ -179,14 +180,16 @@ export function createDefaultGameState(gameId: GameId, difficulty: Difficulty): 
   const now = new Date().toISOString();
   return {
     gameId,
-    contentPackVersion: gameId === "never-have-i-ever" || gameId === "most-likely-to" || gameId === "truth-or-dare" ? 2 : gameId === "kings-cup" ? 1 : undefined,
+    contentPackVersion: gameId === "never-have-i-ever" || gameId === "most-likely-to" || gameId === "truth-or-dare" ? 2 : gameId === "kings-cup" || gameId === "deep-talk-couples" ? 1 : undefined,
     difficulty,
     status: "setup",
     selectedCategories: gameId === "never-have-i-ever"
       ? ["life-experiences", "love-relationships", "friends-social", "party-lifestyle", "funny-embarrassing", "secrets-personal-stories"]
       : gameId === "most-likely-to"
         ? ["personality", "everyday-behavior", "friends-social", "love-crushes", "funny-situations", "hypotheticals", "party"]
-        : [],
+        : gameId === "deep-talk-couples"
+          ? ["g9-general-getting-to-know-you", "g9-general-memories-experiences", "g9-general-identity-values", "g9-general-inner-feelings", "g9-general-love-relationships", "g9-general-trust-communication", "g9-general-past-learning", "g9-general-future-dreams", "g9-general-conflict-forgiveness", "g9-general-hypotheticals", "g9-general-romance-intimacy"]
+          : [],
     currentContentId: null,
     currentContentSnapshot: null,
     usedContentIds: [],

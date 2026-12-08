@@ -5,6 +5,8 @@ import { R4_CATEGORY_CATALOG, type R4GamePhase, type R4Mode, type R4PlayStyle, t
 import { R6_CONTENT_PACK_VERSION, getR6CardById } from "./games/r6KingsCupContent";
 import { isValidR6Deck } from "./games/r6KingsCupEngine";
 import type { KingsCupInteraction, R6Mode, R6Phase } from "./games/r6KingsCupTypes";
+import { R7_CATEGORY_CATALOG, R7_CONTENT_PACK_VERSION } from "./games/r7DeepTalkTypes";
+import type { DeepTalkInteraction, R7Context, R7Depth } from "./games/r7DeepTalkTypes";
 
 interface StoredPartySession extends PartySessionV3 {
   key: "active";
@@ -395,6 +397,77 @@ export function normalizeR6GameState(game: GameSessionState): GameSessionState {
   };
 }
 
+
+export function normalizeR7GameState(game: GameSessionState): GameSessionState {
+  if (game.gameId !== "deep-talk-couples") return game;
+
+  const legacy = game.interaction as Partial<DeepTalkInteraction>;
+  const mode = legacy.mode === "adult" ? "adult" : "general";
+  const defaults = createDefaultGameState("deep-talk-couples", game.difficulty);
+  const defaultInteraction = defaults.interaction as DeepTalkInteraction;
+  const validContexts: R7Context[] = ["couples", "dating", "friends", "friend-group", "open-to-all"];
+  const validDepths: R7Depth[] = ["getting-to-know-you", "reflective", "deep", "intimate"];
+  const context = validContexts.includes(legacy.context as R7Context) ? legacy.context as R7Context : defaultInteraction.context;
+  const depth = validDepths.includes(legacy.depth as R7Depth) ? legacy.depth as R7Depth : defaultInteraction.depth;
+  const allowed = new Set(R7_CATEGORY_CATALOG[mode].map((item) => item.id));
+  const selectedCategories = Array.isArray(game.selectedCategories)
+    ? game.selectedCategories.filter((id) => allowed.has(id))
+    : [];
+  const compatible = game.contentPackVersion === R7_CONTENT_PACK_VERSION && legacy.kind === "deep-talk-couples";
+  const modeAcknowledged = mode === "adult" && game.adultModeAcknowledged === true;
+  const fallbackCategories = mode === "adult"
+    ? R7_CATEGORY_CATALOG.adult.filter((item) => item.id !== "g9-adult-18-plus").map((item) => item.id)
+    : [...defaults.selectedCategories];
+  const normalizedCategories = selectedCategories.length ? selectedCategories : fallbackCategories;
+  const normalizedInteraction: DeepTalkInteraction = {
+    kind: "deep-talk-couples",
+    mode,
+    context,
+    depth,
+    revealState: compatible && (legacy.revealState === "revealed" || legacy.revealState === "pool-exhausted")
+      ? legacy.revealState
+      : "hidden",
+    adult18PlusAcknowledged: compatible
+      && mode === "adult"
+      && normalizedCategories.includes("g9-adult-18-plus")
+      && legacy.adult18PlusAcknowledged === true
+  };
+  const normalized: GameSessionState = {
+    ...game,
+    contentPackVersion: R7_CONTENT_PACK_VERSION,
+    selectedCategories: normalizedCategories,
+    adultModeAcknowledged: modeAcknowledged,
+    interaction: normalizedInteraction
+  };
+  if (compatible && (mode !== "adult" || modeAcknowledged)) {
+    const categoriesAlreadyNormalized = Array.isArray(game.selectedCategories)
+      && game.selectedCategories.length === normalizedCategories.length
+      && game.selectedCategories.every((id, index) => id === normalizedCategories[index]);
+    const interactionAlreadyNormalized = legacy.mode === mode
+      && legacy.context === context
+      && legacy.depth === depth
+      && legacy.revealState === normalizedInteraction.revealState
+      && legacy.adult18PlusAcknowledged === normalizedInteraction.adult18PlusAcknowledged;
+    if (categoriesAlreadyNormalized && interactionAlreadyNormalized && game.adultModeAcknowledged === modeAcknowledged) {
+      return game;
+    }
+    return normalized;
+  }
+  return {
+    ...normalized,
+    status: "setup",
+    currentContentId: null,
+    currentContentSnapshot: null,
+    usedContentIds: [],
+    cycleNumber: 1,
+    firstEntryAcknowledged: false,
+    acknowledgedDifficulty: null,
+    adultModeAcknowledged: false,
+    interaction: { ...normalizedInteraction, revealState: "hidden", adult18PlusAcknowledged: false },
+    updatedAt: new Date().toISOString()
+  };
+}
+
 export function normalizePartySession(session: PartySessionV3): PartySessionV3 {
   const games = { ...session.games };
   for (const gameId of Object.keys(games) as (keyof typeof games)[]) {
@@ -411,6 +484,8 @@ export function normalizePartySession(session: PartySessionV3): PartySessionV3 {
   if (truthOrDare) games["truth-or-dare"] = normalizeR4GameState(truthOrDare);
   const kingsCup = games["kings-cup"];
   if (kingsCup) games["kings-cup"] = normalizeR6GameState(kingsCup);
+  const deepTalk = games["deep-talk-couples"];
+  if (deepTalk) games["deep-talk-couples"] = normalizeR7GameState(deepTalk);
   return { ...session, games };
 }
 

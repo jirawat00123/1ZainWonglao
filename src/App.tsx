@@ -6,11 +6,15 @@ import NeverHaveIeverGame from "./components/games/NeverHaveIeverGame";
 import MostLikelyToGame from "./components/games/MostLikelyToGame";
 import TruthOrDareGame from "./components/games/TruthOrDareGame";
 import KingsCupGame from "./components/games/KingsCupGame";
+import DeepTalkGame from "./components/games/DeepTalkGame";
 import { drawNextR4Card as selectNextR4Card } from "./v3/games/r4TruthDareEngine";
 import type { R4Mode, TruthOrDareInteraction } from "./v3/games/r4TruthDareTypes";
 import { shuffleR6Deck, drawR6NextCard } from "./v3/games/r6KingsCupEngine";
 import { R6_CONTENT_PACK_VERSION } from "./v3/games/r6KingsCupContent";
 import type { KingsCupInteraction, R6FinalRoute, R6Mode } from "./v3/games/r6KingsCupTypes";
+import { R7_CATEGORY_CATALOG, R7_CONTENT_PACK_VERSION, R7_CONTEXTS, R7_DEPTHS, R7_DIFFICULTY_DESCRIPTIONS } from "./v3/games/r7DeepTalkTypes";
+import type { DeepTalkInteraction, R7Mode } from "./v3/games/r7DeepTalkTypes";
+import { drawR7NextRecord, getR7EligibleRecords } from "./v3/games/r7DeepTalkEngine";
 import { getR3Categories } from "./v3/games/r3PromptContent";
 import { drawNextR3Prompt as selectNextR3Prompt } from "./v3/games/r3PromptEngine";
 import type { RandomWheelOutcome } from "./v3/games/randomWheelContent";
@@ -81,6 +85,10 @@ function isAdultTruthOrDareMode(state: GameSessionState): boolean {
 
 function isAdultKingsCupMode(state: GameSessionState): boolean {
   return state.interaction.kind === "kings-cup" && state.interaction.mode === "adult";
+}
+
+function isAdultR7Mode(state: GameSessionState): boolean {
+  return state.interaction.kind === "deep-talk-couples" && state.interaction.mode === "adult";
 }
 
 function difficultyLabel(difficulty: Difficulty, language: Language): string {
@@ -227,7 +235,9 @@ function App() {
           spinDurationMs: null,
           revealStartedAt: null
         }
-      : current.interaction.kind === "kings-cup"
+      : current.interaction.kind === "deep-talk-couples"
+        ? { ...current.interaction, revealState: "hidden" as const }
+        : current.interaction.kind === "kings-cup"
         ? {
             ...current.interaction,
             contentPackVersion: R6_CONTENT_PACK_VERSION,
@@ -247,12 +257,13 @@ function App() {
     const nextState: GameSessionState = {
       ...current,
       difficulty,
-      currentContentId: current.gameId === "random-wheel" || current.gameId === "kings-cup" ? null : current.currentContentId,
-      currentContentSnapshot: current.gameId === "random-wheel" || current.gameId === "kings-cup" ? null : current.currentContentSnapshot,
-      usedContentIds: current.gameId === "random-wheel" || current.gameId === "kings-cup" ? [] : current.usedContentIds,
-      cycleNumber: current.gameId === "random-wheel" || current.gameId === "kings-cup"
+      currentContentId: current.gameId === "random-wheel" || current.gameId === "kings-cup" || current.gameId === "deep-talk-couples" ? null : current.currentContentId,
+      currentContentSnapshot: current.gameId === "random-wheel" || current.gameId === "kings-cup" || current.gameId === "deep-talk-couples" ? null : current.currentContentSnapshot,
+      usedContentIds: current.gameId === "random-wheel" || current.gameId === "kings-cup" || current.gameId === "deep-talk-couples" ? [] : current.usedContentIds,
+      cycleNumber: current.gameId === "random-wheel" || current.gameId === "kings-cup" || current.gameId === "deep-talk-couples"
         ? current.interaction.kind === "kings-cup" ? current.interaction.deckCycle : 1
         : current.cycleNumber,
+      contentPackVersion: current.gameId === "deep-talk-couples" ? R7_CONTENT_PACK_VERSION : current.contentPackVersion,
       interaction: nextInteraction,
       firstEntryAcknowledged: false,
       acknowledgedDifficulty: null,
@@ -266,6 +277,19 @@ function App() {
   }
 
   function hasValidCategorySelection(): boolean {
+    if (selectedGameId === "deep-talk-couples") {
+      const state = session?.games["deep-talk-couples"];
+      if (!state || state.interaction.kind !== "deep-talk-couples" || state.selectedCategories.length === 0) return false;
+      const interaction = state.interaction;
+      const has18Plus = interaction.mode === "adult" && state.selectedCategories.includes("g9-adult-18-plus");
+      if (interaction.mode === "adult" && !state.adultModeAcknowledged) return false;
+      if (has18Plus && !interaction.adult18PlusAcknowledged) return false;
+      return getR7EligibleRecords({
+        mode: interaction.mode, context: interaction.context, difficulty: state.difficulty, depth: interaction.depth,
+        selectedCategories: state.selectedCategories, adultModeAcknowledged: state.adultModeAcknowledged,
+        adult18PlusAcknowledged: interaction.adult18PlusAcknowledged
+      }).length > 0;
+    }
     if (selectedGameId === "truth-or-dare") {
       const state = session?.games[selectedGameId];
       if (!state || state.interaction.kind !== "truth-or-dare" || state.interaction.mode === "adult") return true;
@@ -296,7 +320,8 @@ function App() {
         && (currentGameState.interaction.kind === "never-have-i-ever" || currentGameState.interaction.kind === "most-likely-to")
         && isAdultR3Mode(currentGameState)
         || currentGameState.gameId === "truth-or-dare" && isAdultTruthOrDareMode(currentGameState)
-        || currentGameState.gameId === "kings-cup" && isAdultKingsCupMode(currentGameState))
+        || currentGameState.gameId === "kings-cup" && isAdultKingsCupMode(currentGameState)
+        || currentGameState.gameId === "deep-talk-couples" && isAdultR7Mode(currentGameState))
       && !currentGameState.adultModeAcknowledged
     ) {
       setAdultConsentTarget(currentGameState.gameId);
@@ -360,7 +385,8 @@ function App() {
         && (saved.interaction.kind === "never-have-i-ever" || saved.interaction.kind === "most-likely-to")
         && saved.interaction.mode === "adult"
         || selectedGameId === "truth-or-dare" && isAdultTruthOrDareMode(saved)
-        || selectedGameId === "kings-cup" && isAdultKingsCupMode(saved))
+        || selectedGameId === "kings-cup" && isAdultKingsCupMode(saved)
+        || selectedGameId === "deep-talk-couples" && isAdultR7Mode(saved))
       && !saved.adultModeAcknowledged
     ) {
       setAdultConsentTarget(selectedGameId);
@@ -573,6 +599,8 @@ function App() {
       updateR4Setup({ mode: "adult", adultModeAcknowledged: true });
     } else if (adultConsentTarget === "kings-cup") {
       updateR6Setup({ mode: "adult", adultModeAcknowledged: true });
+    } else if (adultConsentTarget === "deep-talk-couples") {
+      updateR7Setup({ mode: "adult", adultModeAcknowledged: true, selectedCategories: R7_CATEGORY_CATALOG.adult.filter((item) => item.id !== "g9-adult-18-plus").map((item) => item.id) });
     }
     setAdultConsentOpen(false);
     setAdultConsentTarget(null);
@@ -666,6 +694,120 @@ function App() {
       return;
     }
     updateR6Setup({ mode: "general" });
+  }
+
+
+  function updateR7Setup(patch: Partial<DeepTalkInteraction> & { selectedCategories?: string[]; adultModeAcknowledged?: boolean }): void {
+    if (!session || selectedGameId !== "deep-talk-couples") return;
+    const current = session.games["deep-talk-couples"];
+    if (!current || current.interaction.kind !== "deep-talk-couples") return;
+    const { selectedCategories, adultModeAcknowledged, ...interactionPatch } = patch;
+    if (current.status === "playing" && adultModeAcknowledged !== true) return;
+    const modeChanged = interactionPatch.mode !== undefined && interactionPatch.mode !== current.interaction.mode;
+    const nextCategories = selectedCategories ?? (modeChanged
+      ? R7_CATEGORY_CATALOG[interactionPatch.mode as R7Mode]
+          .filter((item) => interactionPatch.mode !== "adult" || item.id !== "g9-adult-18-plus")
+          .map((item) => item.id)
+      : current.selectedCategories);
+    const nextInteraction: DeepTalkInteraction = {
+      ...current.interaction,
+      ...interactionPatch,
+      revealState: modeChanged ? "hidden" : current.interaction.revealState,
+      adult18PlusAcknowledged: modeChanged || selectedCategories?.includes("g9-adult-18-plus") === false
+        ? false
+        : interactionPatch.adult18PlusAcknowledged ?? current.interaction.adult18PlusAcknowledged
+    };
+    const nextState: GameSessionState = {
+      ...current,
+      contentPackVersion: R7_CONTENT_PACK_VERSION,
+      selectedCategories: nextCategories,
+      adultModeAcknowledged: interactionPatch.mode === "general" ? false : adultModeAcknowledged ?? current.adultModeAcknowledged,
+      interaction: nextInteraction,
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({ ...session, games: { ...session.games, "deep-talk-couples": nextState } });
+  }
+
+  function requestR7Mode(mode: R7Mode): void {
+    const current = session?.games["deep-talk-couples"];
+    if (!current || current.interaction.kind !== "deep-talk-couples") return;
+    if (mode === "adult") {
+      if (current.interaction.mode === "adult" && current.adultModeAcknowledged) return;
+      if (current.adultModeAcknowledged) {
+        updateR7Setup({ mode: "adult" });
+        return;
+      }
+      setAdultConsentTarget("deep-talk-couples");
+      setAdultConsentOpen(true);
+      return;
+    }
+    updateR7Setup({
+      mode: "general",
+      selectedCategories: R7_CATEGORY_CATALOG.general.map((item) => item.id),
+      adult18PlusAcknowledged: false
+    });
+  }
+
+  function drawNextG9Prompt(): void {
+    if (!session || selectedGameId !== "deep-talk-couples") return;
+    const current = session.games["deep-talk-couples"];
+    if (!current || current.interaction.kind !== "deep-talk-couples" || current.status !== "playing") return;
+    if (current.interaction.mode === "adult" && !current.adultModeAcknowledged) {
+      setAdultConsentTarget("deep-talk-couples");
+      setAdultConsentOpen(true);
+      return;
+    }
+    const result = drawR7NextRecord({
+      mode: current.interaction.mode,
+      context: current.interaction.context,
+      difficulty: current.difficulty,
+      depth: current.interaction.depth,
+      selectedCategories: current.selectedCategories,
+      adultModeAcknowledged: current.adultModeAcknowledged,
+      adult18PlusAcknowledged: current.interaction.adult18PlusAcknowledged
+    }, current.usedContentIds);
+    const now = new Date().toISOString();
+    if (result.kind === "exhausted") {
+      const nextState: GameSessionState = {
+        ...current,
+        interaction: { ...current.interaction, revealState: "pool-exhausted" },
+        updatedAt: now
+      };
+      commitSession({ ...session, games: { ...session.games, "deep-talk-couples": nextState } });
+      void playGameSound("deep-talk-couples", "warning", preferences);
+      return;
+    }
+    const nextState: GameSessionState = {
+      ...current,
+      contentPackVersion: R7_CONTENT_PACK_VERSION,
+      currentContentId: result.record.id,
+      currentContentSnapshot: result.record.text,
+      usedContentIds: [...current.usedContentIds, result.record.id],
+      interaction: { ...current.interaction, revealState: "revealed" },
+      updatedAt: now
+    };
+    commitSession({ ...session, activeGameId: "deep-talk-couples", games: { ...session.games, "deep-talk-couples": nextState } });
+    void playGameSound("deep-talk-couples", "reveal", preferences);
+    if (preferences.hapticsEnabled) {
+      if (hapticsSupport.supported) triggerHaptic(18);
+      triggerVisualFeedback();
+    }
+  }
+
+  function restartG9Cycle(): void {
+    if (!session || selectedGameId !== "deep-talk-couples") return;
+    const current = session.games["deep-talk-couples"];
+    if (!current || current.interaction.kind !== "deep-talk-couples" || current.status !== "playing") return;
+    const nextState: GameSessionState = {
+      ...current,
+      currentContentId: null,
+      currentContentSnapshot: null,
+      usedContentIds: [],
+      cycleNumber: current.cycleNumber + 1,
+      interaction: { ...current.interaction, revealState: "hidden" },
+      updatedAt: new Date().toISOString()
+    };
+    commitSession({ ...session, games: { ...session.games, "deep-talk-couples": nextState } });
   }
 
   function drawNextG8Card(): void {
@@ -1231,6 +1373,28 @@ function App() {
                 onFlipComplete={completeG4CardFlip}
                 onExhaustionAction={handleG4ExhaustionAction}
               />
+            ) : currentGame.id === "deep-talk-couples" && currentGameState.interaction.kind === "deep-talk-couples" && currentGameState.status === "setup" ? (
+              <DeepTalkGame
+                language={language}
+                difficulty={currentGameState.difficulty}
+                interaction={currentGameState.interaction}
+                selectedCategories={currentGameState.selectedCategories}
+                adultModeAcknowledged={currentGameState.adultModeAcknowledged}
+                currentContentId={currentGameState.currentContentId}
+                currentContentSnapshot={currentGameState.currentContentSnapshot}
+                usedContentIds={currentGameState.usedContentIds}
+                cycleNumber={currentGameState.cycleNumber}
+                isPlaying={false}
+                onModeRequest={requestR7Mode}
+                onContextChange={(context) => updateR7Setup({ context })}
+                onDifficultyChange={changeGameDifficulty}
+                onDepthChange={(depth) => updateR7Setup({ depth })}
+                onCategoriesChange={(selectedCategories) => updateR7Setup({ selectedCategories, adult18PlusAcknowledged: selectedCategories.includes("g9-adult-18-plus") })}
+                onStart={startGame}
+                onDrawNext={drawNextG9Prompt}
+                onRestartCycle={restartG9Cycle}
+                onExit={requestExitCurrentGame}
+              />
             ) : currentGameState.status === "setup" ? (
               <div className="game-settings-card">
                 {currentGame.id !== "kings-cup" && (
@@ -1469,6 +1633,28 @@ function App() {
                     onFinalRoute={selectG8FinalRoute}
                     onExit={requestExitCurrentGame}
                   />
+                ) : currentGame.id === "deep-talk-couples" && currentGameState.interaction.kind === "deep-talk-couples" ? (
+                  <DeepTalkGame
+                    language={language}
+                    difficulty={currentGameState.difficulty}
+                    interaction={currentGameState.interaction}
+                    selectedCategories={currentGameState.selectedCategories}
+                    adultModeAcknowledged={currentGameState.adultModeAcknowledged}
+                    currentContentId={currentGameState.currentContentId}
+                    currentContentSnapshot={currentGameState.currentContentSnapshot}
+                    usedContentIds={currentGameState.usedContentIds}
+                    cycleNumber={currentGameState.cycleNumber}
+                    isPlaying={true}
+                    onModeRequest={requestR7Mode}
+                    onContextChange={(context) => updateR7Setup({ context })}
+                    onDifficultyChange={changeGameDifficulty}
+                    onDepthChange={(depth) => updateR7Setup({ depth })}
+                    onCategoriesChange={(selectedCategories) => updateR7Setup({ selectedCategories })}
+                    onStart={startGame}
+                    onDrawNext={drawNextG9Prompt}
+                    onRestartCycle={restartG9Cycle}
+                    onExit={requestExitCurrentGame}
+                  />
                 ) : (
                   <div className="foundation-card">
                     <span className="foundation-icon">✦</span>
@@ -1581,20 +1767,30 @@ function App() {
             <p>{currentGame.rules[language]}</p>
             <div className="modal-difficulty">
               <strong>{getText(language, "ระดับความยาก", "Selected difficulty")}: {difficultyLabel(currentGameState.difficulty, language)}</strong>
-              <span>{currentGameState.interaction.kind === "kings-cup" && currentGameState.interaction.mode === "adult"
-                ? currentGameState.difficulty === "basic"
-                  ? getText(language, "เนื้อหาผู้ใหญ่ตั้งแต่ใบแรก: สเปก จูบแรก การจีบ และความใกล้ชิด", "Adult themes from card one: attraction, first kisses, flirting and intimacy.")
-                  : currentGameState.difficulty === "medium"
-                    ? getText(language, "เจาะเรื่องบนเตียง Sexting ของเล่นผู้ใหญ่ และความใกล้ชิดมากขึ้น", "Direct bedroom topics, sexting, adult toys and closer intimacy.")
-                    : getText(language, "เข้มข้นและตรงประเด็นที่สุด: Lap Dance, French Kiss สัมผัสใกล้ชิด และคำถามเรื่องรสนิยมบนเตียง โดยไม่บรรยายโจ่งแจ้ง", "The strongest direct mature level: lap dances, French kisses, close intimacy and frank bedroom preferences, without graphic description.")
-                : currentGameState.interaction.kind === "truth-or-dare" && currentGameState.interaction.mode === "adult"
-                ? currentGameState.difficulty === "basic"
-                  ? getText(language, "เนื้อหา Adult ชัดเจนตั้งแต่ข้อแรก ทั้งเรื่องจูบ ความใกล้ชิด ความชอบ และประสบการณ์ผู้ใหญ่", "Adult subject matter from the very first card: kissing, intimacy, preferences and adult relationship experiences.")
-                  : currentGameState.difficulty === "medium"
-                    ? getText(language, "เจาะเรื่องบนเตียง การสัมผัส จูบ นวด ความต้องการทางเพศ และความชอบส่วนตัวมากขึ้น", "More direct bedroom topics, intimate touch, kissing, massage, sexual desires and personal preferences.")
-                    : getText(language, "ระดับเข้มข้นที่สุด ถามตรงเรื่องความชอบ จินตนาการ sexting และกิจกรรมใกล้ชิดแบบสมัครใจ โดยไม่ใช้คำบรรยายโจ่งแจ้ง", "The most direct level: preferences, fantasies, sexting and consensual intimate dares, while remaining non-graphic.")
-                : currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</span>
+              <span>{currentGameState.interaction.kind === "deep-talk-couples"
+                ? R7_DIFFICULTY_DESCRIPTIONS[currentGameState.interaction.mode][currentGameState.difficulty][language]
+                : currentGameState.interaction.kind === "kings-cup" && currentGameState.interaction.mode === "adult"
+                  ? currentGameState.difficulty === "basic"
+                    ? getText(language, "เนื้อหาผู้ใหญ่ตั้งแต่ใบแรก: สเปก จูบแรก การจีบ และความใกล้ชิด", "Adult themes from card one: attraction, first kisses, flirting and intimacy.")
+                    : currentGameState.difficulty === "medium"
+                      ? getText(language, "เจาะเรื่องบนเตียง Sexting ของเล่นผู้ใหญ่ และความใกล้ชิดมากขึ้น", "Direct bedroom topics, sexting, adult toys and closer intimacy.")
+                      : getText(language, "เข้มข้นและตรงประเด็นที่สุด: Lap Dance, French Kiss สัมผัสใกล้ชิด และคำถามเรื่องรสนิยมบนเตียง โดยไม่บรรยายโจ่งแจ้ง", "The strongest direct mature level: lap dances, French kisses, close intimacy and frank bedroom preferences, without graphic description.")
+                  : currentGameState.interaction.kind === "truth-or-dare" && currentGameState.interaction.mode === "adult"
+                    ? currentGameState.difficulty === "basic"
+                      ? getText(language, "เนื้อหา Adult ชัดเจนตั้งแต่ข้อแรก ทั้งเรื่องจูบ ความใกล้ชิด ความชอบ และประสบการณ์ผู้ใหญ่", "Adult subject matter from the very first card: kissing, intimacy, preferences and adult relationship experiences.")
+                      : currentGameState.difficulty === "medium"
+                        ? getText(language, "เจาะเรื่องบนเตียง การสัมผัส จูบ นวด ความต้องการทางเพศ และความชอบส่วนตัวมากขึ้น", "More direct bedroom topics, intimate touch, kissing, massage, sexual desires and personal preferences.")
+                        : getText(language, "ระดับเข้มข้นที่สุด ถามตรงเรื่องความชอบ จินตนาการ sexting และกิจกรรมใกล้ชิดแบบสมัครใจ โดยไม่ใช้คำบรรยายโจ่งแจ้ง", "The most direct level: preferences, fantasies, sexting and consensual intimate dares, while remaining non-graphic.")
+                    : currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</span>
             </div>
+            {currentGameState.gameId === "deep-talk-couples" && currentGameState.interaction.kind === "deep-talk-couples" && (
+              <>
+                <p className="modal-voluntary">{getText(language, "บริบท: ", "Context: ")}{R7_CONTEXTS.find((item) => item.id === (currentGameState.interaction as DeepTalkInteraction).context)?.label[language]} · {R7_DEPTHS.find((item) => item.id === (currentGameState.interaction as DeepTalkInteraction).depth)?.label[language]}</p>
+                <p className="modal-voluntary">{R7_DEPTHS.find((item) => item.id === (currentGameState.interaction as DeepTalkInteraction).depth)?.description[language]}</p>
+                <p className="modal-voluntary">{getText(language, "คำถามเป็นเรื่องชวนสนทนา ทุกคนเลือกตอบหรือเงียบได้ ไม่มีการเก็บคำตอบ ชื่อ คะแนน หรือผลประเมินความสัมพันธ์", "Prompts are conversation starters. Anyone may answer or stay quiet. No answers, names, scores or relationship evaluations are collected.")}</p>
+                {currentGameState.interaction.mode === "adult" && <p className="modal-voluntary adult-mode-warning">{getText(language, "ผู้ร่วมเล่นทุกคนต้องยืนยันอายุ 20 ปีขึ้นไป หมวด 18+ ต้องยืนยันแยกต่างหาก การยืนยันไม่ใช่ข้อผูกมัดให้ตอบ", "Everyone must confirm they are at least 20. The 18+ category requires separate acknowledgement. Neither confirmation obligates anyone to answer.")}</p>}
+              </>
+            )}
             {currentGameState.gameId === "random-wheel" && currentGameState.interaction.kind === "random-wheel" && (
               <>
                 <p className="modal-voluntary">{getText(language, "ตกลงขนาดช็อตมาตรฐานร่วมกันก่อนเริ่ม และสามารถปฏิเสธหรือหยุดพักได้ทุกเมื่อ", "Agree on a standard shot size before starting. Anyone may decline or take a break at any time.")}</p>
