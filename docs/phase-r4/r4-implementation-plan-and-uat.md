@@ -5,7 +5,7 @@
 - Base: `main` at R3 release
 - Owner requirement decisions: approved 2026-12-08
 - Sample language / tone: approved with 3 editorial amendments 2026-12-08
-- Current state: 600 bilingual content records and typed structural registry authored; semantic editorial / owner review, runtime integration, gameplay, CI and UAT remain pending
+- Current state: 600 bilingual content records revised to Master Safety & Editorial Standard 1.1; typed registry validator updated; semantic editorial / owner review, runtime integration, gameplay, latest-head CI and UAT remain pending
 - Do not begin gameplay implementation until the 600-record bilingual content pack and runtime contract have passed structural and editorial review.
 
 ## 1. Implementation sequence
@@ -29,8 +29,8 @@
 - [x] Card Flip UI / interaction flow.
 - [x] Persistence / migration contract.
 - [x] Produce the complete 600-record Thai / English content pack (150 records in each General Truth, General Dare, Adult Truth and Adult Dare segment).
-- [x] Add the typed R4 registry and reusable structural validator; read-back validation confirms totals, category distribution, bilingual fields, unique IDs and no exact normalized duplicates.
-- [ ] Run semantic editorial review for category fit, variety, concise Thai, idiomatic English and difficulty intensity.
+- [x] Add the typed R4 registry and reusable structural validator; version bumped to 2, and validator checks totals, category distribution, bilingual fields, unique IDs, exact duplicates and Thai pronoun/polite-particle rules.
+- [ ] Run final semantic editorial review for category fit, variety, concise Thai, idiomatic English, adult difficulty progression and consent placement after the intensity amendment.
 - [x] Review authored Adult Dare contact-note placement, voluntary drink prompts and Social / Mobile owner-control rules against the V3 Master Safety Rules; final owner checklist review remains pending.
 - [x] Include couple-oriented Romantic / Intimate / Sensual records within the existing five Adult categories and 600-record target; complete product-owner editorial acceptance remains pending.
 - [x] Author Social / Mobile records with device/account-owner selection, review and final-action control; third-party privacy safeguards are included.
