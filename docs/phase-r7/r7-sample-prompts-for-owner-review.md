@@ -1,8 +1,8 @@
 # Phase R7 — G9 Deep Talk Sample Prompts for Owner Review
 
-- **Status:** Draft sample set; not approved
+- **Status:** Approved by the product owner on 2026-12-08; 24 bilingual sample prompts locked as the editorial baseline
 - **Pack model:** General / Adult × Basic / Medium / High
-- **Purpose:** Verify Thai naturalness, English equivalence, context fit, difficulty progression and separate depth progression before authoring the full packs.
+- **Purpose:** Approved editorial anchors for checking Thai naturalness, English equivalence, context fit, difficulty progression and the separate depth progression across the six R7 content packs.
 - **Safety:** Every prompt is voluntary. Nobody must answer or provide proof.
 
 ## General Basic
@@ -61,12 +61,20 @@
 
 ## Review checklist
 
-- [ ] Thai sounds natural and conversational.
-- [ ] English is idiomatic and equivalent in meaning and intensity.
-- [ ] Context tags are correct; Couples / Dating content is not exposed to friend contexts.
-- [ ] Difficulty and depth are independent and visibly different.
-- [ ] General prompts remain non-adult at every depth.
-- [ ] Adult Basic is unmistakably adult from its first prompt.
-- [ ] Adult High is direct and specific, without graphic detail or pressure.
-- [ ] The 18+ category is explicit, optional and separately acknowledged.
-- [ ] No question forces disclosure, proof, private information or action.
+- [x] Thai sounds natural and conversational.
+- [x] English is idiomatic and equivalent in meaning and intensity.
+- [x] Context tags are correct; Couples / Dating content is not exposed to friend contexts.
+- [x] Difficulty and depth are independent and visibly different.
+- [x] General prompts remain non-adult at every depth.
+- [x] Adult Basic is unmistakably adult from its first prompt.
+- [x] Adult High is direct and specific, without graphic detail or pressure.
+- [x] The 18+ category is explicit, optional and separately acknowledged.
+- [x] No question forces disclosure, proof, private information or action.
+
+
+## Product-owner approval record
+
+- **Approved:** 2026-12-08
+- **Approved items:** All 24 bilingual examples (four per General / Adult × Basic / Medium / High pack)
+- **Use:** These exact examples are included in the corresponding G9 runtime content packs as IDs `g9-{mode}-{difficulty}-001` through `004`.
+- **Boundary:** Approval of samples does not by itself approve the remaining 276 prompts, the full content registry, automated QA or device UAT.
