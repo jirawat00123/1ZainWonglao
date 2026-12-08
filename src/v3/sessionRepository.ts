@@ -309,9 +309,13 @@ export function normalizeR6GameState(game: GameSessionState): GameSessionState {
     return {
       ...game,
       contentPackVersion: R6_CONTENT_PACK_VERSION,
+      status: "setup",
       adultModeAcknowledged,
       currentContentId: null,
       currentContentSnapshot: null,
+      usedContentIds: [],
+      firstEntryAcknowledged: false,
+      acknowledgedDifficulty: null,
       interaction: { ...defaultInteraction, mode, deckCycle: Number.isInteger(legacy.deckCycle) && (legacy.deckCycle ?? 0) > 0 ? legacy.deckCycle as number : 1 }
     };
   }
