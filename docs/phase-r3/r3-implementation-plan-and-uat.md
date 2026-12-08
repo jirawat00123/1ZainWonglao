@@ -2,7 +2,7 @@
 
 - Branch: `feature/v3-phase-r3-g2-g3-gameplay`
 - Scope: G2 Never Have I Ever + G3 Most Likely To
-- Status: Phase R3 implementation and validation are complete. On 2026-12-08, the owner confirmed that Phase R3 testing passed, including G2/G3 gameplay, device UAT, cross-game regression and the content review. PR #12 is being prepared for review; merge and release remain separate approval actions.
+- Status: Phase R3 has been accepted and PR #12 was merged into `main` on 2026-12-08 (merge commit `827bb6b2f74678b0a18e5e8b5eacd7ad5cbe78a1`). Typecheck and Production Build passed on the merged commit. Release tag `v3.0-r3` is the remaining release step.
 
 ## 1. Implementation sequence
 
@@ -225,3 +225,12 @@ Do not use the legacy V2 `src/components/GamePlayBoard.tsx` as the V3 gameplay s
 - [x] Findings fixed and retested.
 
 **Acceptance:** Phase R3 testing is accepted by the product owner. PR merge and release tagging remain separate actions and are not performed by this UAT record.
+
+
+## 12. Merge record — 2026-12-08
+
+- [x] Product owner approved Phase R3 merge.
+- [x] PR #12 merged into `main` on 2026-12-08.
+- Merge commit: `827bb6b2f74678b0a18e5e8b5eacd7ad5cbe78a1`.
+- [x] GitHub Actions Push validation on the merge commit passed (Typecheck + Production Build).
+- [ ] Create and verify release tag `v3.0-r3`.
