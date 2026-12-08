@@ -2,7 +2,7 @@
 
 - Baseline: V3.0 / V3.1
 - Scope: G2 and G3 only
-- Status: Approved design contract; code changes pending
+- Status: Updated to match the G2/G3 implementation on the R3 feature branch
 
 ## 1. Content record
 
@@ -24,6 +24,12 @@ interface R3ContentRecord {
     th: string;
     en: string;
   };
+}
+
+interface GameSessionState {
+  gameId: string;
+  contentPackVersion?: number; // used for G2/G3 prompt-pack compatibility
+  // existing per-game state fields...
 }
 ```
 
@@ -71,7 +77,8 @@ Persist the timestamp, not just a React interval counter. Calculate elapsed time
 ## 3. Pool and no-repeat service
 
 Pool dimensions:
-`gameId + mode + difficulty + selectedCategories[]` for General.
+- General: `gameId + general + difficulty + selectedCategories[]`
+- Adult: `gameId + adult + difficulty + all Adult category IDs for that game` for General.
 
 For Adult, the selected pool is `gameId + adult + difficulty + all Adult categories`; the caller must not pass General categories or use General records.
 
@@ -97,6 +104,7 @@ Important:
 - Do not persist names, identity proof, birth dates or participant lists. Only persist that the mode warning was acknowledged for the current game configuration / Party Session as required for Resume. The adult records are bundled in the application registry; they are not sampled or shown by the UI until acknowledgement.
 - Switching to General removes adult content from the eligible pool immediately.
 - Adult content must never be used as a fallback when General is empty, or vice versa.
+- G2/G3 Adult Setup hides General category selectors and shows “โหมด 18+ สุ่มรวมทุกหมวดสุดแซ่บ”.
 
 ## 5. Timer and animation correctness
 
@@ -115,10 +123,11 @@ For G2:
 
 ## 6. Schema compatibility and migration
 
-- The existing V3 model already has placeholder G2/G3 interaction discriminants, but they do not yet contain mode, complete timed phases or the adult acknowledgement contract.
+- The V3 model stores G2/G3 mode, complete interaction phases, adult acknowledgement, and an optional contentPackVersion. The current prompt registry version is 2.
 - Extend the V3 types and add a defensive migration/defaulting path for existing Party Sessions created before R3.
 - Do not discard G1, G4, G8 or G9 state. G7 Reaction Test is hidden from the active catalogue but its legacy session type remains readable.
 - Preserve Party Session schema compatibility and avoid a broad destructive database reset.
 - `GameSessionState.contentPackVersion` identifies the G2/G3 registry version. When a stored G2/G3 state does not match the current content-pack version, clear only that game's stale prompt snapshot and used-content history, return it to Setup, and preserve that game's mode, difficulty, General category selection and adult acknowledgement. Do not reset other game state.
 - Add tests for old session records with missing new optional fields.
 - If a schema version increment is required, document it and test the upgrade path from the currently released V3 shape.
+- When a stored G2/G3 state has no current contentPackVersion (or a different version), normalize that game to Setup, clear only its current prompt ID/snapshot and usedContentIds, and reset that game's cycle. Keep its saved difficulty, General category selection, mode and Adult 20+ acknowledgement. Do not clear or rewrite other games' state.
