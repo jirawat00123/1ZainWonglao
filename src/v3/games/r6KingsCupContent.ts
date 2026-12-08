@@ -340,7 +340,7 @@ const rawPacks: RawPack[] = [
         { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "เต้น Lap Dance บนตัก 10–15 วินาที", en: "Give a 10–15 second lap dance." }, consentNote: adultConsentNote },
         { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "จูบซอกคอลงมาถึงไหปลาร้า 5 วินาที", en: "Kiss along the neck down to the collarbone for 5 seconds." }, consentNote: adultConsentNote },
         { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "นั่งตักคนทางขวา 10 วินาที", en: "Sit on the person on your right's lap for 10 seconds." }, consentNote: adultConsentNote },
-        { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "เต้นยั่วยวน 10 วินาที", en: "Perform a seductive 10-second dance." }, consentNote: adultConsentNote }
+        { archetype: "quick-dare", title: { th: "คำท้าผู้ใหญ่", en: "Adult Dare" }, instruction: { th: "เต้นยั่วยวน 10 วินาที", en: "Perform a seductive 10-second dance." } }
       ],
       "5": [
         { archetype: "categories", title: { th: "หมวดหมู่ผู้ใหญ่", en: "Adult Categories" }, instruction: { th: "ไล่ชื่อแฟนตาซีลับบนเตียงคนละหนึ่งอย่าง", en: "Take turns naming one secret bedroom fantasy." } },
