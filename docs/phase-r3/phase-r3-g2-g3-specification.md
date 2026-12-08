@@ -52,11 +52,11 @@ When Exclusive 18+ is selected:
 - On Resume, preserve the already confirmed mode and session. Reconfirm if the user switches from General to Exclusive 18+, or starts a new game configuration that has not acknowledged the adult warning.
 - General and Exclusive 18+ records must have separate mode metadata and stable IDs. There is no cross-mode fallback.
 
-Categories remain the category dimension inside each mode. Exclusive 18+ is not an extra category. Use the same approved category names for the corresponding game, with separate General and Exclusive 18+ records.
+General and Adult have separate category catalogs. G2 and G3 keep their original General categories, while Adult uses five dedicated adult categories per game: Bedroom & Intimacy, Spicy Confessions, Exes & Flings, Wild Party, and Secret Fantasies. Adult category IDs and labels must never be reused by General. The Adult pool combines all five Adult categories for the selected game and difficulty.
 
 ## 4. Category catalog and content quantity
 
-### G2 — six categories
+### G2 — General categories
 
 1. Life Experiences
 2. Love & Relationships
@@ -65,7 +65,15 @@ Categories remain the category dimension inside each mode. Exclusive 18+ is not 
 5. Funny & Embarrassing
 6. Secrets & Personal Stories
 
-### G3 — seven categories
+### G2 — Adult categories
+
+1. Bedroom & Intimacy
+2. Spicy Confessions
+3. Exes & Flings
+4. Wild Party
+5. Secret Fantasies
+
+### G3 — General categories
 
 1. Personality
 2. Everyday Behavior
@@ -75,36 +83,46 @@ Categories remain the category dimension inside each mode. Exclusive 18+ is not 
 6. Hypotheticals
 7. Party
 
-There is no 18+ category. The 18+ mode is an exclusive pool across the same six G2 categories or seven G3 categories.
+### G3 — Adult categories
+
+1. Bedroom & Intimacy
+2. Spicy Confessions
+3. Exes & Flings
+4. Wild Party
+5. Secret Fantasies
 
 ### Required quantity
 
-Every category in every mode and difficulty has exactly ten unique records.
+Keep the approved game totals while using the new five-category Adult catalogs:
 
-| Game | Categories | Records per category | Per mode, per difficulty | Total across 2 modes × 3 difficulties |
-|---|---:|---:|---:|---:|
-| G2 | 6 | 10 | 60 | 360 |
-| G3 | 7 | 10 | 70 | 420 |
-| **Total** | **13** | **10** | **130** | **780** |
+| Game | Mode | Categories | Records / category / difficulty | Per difficulty | Mode total |
+|---|---|---:|---:|---:|---:|
+| G2 | General | 6 | 10 | 60 | 180 |
+| G2 | Adult | 5 | 12 | 60 | 180 |
+| G3 | General | 7 | 10 | 70 | 210 |
+| G3 | Adult | 5 | 14 | 70 | 210 |
 
-Every record has Thai and English copy. The 780 count is records, not language variants.
+- G2 remains 360 bilingual records: 180 General + 180 Adult.
+- G3 remains 420 bilingual records: 210 General + 210 Adult.
+- Total remains 780 bilingual records. Each record contains both Thai and English text.
 
 ### Pool selection
 
-- Setup requires at least one category to be selected.
-- Multiple selected categories are combined into one eligible pool and sampled uniformly by record.
-- “Select all” is available for the current mode; the user may also select categories individually.
-- General is the default mode and its non-adult categories are selected by default.
-- Exclusive 18+ starts with its game categories selected, but does not become available until age confirmation succeeds.
-- The selected mode, difficulty and categories define the eligible pool.
-- A record may not repeat during the current Party Session in its own game, even if the user changes category selection or returns to a previously used category.
+- General requires at least one General category to be selected.
+- General category selection supports multiple categories. The selected categories form one combined pool.
+- General is the default mode and its General categories are selected by default.
+- Adult Setup hides all General category selectors and displays: “โหมด 18+ สุ่มรวมทุกหมวดสุดแซ่บ”.
+- Adult draws uniformly from the combined five-category Adult pool for the selected game and difficulty. There is no Adult subcategory selection.
+- The Adult card shows its Adult category tag. The General card shows its General category tag.
+- The selected game, mode and difficulty are mandatory pool dimensions. General and Adult must never mix or fall back to each other.
+- A record may not repeat during the current Party Session in its own game, even if the user changes General category selection or returns to a previously used category.
 - G2 and G3 histories are isolated from each other.
 - If the current eligible pool has no unused records, show an exhaustion dialog with two choices: **Start this game's content cycle again** or **Exit game**. Reset only the selected game's used-content history. Never silently repeat a used record.
 - No progress counter or used/remaining counter is shown on the G2 card. Do not show a remaining-content count as a gameplay mechanic in G3 either.
 
 ## 5. Difficulty and content tone
 
-Difficulty must create a meaningful change in content intensity, not merely relabel equivalent statements.
+Difficulty must create a meaningful change in content intensity, not merely relabel equivalent statements. All prompts must be short, direct and natural to read aloud in one breath. Use close-friend party language in Thai and natural party-game English; avoid formal wording, translated phrasing and unnecessary qualifiers.
 
 | Difficulty | Approved direction for both games |
 |---|---|
@@ -112,20 +130,28 @@ Difficulty must create a meaningful change in content intensity, not merely rela
 | Medium | More personal stories, secrets, relationships, bold decisions and memorable mischievous moments friends might tease each other about. |
 | High | Private truths, revealing experiences and emotionally or socially daring scenarios that make the group think. Keep the prompt direct without humiliating or pressuring anyone. |
 
+### Adult difficulty
+
+- Basic is Adult from the first prompt. It may include direct experiences with kissing, sex, bedroom preferences, adult products and flirtation; it must not be General-style lifestyle content.
+- Medium goes further into sexual experience, bodies, toys, sexting, ONS / FWB, and personal preferences.
+- High names the behavior or situation directly, including threesomes, lap dances, ONS / FWB history, bedroom preferences, intimate recordings made by mutual agreement, and specific sexual fantasies.
+- Adult High must not hide behind vague phrases such as “something wild” when a concrete, relevant scenario can be named.
+- Use casual slang, cheeky wording and profanity naturally when it fits. Do not make sentences long merely to sound more intense.
+
 Apply that intensity to each game’s own sentence structure:
 - G2 asks about an experience in first-person “I have never…” form.
 - G3 asks which person in the group is most likely to do or experience the described scenario.
 
 ### Exclusive 18+ tone
 
-The 18+ packs may be frank and mature for adults aged 20+, including dating, sexual experiences, sexual preferences, intimacy and bedroom preferences. Keep the language direct, natural and party-appropriate, but not graphically pornographic.
+The 18+ packs may be frank and mature for adults aged 20+, including sexual experiences, sexual preferences, bedroom activities, toys, fantasies, spicy parties, ONS and FWB. Keep descriptions direct and specific without becoming graphically pornographic.
 
 Every 18+ prompt must:
-- Refer only to adults and consensual situations.
+- Refer only to adults and situations that do not presume non-consensual activity.
 - Avoid assuming that anyone has had a particular experience or has a particular orientation.
 - Avoid outing, coercion, non-consensual acts, exploitation, threats, blackmail or disclosure of another person's private information.
 - Make it easy for a participant to decline without explanation.
-- Avoid treating age confirmation as consent to answer or perform an activity.
+- Avoid treating age confirmation as consent to answer or perform an activity. G2/G3 are question games: do not append consent disclaimers to each prompt. Show the adult-mode overview at Setup; retain individual consent requirements for physical Dare tasks in games such as G4.
 
 ## 6. Safety and prohibited content
 
