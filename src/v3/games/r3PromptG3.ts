@@ -274,7 +274,7 @@ export const G3_PROMPT_GROUPS: R3RawPromptGroup[] = [
     ["ใครมีโอกาสมากที่สุดที่จะบอกแฟนตรง ๆ ว่าชอบท่าไหนที่สุด","Who is most likely to tell their partner exactly which position they like best?"],
     ["ใครมีโอกาสมากที่สุดที่จะชอบให้แฟนกระซิบคำหยาบข้างหู","Who is most likely to love dirty talk whispered in their ear?"],
     ["ใครมีโอกาสมากที่สุดที่จะลองของเล่นผู้ใหญ่ชิ้นใหม่ทุกเดือน","Who is most likely to try a new sex toy every month?"],
-    ["ใครมีโอกาสมากที่สุดที่จะเคยถึงจุดสุดยอดหลายครั้งในคืนเดียว","Who is most likely to have had multiple orgasms in one night?"],
+    ["ใครมีโอกาสมากที่สุดที่จะเคย Squirt ตอนมีเซ็กซ์","Who is most likely to have squirted during sex?"],
     ["ใครมีโอกาสมากที่สุดที่จะชอบเซ็กซ์แบบเร็ว ๆ ระหว่างวัน","Who is most likely to enjoy a quickie in the middle of the day?"],
     ["ใครมีโอกาสมากที่สุดที่จะกล้าขอให้แฟนลองท่าใหม่","Who is most likely to ask their partner to try a new position?"],
     ["ใครมีโอกาสมากที่สุดที่จะลองใช้เครื่องสั่นกับแฟน","Who is most likely to try a vibrator with their partner?"],
