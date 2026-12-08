@@ -69,7 +69,7 @@
 - [x] Reuse the existing G4 sound profile and shared media feedback controls.
 - [x] `npm run typecheck` passes on the latest PR head `0d9514f` (GitHub Actions PR workflow #47995914922).
 - [x] `npm run build` passes on the latest PR head `0d9514f` (GitHub Actions PR workflow #47995914922).
-- [x] Add a Node built-in test runner using the existing TypeScript compiler; cover eligibility / pool isolation, 50:50 selection with unequal pool sizes, independent histories, partial exhaustion, content-pack migration, Adult acknowledgement and unrelated-game preservation. Latest CI run is validating the test harness.
+- [x] Add Node's built-in test runner through the `tsx` TypeScript execution tool; cover eligibility / pool isolation, 50:50 selection with unequal pool sizes, independent histories, partial exhaustion, content-pack migration, Adult acknowledgement and unrelated-game preservation. Latest CI run is validating the test harness.
 
 ## 2. Manual UAT — Windows Chrome
 
