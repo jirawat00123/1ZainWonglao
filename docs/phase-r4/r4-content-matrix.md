@@ -1,0 +1,157 @@
+# Phase R4 — G4 Content Matrix & Editorial QA
+
+- Approved target: 600 bilingual records (300 Truth + 300 Dare across General and Adult)
+- Owner approval: 2026-12-08
+- Source specification: `phase-r4-g4-truth-or-dare-specification.md`
+
+## 1. Pack totals
+
+| Mode | Type | Basic | Medium | High | Total |
+|---|---|---:|---:|---:|---:|
+| General | Truth | 50 | 50 | 50 | 150 |
+| General | Dare | 50 | 50 | 50 | 150 |
+| Adult | Truth | 50 | 50 | 50 | 150 |
+| Adult | Dare | 50 | 50 | 50 | 150 |
+| **Total** | | **200** | **200** | **200** | **600** |
+
+Every record contains Thai and English text. The 600 target counts records, not individual localized strings.
+
+## 2. Category distribution
+
+### General Truth — 50 records per difficulty
+
+- Self & Thoughts
+- Life Experiences
+- Secrets
+- Love
+- Feelings
+- Friends & Social
+
+Distribute 50 across six categories as 8 or 9 items each. Rotate the two categories that receive 9 items between Basic / Medium / High so every category receives 25 records across all three difficulties.
+
+### General Dare — 50 records per difficulty
+
+- Performance & Gestures
+- Funny Challenges
+- Group Interaction
+- Creativity
+- Party Challenges
+- Social & Mobile
+
+Use the same balanced 8/9 distribution rule as General Truth.
+
+### Adult Truth — 50 records per difficulty
+
+- Bedroom & Intimacy — 10
+- Spicy Confessions — 10
+- Exes & Flings — 10
+- Secret Experiences — 10
+- Sexual Fantasies — 10
+
+### Adult Dare — 50 records per difficulty
+
+- Touch & Tease — 10
+- Seduction & Bold Moves — 10
+- Wild Party Dares — 10
+- Exposure & Boldness — 10
+- Group & Partner Dares — 10
+
+## 3. Record types
+
+### Truth record
+
+Required fields:
+- Stable unique `id`.
+- `gameId = "truth-or-dare"`.
+- `mode = "general" | "adult"`.
+- `difficulty = "basic" | "medium" | "high"`.
+- `pool = "truth"`.
+- Mode/type-specific `category`.
+- Thai and English prompt fields.
+
+Truth content should be a clear question or confession prompt. Do not add consent notes or task details.
+
+### Dare record
+
+Required fields:
+- Stable unique `id`.
+- `gameId = "truth-or-dare"`.
+- `mode = "general" | "adult"`.
+- `difficulty = "basic" | "medium" | "high"`.
+- `pool = "dare"`.
+- Mode/type-specific `category`.
+- Thai and English title.
+- Thai and English main instruction.
+- Optional Thai and English method/detail.
+- Optional duration in seconds.
+- Optional Thai and English `consentNote`, allowed only for Adult Dare physical-contact / intimate-touch / disrobing records.
+
+## 4. Difficulty writing standard
+
+| Mode / level | Truth | Dare |
+|---|---|---|
+| General Basic | Easy, funny, light facts and stories | Playful, simple, non-contact tasks |
+| General Medium | Personal stories, secrets, relationships | More expressive/social dares, still non-contact |
+| General High | Bold revelations and deeper personal questions | Bolder non-contact performance and creativity |
+| Adult Basic | Clearly adult from the first record | Suggestive adult dares; contact note only if physical contact is involved |
+| Adult Medium | Direct questions about adult history, preferences and intimate experiences | Specific flirtatious or intimate actions; contact note when applicable |
+| Adult High | Most direct questions about sexual preferences, ONS/FWB, erogenous zones and fantasies | Specific, bold, consensual intimate dares; note only when direct physical contact or exposure is involved |
+
+## 5. Approved editorial decisions (2026-12-08)
+
+1. Sample Thai and English quality passed.
+2. Sample tone passed as the standard for the full pack.
+3. Adult High must be the strongest level: direct, specific and vivid, not vague or euphemistic.
+4. Remove “คนที่ยินยอม” / “someone who agrees” from main Dare instructions; use natural positional targets.
+5. General Dare contains no note/footer of any kind.
+6. Adult Dare shows one short consent note only for direct physical contact, intimate touch or disrobing / exposure tasks.
+7. Truth prompts do not contain consent suffixes.
+8. Use the concise R3 language standard: conversational, one-breath prompts, natural Thai and idiomatic English.
+9. Adult mode requires 20+ confirmation. General and Adult catalogs are strictly isolated.
+10. Drink-related prompts are optional only; no coercion, forced intoxication, chugging, whole-glass / bottle completion, repeated or rapid shots, drinking competitions or dangerous quantities.
+
+## 6. Approved revised examples
+
+### General Dare — no notes
+
+- TH: `ชวนคนในวงแข่งเป่ายิ้งฉุบ 3 ตา ถ้าแพ้ให้เต้นท่าตลก 5 วินาที`
+- EN: `Challenge someone in the group to 3 rounds of rock-paper-scissors. If you lose, do a silly dance for 5 seconds.`
+
+### Adult High Truth
+
+- TH: `จุดไหนบนร่างกายที่ทำให้คุณเสียวที่สุดเวลาโดนสัมผัส?`
+- EN: `What's your most sensitive erogenous zone when touched?`
+
+### Adult High Dare — contact note separated from the main command
+
+- TH instruction: `จูบซอกคอคนทางขวา 10 วินาที`
+- EN instruction: `Kiss the person on your right on the neck for 10 seconds.`
+- TH consent note: `ทุกฝ่ายต้องยินยอมก่อนเริ่ม และหยุดได้ทันที`
+- EN consent note: `Everyone involved must agree, and the activity can stop at any time.`
+
+## 7. ID and validation convention
+
+Suggested ID pattern:
+`g4-{mode}-{pool}-{difficulty}-{category}-{sequence}`
+
+Examples:
+- `g4-general-truth-basic-self-thoughts-001`
+- `g4-adult-dare-high-touch-tease-001`
+
+Runtime / build validation must check:
+- Exactly 600 records.
+- Exactly 50 records per mode + pool + difficulty.
+- Exactly 10 records per Adult category + difficulty.
+- General category totals sum to 50 per General pool + difficulty; each category receives 25 per pool across all three difficulties.
+- Stable globally unique IDs.
+- Non-empty Thai / English fields and consistent meaning / intensity.
+- No exact duplicate Thai or English prompts within the same pool.
+- No duplicate normalized instruction or semantic near-duplicate within the same type/mode where detected by editorial QA.
+- Correct game, mode, pool, difficulty and category membership.
+- General Dare has no `consentNote` and does not contain physical-contact tasks.
+- Truth has no `consentNote`.
+- Adult Dare `consentNote` appears only for direct physical-contact / intimate-touch / disrobing records.
+- Duration is positive and only present when the prompt has a timed requirement.
+- No records require coercion, non-consensual contact, private-account access, dangerous drinking or forced participation.
+
+Exact duplicate validation is not a substitute for semantic review. The product owner must review the full pack before final acceptance.
