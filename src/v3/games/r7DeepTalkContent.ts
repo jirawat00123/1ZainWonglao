@@ -131,10 +131,65 @@ function buildPack(mode: R7Mode, difficulty: Difficulty): R7DeepTalkRecord[] {
   return output;
 }
 
-export const R7_DEEP_TALK_CONTENT: R7DeepTalkRecord[] = [
+
+interface ApprovedSampleAnchor {
+  id: string;
+  contexts: R7Context[];
+  depth: R7Depth;
+  categorySlug: string;
+  text: LocalizedText;
+}
+
+const APPROVED_SAMPLE_ANCHORS: ApprovedSampleAnchor[] = [
+  { id: "g9-general-basic-001", contexts: ["open-to-all"], depth: "getting-to-know-you", categorySlug: "getting-to-know-you", text: { th: "ช่วงเวลาไหนของวันที่ชอบที่สุด เพราะอะไร?", en: "What time of day do you enjoy most, and why?" } },
+  { id: "g9-general-basic-002", contexts: ["friends"], depth: "getting-to-know-you", categorySlug: "memories-experiences", text: { th: "กิจกรรมอะไรที่ทำแล้วลืมเวลาได้ง่ายที่สุด?", en: "What activity makes you lose track of time?" } },
+  { id: "g9-general-basic-003", contexts: ["couples", "dating"], depth: "getting-to-know-you", categorySlug: "love-relationships", text: { th: "อะไรทำให้รู้สึกว่าอีกฝ่ายตั้งใจฟังจริง ๆ?", en: "What makes you feel that the other person is genuinely listening?" } },
+  { id: "g9-general-basic-004", contexts: ["friend-group", "open-to-all"], depth: "reflective", categorySlug: "identity-values", text: { th: "คนรอบตัวมักชมเรื่องอะไรในตัวเรา?", en: "What do people around you tend to appreciate about you?" } },
+
+  { id: "g9-general-medium-001", contexts: ["friends", "friend-group"], depth: "reflective", categorySlug: "identity-values", text: { th: "มีความเชื่อข้อไหนที่เปลี่ยนไปมากเมื่อโตขึ้น?", en: "What belief has changed the most as you've grown older?" } },
+  { id: "g9-general-medium-002", contexts: ["couples", "dating"], depth: "reflective", categorySlug: "trust-communication", text: { th: "เวลามีเรื่องไม่สบายใจ อยากให้อีกฝ่ายเข้าหาแบบไหน?", en: "When something is bothering you, how would you like the other person to approach you?" } },
+  { id: "g9-general-medium-003", contexts: ["open-to-all", "friends"], depth: "deep", categorySlug: "inner-feelings", text: { th: "มีเรื่องอะไรที่คนมักเข้าใจผิดเกี่ยวกับเรา?", en: "What is something people often misunderstand about you?" } },
+  { id: "g9-general-medium-004", contexts: ["friend-group", "open-to-all"], depth: "reflective", categorySlug: "future-dreams", text: { th: "มีความฝันข้อไหนที่ยังอยากลอง แม้จะยังไม่มั่นใจ?", en: "What is one dream you still want to pursue, even though you're unsure about it?" } },
+
+  { id: "g9-general-high-001", contexts: ["couples", "dating"], depth: "deep", categorySlug: "love-relationships", text: { th: "มีเรื่องไหนในความสัมพันธ์ที่เรารู้ว่าต้องพูด แต่ยังผัดวันอยู่?", en: "What is something in a relationship that you know needs discussing but keep putting off?" } },
+  { id: "g9-general-high-002", contexts: ["friends", "friend-group"], depth: "deep", categorySlug: "conflict-forgiveness", text: { th: "เคยมีคำขอโทษแบบไหนที่อยากได้รับ แต่ไม่เคยเอ่ยปากขอ?", en: "What kind of apology have you wished for but never asked to receive?" } },
+  { id: "g9-general-high-003", contexts: ["open-to-all"], depth: "deep", categorySlug: "inner-feelings", text: { th: "ด้านไหนของตัวเองที่ปกป้องไว้มากที่สุด แม้คนสนิทก็อาจไม่เห็น?", en: "What part of yourself do you protect most, even from people close to you?" } },
+  { id: "g9-general-high-004", contexts: ["couples", "dating"], depth: "intimate", categorySlug: "romance-intimacy", text: { th: "อะไรทำให้รู้สึกใกล้ชิดกับใครสักคน แม้ไม่ได้พูดอะไรเลย?", en: "What makes you feel close to someone even when neither of you says a word?" } },
+
+  { id: "g9-adult-basic-001", contexts: ["dating", "couples"], depth: "getting-to-know-you", categorySlug: "getting-to-know-you", text: { th: "เสน่ห์แบบไหนของผู้ใหญ่คนหนึ่งที่ทำให้เราอยากสานต่อ?", en: "What kind of adult charm makes you want to take things further with someone?" } },
+  { id: "g9-adult-basic-002", contexts: ["dating", "couples"], depth: "reflective", categorySlug: "love-relationships", text: { th: "สัญญาณแบบไหนทำให้รู้ว่าอีกฝ่ายกำลังจีบ ไม่ได้แค่เป็นมิตร?", en: "What tells you that someone is flirting rather than just being friendly?" } },
+  { id: "g9-adult-basic-003", contexts: ["couples", "dating"], depth: "intimate", categorySlug: "romance-intimacy", text: { th: "การแสดงความรักแบบไหนทำให้รู้สึกเป็นที่ต้องการมากที่สุด?", en: "What kind of affection makes you feel most desired?" } },
+  { id: "g9-adult-basic-004", contexts: ["friends", "open-to-all"], depth: "getting-to-know-you", categorySlug: "memories-experiences", text: { th: "เคยมีเดตครั้งไหนที่พังแต่กลายเป็นเรื่องขำที่จำไม่ลืม?", en: "Have you had a date that went badly but became an unforgettable funny story?" } },
+
+  { id: "g9-adult-medium-001", contexts: ["couples", "dating"], depth: "intimate", categorySlug: "romance-intimacy", text: { th: "ความใกล้ชิดแบบไหนทำให้รู้สึกผ่อนคลายและปลอดภัยที่สุด?", en: "What kind of intimacy makes you feel most relaxed and safe?" } },
+  { id: "g9-adult-medium-002", contexts: ["couples", "dating"], depth: "deep", categorySlug: "trust-communication", text: { th: "มีขอบเขตเรื่องเซ็กซ์ข้อไหนที่อยากให้อีกฝ่ายถามให้ชัดก่อนเสมอ?", en: "What sexual boundary would you always want a partner to ask about clearly first?" } },
+  { id: "g9-adult-medium-003", contexts: ["couples", "dating"], depth: "intimate", categorySlug: "18-plus", text: { th: "มีจินตนาการแบบไหนที่อยากเล่าให้อีกฝ่ายฟัง โดยไม่จำเป็นต้องทำตามจริง?", en: "What fantasy would you like to tell a partner about without needing to act it out?" } },
+  { id: "g9-adult-medium-004", contexts: ["friends", "friend-group"], depth: "reflective", categorySlug: "past-learning", text: { th: "ประสบการณ์ความสัมพันธ์แบบไหนสอนให้รู้จักขอบเขตของตัวเองมากขึ้น?", en: "What relationship experience taught you more about your own boundaries?" } },
+
+  { id: "g9-adult-high-001", contexts: ["couples", "dating"], depth: "intimate", categorySlug: "18-plus", text: { th: "เรื่องบนเตียงข้อไหนที่อยากให้อีกฝ่ายถามตรง ๆ แทนการเดาใจ?", en: "What bedroom preference would you rather a partner ask about directly instead of guessing?" } },
+  { id: "g9-adult-high-002", contexts: ["couples", "dating"], depth: "intimate", categorySlug: "18-plus", text: { th: "มีแฟนตาซีทางเพศแบบไหนที่อยากพูดถึงอย่างเปิดเผย แต่ยังต้องการกำหนดขอบเขตให้ชัด?", en: "What sexual fantasy would you like to discuss openly while still setting clear boundaries?" } },
+  { id: "g9-adult-high-003", contexts: ["couples"], depth: "intimate", categorySlug: "romance-intimacy", text: { th: "การเป็นฝ่ายนำหรือเป็นฝ่ายตามแบบไหนตรงกับความต้องการของเรามากกว่า เพราะอะไร?", en: "Do you prefer taking the lead or following your partner's lead, and why?" } },
+  { id: "g9-adult-high-004", contexts: ["dating", "couples"], depth: "deep", categorySlug: "18-plus", text: { th: "เรื่องความพึงพอใจทางเพศข้อไหนที่อยากสื่อสารให้ชัดขึ้น แต่ยังไม่เคยเริ่มคุย?", en: "What about your sexual satisfaction would you like to communicate more clearly but have not brought up yet?" } }
+];
+
+const GENERATED_R7_CONTENT: R7DeepTalkRecord[] = [
   ...(["basic","medium","high"] as const).flatMap((difficulty) => buildPack("general", difficulty)),
   ...(["basic","medium","high"] as const).flatMap((difficulty) => buildPack("adult", difficulty))
 ];
+
+const APPROVED_ANCHORS_BY_ID = new Map(APPROVED_SAMPLE_ANCHORS.map((anchor) => [anchor.id, anchor]));
+
+export const R7_DEEP_TALK_CONTENT: R7DeepTalkRecord[] = GENERATED_R7_CONTENT.map((record) => {
+  const anchor = APPROVED_ANCHORS_BY_ID.get(record.id);
+  if (!anchor) return record;
+  return {
+    ...record,
+    categoryId: `g9-${record.mode}-${anchor.categorySlug}`,
+    contexts: [...anchor.contexts],
+    depth: anchor.depth,
+    text: anchor.text
+  };
+});
 
 export function getR7DeepTalkRecord(id: string): R7DeepTalkRecord | undefined {
   return R7_DEEP_TALK_CONTENT.find((record) => record.id === id);
