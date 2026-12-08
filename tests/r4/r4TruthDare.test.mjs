@@ -1,91 +1,28 @@
 import assert from "node:assert/strict";
-import { after, test } from "node:test";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, resolve, sep } from "node:path";
-import { tmpdir } from "node:os";
-import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
-const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const projectRequire = createRequire(join(projectRoot, "package.json"));
-const ts = projectRequire("typescript");
-const buildRoot = mkdtempSync(join(tmpdir(), "1zw-r4-unit-tests-"));
-writeFileSync(join(buildRoot, "package.json"), '{ "type": "commonjs" }\n');
+import { test } from "node:test";
+import {
+  drawNextR4Card,
+  getR4EligibleRecords
+} from "../../src/v3/games/r4TruthDareEngine.ts";
+import {
+  R4_CONTENT_PACK_VERSION,
+  R4_TRUTH_OR_DARE_CONTENT
+} from "../../src/v3/games/r4TruthDareContent.ts";
+import {
+  createDefaultGameState,
+  createNewPartySession
+} from "../../src/v3/model.ts";
+import {
+  normalizePartySession,
+  normalizeR4GameState
+} from "../../src/v3/sessionRepository.ts";
 
-const compiledFiles = new Set();
-
-function resolveImportedSource(importer, specifier) {
-  const requested = resolve(dirname(importer), specifier);
-  const withoutJsExtension = requested.replace(/\.(?:mjs|cjs|js)$/u, "");
-  const candidates = [
-    requested,
-    `${withoutJsExtension}.ts`,
-    `${withoutJsExtension}.tsx`,
-    `${withoutJsExtension}.js`,
-    join(withoutJsExtension, "index.ts")
-  ];
-  return candidates.find((candidate) => existsSync(candidate) && /\.tsx?$/u.test(candidate)) ?? null;
-}
-
-function compileTypeScript(sourcePath) {
-  const absoluteSource = resolve(sourcePath);
-  if (!absoluteSource.startsWith(projectRoot + sep)) {
-    throw new Error(`Test compiler refused to read outside the repository: ${absoluteSource}`);
-  }
-
-  const outputRelative = relative(projectRoot, absoluteSource).replace(/\.tsx?$/u, ".js");
-  const outputPath = join(buildRoot, outputRelative);
-  if (compiledFiles.has(absoluteSource)) return outputPath;
-  compiledFiles.add(absoluteSource);
-
-  const source = readFileSync(absoluteSource, "utf8");
-  const result = ts.transpileModule(source, {
-    fileName: absoluteSource,
-    reportDiagnostics: true,
-    compilerOptions: {
-      target: ts.ScriptTarget.ES2022,
-      module: ts.ModuleKind.CommonJS,
-      jsx: ts.JsxEmit.ReactJSX,
-      esModuleInterop: true
-    }
-  });
-  const errors = (result.diagnostics ?? []).filter((diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error);
-  if (errors.length) {
-    const details = errors.map((diagnostic) => ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n")).join("\n");
-    throw new Error(`Could not transpile ${absoluteSource}:\n${details}`);
-  }
-
-  mkdirSync(dirname(outputPath), { recursive: true });
-  writeFileSync(outputPath, result.outputText, "utf8");
-
-  // Compile the relative TypeScript dependencies used by the emitted CommonJS modules.
-  const imports = [...result.outputText.matchAll(/require\(["']([^"']+)["']\)/gu)];
-  for (const match of imports) {
-    const specifier = match[1];
-    if (!specifier || !specifier.startsWith(".")) continue;
-    const dependency = resolveImportedSource(absoluteSource, specifier);
-    if (dependency) compileTypeScript(dependency);
-  }
-  return outputPath;
-}
-
-const buildRequire = createRequire(join(buildRoot, "package.json"));
-const engine = buildRequire(compileTypeScript(join(projectRoot, "src/v3/games/r4TruthDareEngine.ts")));
-const content = buildRequire(compileTypeScript(join(projectRoot, "src/v3/games/r4TruthDareContent.ts")));
-const model = buildRequire(compileTypeScript(join(projectRoot, "src/v3/model.ts")));
-const repository = buildRequire(compileTypeScript(join(projectRoot, "src/v3/sessionRepository.ts")));
-
-after(() => {
-  rmSync(buildRoot, { recursive: true, force: true });
-});
-
-const allGeneralTruthCategories = content.R4_TRUTH_OR_DARE_CONTENT
+const generalTruthCategories = [...new Set(R4_TRUTH_OR_DARE_CONTENT
   .filter((record) => record.mode === "general" && record.pool === "truth")
-  .map((record) => record.category);
-const allGeneralDareCategories = content.R4_TRUTH_OR_DARE_CONTENT
+  .map((record) => record.category))];
+const generalDareCategories = [...new Set(R4_TRUTH_OR_DARE_CONTENT
   .filter((record) => record.mode === "general" && record.pool === "dare")
-  .map((record) => record.category);
-const generalTruthCategories = [...new Set(allGeneralTruthCategories)];
-const generalDareCategories = [...new Set(allGeneralDareCategories)];
+  .map((record) => record.category))];
 
 function createDrawInput(overrides = {}) {
   return {
@@ -104,7 +41,7 @@ function createDrawInput(overrides = {}) {
 }
 
 function makeAdultSnapshot() {
-  const result = engine.drawNextR4Card(createDrawInput({
+  const result = drawNextR4Card(createDrawInput({
     mode: "adult",
     difficulty: "medium",
     selectedCategoriesByPool: { truth: [], dare: [] }
@@ -115,7 +52,7 @@ function makeAdultSnapshot() {
 }
 
 function makeLegacyG4Game(overrides = {}) {
-  const base = model.createDefaultGameState("truth-or-dare", "medium");
+  const base = createDefaultGameState("truth-or-dare", "medium");
   return {
     ...base,
     contentPackVersion: 1,
@@ -147,7 +84,7 @@ function makeLegacyG4Game(overrides = {}) {
 
 test("General eligibility strictly filters mode, pool, difficulty and selected categories", () => {
   const selected = ["self-thoughts"];
-  const records = engine.getR4EligibleRecords("general", "truth", "basic", selected);
+  const records = getR4EligibleRecords("general", "truth", "basic", selected);
 
   assert.ok(records.length > 0);
   assert.ok(records.every((record) =>
@@ -156,12 +93,12 @@ test("General eligibility strictly filters mode, pool, difficulty and selected c
     && record.difficulty === "basic"
     && selected.includes(record.category)
   ));
-  assert.equal(engine.getR4EligibleRecords("general", "dare", "basic", selected).length, 0);
+  assert.equal(getR4EligibleRecords("general", "dare", "basic", selected).length, 0);
 });
 
 test("Adult eligibility automatically includes every Adult category without a category selection", () => {
-  const truth = engine.getR4EligibleRecords("adult", "truth", "medium", []);
-  const dare = engine.getR4EligibleRecords("adult", "dare", "medium", []);
+  const truth = getR4EligibleRecords("adult", "truth", "medium", []);
+  const dare = getR4EligibleRecords("adult", "dare", "medium", []);
 
   assert.equal(truth.length, 50);
   assert.equal(dare.length, 50);
@@ -182,11 +119,11 @@ test("Random Mix stays statistically 50:50 even when the eligible pool sizes dif
   let truthCount = 0;
   let dareCount = 0;
 
-  assert.ok(engine.getR4EligibleRecords("general", "truth", "basic", truthCategory).length < 50);
-  assert.equal(engine.getR4EligibleRecords("general", "dare", "basic", dareCategories).length, 50);
+  assert.ok(getR4EligibleRecords("general", "truth", "basic", truthCategory).length < 50);
+  assert.equal(getR4EligibleRecords("general", "dare", "basic", dareCategories).length, 50);
 
   for (let index = 0; index < trials; index += 1) {
-    const result = engine.drawNextR4Card(createDrawInput({
+    const result = drawNextR4Card(createDrawInput({
       selectedCategoriesByPool: { truth: truthCategory, dare: dareCategories },
       randomIndex
     }));
@@ -200,33 +137,33 @@ test("Random Mix stays statistically 50:50 even when the eligible pool sizes dif
 });
 
 test("Truth and Dare no-repeat histories remain independent", () => {
-  const firstTruth = engine.getR4EligibleRecords("general", "truth", "basic", generalTruthCategories)[0];
-  const firstDare = engine.getR4EligibleRecords("general", "dare", "basic", generalDareCategories)[0];
+  const firstTruth = getR4EligibleRecords("general", "truth", "basic", generalTruthCategories)[0];
+  const firstDare = getR4EligibleRecords("general", "dare", "basic", generalDareCategories)[0];
   assert.ok(firstTruth);
   assert.ok(firstDare);
 
-  const truthResult = engine.drawNextR4Card(createDrawInput({
+  const truthResult = drawNextR4Card(createDrawInput({
     playStyle: "truth-only",
     usedContentByPool: { truth: [firstTruth.id], dare: [firstDare.id] }
   }));
-  const dareResult = engine.drawNextR4Card(createDrawInput({
+  const dareResult = drawNextR4Card(createDrawInput({
     playStyle: "dare-only",
     usedContentByPool: { truth: [firstTruth.id], dare: [firstDare.id] }
   }));
 
   assert.equal(truthResult.kind, "drawn");
   assert.equal(truthResult.pool, "truth");
-  assert.ok(![firstTruth.id].includes(truthResult.card.id));
+  assert.ok(truthResult.card.id !== firstTruth.id);
   assert.equal(dareResult.kind, "drawn");
   assert.equal(dareResult.pool, "dare");
-  assert.ok(![firstDare.id].includes(dareResult.card.id));
+  assert.ok(dareResult.card.id !== firstDare.id);
 });
 
 test("Random Mix reports partial exhaustion and continues only the remaining pool", () => {
-  const allTruthIds = engine.getR4EligibleRecords("general", "truth", "basic", generalTruthCategories)
+  const allTruthIds = getR4EligibleRecords("general", "truth", "basic", generalTruthCategories)
     .map((record) => record.id);
 
-  const exhausted = engine.drawNextR4Card(createDrawInput({
+  const exhausted = drawNextR4Card(createDrawInput({
     usedContentByPool: { truth: allTruthIds, dare: [] }
   }));
   assert.deepEqual(exhausted, {
@@ -235,7 +172,7 @@ test("Random Mix reports partial exhaustion and continues only the remaining poo
     remainingPool: "dare"
   });
 
-  const continued = engine.drawNextR4Card(createDrawInput({
+  const continued = drawNextR4Card(createDrawInput({
     mixContinuation: "dare-only",
     usedContentByPool: { truth: allTruthIds, dare: [] }
   }));
@@ -244,11 +181,10 @@ test("Random Mix reports partial exhaustion and continues only the remaining poo
 });
 
 test("Pack-version migration resets G4 card state and histories but preserves valid setup choices", () => {
-  const legacy = makeLegacyG4Game();
-  const normalized = repository.normalizeR4GameState(legacy);
+  const normalized = normalizeR4GameState(makeLegacyG4Game());
   const interaction = normalized.interaction;
 
-  assert.equal(normalized.contentPackVersion, content.R4_CONTENT_PACK_VERSION);
+  assert.equal(normalized.contentPackVersion, R4_CONTENT_PACK_VERSION);
   assert.equal(normalized.status, "setup");
   assert.equal(normalized.currentContentId, null);
   assert.equal(normalized.currentContentSnapshot, null);
@@ -263,10 +199,10 @@ test("Pack-version migration resets G4 card state and histories but preserves va
 
 test("Compatible persisted Adult card resumes only after the 20+ acknowledgement is present", () => {
   const snapshot = makeAdultSnapshot();
-  const base = model.createDefaultGameState("truth-or-dare", "medium");
+  const base = createDefaultGameState("truth-or-dare", "medium");
   const confirmed = {
     ...base,
-    contentPackVersion: content.R4_CONTENT_PACK_VERSION,
+    contentPackVersion: R4_CONTENT_PACK_VERSION,
     status: "playing",
     adultModeAcknowledged: true,
     currentContentId: snapshot.id,
@@ -285,14 +221,14 @@ test("Compatible persisted Adult card resumes only after the 20+ acknowledgement
     }
   };
 
-  const resumed = repository.normalizeR4GameState(confirmed);
+  const resumed = normalizeR4GameState(confirmed);
   assert.equal(resumed.status, "playing");
   assert.equal(resumed.adultModeAcknowledged, true);
   assert.equal(resumed.currentContentId, snapshot.id);
   assert.deepEqual(resumed.interaction.currentCardSnapshot, snapshot);
   assert.equal(resumed.interaction.phase, "displayed");
 
-  const unconfirmed = repository.normalizeR4GameState({
+  const unconfirmed = normalizeR4GameState({
     ...confirmed,
     adultModeAcknowledged: false
   });
@@ -307,16 +243,16 @@ test("Compatible persisted Adult card resumes only after the 20+ acknowledgement
 test("Session normalization leaves unrelated game state untouched during G4 migration", () => {
   const legacyG4 = makeLegacyG4Game();
   const randomWheel = {
-    ...model.createDefaultGameState("random-wheel", "high"),
+    ...createDefaultGameState("random-wheel", "high"),
     adultModeAcknowledged: false,
     status: "playing"
   };
   const deepTalk = {
-    ...model.createDefaultGameState("deep-talk-couples", "basic"),
+    ...createDefaultGameState("deep-talk-couples", "basic"),
     adultModeAcknowledged: false
   };
   const session = {
-    ...model.createNewPartySession(),
+    ...createNewPartySession(),
     activeGameId: "truth-or-dare",
     games: {
       "truth-or-dare": legacyG4,
@@ -325,7 +261,7 @@ test("Session normalization leaves unrelated game state untouched during G4 migr
     }
   };
 
-  const normalized = repository.normalizePartySession(session);
+  const normalized = normalizePartySession(session);
   assert.equal(normalized.games["truth-or-dare"].status, "setup");
   assert.strictEqual(normalized.games["random-wheel"], randomWheel);
   assert.strictEqual(normalized.games["deep-talk-couples"], deepTalk);
