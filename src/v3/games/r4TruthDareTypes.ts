@@ -6,6 +6,32 @@ export type R4PlayStyle = "truth-only" | "dare-only" | "random-mix";
 export type R4GamePhase = "ready" | "revealing" | "displayed" | "pool-exhausted";
 export type R4MixContinuation = "balanced" | "truth-only" | "dare-only" | null;
 
+export interface R4TruthRecord {
+  id: string;
+  gameId: "truth-or-dare";
+  mode: R4Mode;
+  pool: "truth";
+  difficulty: Difficulty;
+  category: string;
+  prompt: LocalizedText;
+}
+
+export interface R4DareRecord {
+  id: string;
+  gameId: "truth-or-dare";
+  mode: R4Mode;
+  pool: "dare";
+  difficulty: Difficulty;
+  category: string;
+  title: LocalizedText;
+  instruction: LocalizedText;
+  details?: LocalizedText;
+  durationSeconds?: number;
+  consentNote?: LocalizedText;
+}
+
+export type R4ContentRecord = R4TruthRecord | R4DareRecord;
+
 export interface R4CategoryDefinition {
   id: string;
   icon: string;
