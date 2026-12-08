@@ -33,6 +33,7 @@ export function drawR6NextCard(
   drawnCardIds: string[]
 ): R6DrawResult | null {
   if (deckOrder.length !== 52 || drawnCardIds.length >= 52) return null;
+  if (drawnCardIds.filter((id) => getR6CardById(id)?.rank === "K").length >= 4) return null;
   if (new Set(deckOrder).size !== 52 || new Set(drawnCardIds).size !== drawnCardIds.length) return null;
   if (drawnCardIds.some((id, index) => deckOrder[index] !== id)) return null;
   const nextId = deckOrder[drawnCardIds.length];
