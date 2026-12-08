@@ -53,6 +53,8 @@ The common mode dimensions remain mandatory for every content-driven game that o
 
 ## 3. Strict General / Adult isolation
 
+The reusable implementation helper lives in src/v3/games/sharedContent.ts. R3's getR3PromptPool delegates to filterStrictContentPool, and future category-based games should reuse the same helper rather than writing independent mode filters.
+
 Every content lookup must require the exact tuple:
 
 gameId + mode + difficulty
