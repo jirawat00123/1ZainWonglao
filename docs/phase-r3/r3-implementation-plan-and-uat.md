@@ -7,7 +7,7 @@
 ## 1. Implementation sequence
 
 ### R3-A — Baseline and repository setup
-- [x] Confirm product decisions for all 24 planning questions (owner confirmation 2026-12-07).
+- [x] Confirm product decisions for all 24 planning questions (owner confirmation 2026-12-08).
 - [x] Verify `v3.0-r2` exists and points to the accepted R2 release.
 - [x] Create the R3 branch from the latest `main`.
 - [x] Write the R3 product specification, G2/G3 flows, content matrix and data contract.
@@ -160,6 +160,7 @@ Do not use the legacy V2 `src/components/GamePlayBoard.tsx` as the V3 gameplay s
 - [ ] Music Player does not cover prompt or Next.
 - [ ] Sound Effects / Haptics respect app preferences.
 - [ ] Adult gate and rules modal are touch-accessible.
+- [ ] Adult 20+ overview appears when selecting Adult; it is not repeated as a suffix on individual G2/G3 questions.
 
 ## 8. Cross-game regression
 
@@ -179,8 +180,9 @@ Do not use the legacy V2 `src/components/GamePlayBoard.tsx` as the V3 gameplay s
 - [ ] Select All changes to Deselect All when all categories are selected.
 - [ ] Pressing Deselect All clears every selected category.
 - [ ] General cannot start with zero selected categories; the start control is disabled and the UI explains why.
-- [ ] Select one or more General categories, switch to Exclusive 18+, and verify all category controls are greyed out and disabled.
-- [ ] Exclusive 18+ displays “18+ ใช้คลังเนื้อหาทั้งหมด” and draws from all adult categories for the selected game/difficulty.
+- [ ] Select one or more General categories, switch to Exclusive 18+, and verify the General category controls are hidden.
+- [ ] Exclusive 18+ displays “โหมด 18+ สุ่มรวมทุกหมวดสุดแซ่บ” and draws from the five dedicated Adult categories for the selected game/difficulty.
+- [ ] Adult card category tag uses the record's corresponding Adult category label; no General label appears.
 - [ ] Switch back to General and verify the exact prior category selection is restored.
 - [ ] Confirm General prompts never appear in Exclusive 18+ and vice versa.
 
