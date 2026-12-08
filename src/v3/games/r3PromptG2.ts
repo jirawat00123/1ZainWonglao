@@ -426,7 +426,7 @@ export const G2_PROMPT_GROUPS: R3RawPromptGroup[] = [
   { gameId:"g2", mode:"adult", difficulty:"high", category:"secret-fantasies", prompts:[
     ["ฉันไม่เคยอยากลอง Threesome หรือชวนคนอื่นมาร่วมวงบนเตียง","I've never wanted to try a threesome or invite someone else into our bedroom."],
     ["ฉันไม่เคยอยากลองถ่ายคลิปเสียวกับคนรักโดยตกลงกันทั้งคู่","I've never wanted to make a sexy video with my partner by mutual agreement."],
-    ["ฉันไม่เคยอยากลองเซ็กซ์กับคนสองคนในคืนเดียว","I've never wanted to have sex with two different people in one night."],
+    ["ฉันไม่เคยอยากลองมีเซ็กซ์ในสระว่ายน้ำส่วนตัว","I've never wanted to have sex in a private swimming pool."],
     ["ฉันไม่เคยอยากลอง Roleplay ที่ต้องแต่งตัวและเล่นบทจริงจัง","I've never wanted to try a role-play scene with costumes and a full storyline."],
     ["ฉันไม่เคยอยากลองเซ็กซ์แบบมีคนดูโดยทุกฝ่ายยินยอม","I've never wanted to have sex with an audience when everyone involved agreed."],
     ["ฉันไม่เคยอยากลองเซ็กซ์ในห้องสวีตที่มีอ่างจากุซซี่","I've never wanted to have sex in a suite with a jacuzzi."],
