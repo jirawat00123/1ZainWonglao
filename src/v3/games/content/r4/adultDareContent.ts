@@ -393,12 +393,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "จิบตามกฎหมายหรือเลือกน้ำ",
-      "en": "Legal Sip or Water"
+      "th": "คำถามจูบชวนใจเต้น",
+      "en": "Heart-Racing Kiss Question"
     },
     "instruction": {
-      "th": "เลือกจิบเครื่องดื่มที่มีสิทธิ์ดื่มตามกฎหมายหนึ่งครั้ง หรือเลือกน้ำเปล่า",
-      "en": "Take one sip of a drink you are legally allowed to have, or choose water."
+      "th": "ถามคนรักว่าชอบจูบแบบเร่าร้อนหรือค่อย ๆ เพิ่มอารมณ์",
+      "en": "Ask your partner whether they prefer passionate kisses or kisses that gradually build desire."
     }
   },
   {
@@ -522,12 +522,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "จิบหรือพัก",
-      "en": "Sip or Pause"
+      "th": "ประโยคก่อนเริ่มใกล้ชิด",
+      "en": "Before-Intimacy Line"
     },
     "instruction": {
-      "th": "เลือกจิบเครื่องดื่มที่มีสิทธิ์ดื่มตามกฎหมาย น้ำเปล่า หรือพักจากกิจกรรมเครื่องดื่ม",
-      "en": "Choose one sip of a legally permitted drink, water, or a pause from the drink activity."
+      "th": "พูดหนึ่งประโยคที่อยากได้ยินจากคนรักก่อนเริ่มความใกล้ชิด",
+      "en": "Say one line you would like to hear from a partner before intimacy."
     }
   },
   {
@@ -1258,12 +1258,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "จิบหรือเลือกน้ำ",
-      "en": "Optional Sip"
+      "th": "คำชวนเริ่มเล้าโลม",
+      "en": "Foreplay Invitation"
     },
     "instruction": {
-      "th": "เลือกจิบเครื่องดื่มที่มีสิทธิ์ดื่มตามกฎหมายหนึ่งครั้ง หรือเลือกน้ำเปล่า",
-      "en": "Take one sip of a drink you are legally allowed to have, or choose water."
+      "th": "พูดประโยคชวนคนรักเริ่มเล้าโลมอย่างตรงไปตรงมา",
+      "en": "Say a direct line inviting your partner to begin foreplay."
     }
   },
   {
@@ -1403,12 +1403,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "พักจากเครื่องดื่ม",
-      "en": "Drink Pause"
+      "th": "ความสนใจเรื่องของเล่นผู้ใหญ่",
+      "en": "Adult Toy Interest"
     },
     "instruction": {
-      "th": "เลือกน้ำเปล่า พัก หรือเปลี่ยนเป็นกิจกรรมอื่นได้ทันที",
-      "en": "Choose water, pause, or switch to another activity."
+      "th": "บอกของเล่นผู้ใหญ่หนึ่งชนิดที่สนใจลองและเหตุผล",
+      "en": "Name one adult toy you are interested in trying and explain why."
     }
   },
   {
@@ -1419,12 +1419,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "exposure-boldness",
     "title": {
-      "th": "ถอดเครื่องประดับ",
-      "en": "Accessory Reveal"
+      "th": "สไตล์ชุดชั้นใน",
+      "en": "Lingerie Style"
     },
     "instruction": {
-      "th": "ถอดเครื่องประดับหนึ่งชิ้นแล้วบอกว่าทำไมถึงเลือกใส่",
-      "en": "Remove one accessory and say why you chose to wear it."
+      "th": "บอกสไตล์ชุดชั้นในที่ทำให้รู้สึกมั่นใจและเซ็กซี่ที่สุด",
+      "en": "Describe the lingerie style that makes you feel most confident and sexy."
     }
   },
   {
@@ -2160,12 +2160,12 @@ export const ADULT_DARE_CONTENT: R4DareRecord[] = [
     "pool": "dare",
     "category": "wild-party-dares",
     "title": {
-      "th": "จิบตามกฎหมายหรือพัก",
-      "en": "Legal Sip or Pause"
+      "th": "ชวนคุยเรื่องรสนิยม",
+      "en": "Sexual Preference Talk"
     },
     "instruction": {
-      "th": "เลือกจิบเครื่องดื่มที่มีสิทธิ์ดื่มตามกฎหมายหนึ่งครั้ง น้ำเปล่า หรือพักได้",
-      "en": "Choose one sip of a drink you are legally allowed to have, water, or a pause."
+      "th": "ชวนคนรักคุยเรื่องรสนิยมทางเพศและขอบเขตก่อนลองแฟนตาซี",
+      "en": "Invite your partner to discuss sexual preferences and boundaries before exploring a fantasy."
     }
   },
   {
