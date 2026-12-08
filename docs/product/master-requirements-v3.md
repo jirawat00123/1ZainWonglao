@@ -164,7 +164,9 @@ Removing a Skip control does not authorize the app to compel real-world particip
 - Retain legacy source/data during R0; do not delete it as part of architecture analysis.
 - Revisit as a separate future product decision.
 
-### G7 — Reaction Test (active)
+### G7 — Reaction Test (temporarily disabled / hidden; legacy reference only)
+
+The following requirements are retained for historical/legacy reference only. G7 is not exposed in the active V3 catalogue and is not part of current implementation work unless separately re-approved.
 
 - Place one touch-screen device centrally. Multiple people place fingers on the screen at the same time.
 - Show a visual marker at each active touch location. Do not ask for names.
@@ -239,6 +241,7 @@ For game-shaped editorial details and release checks, follow the three documents
 
 - G5 Quiz gameplay activation.
 - G6 Charades gameplay activation.
+- G7 Reaction Test reactivation (remains paused / hidden unless separately approved).
 - Player/team roster, scores, ranking, or voting.
 - Accounts, backend, rooms, multiplayer, and cross-device synchronization.
 - Admin Dashboard or in-app user-created content.
