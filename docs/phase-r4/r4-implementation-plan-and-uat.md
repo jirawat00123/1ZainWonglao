@@ -31,7 +31,9 @@
 - [ ] Produce the complete 600-record Thai / English content pack.
 - [ ] Run structural registry validation (totals, mode, pool, difficulty, category, bilingual fields, unique IDs and exact duplicates).
 - [ ] Run semantic editorial review for category fit, variety, concise Thai, idiomatic English and difficulty intensity.
-- [ ] Complete Adult / physical-contact / alcohol-related safety review.
+- [ ] Complete Adult / physical-contact / alcohol-related safety review against the V3 Master Safety Rules.
+- [ ] Review G4 Adult couple-oriented Romantic / Intimate / Sensual records within the existing five Adult categories and 600-record target.
+- [ ] Review real-device / Social & Mobile records for owner-controlled selection, review and final reveal / send action, plus third-party privacy.
 
 ### R4-C — Content runtime and G4 Setup
 
@@ -88,6 +90,12 @@
 - [ ] Dare card shows title, instruction, optional detail and optional duration without clutter.
 - [ ] General Dare has no note/footer.
 - [ ] Only eligible Adult Dare physical-contact / intimate-touch / exposure records show one short consent note.
+- [ ] Adult couple-oriented records remain inside the existing Adult pools with no new selector or category.
+- [ ] Real-device tasks never access private content automatically; the device/account owner selects, reviews and personally confirms any reveal / send / publish action.
+- [ ] Third-party private information is not exposed without permission; no harassment or contact after a block / clear no-contact request.
+- [ ] Voluntary drink prompts may include an optional sip, one agreed ordinary shot, paired toast/drink or one appropriately sized serving.
+- [ ] No forced, rapid, competitive, chugging, oversized-container, dangerous-quantity or intoxication-focused drinking task appears.
+- [ ] Declining drink or physical participation never produces an in-app penalty or forced alternative.
 - [ ] No Skip button, participant names, in-app voting, score or penalty controls appear.
 - [ ] Card flip / SFX / Haptics follow app preferences.
 - [ ] Rapid repeated taps cannot draw multiple cards.
@@ -121,6 +129,7 @@
 ## 5. Acceptance and release
 
 - [ ] All 600 bilingual records have passed structural validation and owner editorial approval.
+- [ ] All 600 records pass docs/product/content-safety-qa-checklist.md, including alcohol, privacy, Adult 20+, consent and core safeguarded-content checks.
 - [ ] Typecheck and Production Build pass on the latest PR head.
 - [ ] Windows Chrome UAT passes.
 - [ ] iPhone Safari portrait / landscape UAT passes.
