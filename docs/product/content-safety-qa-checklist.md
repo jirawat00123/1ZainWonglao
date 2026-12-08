@@ -1,6 +1,6 @@
 # Content Safety & QA Checklist
 
-- Standard: V3 Master Safety & Editorial Standard 1.0
+- Standard: V3 Master Safety & Editorial Standard 1.1
 - Applies to: G1, G2, G3, G4, G8, G9 and future active games
 - Run this checklist for every new or materially revised content pack and for gameplay changes that affect safety, privacy or consent.
 
@@ -11,6 +11,7 @@
 - [ ] Every record has the correct game ID, mode, difficulty, type/pool and category.
 - [ ] Every required Thai and English field is present and non-empty.
 - [ ] Thai and English have equivalent meaning, intensity, target, duration and safety boundaries.
+- [ ] R4 Thai prompts contain no second-person pronoun “คุณ” or polite ending particles; unnecessary softening words are removed while opt-out, pause, stop and privacy safeguards remain clear.
 - [ ] Exact duplicates and semantic near-duplicates have been checked.
 - [ ] Counts match the approved content matrix; no count is inflated with paraphrased duplicates.
 - [ ] Content is versioned and the relevant game-specific migration/history behavior is documented.
@@ -22,7 +23,8 @@
 - [ ] No General record can enter an Adult pool and no Adult record can enter a General pool.
 - [ ] No record from another game or difficulty is used as fallback.
 - [ ] Adult content is not previewed or revealed before explicit confirmation that all participants are at least 20.
-- [ ] Adult Basic is genuinely adult in subject matter; it is not a General fallback.
+- [ ] Adult Basic is unmistakably adult from the first record and contains no General-style or generic party filler.
+- [ ] Adult Medium and High follow their game-specific intensity progression without becoming graphic or coercive.
 - [ ] Empty/exhausted pools show an explicit state and never silently repeat or change mode/difficulty.
 
 ## 3. Alcohol review
@@ -74,7 +76,7 @@
 - [ ] G1: outcomes remain individual-targeted wheel results; no player/team selection or assigned intimate contact.
 - [ ] G2: statements use the approved "I have never..." form; no response tracking or forced disclosure.
 - [ ] G3: prompts remain group-facing; no in-app vote/name/result collection or humiliation.
-- [ ] G4: Truth/Dare pools and histories are independent; Adult couple-oriented records are in the Adult pool; General Dare has no footer; eligible Adult Dare contact/exposure tasks have one concise note.
+- [ ] G4: Truth/Dare pools and histories are independent; Adult Basic is adult from the first record; Adult Medium / High match the revised bedroom, touch, kissing, massage, sexting and adult-toy progression; General Dare has no footer; only qualifying Adult Dare contact/intimate-touch/clothing-removal tasks have one concise consent note.
 - [ ] G8: the 52-card model remains intact; optional drink rules are moderate; physical/intimate tasks include the required consent reminder.
 - [ ] G9: Couples is a dedicated relationship context/content pool; General/Adult remain separate; it stays conversation-focused.
 - [ ] Future games: a game-specific editorial section and QA cases are approved before content authoring.
