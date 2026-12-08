@@ -529,6 +529,8 @@ function App() {
     const current = session.games["truth-or-dare"];
     if (!current || current.interaction.kind !== "truth-or-dare" || current.status === "playing") return;
     const { adultModeAcknowledged, ...interactionPatch } = patch;
+    const isSafetyAcknowledgementOnly = adultModeAcknowledged === true && Object.keys(interactionPatch).length === 0;
+    if (current.status === "playing" && !isSafetyAcknowledgementOnly) return;
     const nextState: GameSessionState = {
       ...current,
       adultModeAcknowledged: adultModeAcknowledged ?? current.adultModeAcknowledged,
@@ -1354,7 +1356,13 @@ function App() {
             <p>{currentGame.rules[language]}</p>
             <div className="modal-difficulty">
               <strong>{getText(language, "ระดับความยาก", "Selected difficulty")}: {difficultyLabel(currentGameState.difficulty, language)}</strong>
-              <span>{currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</span>
+              <span>{currentGameState.interaction.kind === "truth-or-dare" && currentGameState.interaction.mode === "adult"
+                ? currentGameState.difficulty === "basic"
+                  ? getText(language, "เนื้อหา Adult ชัดเจนตั้งแต่ข้อแรก ทั้งเรื่องจูบ ความใกล้ชิด ความชอบ และประสบการณ์ผู้ใหญ่", "Adult subject matter from the very first card: kissing, intimacy, preferences and adult relationship experiences.")
+                  : currentGameState.difficulty === "medium"
+                    ? getText(language, "เจาะเรื่องบนเตียง การสัมผัส จูบ นวด ความต้องการทางเพศ และความชอบส่วนตัวมากขึ้น", "More direct bedroom topics, intimate touch, kissing, massage, sexual desires and personal preferences.")
+                    : getText(language, "ระดับเข้มข้นที่สุด ถามตรงเรื่องความชอบ จินตนาการ sexting และกิจกรรมใกล้ชิดแบบสมัครใจ โดยไม่ใช้คำบรรยายโจ่งแจ้ง", "The most direct level: preferences, fantasies, sexting and consensual intimate dares, while remaining non-graphic.")
+                : currentGame.difficultyDescriptions[currentGameState.difficulty][language]}</span>
             </div>
             {currentGameState.gameId === "random-wheel" && currentGameState.interaction.kind === "random-wheel" && (
               <>
