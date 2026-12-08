@@ -1,7 +1,7 @@
 import { createDefaultGameState, createNewPartySession, type GameInteractionState, type GameSessionState, type PartySessionV3 } from "./model";
 import { migrateLegacyPartySession } from "./migration";
 import { R4_CONTENT_PACK_VERSION, R4_TRUTH_OR_DARE_CONTENT } from "./games/r4TruthDareContent";
-import { R4_CATEGORY_CATALOG, type R4Mode, type R4PlayStyle, type R4Pool, type TruthOrDareInteraction } from "./games/r4TruthDareTypes";
+import { R4_CATEGORY_CATALOG, type R4GamePhase, type R4Mode, type R4PlayStyle, type R4Pool, type TruthOrDareInteraction } from "./games/r4TruthDareTypes";
 
 interface StoredPartySession extends PartySessionV3 {
   key: "active";
@@ -151,13 +151,14 @@ function normalizeR3GameState(game: GameSessionState): GameSessionState {
 function normalizeR4GameState(game: GameSessionState): GameSessionState {
   if (game.gameId !== "truth-or-dare") return game;
 
-  const legacy = game.interaction as unknown as Partial<TruthOrDareInteraction> & { mode?: string };
-  const mode: R4Mode = legacy.mode === "adult" ? "adult" : "general";
+  const legacy = game.interaction as unknown as Partial<TruthOrDareInteraction>;
+  const legacyMode = (game.interaction as unknown as { mode?: unknown }).mode;
+  const mode: R4Mode = legacyMode === "adult" ? "adult" : "general";
   const playStyle: R4PlayStyle =
     legacy.playStyle === "truth-only" || legacy.playStyle === "dare-only" || legacy.playStyle === "random-mix"
       ? legacy.playStyle
-      : legacy.mode === "truth-only" || legacy.mode === "dare-only" || legacy.mode === "random-mix"
-        ? legacy.mode
+      : legacyMode === "truth-only" || legacyMode === "dare-only" || legacyMode === "random-mix"
+        ? legacyMode
         : "random-mix";
 
   const defaults = createDefaultGameState("truth-or-dare", game.difficulty);
@@ -210,7 +211,7 @@ function normalizeR4GameState(game: GameSessionState): GameSessionState {
     mode,
     playStyle,
     phase: compatible && validPhase && (legacy.phase === "ready" || validCurrentCard || legacy.phase === "pool-exhausted")
-      ? legacy.phase
+      ? legacy.phase as R4GamePhase
       : "ready",
     activePool: validPool(legacy.activePool) ? legacy.activePool : null,
     exhaustedPools: compatible ? exhaustedPools : [],
