@@ -12,6 +12,7 @@ test("Spotify playlist URLs resolve to an official embed URL", () => {
   assert.equal(result?.kind, "embed");
   if (result?.kind === "embed") {
     assert.equal(result.provider, "spotify");
+    assert.equal(result.playlistId, "37i9dQZF1DXcBWIGoYBM5M");
     assert.match(result.embedUrl, /^https:\/\/open\.spotify\.com\/embed\/playlist\//);
   }
 });
@@ -21,6 +22,7 @@ test("YouTube playlist URLs resolve using the documented playlist parameters", (
   assert.equal(result?.kind, "embed");
   if (result?.kind === "embed") {
     assert.equal(result.provider, "youtube");
+    assert.equal(result.playlistId, "PL123456789ABCDE");
     assert.match(result.embedUrl, /listType=playlist/);
     assert.match(result.embedUrl, /list=PL123456789ABCDE/);
   }
