@@ -102,9 +102,6 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
   const isEmbedded = source === "embed" && embed !== null;
   const isSpotifyEmbed = isEmbedded && embed?.provider === "spotify";
   const hasActiveSource = isLocal || (isEmbedded && embedReady);
-  const showPlaybackControl = isLocal || isEmbedded;
-  const showMuteControl = isLocal || isEmbedded;
-  const canAdjustVolume = isLocal || (isEmbedded && embed?.provider === "youtube" && embedReady);
   const canToggleLoop = isLocal || (isEmbedded && embedReady);
 
   useEffect(() => {
