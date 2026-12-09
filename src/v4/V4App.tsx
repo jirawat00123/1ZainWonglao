@@ -158,7 +158,7 @@ export default function V4App() {
               </button>
             </div>
 
-            <p className="v4-mode-footnote">{copy.noAgeGateNote}</p>
+            <p className="v4-mode-footnote">{copy.passAndPlayNote}</p>
           </section>
         )}
 
@@ -233,7 +233,7 @@ export default function V4App() {
               <span className="v4-game-variant">{selectedGame.variantLabels[mode][language]}</span>
               <h2>{copy.gameShellTitle}</h2>
               <p>{copy.gameShellDescription}</p>
-              <span className="v4-phase-note">{copy.phaseComing} · Phase {selectedGame.phase}</span>
+              <span className="v4-phase-note">Phase {selectedGame.phase}</span>
               <button type="button" className="v4-button v4-button--random" onClick={() => setScreen("lobby")}>
                 {copy.backToLobby}
               </button>
