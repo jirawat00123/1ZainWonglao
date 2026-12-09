@@ -37,8 +37,8 @@ export interface YouTubePlayerEvent {
 }
 
 export interface YouTubePlayerOptions {
-  width: string | number;
-  height: string | number;
+  width: number;
+  height: number;
   playerVars: {
     listType: "playlist";
     list: string;
