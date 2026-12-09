@@ -1222,3 +1222,25 @@ button:disabled { opacity: .42; cursor: not-allowed; }
   .v4-playlist-form > div { align-items: stretch; flex-direction: column; }
   .v4-playlist-form button.v4-control-button { width: 100%; }
 }
+
+
+/* Final UAT polish — force local and provider cover artwork to fill the full circle. */
+.v4-vinyl-disc {
+  box-sizing: border-box;
+  aspect-ratio: 1 / 1;
+  padding: 0 !important;
+}
+.v4-album-cover-image {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  border-radius: 50% !important;
+}
