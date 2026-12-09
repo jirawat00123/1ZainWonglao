@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Language } from "./contentTypes";
 import { V4_MESSAGES } from "./i18n";
 import { resolvePlaylistUrl, type PlaylistResolution } from "./globalControls";
@@ -152,7 +152,7 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
     setIsMuted(nextMuted);
   }
 
-  function handlePlaylistSubmit(event: React.FormEvent<HTMLFormElement>): void {
+  function handlePlaylistSubmit(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault();
     const result = resolvePlaylistUrl(playlistInput);
     if (!result) {
@@ -241,7 +241,10 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
             <input
               type="file"
               accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac"
-              onChange={(event) => handleLocalFile(event.currentTarget.files?.[0])}
+              onChange={(event) => {
+                handleLocalFile(event.currentTarget.files?.[0]);
+                event.currentTarget.value = "";
+              }}
             />
           </label>
           <button type="button" className="v4-control-button v4-clear-music" onClick={clearMusic} disabled={source === "none"}>
@@ -265,7 +268,7 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
         </form>
 
         {embed && (
-          <div className="v4-embedded-player">
+          <div className={"v4-embedded-player v4-embedded-player--" + embed.provider}>
             <p>{copy.musicUsePlatformControls}</p>
             <iframe
               title={trackName}
@@ -290,6 +293,7 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
 
       <audio
         ref={audioRef}
+        loop
         src={localAudioUrl ?? undefined}
         preload="metadata"
         onPlay={() => setIsPlaying(true)}
