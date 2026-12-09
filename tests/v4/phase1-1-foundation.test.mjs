@@ -408,3 +408,67 @@ test("Playing album art always rotates continuously and pause freezes the curren
   assert.match(css, /\.v4-vinyl-disc:not\(\.is-playing\)\s*\{[^}]*animation-play-state:\s*paused\s*!important/s);
   assert.match(css, /prefers-reduced-motion:\s*reduce[\s\S]*?\.v4-vinyl-disc\.is-playing/);
 });
+
+
+test("Desktop MP3 APEv2 Cover Art (Front) metadata is extracted", async () => {
+  const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xdb, 0x10, 0x20, 0x30, 0x40]);
+  const encoder = new TextEncoder();
+  const filename = encoder.encode("front-cover.jpg");
+  const key = encoder.encode("Cover Art (Front)");
+  const value = new Uint8Array([...filename, 0, ...jpeg]);
+  const itemHeader = new Uint8Array(8);
+  const putLe32 = (target, offset, number) => {
+    target[offset] = number & 0xff;
+    target[offset + 1] = (number >>> 8) & 0xff;
+    target[offset + 2] = (number >>> 16) & 0xff;
+    target[offset + 3] = (number >>> 24) & 0xff;
+  };
+  putLe32(itemHeader, 0, value.length);
+  putLe32(itemHeader, 4, 1); // Binary APEv2 item
+  const item = new Uint8Array([...itemHeader, ...key, 0, ...value]);
+
+  const footer = new Uint8Array(32);
+  footer.set(encoder.encode("APETAGEX"), 0);
+  putLe32(footer, 8, 2000);
+  putLe32(footer, 12, item.length + footer.length);
+  putLe32(footer, 16, 1);
+  putLe32(footer, 20, 0);
+  const apeTag = new Uint8Array([...item, ...footer]);
+
+  // Include an ID3v1 block after the APEv2 footer, as desktop files often do.
+  const id3v1 = new Uint8Array(128);
+  id3v1.set(encoder.encode("TAG"), 0);
+  const file = new File([apeTag, id3v1], "desktop-ape-cover.mp3", { type: "audio/mpeg" });
+  const artwork = await extractEmbeddedAudioArtwork(file);
+
+  assert.ok(artwork);
+  assert.equal(artwork.type, "image/jpeg");
+  assert.deepEqual([...new Uint8Array(await artwork.arrayBuffer())], [...jpeg]);
+});
+
+test("Local file picker requests audio files only and avoids image capture choices", async () => {
+  const component = await readFile(new URL("../../src/v4/GlobalControlBar.tsx", import.meta.url), "utf8");
+  const match = component.match(/accept="([^"]+)"/);
+  assert.ok(match);
+  assert.equal(match[1].includes("audio/*"), false);
+  for (const extension of [".mp3", ".m4a", ".wav", ".ogg", ".aac"]) {
+    assert.ok(match[1].includes(extension), extension);
+  }
+  assert.match(match[1], /audio\/mpeg/);
+  assert.match(match[1], /audio\/mp4/);
+});
+
+test("YouTube mobile iframe has a site referrer policy, inline playback and autoplay handling", async () => {
+  const component = await readFile(new URL("../../src/v4/GlobalControlBar.tsx", import.meta.url), "utf8");
+  const types = await readFile(new URL("../../src/v4/embedPlayers.ts", import.meta.url), "utf8");
+  const html = await readFile(new URL("../../index.html", import.meta.url), "utf8");
+  assert.match(component, /playsinline:\s*1/);
+  assert.match(component, /window\.location\.origin/);
+  assert.match(component, /getIframe\(\)/);
+  assert.match(component, /strict-origin-when-cross-origin/);
+  assert.match(component, /onAutoplayBlocked:/);
+  assert.match(component, /musicYoutubeErrorReferrer/);
+  assert.match(types, /getIframe\(\): HTMLIFrameElement/);
+  assert.match(types, /onAutoplayBlocked\?: \(\) => void/);
+  assert.match(html, /name="referrer" content="strict-origin-when-cross-origin"/);
+});
