@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "tsx --test tests/r4/r4TruthDare.test.mjs tests/r6/r6KingsCup.test.mjs tests/v4/v4Foundation.test.mjs"
+    "test": "tsx --test tests/r4/r4TruthDare.test.mjs tests/r6/r6KingsCup.test.mjs tests/v4/v4Foundation.test.mjs tests/v4/phase1-1-foundation.test.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
