@@ -557,6 +557,7 @@ button:disabled { opacity: .42; cursor: not-allowed; }
   min-height: 200px;
 }
 .v4-local-audio-runtime {
+  display: block !important;
   position: absolute !important;
   width: 1px !important;
   height: 1px !important;
