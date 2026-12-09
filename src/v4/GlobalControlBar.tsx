@@ -50,6 +50,7 @@ function VinylDisc({
   return (
     <span
       className={"v4-vinyl-disc v4-vinyl-disc--" + size + (isPlaying ? " is-playing" : "")}
+      data-playing={isPlaying ? "true" : "false"}
       aria-hidden="true"
     >
       {coverArtUrl
@@ -602,14 +603,18 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
       <div className="v4-global-controls-row">
         <button
           type="button"
-          className={"v4-music-icon-button v4-vinyl-trigger" + (isPlaying ? " is-playing" : "") + (expanded ? " is-expanded" : "")}
+          className={"v4-music-icon-button" + (isPlaying ? " is-playing" : "") + (expanded ? " is-expanded" : "")}
           onClick={() => setExpanded((value) => !value)}
           aria-label={musicButtonLabel}
           aria-expanded={expanded}
           aria-pressed={isPlaying}
           title={musicButtonLabel}
         >
-          <VinylDisc size="small" coverArtUrl={coverArtUrl} isPlaying={isPlaying} />
+          <svg className="v4-music-note-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V5l12-2v13" />
+            <ellipse cx="6" cy="18" rx="3" ry="2.5" />
+            <ellipse cx="18" cy="16" rx="3" ry="2.5" />
+          </svg>
         </button>
 
         <button
@@ -643,40 +648,55 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
         </div>
 
         <div className="v4-music-control-grid">
-          <button
-            type="button"
-            className="v4-control-button"
-            onClick={() => void togglePlayback()}
-            aria-label={isPlaying ? copy.pauseMusic : copy.playMusic}
-            aria-pressed={isPlaying}
-            disabled={!hasActiveSource}
-          >
-            <span aria-hidden="true">{isPlaying ? "Ⅱ" : "▶"}</span>
-            {isPlaying ? copy.pauseMusic : copy.playMusic}
-          </button>
-          <button
-            type="button"
-            className="v4-control-button"
-            onClick={toggleMute}
-            aria-label={isMuted ? copy.unmuteMusic : copy.muteMusic}
-            aria-pressed={isMuted}
-            disabled={!hasActiveSource || isSpotifyEmbed}
-            title={isSpotifyEmbed ? copy.musicSpotifyControlLimit : undefined}
-          >
-            <span aria-hidden="true">{isMuted ? "×" : "◖"}</span>
-            {isMuted ? copy.unmuteMusic : copy.muteMusic}
-          </button>
-          <button
-            type="button"
-            className={"v4-control-button v4-loop-button" + (loopEnabled ? " is-active" : "")}
-            onClick={toggleLoop}
-            aria-label={copy.musicLoop}
-            aria-pressed={loopEnabled}
-            disabled={!canToggleLoop}
-          >
-            <span aria-hidden="true">↻</span>
-            {copy.musicLoop}
-          </button>
+          <div className="v4-music-transport-row" role="group" aria-label={copy.musicPanelTitle}>
+            <button
+              type="button"
+              className="v4-music-round-control v4-music-play-control"
+              onClick={() => void togglePlayback()}
+              aria-label={isPlaying ? copy.pauseMusic : copy.playMusic}
+              aria-pressed={isPlaying}
+              title={isPlaying ? copy.pauseMusic : copy.playMusic}
+              disabled={!hasActiveSource}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                {isPlaying
+                  ? <><path d="M8 5h3v14H8z" /><path d="M14 5h3v14h-3z" /></>
+                  : <path d="m8 5 11 7-11 7z" />}
+              </svg>
+            </button>
+            <button
+              type="button"
+              className={"v4-music-round-control v4-music-loop-control" + (loopEnabled ? " is-active" : "")}
+              onClick={toggleLoop}
+              aria-label={copy.musicLoop}
+              aria-pressed={loopEnabled}
+              title={copy.musicLoop}
+              disabled={!canToggleLoop}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m17 2 4 4-4 4" />
+                <path d="M3 11V9a3 3 0 0 1 3-3h15" />
+                <path d="m7 22-4-4 4-4" />
+                <path d="M21 13v2a3 3 0 0 1-3 3H3" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className="v4-music-round-control v4-music-mute-control"
+              onClick={toggleMute}
+              aria-label={isMuted ? copy.unmuteMusic : copy.muteMusic}
+              aria-pressed={isMuted}
+              title={isSpotifyEmbed ? copy.musicSpotifyControlLimit : (isMuted ? copy.unmuteMusic : copy.muteMusic)}
+              disabled={!hasActiveSource || isSpotifyEmbed}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 5 6 9H3v6h3l5 4z" />
+                {isMuted
+                  ? <><path d="m16 9 5 6" /><path d="m21 9-5 6" /></>
+                  : <><path d="M15 9a5 5 0 0 1 0 6" /><path d="M18 6a9 9 0 0 1 0 12" /></>}
+              </svg>
+            </button>
+          </div>
           <label className="v4-volume-control">
             <span>{copy.musicVolume}</span>
             <input
