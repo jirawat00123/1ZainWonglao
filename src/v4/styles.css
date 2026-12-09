@@ -390,3 +390,9 @@ button:disabled { opacity: .42; cursor: not-allowed; }
 @media (max-width: 620px) {
   .v4-mini-player-hint { max-width: 86px; }
 }
+
+.v4-embedded-player-container { width: 100%; min-height: 152px; overflow: hidden; border-radius: 12px; background: #101522; }
+.v4-embedded-player-container iframe { display: block; width: 100% !important; max-width: 100%; border: 0; }
+.v4-embedded-player--spotify .v4-embedded-player-container { min-height: 152px; }
+.v4-embedded-player--youtube .v4-embedded-player-container { min-width: 200px; min-height: 200px; }
+.v4-embedded-player--youtube .v4-embedded-player-container iframe { min-width: 200px; min-height: 200px; }
