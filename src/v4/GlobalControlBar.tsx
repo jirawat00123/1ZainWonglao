@@ -337,7 +337,7 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
                 iframe.referrerPolicy = "strict-origin-when-cross-origin";
                 iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
                 const currentAllow = iframe.getAttribute("allow") ?? "";
-                if (!/\\bautoplay\\b/i.test(currentAllow)) {
+                if (!currentAllow.toLowerCase().includes("autoplay")) {
                   iframe.setAttribute("allow", (currentAllow ? currentAllow + "; " : "") + "autoplay");
                 }
                 iframe.setAttribute("allowfullscreen", "true");
