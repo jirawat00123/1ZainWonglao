@@ -311,11 +311,14 @@ button:disabled { opacity: .42; cursor: not-allowed; }
 .v4-music-panel-heading p { margin: 5px 0 0; color: var(--v4-muted); font-size: 11px; line-height: 1.6; }
 .v4-music-source-grid { display: flex; align-items: center; gap: 9px; margin-top: 16px; }
 .v4-file-picker {
+  position: relative;
   min-height: 42px; flex: 1; display: flex; align-items: center; justify-content: center;
   border: 1px solid rgba(197,166,255,.3); border-radius: 11px; padding: 0 12px;
   color: #e6d9ff; background: rgba(167,128,232,.12); font-size: 11px; font-weight: 800; cursor: pointer;
 }
-.v4-file-picker input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.v4-file-picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.v4-file-picker:focus-within { outline: 2px solid #e1c3ff; outline-offset: 3px; }
+.v4-global-controls audio { display: none; }
 .v4-clear-music { flex: 0 0 auto; }
 .v4-playlist-form { display: grid; gap: 7px; margin-top: 15px; }
 .v4-playlist-form label { color: #dce2f1; font-size: 10px; font-weight: 800; }
