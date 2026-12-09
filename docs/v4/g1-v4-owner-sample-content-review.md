@@ -1,6 +1,6 @@
 # G1 V4 — Owner Sample Content Review
 
-- Status: Draft — waiting for Product Owner review
+- Status: Approved by Product Owner — 9 December 2026
 - Based on: G1 V4 Specification Revision 1
 - Tracking: `feature/v4-phase-1-foundation`, PR #17
 - Total: 36 bilingual sample prompts, six packs × six categories
