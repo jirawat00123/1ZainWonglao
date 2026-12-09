@@ -31,6 +31,42 @@ export interface V4Messages {
   cancel: string;
   chooseOtherMode: string;
   passAndPlayNote: string;
+  globalControlsLabel: string;
+  enterFullscreen: string;
+  exitFullscreen: string;
+  exitImmersive: string;
+  fullscreenFallbackActive: string;
+  fullscreenExitError: string;
+  musicNoTrack: string;
+  musicLocalSource: string;
+  musicEmbeddedSource: string;
+  musicExternalSource: string;
+  musicIdle: string;
+  pauseMusic: string;
+  playMusic: string;
+  muteMusic: string;
+  unmuteMusic: string;
+  expandMusic: string;
+  collapseMusic: string;
+  musicPanelTitle: string;
+  musicPanelDescription: string;
+  musicChooseFile: string;
+  musicClear: string;
+  musicPlaylistLabel: string;
+  musicPlaylistPlaceholder: string;
+  musicLoadPlaylist: string;
+  musicUnsupportedFile: string;
+  musicReadyToPlay: string;
+  musicPlaybackBlocked: string;
+  musicInvalidUrl: string;
+  musicSpotifyPlaylist: string;
+  musicYoutubePlaylist: string;
+  musicUsePlatformControls: string;
+  musicExternalPlaylist: string;
+  musicExternalFallback: string;
+  musicOpenExternal: string;
+  musicLocalPrivacy: string;
+  musicPlaybackError: string;
 }
 
 export const V4_MESSAGES: Record<Language, V4Messages> = {
@@ -64,7 +100,43 @@ export const V4_MESSAGES: Record<Language, V4Messages> = {
     switchModeConfirm: "ยืนยันเปลี่ยนโหมด",
     cancel: "ยกเลิก",
     chooseOtherMode: "เลือกโหมดใหม่",
-    passAndPlayNote: "เล่นบนอุปกรณ์เครื่องเดียว แล้วส่งต่อกันเล่นได้เลย"
+    passAndPlayNote: "เล่นบนอุปกรณ์เครื่องเดียว แล้วส่งต่อกันเล่นได้เลย",
+    globalControlsLabel: "แถบควบคุมส่วนกลาง",
+    enterFullscreen: "เต็มหน้าจอ",
+    exitFullscreen: "ออกจากเต็มหน้าจอ",
+    exitImmersive: "ออกจากโหมดเต็มพื้นที่",
+    fullscreenFallbackActive: "เบราว์เซอร์ไม่รองรับ Fullscreen — กำลังใช้โหมดเต็มพื้นที่ภายในเว็บ",
+    fullscreenExitError: "ไม่สามารถออกจาก Fullscreen ได้ โปรดลองอีกครั้ง",
+    musicNoTrack: "ยังไม่ได้เลือกเพลง",
+    musicLocalSource: "เล่นไฟล์จากอุปกรณ์นี้",
+    musicEmbeddedSource: "เครื่องเล่น Playlist ภายนอก",
+    musicExternalSource: "ลิงก์ Playlist ภายนอก",
+    musicIdle: "พร้อมเล่นเพลง",
+    pauseMusic: "หยุดเพลงชั่วคราว",
+    playMusic: "เล่นเพลง",
+    muteMusic: "ปิดเสียงเพลง",
+    unmuteMusic: "เปิดเสียงเพลง",
+    expandMusic: "เปิดเครื่องเล่น",
+    collapseMusic: "ย่อเครื่องเล่น",
+    musicPanelTitle: "เครื่องเล่นเพลง",
+    musicPanelDescription: "เล่นเพลงคลอระหว่างใช้งานเว็บ เพลงจากไฟล์จะเล่นเฉพาะอุปกรณ์นี้",
+    musicChooseFile: "เลือกไฟล์เพลงจากเครื่อง",
+    musicClear: "นำเพลงออก",
+    musicPlaylistLabel: "ลิงก์ Playlist",
+    musicPlaylistPlaceholder: "วางลิงก์ Spotify หรือ YouTube Playlist",
+    musicLoadPlaylist: "เปิด Playlist",
+    musicUnsupportedFile: "ไฟล์นี้ไม่ใช่รูปแบบเสียงที่รองรับ",
+    musicReadyToPlay: "เลือกเพลงแล้ว กดเล่นเพื่อเริ่ม",
+    musicPlaybackBlocked: "เบราว์เซอร์ยังไม่อนุญาตให้เล่น กดเล่นอีกครั้ง",
+    musicInvalidUrl: "ลิงก์ไม่ถูกต้อง หรือใช้รูปแบบ URL ที่ไม่รองรับ",
+    musicSpotifyPlaylist: "Spotify Playlist",
+    musicYoutubePlaylist: "YouTube Playlist",
+    musicUsePlatformControls: "ใช้ปุ่มควบคุมภายในเครื่องเล่นของแพลตฟอร์ม",
+    musicExternalPlaylist: "Playlist ภายนอก",
+    musicExternalFallback: "แพลตฟอร์มนี้ยังไม่รองรับการฝังเครื่องเล่น เปิดลิงก์ภายนอกแทนได้",
+    musicOpenExternal: "เปิด Playlist ภายนอก",
+    musicLocalPrivacy: "ไฟล์เสียงไม่ถูกอัปโหลด และเล่นได้เฉพาะอุปกรณ์ที่เลือกไฟล์",
+    musicPlaybackError: "เกิดข้อผิดพลาดในการเล่นไฟล์เสียง"
   },
   en: {
     brandSubtitle: "SINGLE-DEVICE PARTY GAMES",
@@ -96,7 +168,43 @@ export const V4_MESSAGES: Record<Language, V4Messages> = {
     switchModeConfirm: "Confirm mode change",
     cancel: "Cancel",
     chooseOtherMode: "Choose another mode",
-    passAndPlayNote: "Play on one shared device and pass it between players."
+    passAndPlayNote: "Play on one shared device and pass it between players.",
+    globalControlsLabel: "Global controls",
+    enterFullscreen: "Enter fullscreen",
+    exitFullscreen: "Exit fullscreen",
+    exitImmersive: "Exit immersive mode",
+    fullscreenFallbackActive: "Native fullscreen is unavailable — using the in-app immersive layout",
+    fullscreenExitError: "Could not exit fullscreen. Please try again.",
+    musicNoTrack: "No track selected",
+    musicLocalSource: "Playing a file on this device",
+    musicEmbeddedSource: "Embedded playlist player",
+    musicExternalSource: "External playlist link",
+    musicIdle: "Ready to play",
+    pauseMusic: "Pause music",
+    playMusic: "Play music",
+    muteMusic: "Mute music",
+    unmuteMusic: "Unmute music",
+    expandMusic: "Expand player",
+    collapseMusic: "Collapse player",
+    musicPanelTitle: "Music player",
+    musicPanelDescription: "Play music while using the app. Local files play only on this device.",
+    musicChooseFile: "Choose an audio file",
+    musicClear: "Clear track",
+    musicPlaylistLabel: "Playlist URL",
+    musicPlaylistPlaceholder: "Paste a Spotify or YouTube playlist URL",
+    musicLoadPlaylist: "Load playlist",
+    musicUnsupportedFile: "This file is not a supported audio format",
+    musicReadyToPlay: "Track selected. Press Play to start.",
+    musicPlaybackBlocked: "The browser blocked playback. Press Play to try again.",
+    musicInvalidUrl: "The URL is invalid or uses an unsupported URL scheme",
+    musicSpotifyPlaylist: "Spotify playlist",
+    musicYoutubePlaylist: "YouTube playlist",
+    musicUsePlatformControls: "Use the playback controls inside the provider's player",
+    musicExternalPlaylist: "External playlist",
+    musicExternalFallback: "This provider cannot be embedded here. Open the playlist externally instead.",
+    musicOpenExternal: "Open playlist externally",
+    musicLocalPrivacy: "Audio is not uploaded and plays only on the device that selected the file.",
+    musicPlaybackError: "There was a problem playing this audio file."
   }
 };
 
