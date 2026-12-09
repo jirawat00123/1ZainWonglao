@@ -73,7 +73,7 @@ export function validateV4ContentPack(input: unknown): PackValidationResult {
     if (!isNonEmptyString(value.th)) errors.push(path + ".th must be a non-empty string.");
     if (!isNonEmptyString(value.en)) errors.push(path + ".en must be a non-empty string.");
 
-    if (!gameId) continue;
+    if (!gameId) return;
 
     switch (gameId) {
       case "G1":
