@@ -98,6 +98,6 @@ Please review the following before approving these examples as the content basel
 - [ ] The owner-provided reference examples are preserved where possible; the Group High examples follow the later High stake mapping.
 - [ ] Any wording, category, timer, or task-design corrections are listed before the full 360-record packs are authored.
 
-## 9. Known cross-document decision before implementation
+## 9. Product Owner decision — G1 content classification
 
-The current V4 G1 validator rejects `isNSFW: true`, and the old Phase 1 specification limits Adult records to G4/G9. The latest owner-approved Master Standard has since opened the project to private adult content without an age gate. The Product Owner must decide whether G1's six mode/difficulty packs are all adult-party records with `isNSFW: false`, or whether G1 may contain `isNSFW: true` records within the same packs. This is a schema/game-contract decision; it is not silently changed by these sample tables.
+**Option A approved on 9 December 2026.** All six G1 V4 packs use an adult-party tone and are intended for the private adult-party setting, while every record keeps `isNSFW: false` to match the existing V4 G1 schema and validator. G1 has no separate Adult selector, no extra Adult pack, and no in-app age-confirmation screen. The field value is a schema-compatibility requirement for G1 and must not be read as an audience-age assurance or a claim that the content is intended for minors. Do not introduce `isNSFW: true` records into these packs unless the Product Owner separately changes this decision.
