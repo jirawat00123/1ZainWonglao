@@ -26,7 +26,7 @@ function readAscii(bytes: Uint8Array, start: number, end: number): string {
   return String.fromCharCode(...bytes.subarray(start, end));
 }
 
-function removeUnsynchronization(bytes: Uint8Array): Uint8Array {
+function removeUnsynchronization(bytes: Uint8Array): Uint8Array<ArrayBuffer> {
   const result = new Uint8Array(bytes.length);
   let write = 0;
   for (let read = 0; read < bytes.length; read += 1) {
