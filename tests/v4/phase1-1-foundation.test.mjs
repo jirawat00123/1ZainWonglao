@@ -277,7 +277,11 @@ test("Spotify exposes only documented transport commands; app mute and volume re
   assert.match(component, /disabled=\{!hasActiveSource \|\| isSpotifyEmbed\}/);
   assert.match(component, /musicSpotifyControlLimit/);
   assert.match(types, /restart\(\): void/);
-  assert.doesNotMatch(types, /setVolume\(volume: number\)/);
+  const spotifyController = types.slice(
+    types.indexOf("export interface SpotifyEmbedController"),
+    types.indexOf("export interface SpotifyIFrameApi")
+  );
+  assert.doesNotMatch(spotifyController, /setVolume|mute\\(/);
 });
 
 test("YouTube embed API supports app-managed mute, volume, loop and title metadata", async () => {
