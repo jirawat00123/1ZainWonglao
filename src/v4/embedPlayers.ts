@@ -49,6 +49,7 @@ export interface YouTubePlayer {
   setLoop(loop: boolean): void;
   seekTo(seconds: number, allowSeekAhead: boolean): void;
   getVideoData(): YouTubeVideoData;
+  getIframe(): HTMLIFrameElement;
   destroy(): void;
 }
 
@@ -74,6 +75,7 @@ export interface YouTubePlayerOptions {
     onReady: (event: { target: YouTubePlayer }) => void;
     onStateChange: (event: YouTubePlayerEvent) => void;
     onError: (event: { data: number; target: YouTubePlayer }) => void;
+    onAutoplayBlocked?: () => void;
   };
 }
 
@@ -181,6 +183,7 @@ export function loadYouTubeIframeApi(): Promise<YouTubeNamespace> {
 
     window.onYouTubeIframeAPIReady = handleReady;
     script.async = true;
+    script.referrerPolicy = "strict-origin-when-cross-origin";
     script.src = "https://www.youtube.com/iframe_api";
     script.addEventListener("error", handleError);
     document.head.appendChild(script);
