@@ -21,7 +21,6 @@ export interface V4Messages {
   gamesAvailable: string;
   emptyTitle: string;
   emptyDescription: string;
-  phaseComing: string;
   gameShellEyebrow: string;
   gameShellTitle: string;
   gameShellDescription: string;
@@ -31,8 +30,7 @@ export interface V4Messages {
   switchModeConfirm: string;
   cancel: string;
   chooseOtherMode: string;
-  modeOnly: string;
-  noAgeGateNote: string;
+  passAndPlayNote: string;
 }
 
 export const V4_MESSAGES: Record<Language, V4Messages> = {
@@ -57,7 +55,6 @@ export const V4_MESSAGES: Record<Language, V4Messages> = {
     gamesAvailable: "เกมที่เล่นได้",
     emptyTitle: "ยังไม่มีเกมในโหมดนี้",
     emptyDescription: "กลับไปเลือกโหมดอื่น",
-    phaseComing: "กำลังเตรียมเกมนี้",
     gameShellEyebrow: "GAME PREVIEW",
     gameShellTitle: "เกมนี้จะเปิดให้เล่นใน Phase ถัดไป",
     gameShellDescription: "Phase 1 เตรียมระบบเลือกโหมดและ Lobby ก่อน ยังไม่มี Gameplay จริงในหน้านี้",
@@ -67,8 +64,7 @@ export const V4_MESSAGES: Record<Language, V4Messages> = {
     switchModeConfirm: "ยืนยันเปลี่ยนโหมด",
     cancel: "ยกเลิก",
     chooseOtherMode: "เลือกโหมดใหม่",
-    modeOnly: "รูปแบบที่รองรับ",
-    noAgeGateNote: "ไม่มีหน้าตรวจอายุส่วนกลาง • Adult consent จะอยู่ใน G4/G9 ตามข้อกำหนด Phase 3"
+    passAndPlayNote: "เล่นบนอุปกรณ์เครื่องเดียว แล้วส่งต่อกันเล่นได้เลย"
   },
   en: {
     brandSubtitle: "SINGLE-DEVICE PARTY GAMES",
@@ -91,7 +87,6 @@ export const V4_MESSAGES: Record<Language, V4Messages> = {
     gamesAvailable: "Available games",
     emptyTitle: "No games available in this mode",
     emptyDescription: "Go back and choose another mode.",
-    phaseComing: "Coming in a later phase",
     gameShellEyebrow: "GAME PREVIEW",
     gameShellTitle: "This game will be playable in a later phase",
     gameShellDescription: "Phase 1 establishes mode selection and the lobby. Real gameplay is not included on this screen.",
@@ -101,8 +96,7 @@ export const V4_MESSAGES: Record<Language, V4Messages> = {
     switchModeConfirm: "Confirm mode change",
     cancel: "Cancel",
     chooseOtherMode: "Choose another mode",
-    modeOnly: "Available format",
-    noAgeGateNote: "No site-wide age gate • Adult consent will be handled inside G4/G9 in Phase 3"
+    passAndPlayNote: "Play on one shared device and pass it between players."
   }
 };
 
