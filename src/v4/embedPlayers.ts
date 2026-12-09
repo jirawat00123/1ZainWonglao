@@ -50,7 +50,7 @@ export interface YouTubePlayerOptions {
   events: {
     onReady: (event: { target: YouTubePlayer }) => void;
     onStateChange: (event: YouTubePlayerEvent) => void;
-    onError: (event: { data: number }) => void;
+    onError: (event: { data: number; target: YouTubePlayer }) => void;
   };
 }
 
