@@ -424,7 +424,7 @@ test("Desktop MP3 APEv2 Cover Art (Front) metadata is extracted", async () => {
     target[offset + 3] = (number >>> 24) & 0xff;
   };
   putLe32(itemHeader, 0, value.length);
-  putLe32(itemHeader, 4, 1); // Binary APEv2 item
+  putLe32(itemHeader, 4, 2); // Binary item type is 01 in flag bits 1–2
   const item = new Uint8Array([...itemHeader, ...key, 0, ...value]);
 
   const footer = new Uint8Array(32);
