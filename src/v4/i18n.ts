@@ -71,6 +71,9 @@ export interface V4Messages {
   musicLocalPrivacy: string;
   musicPlaybackError: string;
   musicSpotifyVolumeHint: string;
+  musicSpotifyControlLimit: string;
+  musicLoop: string;
+  musicVolume: string;
   musicProviderLoading: string;
   musicProviderError: string;
 }
@@ -146,7 +149,10 @@ export const V4_MESSAGES: Record<Language, V4Messages> = {
     musicOpenExternal: "เปิด Playlist ภายนอก",
     musicLocalPrivacy: "ไฟล์เสียงไม่ถูกอัปโหลด และเล่นได้เฉพาะอุปกรณ์ที่เลือกไฟล์",
     musicPlaybackError: "เกิดข้อผิดพลาดในการเล่นไฟล์เสียง",
-    musicSpotifyVolumeHint: "Spotify: ปรับเสียงจากตัวเล่นได้ ส่วนปุ่ม Mini Player ใช้เล่น/หยุดชั่วคราว",
+    musicSpotifyVolumeHint: "Spotify: ปรับระดับเสียงและปิดเสียงจากแอปไม่ได้ เนื่องจาก API ของ Embed ไม่เปิดคำสั่งดังกล่าว",
+    musicSpotifyControlLimit: "ข้อจำกัด Spotify: ควบคุม Play/Pause และ Loop ได้ แต่ Mute/Volume ต้องปรับจากอุปกรณ์หรือแอป Spotify",
+    musicLoop: "เล่นซ้ำ",
+    musicVolume: "ระดับเสียง",
     musicProviderLoading: "กำลังเชื่อมต่อเครื่องเล่นเพลง...",
     musicProviderError: "เชื่อมต่อเครื่องเล่นไม่สำเร็จ คุณสามารถเปิด Playlist ภายนอกได้"
   },
@@ -220,7 +226,10 @@ export const V4_MESSAGES: Record<Language, V4Messages> = {
     musicOpenExternal: "Open playlist externally",
     musicLocalPrivacy: "Audio is not uploaded and plays only on the device that selected the file.",
     musicPlaybackError: "There was a problem playing this audio file.",
-    musicSpotifyVolumeHint: "Spotify: adjust volume in its player. Mini Player controls play and pause.",
+    musicSpotifyVolumeHint: "Spotify's Embed API does not expose app-controlled mute or volume.",
+    musicSpotifyControlLimit: "Spotify limitation: Play/Pause and Loop are available here; Mute/Volume must be changed on the device or in Spotify.",
+    musicLoop: "Loop",
+    musicVolume: "Volume",
     musicProviderLoading: "Connecting to the playlist player...",
     musicProviderError: "The embedded player could not load. You can open the playlist externally."
   }

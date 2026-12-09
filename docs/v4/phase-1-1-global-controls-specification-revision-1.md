@@ -394,3 +394,20 @@ The existing requirement that the Product Owner defines each Phase 2 game's rule
 - YouTube embeds include playlist links and individual video links, including youtu.be, watch, shorts, live and embed paths. A watch URL with a valid list parameter resolves as a playlist.
 - Other safe HTTP(S) providers remain external links. Invalid schemes and URLs containing credentials remain rejected.
 - Mobile portrait Header controls remain on a single line with compact sizing at 620px and 360px breakpoints. Actual device-width validation remains part of Product Owner UAT.
+
+
+---
+
+## UAT Follow-up — Audio-only Popover and First-party Media Controls
+
+**Date:** 9 December 2026  
+**Tracking:** PR #17, branch `feature/v4-phase-1-foundation`
+
+- Do not display the YouTube or Spotify iframe/video box in the Popover. Keep the provider player/controller in a persistent off-screen host with real dimensions and without `display:none`, `visibility:hidden`, iframe destruction, or unmount when the Popover collapses.
+- The Popover displays the full-bleed circular cover image, current title, app-owned Play/Pause, Mute/Unmute, Loop and Volume controls, local-file selection, and provider URL input.
+- YouTube: use the official IFrame Player API for Play/Pause, Mute/Unmute, volume (0–100) and playlist Loop. A single video loops by seeking to zero and resuming when the player reports the ended state.
+- Local Audio: control the HTML audio element's play/pause, muted, loop and volume properties. Local audio and files remain on-device.
+- Spotify: use the official Embed API for Play/Pause/Resume/Restart and best-effort current-item Loop based on documented playback position/duration events. The Embed API does not expose a volume or mute command; show those controls disabled and explain the limitation rather than offering nonfunctional UI.
+- Fetch YouTube current-video title/thumbnail from the IFrame API video data. Fetch Spotify title/thumbnail using Spotify oEmbed for the selected resource and current item where available.
+- Album artwork fills the complete circular disc; the app's designed cover placeholder fills the same area when no artwork is returned. Both header and expanded-panel covers share playback animation state.
+- API failures display a clear error and external open action while keeping the Popover free of visible video boxes.

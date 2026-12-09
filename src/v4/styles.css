@@ -825,3 +825,179 @@ button:disabled { opacity: .42; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) {
   .v4-vinyl-disc { animation-duration: .01ms; animation-iteration-count: 1; }
 }
+
+
+/* Phase 1.2 UAT follow-up — audio-only Popover, full-circle cover and controls */
+.v4-vinyl-disc {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 50%;
+  background: radial-gradient(circle at 28% 20%, #a886ed, #54428d 55%, #17243f 100%);
+  box-shadow: 0 4px 18px rgba(0,0,0,.38), inset 0 0 0 1px rgba(255,255,255,.08);
+  animation: v4-vinyl-spin 6s linear infinite;
+  animation-play-state: paused;
+}
+.v4-vinyl-disc.is-playing { animation-play-state: running; }
+.v4-vinyl-disc--small { width: 100%; height: 100%; }
+.v4-vinyl-disc--large {
+  width: 148px;
+  height: 148px;
+  flex: 0 0 148px;
+}
+.v4-album-cover-image,
+.v4-album-cover-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.v4-album-cover-image {
+  display: block;
+  object-fit: cover;
+}
+.v4-album-cover-placeholder {
+  color: #fff;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255,255,255,.25), transparent 36%),
+    linear-gradient(145deg, #c08bfa 0%, #7659b7 48%, #26395f 100%);
+  text-shadow: 0 3px 12px rgba(0,0,0,.32);
+}
+.v4-album-cover-mark {
+  position: absolute;
+  top: 23%;
+  color: rgba(255,255,255,.78);
+  font-size: 17px;
+  font-weight: 950;
+  letter-spacing: 1px;
+}
+.v4-album-cover-note {
+  position: absolute;
+  top: 38%;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+}
+.v4-vinyl-disc--small .v4-album-cover-mark { font-size: 7px; top: 23%; }
+.v4-vinyl-disc--small .v4-album-cover-note { font-size: 17px; top: 36%; }
+
+.v4-music-feature {
+  min-height: 168px;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.v4-music-feature .v4-vinyl-disc--large {
+  width: 148px;
+  height: 148px;
+  flex-basis: 148px;
+}
+.v4-music-feature-copy {
+  flex: 1;
+}
+.v4-music-control-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 15px;
+}
+.v4-music-control-grid > .v4-control-button {
+  min-height: 42px;
+  width: 100%;
+}
+.v4-loop-button.is-active {
+  border-color: rgba(157,220,193,.45);
+  color: #c9f0dc;
+  background: rgba(89,171,134,.14);
+}
+.v4-volume-control {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(50px, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 11px;
+  border: 1px solid var(--v4-line);
+  border-radius: 11px;
+  color: var(--v4-text);
+  background: rgba(255,255,255,.045);
+  font-size: 10px;
+  font-weight: 800;
+}
+.v4-volume-control input {
+  min-width: 0;
+  width: 100%;
+  accent-color: #c6a7ff;
+}
+.v4-volume-control output {
+  color: var(--v4-muted);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.v4-music-provider-limit {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border: 1px solid rgba(218,193,255,.16);
+  border-radius: 10px;
+  background: rgba(167,128,232,.08);
+}
+
+/* Keep the provider alive off-screen; never use display:none or visibility:hidden. */
+.v4-embed-runtime-host {
+  position: fixed !important;
+  top: 0 !important;
+  left: -10000px !important;
+  z-index: -1 !important;
+  width: 320px !important;
+  height: 352px !important;
+  min-width: 320px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  contain: layout paint style;
+}
+.v4-embed-runtime-container,
+.v4-provider-player-mount {
+  width: 320px !important;
+  min-width: 320px !important;
+  height: 352px !important;
+  min-height: 200px !important;
+  overflow: hidden !important;
+}
+.v4-embed-runtime-host iframe {
+  display: block;
+  width: 320px !important;
+  max-width: none !important;
+  border: 0;
+}
+
+@media (max-width: 620px) {
+  .v4-music-feature {
+    min-height: 138px;
+    gap: 12px;
+  }
+  .v4-music-feature .v4-vinyl-disc--large {
+    width: 124px;
+    height: 124px;
+    flex-basis: 124px;
+  }
+  .v4-music-control-grid { gap: 7px; }
+  .v4-volume-control {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 360px) {
+  .v4-music-feature { gap: 9px; padding: 8px; }
+  .v4-music-feature .v4-vinyl-disc--large {
+    width: 108px;
+    height: 108px;
+    flex-basis: 108px;
+  }
+  .v4-music-control-grid > .v4-control-button { padding: 0 7px; font-size: 9px; }
+}

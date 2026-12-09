@@ -1,6 +1,15 @@
 export interface SpotifyPlaybackUpdate {
   data?: {
     isPaused?: boolean;
+    duration?: number;
+    position?: number;
+    playingURI?: string;
+  };
+}
+
+export interface SpotifyPlaybackStarted {
+  data?: {
+    playingURI?: string;
   };
 }
 
@@ -8,9 +17,11 @@ export interface SpotifyEmbedController {
   play(): void;
   pause(): void;
   resume(): void;
+  restart(): void;
   destroy(): void;
   addListener(event: "ready", listener: () => void): void;
   addListener(event: "playback_update", listener: (event: SpotifyPlaybackUpdate) => void): void;
+  addListener(event: "playback_started", listener: (event: SpotifyPlaybackStarted) => void): void;
 }
 
 export interface SpotifyIFrameApi {
@@ -21,13 +32,23 @@ export interface SpotifyIFrameApi {
   ): void;
 }
 
+export interface YouTubeVideoData {
+  video_id?: string;
+  title?: string;
+  author?: string;
+}
+
 export interface YouTubePlayer {
   playVideo(): void;
   pauseVideo(): void;
   mute(): void;
   unMute(): void;
   isMuted(): boolean;
+  setVolume(volume: number): void;
+  getVolume(): number;
   setLoop(loop: boolean): void;
+  seekTo(seconds: number, allowSeekAhead: boolean): void;
+  getVideoData(): YouTubeVideoData;
   destroy(): void;
 }
 
@@ -44,9 +65,8 @@ export interface YouTubePlayerOptions {
     listType?: "playlist";
     list?: string;
     playlist?: string;
-    loop?: 1;
     playsinline: 1;
-    controls: 1;
+    controls: 0;
     autoplay: 0;
     origin?: string;
   };

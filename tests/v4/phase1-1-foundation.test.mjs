@@ -244,3 +244,59 @@ test("Topbar has compact portrait breakpoints", async () => {
   assert.match(css, /@media \(max-width: 620px\)[\s\S]*?\.v4-topbar/);
   assert.match(css, /@media \(max-width: 360px\)[\s\S]*?\.v4-fullscreen-icon-button/);
 });
+
+
+test("Embedded provider runtime stays mounted off-screen instead of rendering a visible video box", async () => {
+  const component = await readFile(new URL("../../src/v4/GlobalControlBar.tsx", import.meta.url), "utf8");
+  const css = await readFile(new URL("../../src/v4/styles.css", import.meta.url), "utf8");
+  assert.match(component, /v4-embed-runtime-host/);
+  assert.match(component, /ref=\{embedContainerRef\}/);
+  assert.doesNotMatch(component, /className=\{["']v4-embedded-player/);
+  assert.match(css, /\.v4-embed-runtime-host\s*\{[^}]*position:\s*fixed/s);
+  assert.match(css, /\.v4-embed-runtime-host\s*\{[^}]*left:\s*-10000px/s);
+  assert.doesNotMatch(css.slice(css.indexOf(".v4-embed-runtime-host")), /v4-embed-runtime-host[^}]*display:\s*none/s);
+});
+
+test("Popover exposes app-level Play/Pause, Mute, Loop and Volume controls", async () => {
+  const component = await readFile(new URL("../../src/v4/GlobalControlBar.tsx", import.meta.url), "utf8");
+  assert.match(component, /togglePlayback/);
+  assert.match(component, /toggleMute/);
+  assert.match(component, /toggleLoop/);
+  assert.match(component, /changeVolume/);
+  assert.match(component, /type="range"/);
+  assert.match(component, /audio\.volume\s*=\s*volume/);
+  assert.match(component, /audio\.loop\s*=\s*nextLoop/);
+  assert.match(component, /youtubePlayerRef\.current\.setVolume/);
+  assert.match(component, /youtubePlayerRef\.current\.setLoop/);
+});
+
+test("Spotify exposes only documented transport commands; app mute and volume remain disabled", async () => {
+  const component = await readFile(new URL("../../src/v4/GlobalControlBar.tsx", import.meta.url), "utf8");
+  const types = await readFile(new URL("../../src/v4/embedPlayers.ts", import.meta.url), "utf8");
+  assert.match(component, /disabled=\{!hasActiveSource \|\| isSpotifyEmbed\}/);
+  assert.match(component, /disabled=\{!hasActiveSource \|\| isSpotifyEmbed\}/);
+  assert.match(component, /musicSpotifyControlLimit/);
+  assert.match(types, /restart\(\): void/);
+  assert.doesNotMatch(types, /setVolume\(volume: number\)/);
+});
+
+test("YouTube embed API supports app-managed mute, volume, loop and title metadata", async () => {
+  const component = await readFile(new URL("../../src/v4/GlobalControlBar.tsx", import.meta.url), "utf8");
+  const types = await readFile(new URL("../../src/v4/embedPlayers.ts", import.meta.url), "utf8");
+  assert.match(component, /event\.target\.mute\(\)/);
+  assert.match(component, /event\.target\.setVolume/);
+  assert.match(component, /event\.target\.setLoop/);
+  assert.match(component, /event\.target\.getVideoData\(\)/);
+  assert.match(component, /event\.target\.seekTo\(0, true\)/);
+  assert.match(types, /getVideoData\(\): YouTubeVideoData/);
+  assert.match(types, /setVolume\(volume: number\): void/);
+});
+
+test("Album artwork fills the full cover circle and spins only while playing", async () => {
+  const component = await readFile(new URL("../../src/v4/GlobalControlBar.tsx", import.meta.url), "utf8");
+  const css = await readFile(new URL("../../src/v4/styles.css", import.meta.url), "utf8");
+  assert.match(component, /v4-album-cover-image/);
+  assert.match(css, /\.v4-album-cover-image\s*\{[^}]*object-fit:\s*cover/s);
+  assert.match(css, /\.v4-vinyl-disc\.is-playing\s*\{[^}]*animation-play-state:\s*running/s);
+  assert.match(css, /animation-play-state:\s*paused/);
+});
