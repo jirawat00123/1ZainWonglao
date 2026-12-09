@@ -385,3 +385,8 @@ button:disabled { opacity: .42; cursor: not-allowed; }
 
 .v4-embedded-player--spotify iframe { min-height: 152px; }
 .v4-embedded-player--youtube iframe { min-width: 200px; min-height: 200px; }
+
+.v4-mini-player-hint { max-width: 150px; color: var(--v4-muted); font-size: 9px; line-height: 1.4; }
+@media (max-width: 620px) {
+  .v4-mini-player-hint { max-width: 86px; }
+}
