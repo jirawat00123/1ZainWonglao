@@ -114,7 +114,7 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
     if (!file) return;
     const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
     const supportedExtension = ["mp3", "wav", "ogg", "m4a", "aac", "flac"].includes(extension);
-    if (!file.type.startsWith("audio/") && !supportedExtension) {
+    if (file.size <= 0 || (!file.type.startsWith("audio/") && !supportedExtension)) {
       setMusicError(copy.musicUnsupportedFile);
       return;
     }
@@ -165,11 +165,11 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
     if (result.kind === "embed") {
       setSource("embed");
       setTrackName(result.provider === "spotify" ? copy.musicSpotifyPlaylist : copy.musicYoutubePlaylist);
-      setMusicError(copy.musicUsePlatformControls);
+      setMusicError("");
     } else {
       setSource("external");
       setTrackName(copy.musicExternalPlaylist);
-      setMusicError(copy.musicExternalFallback);
+      setMusicError("");
     }
   }
 
@@ -226,7 +226,7 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
 
       {fullscreenMessage && <p className="v4-control-feedback" role="status">{fullscreenMessage}</p>}
 
-      <div className={"v4-music-panel" + (expanded ? " is-expanded" : "")} aria-hidden={!expanded}>
+      <div className={"v4-music-panel" + (expanded ? " is-expanded" : "")} aria-hidden={!expanded} inert={!expanded}>
         <div className="v4-music-panel-heading">
           <div>
             <strong>{copy.musicPanelTitle}</strong>
