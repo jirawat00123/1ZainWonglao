@@ -265,7 +265,7 @@ test("Popover exposes app-level Play/Pause, Mute, Loop and Volume controls", asy
   assert.match(component, /changeVolume/);
   assert.match(component, /type="range"/);
   assert.match(component, /audio\.volume\s*=\s*volume/);
-  assert.match(component, /audio\.loop\s*=\s*nextLoop/);
+  assert.match(component, /audioRef\.current\.loop\s*=\s*nextLoop/);
   assert.match(component, /youtubePlayerRef\.current\.setVolume/);
   assert.match(component, /youtubePlayerRef\.current\.setLoop/);
 });
@@ -281,15 +281,15 @@ test("Spotify exposes only documented transport commands; app mute and volume re
     types.indexOf("export interface SpotifyEmbedController"),
     types.indexOf("export interface SpotifyIFrameApi")
   );
-  assert.doesNotMatch(spotifyController, /setVolume|mute\\(/);
+  assert.doesNotMatch(spotifyController, /setVolume|mute\(/);
 });
 
 test("YouTube embed API supports app-managed mute, volume, loop and title metadata", async () => {
   const component = await readFile(new URL("../../src/v4/GlobalControlBar.tsx", import.meta.url), "utf8");
   const types = await readFile(new URL("../../src/v4/embedPlayers.ts", import.meta.url), "utf8");
-  assert.match(component, /event\.target\.mute\(\)/);
-  assert.match(component, /event\.target\.setVolume/);
-  assert.match(component, /event\.target\.setLoop/);
+  assert.match(component, /youtubePlayerRef\.current\.mute\(\)/);
+  assert.match(component, /youtubePlayerRef\.current\.setVolume/);
+  assert.match(component, /youtubePlayerRef\.current\.setLoop/);
   assert.match(component, /event\.target\.getVideoData\(\)/);
   assert.match(component, /event\.target\.seekTo\(0, true\)/);
   assert.match(types, /getVideoData\(\): YouTubeVideoData/);
