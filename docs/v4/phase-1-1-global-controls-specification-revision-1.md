@@ -420,3 +420,22 @@ The existing requirement that the Product Owner defines each Phase 2 game's rule
 - Vinyl artwork is driven by the actual local audio and YouTube playback states. Playing uses continuous rotation; pausing preserves the current angle. Reduced-motion mode uses a slower continuous turn while audio is playing so the playback indicator remains visible.
 - MP3 artwork extraction supports ID3v2.2 `PIC`, ID3v2.3/v2.4 `APIC`, UTF-16 descriptions, front-cover preference, and unsynchronisation handling. The 1Z placeholder remains the fallback only when no usable embedded picture exists.
 - The persistent off-screen provider runtime and local audio element remain outside the Popover visibility lifecycle so playback continues when the panel is collapsed.
+
+
+## Final UAT Polish — Desktop / Mobile MP3 Artwork and YouTube Playback
+
+- MP3 artwork extraction now reads the declared ID3 tag size rather than allocating a fixed scan buffer for every selected track. It supports ID3v2.2 PIC and ID3v2.3/v2.4 APIC, then checks APEv2 binary cover-art items as a fallback for desktop-tagged MP3 files. APEv2 `Cover Art (Front)` is preferred; the app placeholder is used only when no supported embedded picture is found.
+- The local file picker now declares only audio extensions and audio MIME types (no broad `audio/*` wildcard) to avoid exposing image capture / gallery choices alongside file selection on phones. Actual chooser presentation remains controlled by the mobile OS.
+- Circular artwork is explicitly constrained to the full disc box with 100% width/height and `object-fit: cover` at all breakpoints.
+- Added an explicit `strict-origin-when-cross-origin` referrer policy in the HTML document and YouTube API script. The generated iframe is also assigned the same referrer policy, and the valid page origin is passed to the player. The existing `playsinline: 1` parameter remains enabled.
+- YouTube player errors are now mapped to their documented error codes. Error 153 specifically reports missing HTTP Referer / API client identity; autoplay-blocked events are reported separately so a browser playback policy is not confused with a player-loading error.
+- YouTube's API documents a minimum embedded-player viewport of 200×200px and the `playsinline` parameter for iOS inline playback. The existing hidden provider runtime retains a 320×352px mount and remains mounted independently of the Popover.
+- No Popover layout, playback-state rotation, local audio persistence, source-replacement cleanup, or hidden-provider mount lifecycle was otherwise changed.
+
+### Validation — Final UAT Polish
+- Final commit: `017504dbc645bb465dc25d9f97a2e3ad85bd10b1`.
+- **PASS — GitHub Actions Push run #1237 and Pull Request run #1238.**
+- Automated tests: **72/72 passed** (0 failures).
+- Typecheck: passed.
+- Production build: passed.
+- Device-specific UAT remains necessary to confirm real desktop MP3 APEv2 / ID3 tags, Android / iOS file picker presentation, and real YouTube playback on the Product Owner's mobile browser. A WebView that strips Referer at the native layer may still require native host configuration; a page-level referrer policy cannot override a native WebView that suppresses the request header.
