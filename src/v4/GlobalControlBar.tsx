@@ -173,8 +173,8 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
         if (cancelled) return;
         try {
           const player = new api.Player(mountNode, {
-            width: "100%",
-            height: "200",
+            width: Math.max(200, Math.floor(mountNode.clientWidth || 320)),
+            height: 200,
             playerVars: {
               listType: "playlist",
               list: embed.playlistId,
