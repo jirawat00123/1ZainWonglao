@@ -439,3 +439,13 @@ The existing requirement that the Product Owner defines each Phase 2 game's rule
 - Typecheck: passed.
 - Production build: passed.
 - Device-specific UAT remains necessary to confirm real desktop MP3 APEv2 / ID3 tags, Android / iOS file picker presentation, and real YouTube playback on the Product Owner's mobile browser. A WebView that strips Referer at the native layer may still require native host configuration; a page-level referrer policy cannot override a native WebView that suppresses the request header.
+
+
+## Product Owner Decision — Music Player Polish Deferred
+
+- The Product Owner has chosen to defer further music-player polish so the project can move on to the next development work.
+- For the current scope, the music player is expected to provide basic playback only. Perfect album-cover extraction/cropping and a simplified mobile file-picker presentation are not release blockers for the next work item.
+- The previously reported YouTube-on-mobile playback failure remains an unresolved known issue if it still reproduces. Do not describe it as fixed or claim mobile playback UAT has passed.
+- Current UAT state for the deferred music-player polish: **NOT ACCEPTED / DEFERRED**, not Passed.
+- Keep this limitation visible for later follow-up. Do not spend additional implementation time on this polish unless the Product Owner brings it back into scope.
+- Preserve the current Popover, playback continuity, and existing controls without unrelated changes. This decision does not authorize merging PR #17 or releasing a tag; the PR remains Draft pending the remaining Phase 1 acceptance work.
