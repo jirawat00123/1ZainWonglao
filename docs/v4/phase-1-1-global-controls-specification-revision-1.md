@@ -114,8 +114,8 @@ Create one V4 Global Control Bar owned by the persistent V4 application shell. I
 
 The bar contains:
 - Fullscreen / Exit Fullscreen control.
-- Compact Mini Music Player.
-- Expand/collapse affordance for the Music Player control panel.
+- A compact Music Icon Button only; no always-visible track title or transport-control strip.
+- The Music Icon Button opens/closes the Music Player control panel. Its visual state clearly indicates active playback (for example, a small animated indicator).
 
 The bar must not be implemented separately inside individual route/screen components. Individual screens must not mount duplicate Music Player instances or duplicate Fullscreen controls.
 
@@ -147,6 +147,7 @@ The bar must not be implemented separately inside individual route/screen compon
 
 ### 6.2 Immersive fallback
 
+- The native Fullscreen root must explicitly paint the normal V4 background gradient and base background color, including the Fullscreen backdrop. The application must not become black because the Fullscreen element has a transparent background.
 - If native Fullscreen is unavailable or the request is rejected on the current device/browser, offer an in-app Immersive Fallback.
 - The fallback may adjust the V4 application layout to use the available viewport and reduce nonessential application chrome, but it must not claim to hide the browser's address bar, browser controls, or operating-system UI when the browser does not permit that.
 - Clearly distinguish native Fullscreen from the in-app fallback in accessible state text where useful.
@@ -159,7 +160,8 @@ The bar must not be implemented separately inside individual route/screen compon
 ### 7.1 Persistent application-level runtime
 
 - Mount the Music Player runtime at the persistent V4 application-shell level, above individual screen/route content.
-- Keep the active media element/player instance alive when Select Mode, Lobby, Preview, or Gameplay content changes.
+- Keep the active media element/player instance alive when Select Mode, Lobby, Preview, Gameplay, or the expanded/collapsed Music panel changes.
+- Keep provider iframe/controller mounts stable inside a React-owned host node; do not allow third-party iframe APIs to replace a React-owned node that React must later reconcile.
 - Do not key, recreate, or unmount the active Local Audio element as a side effect of changing the mode or screen.
 - Keep the active track/source, playback position, playing/paused state, and mute state in memory across ordinary V4 navigation.
 - Changing Duo <-> Group, selecting a different game, returning to a Lobby, or opening/closing the expanded Music panel must not reset the current track or its playback position.
@@ -177,6 +179,7 @@ The bar must not be implemented separately inside individual route/screen compon
 - Local Audio is audible only on the device that selected and plays the file. It is not broadcast to other devices or participants.
 - Show a useful track name when the browser exposes a filename; otherwise show a safe fallback label.
 - Replacing the selected local file stops/releases the prior media source before using the new one.
+- Keep one persistent audio element mounted and active for the lifetime of the V4 application shell; visually hide it without using `display: none` so playback is not disabled by its presentation.
 - Create and revoke object URLs responsibly. Revoke stale object URLs when a track is replaced and when the Music Player runtime is finally disposed; do not revoke the active URL during route changes.
 - Handle unsupported, unreadable, empty, or failed media files with a localized error state. Do not crash the V4 app.
 - Do not automatically upload, persist, or serialize file bytes or object URLs.
@@ -184,8 +187,13 @@ The bar must not be implemented separately inside individual route/screen compon
 ### 7.3 Playlist URL
 
 - Provide a text input for a user-supplied Playlist URL in the expanded Music Player panel.
-- Embed/play supported Spotify playlist URLs and YouTube playlist URLs using their official embed/player interfaces and documented IFrame APIs for supported Mini Player controls.
-- For other safe HTTP(S) playlist URLs, provide an external-link fallback unless a future approved integration is added.
+- Recognize standard Spotify share links, Spotify `/embed/playlist` links, localized Spotify `/intl-xx/playlist` links, and Spotify playlist URI values. Render supported playlists using the official Spotify iFrame API or its official embed iframe fallback.
+- Recognize standard YouTube playlist links, YouTube watch links carrying a list parameter, YouTube `/embed/videoseries` links, YouTube Music playlist links, and short youtu.be links carrying a list parameter. Render supported playlists using the official YouTube IFrame Player API or its official embed iframe fallback.
+- Other safe HTTP(S) playlist URLs must display a clear unsupported-embed status and a working external-link action. They must not be misclassified as a supported Spotify/YouTube player.
+- Spotify playlist embeds use a 352px-tall player layout so the full playlist and controls have room to render. The embed must be at least 280px wide.
+- YouTube playlist embeds use numeric pixel dimensions computed from the available rendered width and must never be smaller than 200px by 200px.
+- Wait for the provider's actual ready event before displaying the embedded source as ready or enabling Mini Player controls.
+- If an official API loader or controller fails, try the provider's official embed iframe URL in the panel before falling back to opening the original URL externally.
 - Embed/play a URL only when the source platform offers an allowed, supported embed/player integration.
 - Do not bypass platform restrictions, scrape protected playback, proxy media, or attempt to extract protected audio streams.
 - If the platform does not permit a supported embedded player, clearly indicate that embedded playback is unavailable and offer to open the original URL externally.
@@ -197,12 +205,9 @@ The bar must not be implemented separately inside individual route/screen compon
 
 ### 7.4 Mini Player
 
-The collapsed Mini Player is available from the Global Control Bar on every screen and shows, where applicable:
+When collapsed, the Global Control Bar shows only a Music Icon Button. The icon has a clear active-playback indicator when the current source is playing. It does not show a persistent track title or transport-control strip.
 
-- Current track/file title or a clear source label.
-- Play/Pause control.
-- Mute/Unmute control.
-- Expand control to open the full Music Player panel.
+When the user presses the Music Icon Button, the expanded Music Player control panel opens. The button can close/collapse the panel. Collapsing the panel must not pause playback, destroy the media element, destroy the provider controller, or reset playback position.
 
 The expanded panel provides:
 
@@ -342,11 +347,14 @@ The implementation is not complete when automated tests pass. The Product Owner 
 - [ ] Preview Change Mode requires confirmation; Cancel preserves state; Confirm switches and clears game selection.
 - [ ] Random Game remains a secondary action and only selects eligible games.
 - [ ] One Global Control Bar exists across all V4 screens.
-- [ ] Fullscreen works where supported and the in-app Immersive Fallback works where not supported.
+- [ ] Fullscreen works where supported and shows the normal V4 background rather than a black surface; the in-app Immersive Fallback works where not supported.
 - [ ] Native Fullscreen state remains synchronized with browser state.
 - [ ] Local Audio MP3 selection and playback work without upload.
-- [ ] Playlist URL embeds only where officially supported; unsupported providers use external fallback.
-- [ ] Mini Player is available on every screen and expands/collapses.
+- [ ] Standard, embed, localized and URI Spotify playlist forms resolve and render as Spotify embeds.
+- [ ] Standard, watch-page, embed/videoseries, YouTube Music and youtu.be playlist forms resolve and render as YouTube embeds.
+- [ ] Playlist embeds remain mounted and continue playback when the panel is collapsed.
+- [ ] Unsupported providers show an explicit status and a working external-link action.
+- [ ] When collapsed, the Global Control Bar shows only the Music Icon Button; opening/closing the panel does not interrupt playback.
 - [ ] Play/Pause and Mute/Unmute work independently where the source supports them.
 - [ ] Music continues across mode/route/game changes without resetting the media element or playback position.
 - [ ] Source replacement stops the previous source and cleans up its resources.
