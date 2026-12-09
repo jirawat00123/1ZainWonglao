@@ -211,12 +211,17 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
           </div>
 
           <div className="v4-mini-player-actions">
-            <button type="button" className="v4-control-icon" onClick={() => void togglePlayback()} disabled={!isLocal} aria-label={isPlaying ? copy.pauseMusic : copy.playMusic} aria-pressed={isPlaying}>
-              {isPlaying ? "Ⅱ" : "▶"}
-            </button>
-            <button type="button" className="v4-control-icon" onClick={toggleMute} disabled={!isLocal} aria-label={isMuted ? copy.unmuteMusic : copy.muteMusic} aria-pressed={isMuted}>
-              {isMuted ? "×" : "◖"}
-            </button>
+            {isLocal && (
+              <>
+                <button type="button" className="v4-control-icon" onClick={() => void togglePlayback()} aria-label={isPlaying ? copy.pauseMusic : copy.playMusic} aria-pressed={isPlaying}>
+                  {isPlaying ? "Ⅱ" : "▶"}
+                </button>
+                <button type="button" className="v4-control-icon" onClick={toggleMute} aria-label={isMuted ? copy.unmuteMusic : copy.muteMusic} aria-pressed={isMuted}>
+                  {isMuted ? "×" : "◖"}
+                </button>
+              </>
+            )}
+            {source === "embed" && <small className="v4-mini-player-hint">{copy.musicUsePlatformControls}</small>}
             <button type="button" className="v4-control-button v4-expand-player" onClick={() => setExpanded((value) => !value)} aria-expanded={expanded}>
               {expanded ? copy.collapseMusic : copy.expandMusic}
             </button>
