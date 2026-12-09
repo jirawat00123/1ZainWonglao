@@ -304,3 +304,106 @@ test("Album artwork fills the full cover circle and spins only while playing", a
   assert.match(css, /\.v4-vinyl-disc\.is-playing\s*\{[^}]*animation-play-state:\s*running/s);
   assert.match(css, /animation-play-state:\s*paused/);
 });
+
+
+function makeId3Frame(frameId, payload, version, frameFlags = 0) {
+  const id = new TextEncoder().encode(frameId);
+  const frameHeader = new Uint8Array(version === 2 ? 6 : 10);
+  frameHeader.set(id, 0);
+  if (version === 2) {
+    frameHeader[3] = (payload.length >>> 16) & 0xff;
+    frameHeader[4] = (payload.length >>> 8) & 0xff;
+    frameHeader[5] = payload.length & 0xff;
+  } else {
+    const size = version === 4
+      ? [(payload.length >>> 21) & 0x7f, (payload.length >>> 14) & 0x7f, (payload.length >>> 7) & 0x7f, payload.length & 0x7f]
+      : [(payload.length >>> 24) & 0xff, (payload.length >>> 16) & 0xff, (payload.length >>> 8) & 0xff, payload.length & 0xff];
+    frameHeader.set(size, 4);
+    frameHeader[9] = frameFlags;
+  }
+  return new Uint8Array([...frameHeader, ...payload]);
+}
+
+function makeId3Tag(version, frames, flags = 0) {
+  const bodyLength = frames.reduce((total, frame) => total + frame.length, 0);
+  const header = new Uint8Array(10);
+  header.set([0x49, 0x44, 0x33, version, 0, flags], 0);
+  header.set([
+    (bodyLength >>> 21) & 0x7f,
+    (bodyLength >>> 14) & 0x7f,
+    (bodyLength >>> 7) & 0x7f,
+    bodyLength & 0x7f
+  ], 6);
+  const body = new Uint8Array(bodyLength);
+  let offset = 0;
+  for (const frame of frames) {
+    body.set(frame, offset);
+    offset += frame.length;
+  }
+  return new Uint8Array([...header, ...body]);
+}
+
+test("MP3 ID3v2.4 APIC cover art is extracted and front cover is preferred", async () => {
+  const backCover = new Uint8Array([0xff, 0xd8, 0xff, 0xdb, 1, 2, 3, 4]);
+  const frontCover = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  const makeApic = (pictureType, image) => new Uint8Array([
+    3, ...new TextEncoder().encode("image/png"), 0, pictureType, 0, ...image
+  ]);
+  const tag = makeId3Tag(4, [
+    makeId3Frame("APIC", makeApic(4, backCover), 4),
+    makeId3Frame("APIC", makeApic(3, frontCover), 4)
+  ]);
+  const file = new File([tag], "id3v24-front-cover.mp3", { type: "audio/mpeg" });
+  const artwork = await extractEmbeddedAudioArtwork(file);
+  assert.ok(artwork);
+  assert.equal(artwork.type, "image/png");
+  assert.deepEqual([...new Uint8Array(await artwork.arrayBuffer())], [...frontCover]);
+});
+
+test("MP3 ID3v2.2 PIC cover art is supported", async () => {
+  const image = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  const payload = new Uint8Array([0, ...new TextEncoder().encode("PNG"), 3, 0, ...image]);
+  const tag = makeId3Tag(2, [makeId3Frame("PIC", payload, 2)]);
+  const file = new File([tag], "id3v22-cover.mp3", { type: "audio/mpeg" });
+  const artwork = await extractEmbeddedAudioArtwork(file);
+  assert.ok(artwork);
+  assert.equal(artwork.type, "image/png");
+  assert.deepEqual([...new Uint8Array(await artwork.arrayBuffer())], [...image]);
+});
+
+test("MP3 ID3v2.3 unsynchronised APIC payload is decoded safely", async () => {
+  const imageWithUnsyncByte = new Uint8Array([0xff, 0x00, 0xe1, 0x01, 0x02, 0x03]);
+  const expectedImage = new Uint8Array([0xff, 0xe1, 0x01, 0x02, 0x03]);
+  const payload = new Uint8Array([
+    0, ...new TextEncoder().encode("image/jpeg"), 0, 3, 0, ...imageWithUnsyncByte
+  ]);
+  const tag = makeId3Tag(3, [makeId3Frame("APIC", payload, 3)], 0x80);
+  const file = new File([tag], "id3-unsynchronised.mp3", { type: "audio/mpeg" });
+  const artwork = await extractEmbeddedAudioArtwork(file);
+  assert.ok(artwork);
+  assert.equal(artwork.type, "image/jpeg");
+  assert.deepEqual([...new Uint8Array(await artwork.arrayBuffer())], [...expectedImage]);
+});
+
+test("Music icons use clear vector paths and transport controls are a borderless row", async () => {
+  const component = await readFile(new URL("../../src/v4/GlobalControlBar.tsx", import.meta.url), "utf8");
+  const css = await readFile(new URL("../../src/v4/styles.css", import.meta.url), "utf8");
+  assert.match(component, /v4-music-note-icon/);
+  assert.match(component, /v4-music-round-control v4-music-play-control/);
+  assert.match(component, /v4-music-mute-control/);
+  assert.doesNotMatch(component, /"◖"|"Ⅱ"|"×"/);
+  assert.match(css, /\.v4-music-transport-row\s*\{[^}]*display:\s*flex/s);
+  assert.match(css, /\.v4-music-round-control\s*\{[^}]*border:\s*0/s);
+  assert.match(css, /\.v4-volume-control\s*\{[^}]*background:\s*transparent/s);
+});
+
+test("Playing album art always rotates continuously and pause freezes the current angle", async () => {
+  const component = await readFile(new URL("../../src/v4/GlobalControlBar.tsx", import.meta.url), "utf8");
+  const css = await readFile(new URL("../../src/v4/styles.css", import.meta.url), "utf8");
+  assert.match(component, /data-playing=\{isPlaying \? "true" : "false"\}/);
+  assert.match(component, /onPlay=\{\(\) => setIsPlaying\(true\)\}/);
+  assert.match(component, /onPause=\{\(\) => setIsPlaying\(false\)\}/);
+  assert.match(css, /\.v4-vinyl-disc\.is-playing\s*\{[^}]*animation-iteration-count:\s*infinite\s*!important/s);
+  assert.match(css, /\.v4-vinyl-disc:not\(\.is-playing\)\s*\{[^}]*animation-play-state:\s*paused\s*!important/s);
+  assert.match(css, /prefers-reduced-motion:\s*reduce[\s\S]*?\.v4-vinyl-disc\.is-playing/);
+});
