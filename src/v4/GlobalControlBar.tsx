@@ -198,8 +198,14 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
               onStateChange: (event) => {
                 if (!cancelled) setIsPlaying(event.data === 1);
               },
-              onError: () => {
+              onError: (event) => {
                 if (!cancelled) {
+                  try {
+                    event.target.destroy();
+                  } catch {
+                    // Ignore provider teardown errors and render the official iframe fallback.
+                  }
+                  if (youtubePlayerRef.current === event.target) youtubePlayerRef.current = null;
                   setEmbedError(providerErrorTextRef.current);
                   setEmbedReady(false);
                   setIsPlaying(false);
