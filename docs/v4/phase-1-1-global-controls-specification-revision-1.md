@@ -184,7 +184,7 @@ The bar must not be implemented separately inside individual route/screen compon
 ### 7.3 Playlist URL
 
 - Provide a text input for a user-supplied Playlist URL in the expanded Music Player panel.
-- Embed/play supported Spotify playlist URLs and YouTube playlist URLs using their official embed/player interfaces.
+- Embed/play supported Spotify playlist URLs and YouTube playlist URLs using their official embed/player interfaces and documented IFrame APIs for supported Mini Player controls.
 - For other safe HTTP(S) playlist URLs, provide an external-link fallback unless a future approved integration is added.
 - Embed/play a URL only when the source platform offers an allowed, supported embed/player integration.
 - Do not bypass platform restrictions, scrape protected playback, proxy media, or attempt to extract protected audio streams.
@@ -215,11 +215,13 @@ The expanded panel provides:
 Control behavior:
 - Pause stops playback while retaining the current track and position.
 - Play resumes the current source where browser/platform behavior permits.
-- Mini Player Play/Pause and Mute/Unmute controls are shown for Local Audio, where the V4 app directly controls the media element.
-- For embedded providers, show provider-control guidance in the Mini Player and use the provider's own controls in the expanded player when a custom programmatic control is not implemented.
+- Mini Player Play/Pause controls are shown for Local Audio and for embedded sources after the provider API reports that the player is ready.
+- Mini Player Mute/Unmute controls are shown for Local Audio and for embedded providers that expose a supported mute API.
+- Spotify: use the official Spotify iFrame API for Play/Pause/Resume. The documented Embed API does not expose a volume/mute method, so the user changes Spotify volume using the Spotify player's own controls in the expanded panel; show this limitation clearly.
+- YouTube: use the official YouTube IFrame Player API for Play/Pause and Mute/Unmute. Keep native YouTube controls available in the expanded panel as well.
 - Mute silences only Music Player audio. It must not modify future game SFX or unrelated application audio.
-- Pause and Mute are independent states for Local Audio. Muting must not pause playback; unmuting must not unexpectedly restart a paused track.
-- Do not display disabled or misleading custom transport controls for an embedded source; explain the provider-control limitation instead.
+- Pause and Mute are independent states. Muting must not pause playback; unmuting must not unexpectedly restart a paused track.
+- Do not display disabled or misleading custom transport controls for an embedded source; explain provider-specific limitations instead.
 - Changing screens or modes must not automatically pause, mute, restart, or replace the user's selected source.
 
 ### 7.5 Error and lifecycle behavior
