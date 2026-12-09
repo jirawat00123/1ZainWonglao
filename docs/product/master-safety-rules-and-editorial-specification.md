@@ -28,7 +28,7 @@ This standard does not reactivate G5 Quiz, G6 Charades or G7 Reaction Test. Thos
 - V3 remains a local-first, single-device party-game application.
 - The app presents prompts, outcomes, cards and timers; people decide in person how to participate.
 - Do not add accounts, rooms, backend services, cloud sync, cross-device multiplayer, participant registration, player/team turns, in-app voting, score ledgers, rankings or player-specific results unless a separate product decision changes V3 scope.
-- Do not infer consent from a game selection, age confirmation, relationship, silence, previous participation or a group's decision.
+- Do not infer consent from a game selection, relationship, silence, previous participation or a group's decision.
 - A person may decline, pause or stop a real-world activity without being shamed, threatened, exposed or penalized by the app.
 - The application must not claim that it can verify that someone drank, performed an activity, gave consent or physically felt a haptic effect.
 
@@ -53,7 +53,7 @@ The game app must not automatically open private content, scrape messages, enume
 
 ### 4.2 Third-party privacy and messaging
 
-- A device owner's permission does not automatically authorize disclosure of another person's private messages, images, contact details or sensitive information. Obtain permission from identifiable people whose private content would be exposed, or choose/obscure different content.
+- Do not disclose private data or messages of non-participating third parties without explicit consent.
 - Never create a challenge to secretly photograph, record or distribute private or intimate material.
 - A message challenge may be real, but the account owner must write/review the exact text and press Send themselves.
 - Messages must not be threatening, sexually coercive, impersonating, harassing, repeated after refusal, or intended to expose private information.
@@ -73,11 +73,7 @@ There is no need for age-gating or censorship, as the game is intended for priva
 It is completely unrestricted and open to 18+ content, including in-depth questions about sex and relationships, provocative or intimate challenges for couples, dark humor, profanity, and all manner of adult-oriented prompts.
 ## 6. Core safeguards
 
-All restrictions typical of public platforms are removed—feel free to engage in sharp banter, dig up secrets, tease one another, or explore sensitive topics and satirical humor.
-The only boundaries that remain are those concerning real-life safety:
-No stunts that pose a risk of death or serious physical injury.
-No coercion to commit serious illegal acts or cause harm to people outside the group.
-The principle of consent applies: if a challenge exceeds an individual’s personal comfort level, players may always choose to "drink instead" or skip the task.
+- Banter and digging up personal secrets are permitted, while real-life safety rules and third-party privacy protections (Section 4.2) remain fully enforced.
 ## 7. General / Adult isolation and content integrity
 
 - General and Adult are separate content modes, not intensity labels that can be blended.
@@ -85,7 +81,7 @@ The principle of consent applies: if a challenge exceeds an individual’s perso
 - Never use General records to fill an Adult pool or Adult records to fill a General pool.
 - Never use another game's records as fallback.
 - Never silently change difficulty when a pool is empty.
-- Never reveal or preview Adult content before the 20+ confirmation.
+- Never reveal or preview Adult content until the user explicitly selects the Adult mode.
 - If a pool is empty or exhausted, show an explicit state and wait for the user's choice.
 - Every record must have stable metadata and Thai/English text with equivalent meaning and intensity.
 - Adult Basic is already adult in subject matter. It must not silently fall back to General-style content.
