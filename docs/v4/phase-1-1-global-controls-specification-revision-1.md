@@ -411,3 +411,12 @@ The existing requirement that the Product Owner defines each Phase 2 game's rule
 - Fetch YouTube current-video title/thumbnail from the IFrame API video data. Fetch Spotify title/thumbnail using Spotify oEmbed for the selected resource and current item where available.
 - Album artwork fills the complete circular disc; the app's designed cover placeholder fills the same area when no artwork is returned. Both header and expanded-panel covers share playback animation state.
 - API failures display a clear error and external open action while keeping the Popover free of visible video boxes.
+
+
+## UAT Follow-up — Music Popover UI Polish and MP3 Artwork Reliability
+
+- The header music launcher uses a clear vector music-note icon matching the fullscreen control size.
+- Play, Loop and Mute are arranged as lightweight circular icon buttons; volume and source inputs use reduced borders and spacing.
+- Vinyl artwork is driven by the actual local audio and YouTube playback states. Playing uses continuous rotation; pausing preserves the current angle. Reduced-motion mode uses a slower continuous turn while audio is playing so the playback indicator remains visible.
+- MP3 artwork extraction supports ID3v2.2 `PIC`, ID3v2.3/v2.4 `APIC`, UTF-16 descriptions, front-cover preference, and unsynchronisation handling. The 1Z placeholder remains the fallback only when no usable embedded picture exists.
+- The persistent off-screen provider runtime and local audio element remain outside the Popover visibility lifecycle so playback continues when the panel is collapsed.
