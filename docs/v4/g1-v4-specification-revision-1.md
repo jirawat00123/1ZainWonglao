@@ -62,17 +62,19 @@ There are exactly six independent content packs:
 
 Each pack is self-contained and contains exactly ten records in each of its six eligible categories. Duo packs use Partner Challenge; Group packs use Neighbor Challenge. Do not put Duo records into Group pools or Group records into Duo pools.
 
-### 2.3 Difficulty and drinking-stake mapping
+### 2.3 Difficulty, tone, and drink-related wording
 
-The owner-approved task complexity and stake mapping is:
+Difficulty is defined by task complexity, not by the amount of alcohol consumed:
 
-| Difficulty | Task design | Drinking stake used by the approved examples |
-|---|---|---|
-| Basic | One simple rule; immediately understandable and easy to start | 1 shot |
-| Medium | Stacked rules, remembered conditions, or time limits | 2 shots |
-| High | Multi-step reasoning, continuing conditions, or a substantially challenging skill | Finish the glass |
+| Difficulty | Task design |
+|---|---|
+| Basic | One simple rule; immediately understandable and easy to start |
+| Medium | Stacked rules, remembered conditions, or time limits |
+| High | Multi-step reasoning, continuing conditions, or a substantially challenging skill |
 
-The prompt itself contains the relevant instruction and stake in Thai and English. Do not infer a different stake from an individual task's timer or category. The High mapping is “finish the glass”; do not silently replace it with the earlier sample's “3 shots”.
+The Product Owner's approved 36 examples use the proposed reference stakes of Basic = 1 shot, Medium = 2 shots, and High = finish the glass. The generated 360-record candidate packs intentionally do not turn these quantities into required outcomes or penalties. They focus on the task itself. Optional, modest drink references may be considered only where they do not pressure anyone, escalate across rounds, or make alcohol the consequence for losing, making a mistake, or declining.
+
+This is an implementation limitation on the candidate content created in this work; it does not silently rewrite the owner's reviewed sample document. Any change to the app's safety treatment or drinking-related mechanics must be evaluated separately before implementation.
 
 The application displays the task only. It does not enforce drinking, verify consumption, determine who won or lost, or store any drinking/activity outcome. The real-world group decides how to handle the displayed prompt.
 
