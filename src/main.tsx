@@ -1,7 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import App from "./App";
+import V4App from "./v4/V4App";
 import "./v3/styles.css";
+import "./v4/styles.css";
 
 const rootElement = document.getElementById("root");
 
@@ -11,6 +12,6 @@ if (!rootElement) {
 
 ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
-    <App />
+    <V4App />
   </React.StrictMode>
 );

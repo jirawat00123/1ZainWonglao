@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "gameId": "G4",
+  "contentVersion": 1,
+  "cards": [
+    {
+      "id": "G4-FIXTURE-DUO-0001",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ข้อความตัวอย่างสำหรับตรวจสอบ Schema เท่านั้น",
+      "en": "Schema fixture text only.",
+      "kind": "truth-or-dare",
+      "pool": "truth",
+      "category": "fixture"
+    },
+    {
+      "id": "G4-FIXTURE-GROUP-0001",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ข้อความตัวอย่างสำหรับตรวจสอบ Schema เท่านั้น",
+      "en": "Schema fixture text only.",
+      "kind": "truth-or-dare",
+      "pool": "dare",
+      "category": "fixture"
+    }
+  ]
+}

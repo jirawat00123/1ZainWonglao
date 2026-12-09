@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "gameId": "G8",
+  "contentVersion": 1,
+  "cards": [
+    {
+      "id": "G8-FIXTURE-GROUP-0001",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ข้อความตัวอย่างสำหรับตรวจสอบ Schema เท่านั้น",
+      "en": "Schema fixture text only.",
+      "kind": "kings-cup-card",
+      "rank": "A",
+      "suit": "hearts"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "gameId": "G9",
+  "contentVersion": 1,
+  "cards": [
+    {
+      "id": "G9-FIXTURE-DUO-CHILL-0001",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ข้อความตัวอย่างสำหรับตรวจสอบ Schema เท่านั้น",
+      "en": "Schema fixture text only.",
+      "kind": "deep-talk",
+      "category": "fixture",
+      "intensity": "chill"
+    },
+    {
+      "id": "G9-FIXTURE-GROUP-DEEP-0001",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ข้อความตัวอย่างสำหรับตรวจสอบ Schema เท่านั้น",
+      "en": "Schema fixture text only.",
+      "kind": "deep-talk",
+      "category": "fixture",
+      "intensity": "deep"
+    }
+  ]
+}

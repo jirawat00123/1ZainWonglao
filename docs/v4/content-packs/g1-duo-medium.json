@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 1,
+  "gameId": "G1",
+  "contentVersion": 1,
+  "cards": [
+    {
+      "id": "G1-DUO_M-001",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ผลัดกันพูดชื่อจังหวัดที่มีทะเล ห้ามซ้ำ ใครคิดไม่ทันใน 3 วินาทีแพ้",
+      "en": "Take turns naming coastal provinces without repeating. Hesitate for 3 seconds and lose.",
+      "kind": "wheel-task",
+      "category": "duel",
+      "timerSeconds": 3
+    },
+    {
+      "id": "G1-DUO_M-002",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "แข่งตอบโจทย์คูณเลขหลักเดียว 5 ข้อ ใครตอบถูกมากกว่าเป็นผู้ชนะ",
+      "en": "Answer five single-digit multiplication questions. Whoever gets more correct wins.",
+      "kind": "wheel-task",
+      "category": "duel"
+    },
+    {
+      "id": "G1-DUO_M-003",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ผลัดกันพูดชื่อศิลปินไทย โดยห้ามพูดชื่อที่มีอักษรตัวแรกซ้ำกัน",
+      "en": "Take turns naming Thai artists; the first letter of each name must be different.",
+      "kind": "wheel-task",
+      "category": "duel"
+    },
+    {
+      "id": "G1-DUO_M-004",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "เลือกหมวดประเทศ แล้วผลัดกันบอกประเทศที่มี 2 พยางค์ ใครคิดไม่ทันแพ้",
+      "en": "Choose countries with two syllables and take turns naming them. Hesitate and lose.",
+      "kind": "wheel-task",
+      "category": "duel"
+    },
+    {
+      "id": "G1-DUO_M-005",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ผลัดกันพูดคำที่มีสระ “า” คนละหนึ่งคำ ห้ามซ้ำและห้ามใช้ชื่อคน",
+      "en": "Take turns saying words containing the vowel “า.” No repeats or people’s names.",
+      "kind": "wheel-task",
+      "category": "duel"
+    },
+    {
+      "id": "G1-DUO_M-006",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "แข่งจำชื่ออาหาร 6 อย่างที่อีกฝ่ายอ่านให้ฟัง แล้วพูดกลับตามลำดับ",
+      "en": "Memorize six foods your partner reads, then repeat them in order.",
+      "kind": "wheel-task",
+      "category": "duel"
+    },
+    {
+      "id": "G1-DUO_M-007",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ผลัดกันบอกชื่อแอปที่ใช้ในชีวิตประจำวัน ห้ามซ้ำ ใครคิดไม่ทันแพ้",
+      "en": "Take turns naming everyday apps. No repeats; hesitate and lose.",
+      "kind": "wheel-task",
+      "category": "duel"
+    },
+    {
+      "id": "G1-DUO_M-008",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "แข่งต่อคำจากพยางค์สุดท้ายของคำก่อนหน้าให้ได้คนละ 5 คำ",
+      "en": "Take turns chaining words from the final syllable of the previous word, five each.",
+      "kind": "wheel-task",
+      "category": "duel"
+    },
+    {
+      "id": "G1-DUO_M-009",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "เลือกหมวดกีฬา แล้วพูดชื่อกีฬาโดยห้ามใช้กีฬาที่มีลูกบอล",
+      "en": "Choose the sports category and name sports that do not use a ball.",
+      "kind": "wheel-task",
+      "category": "duel"
+    },
+    {
+      "id": "G1-DUO_M-010",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ผลัดกันพูดชื่อสัตว์น้ำ 8 ชนิด ใครพูดซ้ำหรือคิดไม่ทันแพ้",
+      "en": "Take turns naming eight aquatic animals. Repeat or hesitate and lose.",
+      "kind": "wheel-task",
+      "category": "duel"
+    },
+    {
+      "id": "G1-DUO_M-011",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ผลัดกันนับ 1–15 แต่เลขที่มีเลข 3 หรือหาร 3 ลงตัวให้ตบโต๊ะแทน",
+      "en": "Count from 1 to 15 in turns, clapping instead of saying numbers containing 3 or divisible by 3.",
+      "kind": "wheel-task",
+      "category": "quick-reflex"
+    },
+    {
+      "id": "G1-DUO_M-012",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "อีกฝ่ายเรียกสี 4 สีตามลำดับ ให้แตะสิ่งของตามสีนั้นย้อนลำดับ",
+      "en": "Your partner calls four colors in order. Touch objects matching them in reverse order.",
+      "kind": "wheel-task",
+      "category": "quick-reflex"
+    },
+    {
+      "id": "G1-DUO_M-013",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "คนหนึ่งพูดซ้ายหรือขวา อีกคนต้องชี้ตรงข้ามและยกมือข้างที่ตรงกับคำสั่ง",
+      "en": "One person says left or right. The other points opposite while raising the hand matching the spoken direction.",
+      "kind": "wheel-task",
+      "category": "quick-reflex"
+    },
+    {
+      "id": "G1-DUO_M-014",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ทำท่าตามจังหวะ 1-2-3 แต่สลับตบมือกับแตะโต๊ะทุกครั้ง",
+      "en": "Follow a 1-2-3 rhythm, alternating between clapping and tapping the table.",
+      "kind": "wheel-task",
+      "category": "quick-reflex"
+    },
+    {
+      "id": "G1-DUO_M-015",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ฟังชุดคำ 5 คำ แล้วแตะโต๊ะเมื่อได้ยินคำที่อยู่ลำดับที่ 3",
+      "en": "Listen to a sequence of five words and tap the table when you hear the third word.",
+      "kind": "wheel-task",
+      "category": "quick-reflex"
+    },
+    {
+      "id": "G1-DUO_M-016",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "อีกฝ่ายเรียกเลข 1–4 ให้แสดงนิ้วตามเลข แต่เลข 4 ให้กำมือ",
+      "en": "Your partner calls numbers 1–4. Show that many fingers, but make a fist for 4.",
+      "kind": "wheel-task",
+      "category": "quick-reflex"
+    },
+    {
+      "id": "G1-DUO_M-017",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ภายใน 15 วินาที ทำตามคำสั่งมือ 6 ครั้ง โดยคำสั่งสุดท้ายต้องทำย้อนกลับ",
+      "en": "Within 15 seconds, follow six hand commands, but reverse the final command.",
+      "kind": "wheel-task",
+      "category": "quick-reflex",
+      "timerSeconds": 15
+    },
+    {
+      "id": "G1-DUO_M-018",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "คนหนึ่งเคาะโต๊ะเป็นจังหวะ อีกคนต้องเคาะซ้ำให้เหมือนทุกจังหวะ",
+      "en": "One person taps a rhythm on the table. The other must reproduce every beat.",
+      "kind": "wheel-task",
+      "category": "quick-reflex"
+    },
+    {
+      "id": "G1-DUO_M-019",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "สลับตอบเลขคู่เลขคี่จากชุดตัวเลขที่อีกฝ่ายอ่าน ใครพลาดแพ้",
+      "en": "Take turns identifying even or odd numbers from a sequence read by your partner. First mistake loses.",
+      "kind": "wheel-task",
+      "category": "quick-reflex"
+    },
+    {
+      "id": "G1-DUO_M-020",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ภายใน 10 วินาที ทำท่าตามคำสั่ง 5 ข้อ โดยคำสุดท้ายให้ทำท่าตรงข้าม",
+      "en": "Within 10 seconds, follow five commands; perform the opposite of the final one.",
+      "kind": "wheel-task",
+      "category": "quick-reflex",
+      "timerSeconds": 10
+    },
+    {
+      "id": "G1-DUO_M-021",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ตลอด 1 นาที ห้ามพูดคำว่า “ใช่” “ไม่” หรือ “โอเค”",
+      "en": "For one minute, do not say “yes,” “no,” or “okay.”",
+      "kind": "wheel-task",
+      "category": "chaos-rule",
+      "timerSeconds": 60
+    },
+    {
+      "id": "G1-DUO_M-022",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "จนกว่าจะหมุนรอบถัดไป ทุกคำตอบต้องมีคำว่า “แน่นอน” อยู่ด้วย",
+      "en": "Until the next spin, every answer must include the word “Absolutely.”",
+      "kind": "wheel-task",
+      "category": "chaos-rule"
+    },
+    {
+      "id": "G1-DUO_M-023",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "คุยกัน 45 วินาทีโดยห้ามใช้คำว่า “ฉัน” และ “เธอ”",
+      "en": "Keep a conversation going for 45 seconds without using “I” or “you.”",
+      "kind": "wheel-task",
+      "category": "chaos-rule",
+      "timerSeconds": 45
+    },
+    {
+      "id": "G1-DUO_M-024",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ทุกครั้งที่อีกฝ่ายถามคำถาม ให้ตอบเป็นประโยคคำถามกลับเท่านั้น",
+      "en": "Whenever your partner asks a question, reply only with another question.",
+      "kind": "wheel-task",
+      "category": "chaos-rule"
+    },
+    {
+      "id": "G1-DUO_M-025",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ใน 1 นาทีนี้ ห้ามพูดคำที่มีเสียงสระอี",
+      "en": "For one minute, avoid words containing the long “ee” vowel sound.",
+      "kind": "wheel-task",
+      "category": "chaos-rule",
+      "timerSeconds": 60
+    },
+    {
+      "id": "G1-DUO_M-026",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "จนกว่าจะหมุนรอบถัดไป ต้องเรียกสิ่งของทุกชิ้นด้วยชื่อสมมติ",
+      "en": "Until the next spin, refer to every object by an invented name.",
+      "kind": "wheel-task",
+      "category": "chaos-rule"
+    },
+    {
+      "id": "G1-DUO_M-027",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "พูดคุย 30 วินาทีโดยห้ามใช้คำลงท้ายประโยค",
+      "en": "Talk for 30 seconds without using sentence-ending particles.",
+      "kind": "wheel-task",
+      "category": "chaos-rule",
+      "timerSeconds": 30
+    },
+    {
+      "id": "G1-DUO_M-028",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ทุกครั้งที่ได้ยินคำว่า “อะไร” ต้องตอบว่า “ความลับของจักรวาล”",
+      "en": "Whenever you hear “what,” reply “The secret of the universe.”",
+      "kind": "wheel-task",
+      "category": "chaos-rule"
+    },
+    {
+      "id": "G1-DUO_M-029",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ห้ามใช้มือประกอบคำพูดเป็นเวลา 1 นาที",
+      "en": "Do not use hand gestures while speaking for one minute.",
+      "kind": "wheel-task",
+      "category": "chaos-rule",
+      "timerSeconds": 60
+    },
+    {
+      "id": "G1-DUO_M-030",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "จนกว่าจะหมุนรอบถัดไป ทุกประโยคต้องมีคำที่เกี่ยวกับอาหารอย่างน้อยหนึ่งคำ",
+      "en": "Until the next spin, every sentence must contain at least one food-related word.",
+      "kind": "wheel-task",
+      "category": "chaos-rule"
+    },
+    {
+      "id": "G1-DUO_M-031",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "เล่าเรื่องวีรกรรมขำ ๆ ที่เกิดขึ้นร่วมกัน 1 เรื่อง แล้วอีกฝ่ายต้องเล่ารายละเอียดเพิ่ม 2 อย่าง",
+      "en": "Share one funny experience you had together; your partner must add two more details.",
+      "kind": "wheel-task",
+      "category": "partner-challenge"
+    },
+    {
+      "id": "G1-DUO_M-032",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ให้แต่ละคนพูดสิ่งที่อีกฝ่ายน่าจะเลือกจากตัวเลือก 3 อย่าง แล้วให้เจ้าตัวเฉลย",
+      "en": "Each person predicts which of three options the other would choose, then lets them reveal the answer.",
+      "kind": "wheel-task",
+      "category": "partner-challenge"
+    },
+    {
+      "id": "G1-DUO_M-033",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ผลัดกันถามคำถามเกี่ยวกับความชอบคนละ 2 ข้อ ห้ามถามเรื่องส่วนตัวที่ไม่สบายใจ",
+      "en": "Take turns asking two questions about preferences. Avoid anything either person finds too personal.",
+      "kind": "wheel-task",
+      "category": "partner-challenge"
+    },
+    {
+      "id": "G1-DUO_M-034",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "คิดชื่อทีมคู่หูภายใน 15 วินาที แล้วแต่งคำขวัญสั้น ๆ ด้วยกัน",
+      "en": "Create a duo team name within 15 seconds, then invent a short slogan together.",
+      "kind": "wheel-task",
+      "category": "partner-challenge",
+      "timerSeconds": 15
+    },
+    {
+      "id": "G1-DUO_M-035",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "เลียนแบบท่าทางประจำตัวของอีกฝ่ายอย่างเป็นมิตร แล้วให้อีกฝ่ายทาย",
+      "en": "Good-naturedly imitate one of your partner’s recognizable gestures and let them guess.",
+      "kind": "wheel-task",
+      "category": "partner-challenge"
+    },
+    {
+      "id": "G1-DUO_M-036",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "บอกความสามารถหนึ่งอย่างที่คิดว่าอีกฝ่ายมี แล้วให้อีกฝ่ายเลือกว่าจะสาธิตหรือไม่",
+      "en": "Name one skill you think your partner has; let them choose whether to demonstrate it.",
+      "kind": "wheel-task",
+      "category": "partner-challenge"
+    },
+    {
+      "id": "G1-DUO_M-037",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ช่วยกันแต่งเรื่องสั้นโดยผลัดกันพูดคนละหนึ่งประโยคให้ครบ 6 ประโยค",
+      "en": "Create a short story together, alternating one sentence each for six sentences.",
+      "kind": "wheel-task",
+      "category": "partner-challenge"
+    },
+    {
+      "id": "G1-DUO_M-038",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ทายว่าอีกฝ่ายจะเลือกวันหยุดแบบทะเล ภูเขา หรืออยู่บ้าน พร้อมให้เหตุผล",
+      "en": "Guess whether your partner would choose a beach, mountain, or stay-at-home holiday, and explain why.",
+      "kind": "wheel-task",
+      "category": "partner-challenge"
+    },
+    {
+      "id": "G1-DUO_M-039",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ผลัดกันพูดข้อดีของการเป็นคู่หูคนละ 2 ข้อ ห้ามใช้คำซ้ำ",
+      "en": "Take turns naming two advantages of being partners. Do not repeat each other’s words.",
+      "kind": "wheel-task",
+      "category": "partner-challenge"
+    },
+    {
+      "id": "G1-DUO_M-040",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "เลือกเพลงหนึ่งเพลงแล้วช่วยกันคิดท่าเต้น 3 จังหวะโดยไม่ต้องสัมผัสตัวกัน",
+      "en": "Choose a song and invent a three-beat dance together without touching each other.",
+      "kind": "wheel-task",
+      "category": "partner-challenge"
+    },
+    {
+      "id": "G1-DUO_M-041",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "นั่งบนเก้าอี้ แล้วยกเท้าหนึ่งข้างขึ้นขณะลืมตานับ 1 ถึง 10",
+      "en": "Sit on a chair, lift one foot, and count from 1 to 10 with your eyes open.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge"
+    },
+    {
+      "id": "G1-DUO_M-042",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "บอกชื่อจังหวัดไทย 8 จังหวัดภายใน 15 วินาที ห้ามซ้ำ",
+      "en": "Name eight Thai provinces within 15 seconds without repeating.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge",
+      "timerSeconds": 15
+    },
+    {
+      "id": "G1-DUO_M-043",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "พูดชื่อเดือนภาษาอังกฤษเรียงย้อนกลับภายใน 20 วินาที",
+      "en": "Name the months in English in reverse order within 20 seconds.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge",
+      "timerSeconds": 20
+    },
+    {
+      "id": "G1-DUO_M-044",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "จำตัวเลข 6 หลักที่อีกฝ่ายอ่านให้ฟัง แล้วพูดกลับให้ถูก",
+      "en": "Memorize a six-digit number read by your partner and repeat it correctly.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge"
+    },
+    {
+      "id": "G1-DUO_M-045",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "บอกชื่ออาหารที่มีไข่เป็นส่วนประกอบให้ได้ 7 อย่างภายใน 15 วินาที",
+      "en": "Name seven dishes containing egg within 15 seconds.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge",
+      "timerSeconds": 15
+    },
+    {
+      "id": "G1-DUO_M-046",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "พูดคำว่า “ประสิทธิภาพ” ให้ชัด 5 ครั้งโดยไม่ติดขัด",
+      "en": "Say “ประสิทธิภาพ” clearly five times without stumbling.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge"
+    },
+    {
+      "id": "G1-DUO_M-047",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "คำนวณ 17 บวก 26 แล้วคูณ 2 ให้ได้คำตอบภายใน 10 วินาที",
+      "en": "Calculate 17 plus 26, then multiply the result by 2 within 10 seconds.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge",
+      "timerSeconds": 10
+    },
+    {
+      "id": "G1-DUO_M-048",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "เรียงคำ 5 คำที่อีกฝ่ายให้ตามลำดับตัวอักษรภาษาอังกฤษ",
+      "en": "Arrange five words given by your partner in alphabetical order.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge"
+    },
+    {
+      "id": "G1-DUO_M-049",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "นับถอยหลังจาก 30 โดยลดครั้งละ 3 ให้ถึง 0 โดยไม่ผิด",
+      "en": "Count backward from 30 by threes until zero without making a mistake.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge"
+    },
+    {
+      "id": "G1-DUO_M-050",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "บอกชื่อประเทศ 10 ประเทศที่มีธงไม่ใช่สีแดงเป็นสีหลักภายใน 20 วินาที",
+      "en": "Name ten countries whose flags do not use red as the main color within 20 seconds.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge",
+      "timerSeconds": 20
+    },
+    {
+      "id": "G1-DUO_M-051",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ทายว่าอีกฝ่ายจะเลือกเลขคู่หรือเลขคี่ แล้วให้ทั้งคู่เปิดจำนวนนิ้วพร้อมกัน",
+      "en": "Guess whether your partner will choose even or odd, then both reveal a number of fingers.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    },
+    {
+      "id": "G1-DUO_M-052",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "เลือกเลข 1–10 ในใจ อีกฝ่ายมีสิทธิ์ถามคำใบ้ได้ 3 คำถาม",
+      "en": "Think of a number from 1 to 10. Your partner may ask three clue questions.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    },
+    {
+      "id": "G1-DUO_M-053",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "พร้อมกันเลือกสัตว์หนึ่งชนิด หากเลือกเหมือนกันถือว่าทายใจสำเร็จ",
+      "en": "Both secretly choose an animal. Matching choices count as a successful mind-read.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    },
+    {
+      "id": "G1-DUO_M-054",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "สุ่มหยิบสิ่งของใกล้ตัว แล้วทายว่าอีกฝ่ายจะตั้งชื่อเล่นว่าอะไร",
+      "en": "Pick a nearby object at random and guess what nickname your partner will give it.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    },
+    {
+      "id": "G1-DUO_M-055",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ทายว่าอีกฝ่ายจะเลือกเที่ยวเช้า เที่ยวกลางคืน หรืออยู่บ้าน",
+      "en": "Guess whether your partner would choose a morning outing, nightlife, or staying home.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    },
+    {
+      "id": "G1-DUO_M-056",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "เลือกสีในใจ อีกฝ่ายถามคำถามใช่/ไม่ใช่ได้ไม่เกิน 5 ข้อเพื่อทายสี",
+      "en": "Think of a color. Your partner may ask up to five yes/no questions to guess it.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    },
+    {
+      "id": "G1-DUO_M-057",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "พร้อมกันเลือกเลขจาก 1–6 แล้วบวกกัน ใครทายผลรวมใกล้กว่าเป็นผู้ชนะ",
+      "en": "Both choose a number from 1 to 6 and add them. Whoever guesses the sum more closely wins.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    },
+    {
+      "id": "G1-DUO_M-058",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "ทายว่าอีกฝ่ายจะเลือกพิซซ่าหรือก๋วยเตี๋ยว แล้วให้เจ้าตัวเฉลย",
+      "en": "Guess whether your partner would choose pizza or noodles, then let them reveal it.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    },
+    {
+      "id": "G1-DUO_M-059",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "เลือกคำหนึ่งคำในใจ อีกฝ่ายมีโอกาสทายได้ 4 ครั้ง",
+      "en": "Think of a word. Your partner gets four guesses.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    },
+    {
+      "id": "G1-DUO_M-060",
+      "mode": "duo",
+      "isNSFW": false,
+      "th": "พร้อมกันชี้ไปยังวัตถุที่มีสีเข้มที่สุดในห้อง แล้วเปรียบเทียบคำตอบ",
+      "en": "Both point to the darkest-colored object in the room and compare answers.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    }
+  ]
+}
