@@ -76,6 +76,12 @@ export interface V4Messages {
   musicVolume: string;
   musicProviderLoading: string;
   musicProviderError: string;
+  musicYoutubeErrorInvalid: string;
+  musicYoutubeErrorHtml5: string;
+  musicYoutubeErrorUnavailable: string;
+  musicYoutubeErrorEmbedBlocked: string;
+  musicYoutubeErrorReferrer: string;
+  musicYoutubeAutoplayBlocked: string;
 }
 
 export const V4_MESSAGES: Record<Language, V4Messages> = {
@@ -154,7 +160,13 @@ export const V4_MESSAGES: Record<Language, V4Messages> = {
     musicLoop: "เล่นซ้ำ",
     musicVolume: "ระดับเสียง",
     musicProviderLoading: "กำลังเชื่อมต่อเครื่องเล่นเพลง...",
-    musicProviderError: "เชื่อมต่อเครื่องเล่นไม่สำเร็จ คุณสามารถเปิด Playlist ภายนอกได้"
+    musicProviderError: "เชื่อมต่อเครื่องเล่นไม่สำเร็จ คุณสามารถเปิด Playlist ภายนอกได้",
+    musicYoutubeErrorInvalid: "ลิงก์ YouTube หรือรหัสวิดีโอไม่ถูกต้อง (Error 2)",
+    musicYoutubeErrorHtml5: "เบราว์เซอร์ไม่สามารถเล่นวิดีโอนี้ผ่านเครื่องเล่น HTML5 ได้ (Error 5)",
+    musicYoutubeErrorUnavailable: "ไม่พบวิดีโอ หรือวิดีโอถูกตั้งเป็นส่วนตัว (Error 100)",
+    musicYoutubeErrorEmbedBlocked: "เจ้าของวิดีโอไม่อนุญาตให้เล่นผ่านเครื่องเล่นแบบฝัง (Error 101/150)",
+    musicYoutubeErrorReferrer: "เบราว์เซอร์ไม่ได้ส่งข้อมูลอ้างอิงเว็บไซต์ไปยัง YouTube (Error 153) โปรดลองเปิดเว็บผ่าน Chrome หรือ Safari โดยตรง",
+    musicYoutubeAutoplayBlocked: "เบราว์เซอร์บล็อกการเริ่มเล่นเพลง โปรดแตะปุ่ม Play อีกครั้งหรือเปิดลิงก์ใน YouTube"
   },
   en: {
     brandSubtitle: "SINGLE-DEVICE PARTY GAMES",
@@ -231,7 +243,13 @@ export const V4_MESSAGES: Record<Language, V4Messages> = {
     musicLoop: "Loop",
     musicVolume: "Volume",
     musicProviderLoading: "Connecting to the playlist player...",
-    musicProviderError: "The embedded player could not load. You can open the playlist externally."
+    musicProviderError: "The embedded player could not load. You can open the playlist externally.",
+    musicYoutubeErrorInvalid: "The YouTube link or video ID is invalid (Error 2).",
+    musicYoutubeErrorHtml5: "This browser could not play the video in the HTML5 player (Error 5).",
+    musicYoutubeErrorUnavailable: "The video was not found or is private (Error 100).",
+    musicYoutubeErrorEmbedBlocked: "The video owner does not allow playback in embedded players (Error 101/150).",
+    musicYoutubeErrorReferrer: "The browser did not send a site referrer to YouTube (Error 153). Open the site directly in Chrome or Safari.",
+    musicYoutubeAutoplayBlocked: "The browser blocked playback. Tap Play again or open the link in YouTube."
   }
 };
 
