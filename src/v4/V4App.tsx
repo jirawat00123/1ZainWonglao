@@ -125,8 +125,8 @@ export default function V4App() {
   }, [changeModeOpen]);
 
   function confirmModeChange(): void {
-    if (!pendingMode) return;
-    chooseMode(pendingMode);
+    if (!mode) return;
+    chooseMode(getOppositeMode(mode));
   }
 
   const modeName = mode === "duo" ? copy.modeDuo : copy.modeGroup;
