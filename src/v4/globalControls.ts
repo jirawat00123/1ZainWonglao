@@ -1,7 +1,7 @@
 import type { PlayMode } from "./contentTypes";
 
 export type PlaylistResolution =
-  | { kind: "embed"; provider: "spotify" | "youtube"; embedUrl: string; originalUrl: string }
+  | { kind: "embed"; provider: "spotify" | "youtube"; playlistId: string; embedUrl: string; originalUrl: string }
   | { kind: "external"; url: string };
 
 export function getOppositeMode(mode: PlayMode): PlayMode {
@@ -28,7 +28,7 @@ export function resolvePlaylistUrl(raw: string): PlaylistResolution | null {
     const match = parsed.pathname.match(/^\/playlist\/([A-Za-z0-9]+)\/?$/);
     if (match) {
       const embedUrl = "https://open.spotify.com/embed/playlist/" + match[1] + "?utm_source=generator&theme=0";
-      return { kind: "embed", provider: "spotify", embedUrl, originalUrl: parsed.href };
+      return { kind: "embed", provider: "spotify", playlistId: match[1], embedUrl, originalUrl: parsed.href };
     }
   }
 
@@ -38,7 +38,7 @@ export function resolvePlaylistUrl(raw: string): PlaylistResolution | null {
     if (playlistId && /^[A-Za-z0-9_-]{8,}$/.test(playlistId)) {
       const embedUrl = "https://www.youtube.com/embed?listType=playlist&list=" +
         encodeURIComponent(playlistId) + "&playsinline=1";
-      return { kind: "embed", provider: "youtube", embedUrl, originalUrl: parsed.href };
+      return { kind: "embed", provider: "youtube", playlistId, embedUrl, originalUrl: parsed.href };
     }
   }
 
