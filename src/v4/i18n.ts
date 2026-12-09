@@ -38,6 +38,7 @@ export interface V4Messages {
   fullscreenFallbackActive: string;
   fullscreenExitError: string;
   musicNoTrack: string;
+  musicLocalTrack: string;
   musicLocalSource: string;
   musicEmbeddedSource: string;
   musicExternalSource: string;
@@ -108,6 +109,7 @@ export const V4_MESSAGES: Record<Language, V4Messages> = {
     fullscreenFallbackActive: "เบราว์เซอร์ไม่รองรับ Fullscreen — กำลังใช้โหมดเต็มพื้นที่ภายในเว็บ",
     fullscreenExitError: "ไม่สามารถออกจาก Fullscreen ได้ โปรดลองอีกครั้ง",
     musicNoTrack: "ยังไม่ได้เลือกเพลง",
+    musicLocalTrack: "ไฟล์เสียงจากเครื่อง",
     musicLocalSource: "เล่นไฟล์จากอุปกรณ์นี้",
     musicEmbeddedSource: "เครื่องเล่น Playlist ภายนอก",
     musicExternalSource: "ลิงก์ Playlist ภายนอก",
@@ -176,6 +178,7 @@ export const V4_MESSAGES: Record<Language, V4Messages> = {
     fullscreenFallbackActive: "Native fullscreen is unavailable — using the in-app immersive layout",
     fullscreenExitError: "Could not exit fullscreen. Please try again.",
     musicNoTrack: "No track selected",
+    musicLocalTrack: "Local audio file",
     musicLocalSource: "Playing a file on this device",
     musicEmbeddedSource: "Embedded playlist player",
     musicExternalSource: "External playlist link",
