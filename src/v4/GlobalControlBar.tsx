@@ -23,6 +23,7 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
   const embedContainerRef = useRef<HTMLDivElement | null>(null);
   const spotifyControllerRef = useRef<SpotifyEmbedController | null>(null);
   const youtubePlayerRef = useRef<YouTubePlayer | null>(null);
+  const providerErrorTextRef = useRef(copy.musicProviderError);
 
   const [source, setSource] = useState<MusicSource>("none");
   const [localAudioUrl, setLocalAudioUrl] = useState<string | null>(null);
@@ -42,24 +43,34 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
   const external = playlist?.kind === "external" ? playlist : null;
   const isLocal = source === "local";
   const isEmbedded = source === "embed" && embed !== null;
-  const canControlEmbeddedPlayback = isEmbedded && embedReady;
-  const canControlEmbeddedMute = canControlEmbeddedPlayback && embed?.provider === "youtube";
-  const showPlaybackControl = isLocal || canControlEmbeddedPlayback;
-  const showMuteControl = isLocal || canControlEmbeddedMute;
+  const showPlaybackControl = isLocal || (isEmbedded && embedReady);
+  const showMuteControl = isLocal || (isEmbedded && embedReady && embed?.provider === "youtube");
+
+  useEffect(() => {
+    providerErrorTextRef.current = copy.musicProviderError;
+  }, [copy.musicProviderError]);
 
   function releaseCurrentSource(): void {
     const audio = audioRef.current;
     if (audio) {
       audio.pause();
+      audio.currentTime = 0;
       audio.removeAttribute("src");
       audio.load();
     }
-    spotifyControllerRef.current?.pause();
-    youtubePlayerRef.current?.pauseVideo();
+
+    try {
+      spotifyControllerRef.current?.pause();
+      youtubePlayerRef.current?.pauseVideo();
+    } catch {
+      // The provider may already have unloaded; the next source still proceeds.
+    }
+
     if (objectUrlRef.current) {
       URL.revokeObjectURL(objectUrlRef.current);
       objectUrlRef.current = null;
     }
+
     setLocalAudioUrl(null);
     setPlaylist(null);
     setEmbedReady(false);
@@ -79,8 +90,14 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
         setFullscreenState("normal");
       }
     };
+
     document.addEventListener("fullscreenchange", syncFullscreen);
-    return () => document.removeEventListener("fullscreenchange", syncFullscreen);
+    document.addEventListener("webkitfullscreenchange", syncFullscreen);
+    syncFullscreen();
+    return () => {
+      document.removeEventListener("fullscreenchange", syncFullscreen);
+      document.removeEventListener("webkitfullscreenchange", syncFullscreen);
+    };
   }, [appElementId]);
 
   useEffect(() => {
@@ -99,8 +116,8 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
     };
   }, []);
 
-  // Provider API controllers are created once per selected playlist and kept alive
-  // while the panel is collapsed. Screen/mode changes do not affect this component.
+  // Give the provider a child mount node. Spotify/YouTube replace that node with
+  // an iframe; the outer host remains React-owned and stable for future updates.
   useEffect(() => {
     if (!embed || !embedContainerRef.current) {
       setEmbedReady(false);
@@ -109,45 +126,53 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
     }
 
     let cancelled = false;
-    const container = embedContainerRef.current;
+    const host = embedContainerRef.current;
+    const mountNode = document.createElement("div");
+    mountNode.className = "v4-provider-player-mount";
+    host.replaceChildren(mountNode);
+
     setEmbedReady(false);
     setEmbedError("");
     setIsPlaying(false);
     setIsMuted(false);
-    container.replaceChildren();
 
     if (embed.provider === "spotify") {
       void loadSpotifyIframeApi().then((api) => {
         if (cancelled) return;
         try {
           api.createController(
-            container,
-            { url: embed.originalUrl, width: 500, height: 152 },
+            mountNode,
+            { url: embed.originalUrl, width: "100%", height: 352 },
             (controller) => {
               if (cancelled) {
                 controller.destroy();
                 return;
               }
               spotifyControllerRef.current = controller;
-              setEmbedReady(true);
+              controller.addListener("ready", () => {
+                if (!cancelled) {
+                  setEmbedReady(true);
+                  setEmbedError("");
+                }
+              });
               controller.addListener("playback_update", (event) => {
-                if (typeof event.data?.isPaused === "boolean") {
+                if (!cancelled && typeof event.data?.isPaused === "boolean") {
                   setIsPlaying(!event.data.isPaused);
                 }
               });
             }
           );
         } catch {
-          if (!cancelled) setEmbedError(copy.musicProviderError);
+          if (!cancelled) setEmbedError(providerErrorTextRef.current);
         }
       }).catch(() => {
-        if (!cancelled) setEmbedError(copy.musicProviderError);
+        if (!cancelled) setEmbedError(providerErrorTextRef.current);
       });
     } else {
       void loadYouTubeIframeApi().then((api) => {
         if (cancelled) return;
         try {
-          const player = new api.Player(container, {
+          const player = new api.Player(mountNode, {
             width: "100%",
             height: "200",
             playerVars: {
@@ -168,14 +193,15 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
                 event.target.setLoop(true);
                 setEmbedReady(true);
                 setIsMuted(event.target.isMuted());
+                setEmbedError("");
               },
               onStateChange: (event) => {
-                if (cancelled) return;
-                setIsPlaying(event.data === 1);
+                if (!cancelled) setIsPlaying(event.data === 1);
               },
               onError: () => {
                 if (!cancelled) {
-                  setEmbedError(copy.musicProviderError);
+                  setEmbedError(providerErrorTextRef.current);
+                  setEmbedReady(false);
                   setIsPlaying(false);
                 }
               }
@@ -183,25 +209,29 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
           });
           youtubePlayerRef.current = player;
         } catch {
-          if (!cancelled) setEmbedError(copy.musicProviderError);
+          if (!cancelled) setEmbedError(providerErrorTextRef.current);
         }
       }).catch(() => {
-        if (!cancelled) setEmbedError(copy.musicProviderError);
+        if (!cancelled) setEmbedError(providerErrorTextRef.current);
       });
     }
 
     return () => {
       cancelled = true;
-      if (embed.provider === "spotify") {
-        spotifyControllerRef.current?.destroy();
-        spotifyControllerRef.current = null;
-      } else {
-        youtubePlayerRef.current?.destroy();
-        youtubePlayerRef.current = null;
+      try {
+        if (embed.provider === "spotify") {
+          spotifyControllerRef.current?.destroy();
+          spotifyControllerRef.current = null;
+        } else {
+          youtubePlayerRef.current?.destroy();
+          youtubePlayerRef.current = null;
+        }
+      } catch {
+        // Provider teardown must not block source replacement or navigation.
       }
-      container.replaceChildren();
+      host.replaceChildren();
     };
-  }, [embed?.provider, embed?.playlistId, embed?.originalUrl, copy.musicProviderError]);
+  }, [embed?.provider, embed?.playlistId, embed?.originalUrl]);
 
   async function toggleFullscreen(): Promise<void> {
     const root = document.getElementById(appElementId);
@@ -209,7 +239,9 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
 
     if (document.fullscreenElement) {
       try {
-        if (document.exitFullscreen) await document.exitFullscreen();
+        if (typeof document.exitFullscreen === "function") {
+          await document.exitFullscreen();
+        }
       } catch {
         setFullscreenMessage(copy.fullscreenExitError);
       }
@@ -223,8 +255,10 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
       return;
     }
 
-    const canUseNative = typeof root.requestFullscreen === "function" &&
-      document.fullscreenEnabled !== false;
+    const canUseNative =
+      document.fullscreenEnabled !== false &&
+      typeof root.requestFullscreen === "function";
+
     if (canUseNative) {
       try {
         await root.requestFullscreen();
@@ -259,6 +293,7 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
     setSource("local");
     setTrackName(file.name || copy.musicLocalTrack);
     setMusicError(copy.musicReadyToPlay);
+    setExpanded(true);
   }
 
   async function togglePlayback(): Promise<void> {
@@ -304,7 +339,7 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
     }
 
     if (source === "embed" && embed?.provider === "youtube" && youtubePlayerRef.current) {
-      const nextMuted = !isMuted;
+      const nextMuted = !youtubePlayerRef.current.isMuted();
       if (nextMuted) youtubePlayerRef.current.mute();
       else youtubePlayerRef.current.unMute();
       setIsMuted(nextMuted);
@@ -325,10 +360,12 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
       setSource("embed");
       setTrackName(result.provider === "spotify" ? copy.musicSpotifyPlaylist : copy.musicYoutubePlaylist);
       setMusicError("");
+      setExpanded(true);
     } else {
       setSource("external");
       setTrackName(copy.musicExternalPlaylist);
       setMusicError(copy.musicExternalFallback);
+      setExpanded(true);
     }
   }
 
@@ -337,11 +374,20 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
     setSource("none");
     setTrackName("");
     setMusicError("");
+    setPlaylistInput("");
   }
 
   const fullscreenLabel = fullscreenState === "native"
     ? copy.exitFullscreen
     : fullscreenState === "fallback" ? copy.exitImmersive : copy.enterFullscreen;
+  const musicButtonLabel = expanded ? copy.collapseMusic : copy.expandMusic;
+  const sourceLabel = source === "local"
+    ? copy.musicLocalSource
+    : source === "embed"
+      ? copy.musicEmbeddedSource
+      : source === "external"
+        ? copy.musicExternalSource
+        : copy.musicIdle;
 
   return (
     <section className="v4-global-controls" aria-label={copy.globalControlsLabel}>
@@ -357,33 +403,22 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
           <span>{fullscreenLabel}</span>
         </button>
 
-        <div className="v4-mini-player">
-          <div className="v4-mini-player-track">
-            <span className="v4-mini-player-icon" aria-hidden="true">♫</span>
-            <span className="v4-mini-player-copy">
-              <strong>{trackName || copy.musicNoTrack}</strong>
-              <small>{source === "local" ? copy.musicLocalSource : source === "embed" ? copy.musicEmbeddedSource : source === "external" ? copy.musicExternalSource : copy.musicIdle}</small>
-            </span>
-          </div>
-
-          <div className="v4-mini-player-actions">
-            {showPlaybackControl && (
-              <button type="button" className="v4-control-icon" onClick={() => void togglePlayback()} aria-label={isPlaying ? copy.pauseMusic : copy.playMusic} aria-pressed={isPlaying}>
-                {isPlaying ? "Ⅱ" : "▶"}
-              </button>
-            )}
-            {showMuteControl && (
-              <button type="button" className="v4-control-icon" onClick={toggleMute} aria-label={isMuted ? copy.unmuteMusic : copy.muteMusic} aria-pressed={isMuted}>
-                {isMuted ? "×" : "◖"}
-              </button>
-            )}
-            {isEmbedded && embed?.provider === "spotify" && <small className="v4-mini-player-hint">{copy.musicSpotifyVolumeHint}</small>}
-            {isEmbedded && !embedReady && !embedError && <small className="v4-mini-player-hint">{copy.musicProviderLoading}</small>}
-            <button type="button" className="v4-control-button v4-expand-player" onClick={() => setExpanded((value) => !value)} aria-expanded={expanded}>
-              {expanded ? copy.collapseMusic : copy.expandMusic}
-            </button>
-          </div>
-        </div>
+        <button
+          type="button"
+          className={"v4-music-icon-button" + (isPlaying ? " is-playing" : "") + (expanded ? " is-expanded" : "")}
+          onClick={() => setExpanded((value) => !value)}
+          aria-label={musicButtonLabel}
+          aria-expanded={expanded}
+          aria-pressed={isPlaying}
+          title={musicButtonLabel}
+        >
+          <span className="v4-music-toggle-glyph" aria-hidden="true">♫</span>
+          <span className="v4-music-playing-bars" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+        </button>
       </div>
 
       {fullscreenMessage && <p className="v4-control-feedback" role="status">{fullscreenMessage}</p>}
@@ -392,9 +427,42 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
         <div className="v4-music-panel-heading">
           <div>
             <strong>{copy.musicPanelTitle}</strong>
-            <p>{copy.musicPanelDescription}</p>
+            <p>{trackName || copy.musicNoTrack} · {sourceLabel}</p>
           </div>
-          <button type="button" className="v4-control-icon" onClick={() => setExpanded(false)} aria-label={copy.collapseMusic}>×</button>
+          <button type="button" className="v4-control-icon v4-music-panel-close" onClick={() => setExpanded(false)} aria-label={copy.collapseMusic} title={copy.collapseMusic}>×</button>
+        </div>
+
+        <div className="v4-music-panel-controls">
+          {showPlaybackControl && (
+            <button
+              type="button"
+              className="v4-control-button"
+              onClick={() => void togglePlayback()}
+              aria-label={isPlaying ? copy.pauseMusic : copy.playMusic}
+              aria-pressed={isPlaying}
+            >
+              <span aria-hidden="true">{isPlaying ? "Ⅱ" : "▶"}</span>
+              {isPlaying ? copy.pauseMusic : copy.playMusic}
+            </button>
+          )}
+          {showMuteControl && (
+            <button
+              type="button"
+              className="v4-control-button"
+              onClick={toggleMute}
+              aria-label={isMuted ? copy.unmuteMusic : copy.muteMusic}
+              aria-pressed={isMuted}
+            >
+              <span aria-hidden="true">{isMuted ? "×" : "◖"}</span>
+              {isMuted ? copy.unmuteMusic : copy.muteMusic}
+            </button>
+          )}
+          {isEmbedded && embed?.provider === "spotify" && (
+            <p className="v4-music-hint">{copy.musicSpotifyVolumeHint}</p>
+          )}
+          {isEmbedded && embed?.provider === "youtube" && !embedReady && !embedError && (
+            <p className="v4-music-hint">{copy.musicProviderLoading}</p>
+          )}
         </div>
 
         <div className="v4-music-source-grid">
@@ -419,8 +487,9 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
           <div>
             <input
               id="v4-playlist-url"
-              type="url"
+              type="text"
               inputMode="url"
+              autoComplete="url"
               value={playlistInput}
               onChange={(event) => setPlaylistInput(event.currentTarget.value)}
               placeholder={copy.musicPlaylistPlaceholder}
@@ -431,10 +500,26 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
 
         {embed && (
           <div className={"v4-embedded-player v4-embedded-player--" + embed.provider}>
-            <p>{embed.provider === "spotify" ? copy.musicSpotifyVolumeHint : copy.musicUsePlatformControls}</p>
-            <div ref={embedContainerRef} className="v4-embedded-player-container" />
-            {embedError && <p className="v4-music-feedback" role="status">{embedError}</p>}
-            {embedError && <a href={embed.originalUrl} target="_blank" rel="noopener noreferrer">{copy.musicOpenExternal}</a>}
+            <p>
+              {embed.provider === "spotify"
+                ? copy.musicSpotifyVolumeHint
+                : copy.musicUsePlatformControls}
+            </p>
+            {embedError ? (
+              <>
+                <iframe
+                  title={trackName}
+                  src={embed.embedUrl}
+                  loading="lazy"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+                <p className="v4-music-feedback" role="status">{embedError}</p>
+                <a href={embed.originalUrl} target="_blank" rel="noopener noreferrer">{copy.musicOpenExternal}</a>
+              </>
+            ) : (
+              <div ref={embedContainerRef} className="v4-embedded-player-container" />
+            )}
           </div>
         )}
 
@@ -451,9 +536,11 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
 
       <audio
         ref={audioRef}
+        className="v4-local-audio-runtime"
         loop
         src={localAudioUrl ?? undefined}
-        preload="metadata"
+        preload="auto"
+        playsInline
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         onEnded={() => setIsPlaying(false)}
