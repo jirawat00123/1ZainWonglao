@@ -273,6 +273,8 @@ async function extractApeV2Artwork(file: File): Promise<Blob | null> {
   const footer = new Uint8Array(await file.slice(footerStart, tagEnd).arrayBuffer());
   if (footer.length !== 32 || readAscii(footer, 0, 8) !== "APETAGEX") return null;
 
+  const tagVersion = readLittleEndianSize(footer, 8);
+  if (tagVersion !== 2000) return null;
   const tagSize = readLittleEndianSize(footer, 12);
   const itemCount = readLittleEndianSize(footer, 16);
   if (tagSize < 32 || tagSize > file.size || itemCount <= 0 || itemCount > 10000) return null;
@@ -306,7 +308,8 @@ async function extractApeV2Artwork(file: File): Promise<Blob | null> {
       key === "cover art" ||
       key === "cover art (media)" ||
       key === "cover art (back)";
-    const isBinary = (itemFlags & 0x03) === 1;
+    const itemType = (itemFlags >> 1) & 0x03;
+    const isBinary = itemType === 1;
     if (!isCoverArt || !isBinary) continue;
 
     let imageStart = 0;
