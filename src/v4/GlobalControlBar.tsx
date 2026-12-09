@@ -540,7 +540,6 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
         loop
         src={localAudioUrl ?? undefined}
         preload="auto"
-        playsInline
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         onEnded={() => setIsPlaying(false)}
