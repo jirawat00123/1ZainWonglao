@@ -200,7 +200,7 @@ test("Fullscreen stylesheet preserves the V4 theme and backdrop", async () => {
   assert.match(css, /background-image:\s*radial-gradient/);
 });
 
-test("Header has compact mode, language, vinyl and icon-only fullscreen controls", async () => {
+test("Header has compact mode, language, music-note and icon-only fullscreen controls", async () => {
   const app = await readFile(new URL("../../src/v4/V4App.tsx", import.meta.url), "utf8");
   const controls = await readFile(new URL("../../src/v4/GlobalControlBar.tsx", import.meta.url), "utf8");
   const header = app.slice(app.indexOf("<header className=\"v4-topbar\">"), app.indexOf("</header>"));
@@ -209,7 +209,8 @@ test("Header has compact mode, language, vinyl and icon-only fullscreen controls
   assert.ok(header.includes("<GlobalControlBar"));
   assert.ok(!app.includes("</header>\n\n      <GlobalControlBar"));
   assert.match(controls, /v4-fullscreen-icon-button/);
-  assert.match(controls, /<VinylDisc size="small"/);
+  assert.match(controls, /v4-music-note-icon/);
+  assert.doesNotMatch(controls, /v4-vinyl-trigger/);
   assert.doesNotMatch(controls, /<span>\{fullscreenLabel\}<\/span>/);
 });
 
