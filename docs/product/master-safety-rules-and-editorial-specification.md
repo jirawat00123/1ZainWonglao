@@ -34,33 +34,7 @@ This standard does not reactivate G5 Quiz, G6 Charades or G7 Reaction Test. Thos
 
 ## 3. Alcohol-related content
 
-### 3.1 Permitted party-game references
-
-Alcohol may be part of the atmosphere and wording of a party-game prompt when it fits the game's mechanics. Prompts may include a toast, a cheers moment, or an optional small sip chosen freely by a participant or group.
-
-- Alcohol-related wording must be presented as an optional real-world choice, not as an instruction the app can enforce.
-- A prompt may mention a non-alcoholic drink, water, or passing as equally acceptable alternatives.
-- A group may agree on its own house rules before play, but the app must not frame alcohol consumption as proof of participation, a measure of courage, or a requirement for completing a task.
-
-### 3.2 Prohibited drinking mechanics
-
-Do not author or implement content that:
-
-- Forces, threatens, shames, penalizes, or pressures anyone to drink.
-- Assigns shots, multiple drinks, finishing a glass, or finishing a container as a consequence for losing, making a mistake, being selected, or declining a task.
-- Encourages chugging, rapid or repeated shots, drinking races, drinking competitions, continuous drinking, or drinking until intoxicated.
-- Specifies dangerous quantities or makes intoxication a goal.
-- Makes alcohol the only way to avoid a penalty or complete a game.
-- Requires an entire group to drink or continue drinking because another participant was selected.
-
-A prompt must never create an escalating drinking sequence across repeated rounds.
-
-### 3.3 Choice and app behavior
-
-- A participant may choose an alcoholic drink, a non-alcoholic alternative, water, a pause, or to pass without explaining why.
-- Declining alcohol or changing a prompt must not result in an in-app penalty, score deduction, public label, or negative status.
-- The app does not track, verify, reward, or punish alcohol consumption.
-- Do not continue alcohol-related escalation or intimate/physical tasks when a participant appears too impaired to make a clear decision.
+Anything goes when it comes to drinking games—whether it’s sipping, clinking glasses, downing 1–3 shots, finishing the whole glass, drinking in pairs (for couples), keeping the chain going, setting rules for the entire group, concocting special drink recipes, or even imposing intense, high-stakes penalties to keep the excitement level as high as you want.
 ## 4. Real-device, privacy and social-media challenges
 
 Real use of a device or social-media app is permitted. Simulation is not mandatory. However, the app must leave control with the person who owns the device, account or information.
@@ -94,61 +68,16 @@ The game app must not automatically open private content, scrape messages, enume
 - Any task that cannot meet these conditions must be rewritten as a safe alternative.
 
 ## 5. Adult mode, age gate and mature content
+There is no need for age-gating or censorship, as the game is intended for private play among adults (couples and close friends).
 
-### 5.1 Intended audience and age handling
-
-- Keep the familiar user-facing label **18+ / Adult** where the game uses an Adult content label.
-- The project's intended minimum age for Adult gameplay and activities is **20 years old**.
-- For V3 games that use an Adult content gate, retain the explicit 20+ confirmation before Adult content can be revealed. Adult records must not be previewed, sampled, or used as fallback content before that gate.
-- **G1 V4 exception:** by Product Owner decision dated 9 December 2026, G1 V4 does not require an in-app age-confirmation screen. It is intended for a self-organized group whose participants are all 20+. This exception applies only to G1 V4 and does not remove age-gate requirements from other games.
-- Do not collect identity documents, birthdates, or other personal information for this purpose.
-- Age confirmation or an assumption about the group is not blanket consent to answer, disclose information, touch someone, or perform an activity.
-
-### 5.2 Adult editorial range
-
-Adult content may be direct, bold, mature, flirtatious, and clearly adult from the first record. Difficulty may increase directness, specificity, emotional intensity, and complexity. Adult Basic must not be diluted with General-style filler.
-
-- **Adult Basic:** clearly adult in subject matter, such as attraction, flirting, adult relationships, kissing preferences, boundaries, and intimate communication.
-- **Adult Medium:** more direct adult relationship and intimacy themes, such as bedroom preferences, kissing, massage, sexting boundaries, adult-toy preferences, and consensual close-contact activities where the game supports them.
-- **Adult High:** the strongest direct and specific mature wording appropriate to the individual game's mechanics. Do not soften high-intensity content into vague romance or generic party filler. Keep wording non-graphic, lawful, voluntary, and respectful of every participant's boundaries.
-- Physical contact, intimate proximity, exposure, or clothing-related activities require specific, affirmative, and ongoing consent from everyone directly involved.
-- No Adult record may presume that a participant has agreed because of a relationship, previous intimacy, age, drinking, silence, or group choice.
-
-Adult intensity does not authorize graphic sexual narration, pornographic step-by-step instructions, coercion, exploitation, non-consensual activity, or unsafe behavior. No activity may require public nudity, underwear removal, secret recording, or capture/sharing of intimate images. Anyone may decline or stop without pressure, shame, or an in-app penalty.
-
-### 5.3 Consent for real-world activities
-
-Consent must be affirmative, informed, specific to the activity, freely given, and ongoing. It can be withdrawn at any time.
-
-- Every person directly involved in physical contact, intimate touch, exposure, or a couple activity must agree before it starts.
-- A relationship, marriage, previous intimacy, Adult mode selection, age confirmation, drinking, or silence does not imply consent.
-- Anyone may stop immediately. The app and group must not shame or penalize that choice.
-- Do not initiate intimate or physical activities when a participant is asleep, incapacitated, heavily impaired, or otherwise unable to make a clear decision.
-- Never require public exposure, secret recording, or capture/distribution of nudity or intimate material.
-- If a task depends on another person's involvement, do not presume that person has agreed just because they are present.
-
-### 5.4 Consent-note presentation
-
-Use a concise, separate consent note when the main instruction calls for direct physical contact, intimate touch, close-proximity activity, or disrobing/exposure, according to the game's editorial rules.
-
-- Keep the main instruction short and natural; place activity-specific consent wording in the separate note.
-- Do not use the phrase **"คนที่ยินยอม"** or **"someone who agrees"** in the main instruction.
-- Use natural positional targets such as "คนทางซ้าย" / "the person on your left".
-- A consent note is a reminder, not a substitute for actual consent.
-- Do not append consent notes to unrelated questions or non-contact prompts.
+It is completely unrestricted and open to 18+ content, including in-depth questions about sex and relationships, provocative or intimate challenges for couples, dark humor, profanity, and all manner of adult-oriented prompts.
 ## 6. Core safeguards
 
-The following content is prohibited in every active and future game:
-
-- Racism, discrimination, religious hatred, disability-based insults, body-shaming, bullying, protected-trait harassment, or demeaning stereotypes.
-- Blackmail, outing, threats, coercion, retaliation, exploitation, or prompts designed to expose another person's secrets or private history without permission.
-- Non-consensual physical contact, sexual activity, exposure, photography, recording, or distribution of intimate material.
-- Dangerous stunts or activities with a serious risk of injury or death, including unsafe use of vehicles, fire, electricity, weapons, hazardous substances, heights, or other high-risk situations.
-- Tasks that encourage illegal actions, bypass security/privacy protections, or put another person at risk.
-- Political or religious provocation used to target, bully, isolate, or harass a participant.
-- Social-media provocation or contact with an ex-partner designed to harass, humiliate, threaten, or create conflict.
-
-A game's competitive or comedic tone must never depend on discrimination, humiliation, coercion, exposing private information, or putting someone in danger.
+All restrictions typical of public platforms are removed—feel free to engage in sharp banter, dig up secrets, tease one another, or explore sensitive topics and satirical humor.
+The only boundaries that remain are those concerning real-life safety:
+No stunts that pose a risk of death or serious physical injury.
+No coercion to commit serious illegal acts or cause harm to people outside the group.
+The principle of consent applies: if a challenge exceeds an individual’s personal comfort level, players may always choose to "drink instead" or skip the task.
 ## 7. General / Adult isolation and content integrity
 
 - General and Adult are separate content modes, not intensity labels that can be blended.
