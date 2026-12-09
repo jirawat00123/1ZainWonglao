@@ -183,21 +183,17 @@ The current V4 type is `G1ContentRecord`, with:
 
 The approved countdown behavior requires an optional `timerSeconds` field for G1 records. The implementation phase must add it to the G1 TypeScript type and validate that a supplied value is a positive finite number.
 
-### 8.2 Owner decision needed before schema implementation
+### 8.2 Product Owner decision — G1 content classification (Option A approved)
 
-There is a known cross-document/schema mismatch that must be resolved before changing the G1 validator:
+**Approved by the Product Owner on 9 December 2026: Option A.**
 
-- The latest owner-approved Master Standard opens the project to private adult play and 18+ material without an in-app age gate.
-- The older V4 Phase 1 specification (Section 5) still says G1 cannot contain Adult records and that `isNSFW: true` is valid only for G4/G9 Duo.
-- The current `src/v4/contentValidator.ts` still rejects `isNSFW: true` on G1.
-- G1's approved V4 pack matrix has only Duo/Group × Basic/Medium/High; it has no separate General/Adult pack dimension or Adult-mode selector.
-- The Master Standard's General/Adult isolation clause refers to an explicit Adult-mode selection where a game uses separate General and Adult pools.
-
-Before implementation, the Product Owner must confirm whether G1 V4:
-1. Uses adult-party wording and drinking prompts in all six Duo/Group packs while keeping `isNSFW: false` and no separate Adult selector; or
-2. May include `isNSFW: true` records within its six packs, in which case the older Phase 1 restriction and the G1 runtime validator must be revised to match the owner's intended G1 behavior.
-
-Do not silently change the existing validator or invent a seventh/twelfth content pack to resolve this conflict.
+- All six G1 V4 packs are written for the intended private adult-party setting and use the approved adult-party tone and subject matter.
+- Every G1 V4 record must keep `isNSFW: false`, matching the existing V4 G1 schema and validator.
+- G1 has no separate General / Adult selector, no additional Adult content-pack dimension, and no in-app age-confirmation screen.
+- The `isNSFW` value on G1 is a schema-compatibility value for this game and must not be interpreted as an audience-age assurance or used to reclassify the approved G1 pack as suitable for minors.
+- Do not add `isNSFW: true` records to G1, do not introduce a seventh or additional set of packs, and do not change the existing G1 validator for this decision.
+- This decision applies only to G1 V4. It does not change the adult-content handling of G4/G9 or the rules for other V3 games.
+- The existing V4 Phase 1 specification and runtime validator remain the technical baseline for G1's `isNSFW` field unless the Product Owner separately changes that decision.
 
 ### 8.3 Proposed record extension
 
