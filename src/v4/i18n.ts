@@ -68,6 +68,9 @@ export interface V4Messages {
   musicOpenExternal: string;
   musicLocalPrivacy: string;
   musicPlaybackError: string;
+  musicSpotifyVolumeHint: string;
+  musicProviderLoading: string;
+  musicProviderError: string;
 }
 
 export const V4_MESSAGES: Record<Language, V4Messages> = {
@@ -138,7 +141,10 @@ export const V4_MESSAGES: Record<Language, V4Messages> = {
     musicExternalFallback: "แพลตฟอร์มนี้ยังไม่รองรับการฝังเครื่องเล่น เปิดลิงก์ภายนอกแทนได้",
     musicOpenExternal: "เปิด Playlist ภายนอก",
     musicLocalPrivacy: "ไฟล์เสียงไม่ถูกอัปโหลด และเล่นได้เฉพาะอุปกรณ์ที่เลือกไฟล์",
-    musicPlaybackError: "เกิดข้อผิดพลาดในการเล่นไฟล์เสียง"
+    musicPlaybackError: "เกิดข้อผิดพลาดในการเล่นไฟล์เสียง",
+    musicSpotifyVolumeHint: "Spotify: ปรับเสียงจากตัวเล่นได้ ส่วนปุ่ม Mini Player ใช้เล่น/หยุดชั่วคราว",
+    musicProviderLoading: "กำลังเชื่อมต่อเครื่องเล่นเพลง...",
+    musicProviderError: "เชื่อมต่อเครื่องเล่นไม่สำเร็จ คุณสามารถเปิด Playlist ภายนอกได้"
   },
   en: {
     brandSubtitle: "SINGLE-DEVICE PARTY GAMES",
@@ -207,7 +213,10 @@ export const V4_MESSAGES: Record<Language, V4Messages> = {
     musicExternalFallback: "This provider cannot be embedded here. Open the playlist externally instead.",
     musicOpenExternal: "Open playlist externally",
     musicLocalPrivacy: "Audio is not uploaded and plays only on the device that selected the file.",
-    musicPlaybackError: "There was a problem playing this audio file."
+    musicPlaybackError: "There was a problem playing this audio file.",
+    musicSpotifyVolumeHint: "Spotify: adjust volume in its player. Mini Player controls play and pause.",
+    musicProviderLoading: "Connecting to the playlist player...",
+    musicProviderError: "The embedded player could not load. You can open the playlist externally."
   }
 };
 
