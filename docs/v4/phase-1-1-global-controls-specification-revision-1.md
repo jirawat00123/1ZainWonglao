@@ -172,6 +172,7 @@ The bar must not be implemented separately inside individual route/screen compon
 - Allow the user to select an audio file from the current device through the browser file picker.
 - Support MP3 as a required manual test format; other formats may be offered only when the target browser can decode them.
 - Play the selected file locally using browser media playback.
+- Loop/repeat the selected local audio track continuously until the user pauses, replaces, or clears it.
 - The file must not be uploaded to any server, backend, cloud storage, analytics service, or GitHub repository.
 - Local Audio is audible only on the device that selected and plays the file. It is not broadcast to other devices or participants.
 - Show a useful track name when the browser exposes a filename; otherwise show a safe fallback label.
@@ -183,6 +184,8 @@ The bar must not be implemented separately inside individual route/screen compon
 ### 7.3 Playlist URL
 
 - Provide a text input for a user-supplied Playlist URL in the expanded Music Player panel.
+- Embed/play supported Spotify playlist URLs and YouTube playlist URLs using their official embed/player interfaces.
+- For other safe HTTP(S) playlist URLs, provide an external-link fallback unless a future approved integration is added.
 - Embed/play a URL only when the source platform offers an allowed, supported embed/player integration.
 - Do not bypass platform restrictions, scrape protected playback, proxy media, or attempt to extract protected audio streams.
 - If the platform does not permit a supported embedded player, clearly indicate that embedded playback is unavailable and offer to open the original URL externally.
