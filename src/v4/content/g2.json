@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "gameId": "G2",
+  "contentVersion": 1,
+  "cards": [
+    {
+      "id": "G2-FIXTURE-BOTH-0001",
+      "mode": "both",
+      "isNSFW": false,
+      "th": "ข้อความตัวอย่างสำหรับตรวจสอบ Schema เท่านั้น",
+      "en": "Schema fixture text only.",
+      "kind": "never-have-i-ever",
+      "category": "fixture"
+    }
+  ]
+}
