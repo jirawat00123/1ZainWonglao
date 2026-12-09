@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { readFile } from "node:fs/promises";
 import { getOppositeMode, resolvePlaylistUrl } from "../../src/v4/globalControls.ts";
 
 test("Change Mode resolves directly to the only opposite mode", () => {
@@ -103,4 +104,29 @@ test("malformed, executable and credential-bearing URLs are rejected", () => {
   assert.equal(resolvePlaylistUrl("not a url"), null);
   assert.equal(resolvePlaylistUrl("https://user:pass@example.com/playlist"), null);
   assert.equal(resolvePlaylistUrl(""), null);
+});
+
+
+test("Fullscreen stylesheet paints the V4 theme and fullscreen backdrop", async () => {
+  const css = await readFile(new URL("../../src/v4/styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.v4-app:fullscreen\s*\{/);
+  assert.match(css, /\.v4-app:fullscreen::backdrop\s*\{/);
+  assert.match(css, /background-image:\s*radial-gradient/);
+});
+
+test("Global music control is an icon trigger and the audio runtime remains mounted", async () => {
+  const component = await readFile(new URL("../../src/v4/GlobalControlBar.tsx", import.meta.url), "utf8");
+  assert.match(component, /v4-music-icon-button/);
+  assert.match(component, /aria-expanded=\{expanded\}/);
+  assert.match(component, /className="v4-local-audio-runtime"/);
+  assert.match(component, /loop/);
+  assert.match(component, /setExpanded\(false\)/);
+});
+
+test("Playlist API waits for ready events and sizes providers correctly", async () => {
+  const component = await readFile(new URL("../../src/v4/GlobalControlBar.tsx", import.meta.url), "utf8");
+  assert.match(component, /controller\.addListener\("ready"/);
+  assert.match(component, /height: 352/);
+  assert.match(component, /Math\.max\(200, Math\.floor\(mountNode\.clientWidth/);
+  assert.match(component, /event\.target\.destroy\(\)/);
 });
