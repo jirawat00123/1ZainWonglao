@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 1,
+  "gameId": "G1",
+  "contentVersion": 1,
+  "cards": [
+    {
+      "id": "G1-GRP_H-001",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ท้าคนทางซ้ายเป่ายิ้งฉุบแบบชนะ 2 ใน 3 ตา หากเสมอให้เล่นตานั้นใหม่",
+      "en": "Challenge the person on your left to best-of-three rock-paper-scissors. Replay any tied round.",
+      "kind": "wheel-task",
+      "category": "duel"
+    },
+    {
+      "id": "G1-GRP_H-002",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "เลือกคู่แข่งแล้วผลัดกันตอบคำถามความรู้รอบตัว 7 ข้อ ข้อละ 5 วินาที ใครถูกมากกว่าเป็นผู้ชนะ",
+      "en": "Choose an opponent and take turns answering seven general-knowledge questions, 5 seconds each. Whoever gets more correct wins.",
+      "kind": "wheel-task",
+      "category": "duel",
+      "timerSeconds": 35
+    },
+    {
+      "id": "G1-GRP_H-003",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "แข่งต่อคำจากพยางค์สุดท้ายของคำก่อนหน้าให้ครบคนละ 8 คำ ห้ามซ้ำ",
+      "en": "Chain words from the final syllable of the previous word, eight each. No repeats.",
+      "kind": "wheel-task",
+      "category": "duel"
+    },
+    {
+      "id": "G1-GRP_H-004",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ผลัดกันบอกชื่อประเทศในยุโรปให้ได้คนละ 10 ประเทศภายใน 30 วินาที",
+      "en": "Take turns naming ten European countries each within 30 seconds.",
+      "kind": "wheel-task",
+      "category": "duel",
+      "timerSeconds": 30
+    },
+    {
+      "id": "G1-GRP_H-005",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "เลือกคู่แข่งแล้วจำลำดับคำ 9 คำที่คนในวงอ่าน จากนั้นทวนย้อนกลับ",
+      "en": "Choose an opponent, memorize nine words read by the group, then repeat them in reverse order.",
+      "kind": "wheel-task",
+      "category": "duel"
+    },
+    {
+      "id": "G1-GRP_H-006",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ผลัดกันคิดโจทย์เลขสามขั้นตอนให้อีกฝ่ายตอบ ใครตอบผิดสองครั้งแพ้รอบ",
+      "en": "Take turns creating three-step mental-math questions for each other. Two incorrect answers lose the round.",
+      "kind": "wheel-task",
+      "category": "duel"
+    },
+    {
+      "id": "G1-GRP_H-007",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "แข่งบอกชื่อเพลงจากคำใบ้สามคำต่อเพลงให้ได้มากที่สุดภายใน 30 วินาที",
+      "en": "Identify as many songs as possible from three-word clues within 30 seconds.",
+      "kind": "wheel-task",
+      "category": "duel",
+      "timerSeconds": 30
+    },
+    {
+      "id": "G1-GRP_H-008",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ผลัดกันบอกชื่อจังหวัดไทยตามภาคให้ครบภาคละ 3 จังหวัด ห้ามใช้คำตอบซ้ำ",
+      "en": "Take turns naming three Thai provinces from each region. No repeated answers.",
+      "kind": "wheel-task",
+      "category": "duel"
+    },
+    {
+      "id": "G1-GRP_H-009",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "เลือกหมวดอาชีพ แล้วบอกอาชีพที่มีชื่อสองพยางค์คนละ 8 อย่าง ห้ามซ้ำ",
+      "en": "Choose the profession category and name eight two-syllable jobs each. No repeats.",
+      "kind": "wheel-task",
+      "category": "duel"
+    },
+    {
+      "id": "G1-GRP_H-010",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "แข่งเรียงตัวเลข 10 ตัวจากน้อยไปมากที่คนอื่นพูดให้ฟังภายใน 20 วินาที",
+      "en": "Arrange ten numbers read aloud by others from smallest to largest within 20 seconds.",
+      "kind": "wheel-task",
+      "category": "duel",
+      "timerSeconds": 20
+    },
+    {
+      "id": "G1-GRP_H-011",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "คนหมุนเรียก “ขึ้น” หรือ “ลง” แต่ทุกคนต้องทำตรงข้ามให้ถูก 10 คำสั่งติด ใครพลาดหยุดเล่นรอบนี้",
+      "en": "The spinner calls “up” or “down.” Everyone must do the opposite for ten consecutive commands. Anyone who slips sits out this round.",
+      "kind": "wheel-task",
+      "category": "quick-reflex"
+    },
+    {
+      "id": "G1-GRP_H-012",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ทำตามชุดสัญญาณ 8 ขั้นตอน แต่ทุกครั้งที่ได้ยินเสียงเคาะต้องข้ามขั้นตอนถัดไป",
+      "en": "Follow an eight-step signal sequence, but skip the next step whenever you hear a tap.",
+      "kind": "wheel-task",
+      "category": "quick-reflex"
+    },
+    {
+      "id": "G1-GRP_H-013",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "คนหมุนเรียกทิศ 4 ทิศ ทุกคนต้องชี้ทิศตรงข้ามและพูดชื่อสีที่กำหนดไว้",
+      "en": "The spinner calls one of four directions. Everyone points the opposite way and says the assigned color.",
+      "kind": "wheel-task",
+      "category": "quick-reflex"
+    },
+    {
+      "id": "G1-GRP_H-014",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ส่งจังหวะปรบมือ 6 จังหวะไปรอบวง โดยคนรับต้องทำซ้ำแล้วเพิ่มอีกหนึ่งจังหวะ",
+      "en": "Pass a six-beat clap pattern around the group. Each person repeats it and adds one beat.",
+      "kind": "wheel-task",
+      "category": "quick-reflex"
+    },
+    {
+      "id": "G1-GRP_H-015",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "นับเลข 1–30 แต่เลขที่มี 2 ให้ปรบมือ เลขที่มี 5 ให้ยกมือ และเลขที่มีทั้งสองให้ทำทั้งคู่",
+      "en": "Count from 1 to 30: clap for numbers containing 2, raise a hand for 5, and do both when a number contains both.",
+      "kind": "wheel-task",
+      "category": "quick-reflex"
+    },
+    {
+      "id": "G1-GRP_H-016",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "คนหมุนส่งสัญญาณมือ 6 แบบตามลำดับ ทุกคนต้องทำย้อนลำดับเมื่อได้ยินคำว่า “กลับ”",
+      "en": "The spinner gives six hand signals in order. Everyone must perform them in reverse when they hear “reverse.”",
+      "kind": "wheel-task",
+      "category": "quick-reflex"
+    },
+    {
+      "id": "G1-GRP_H-017",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ภายใน 20 วินาที ส่งคำสั่งซ้ายขวาไปรอบวงโดยต้องทำทิศตรงข้ามทุกครั้ง",
+      "en": "Within 20 seconds, pass left/right commands around the group, always performing the opposite direction.",
+      "kind": "wheel-task",
+      "category": "quick-reflex",
+      "timerSeconds": 20
+    },
+    {
+      "id": "G1-GRP_H-018",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ฟังเสียงเคาะโต๊ะ 7 ครั้ง แล้วทุกคนต้องปรบมือตามจำนวนครั้งแบบย้อนกลับ",
+      "en": "Listen to seven table taps, then clap the same number in reverse order.",
+      "kind": "wheel-task",
+      "category": "quick-reflex"
+    },
+    {
+      "id": "G1-GRP_H-019",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "คนหมุนพูดชื่อสีและสัตว์สลับกัน ทุกคนต้องแตะโต๊ะเฉพาะตอนเป็นชื่อสัตว์",
+      "en": "The spinner alternates colors and animals. Everyone taps the table only for animal names.",
+      "kind": "wheel-task",
+      "category": "quick-reflex"
+    },
+    {
+      "id": "G1-GRP_H-020",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ทำตามคำสั่ง 5 ข้อพร้อมกัน แต่คนหมุนจะเปลี่ยนกติกากลางทางหนึ่งครั้ง",
+      "en": "Follow five commands together while the spinner changes the rule once midway.",
+      "kind": "wheel-task",
+      "category": "quick-reflex"
+    },
+    {
+      "id": "G1-GRP_H-021",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "จนกว่าจะจบรอบถัดไป ห้ามพูดชื่อเล่นของใครในวง",
+      "en": "Until the next round ends, nobody may say anyone’s nickname.",
+      "kind": "wheel-task",
+      "category": "chaos-rule"
+    },
+    {
+      "id": "G1-GRP_H-022",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ตลอด 90 วินาที ทุกประโยคต้องเริ่มด้วยคำว่า “รายงานสดจากวง”",
+      "en": "For 90 seconds, every sentence must begin with “Live from the party.”",
+      "kind": "wheel-task",
+      "category": "chaos-rule",
+      "timerSeconds": 90
+    },
+    {
+      "id": "G1-GRP_H-023",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ห้ามใช้คำว่า “ใช่” “ไม่” “โอเค” และ “จริง” เป็นเวลา 1 นาที",
+      "en": "For one minute, do not say “yes,” “no,” “okay,” or “really.”",
+      "kind": "wheel-task",
+      "category": "chaos-rule",
+      "timerSeconds": 60
+    },
+    {
+      "id": "G1-GRP_H-024",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "จนกว่าจะหมุนรอบถัดไป ทุกคนต้องพูดกับคนทางซ้ายด้วยสำนวนเหมือนพิธีกร",
+      "en": "Until the next spin, speak to the person on your left like a game-show host.",
+      "kind": "wheel-task",
+      "category": "chaos-rule"
+    },
+    {
+      "id": "G1-GRP_H-025",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ทุกครั้งที่มีคนพูดคำว่า “แล้ว” คนถัดไปต้องพูดชื่อประเทศหนึ่งประเทศ",
+      "en": "Whenever someone says “and then,” the next person must name a country.",
+      "kind": "wheel-task",
+      "category": "chaos-rule"
+    },
+    {
+      "id": "G1-GRP_H-026",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ตลอด 1 นาที ห้ามใช้คำที่มีพยัญชนะต้นเป็น ม",
+      "en": "For one minute, avoid words beginning with the Thai consonant ม.",
+      "kind": "wheel-task",
+      "category": "chaos-rule",
+      "timerSeconds": 60
+    },
+    {
+      "id": "G1-GRP_H-027",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "จนกว่าจะหมุนรอบถัดไป ทุกคำตอบต้องมีคำว่า “ตามคาด” อยู่ด้วย",
+      "en": "Until the next spin, every answer must include “As expected.”",
+      "kind": "wheel-task",
+      "category": "chaos-rule"
+    },
+    {
+      "id": "G1-GRP_H-028",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "พูดคุย 60 วินาทีโดยต้องสลับระหว่างเสียงกระซิบกับเสียงผู้ประกาศทุกประโยค",
+      "en": "Talk for 60 seconds, alternating between a whisper and an announcer voice every sentence.",
+      "kind": "wheel-task",
+      "category": "chaos-rule",
+      "timerSeconds": 60
+    },
+    {
+      "id": "G1-GRP_H-029",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ทุกคนต้องตอบคำถามด้วยชื่อเพลงแทนประโยคปกติเป็นเวลา 45 วินาที",
+      "en": "For 45 seconds, answer questions using song titles instead of normal sentences.",
+      "kind": "wheel-task",
+      "category": "chaos-rule",
+      "timerSeconds": 45
+    },
+    {
+      "id": "G1-GRP_H-030",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "จนกว่าจะจบรอบถัดไป ห้ามพูดคำว่า “ฉัน” “ผม” “เรา” และ “ทุกคน”",
+      "en": "Until the next round ends, do not say “I,” “me,” “we,” or “everyone.”",
+      "kind": "wheel-task",
+      "category": "chaos-rule"
+    },
+    {
+      "id": "G1-GRP_H-031",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ให้คนทางขวาตั้งคำถาม “จริงหรือท้า” แบบเลือกตอบได้ แล้วตอบภายใน 10 วินาที",
+      "en": "Let the person on your right ask a choose-to-answer Truth or Dare prompt. Respond within 10 seconds.",
+      "kind": "wheel-task",
+      "category": "neighbor-challenge",
+      "timerSeconds": 10
+    },
+    {
+      "id": "G1-GRP_H-032",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "หันไปหาคนทางซ้าย แล้วผลัดกันแต่งสโลแกนประจำตัวคนละหนึ่งประโยค",
+      "en": "Turn to the person on your left and take turns inventing one personal slogan each.",
+      "kind": "wheel-task",
+      "category": "neighbor-challenge"
+    },
+    {
+      "id": "G1-GRP_H-033",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "เลือกคนข้าง ๆ แล้วถามคำถามชวนคิดหนึ่งข้อ โดยเจ้าตัวเลือกตอบหรือผ่านได้",
+      "en": "Choose someone nearby and ask one thought-provoking question. They may answer or pass.",
+      "kind": "wheel-task",
+      "category": "neighbor-challenge"
+    },
+    {
+      "id": "G1-GRP_H-034",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ผลัดกันเล่าเรื่องสมมติคนละหนึ่งประโยคกับคนทางขวาให้ครบ 8 ประโยค",
+      "en": "Create an imaginary story with the person on your right, alternating one sentence each for eight sentences.",
+      "kind": "wheel-task",
+      "category": "neighbor-challenge"
+    },
+    {
+      "id": "G1-GRP_H-035",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ให้คนทางซ้ายเลือกคำ 3 คำ แล้วช่วยกันแต่งเรื่องสั้นที่ต้องมีครบทุกคำภายใน 30 วินาที",
+      "en": "Let the person on your left choose three words, then create a short story using all three within 30 seconds.",
+      "kind": "wheel-task",
+      "category": "neighbor-challenge",
+      "timerSeconds": 30
+    },
+    {
+      "id": "G1-GRP_H-036",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "หันไปหาคนทางขวา แล้วพูดชม 2 อย่างที่ไม่เกี่ยวกับรูปลักษณ์",
+      "en": "Turn to the person on your right and give two compliments unrelated to appearance.",
+      "kind": "wheel-task",
+      "category": "neighbor-challenge"
+    },
+    {
+      "id": "G1-GRP_H-037",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "เลือกเพื่อนข้าง ๆ หนึ่งคน แล้วคิดชื่อรายการเรียลลิตี้ที่เหมาะกับเขาพร้อมคำโปรย",
+      "en": "Choose a nearby friend and invent a reality-show title that suits them, with a tagline.",
+      "kind": "wheel-task",
+      "category": "neighbor-challenge"
+    },
+    {
+      "id": "G1-GRP_H-038",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ให้คนทางซ้ายถามคำถามเกี่ยวกับความชอบ 2 ข้อ แล้วถามกลับในหัวข้อเดียวกัน",
+      "en": "Let the person on your left ask two preference questions, then ask them back on the same topics.",
+      "kind": "wheel-task",
+      "category": "neighbor-challenge"
+    },
+    {
+      "id": "G1-GRP_H-039",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ผลัดกันคิดท่าประจำคู่กับคนทางขวา 4 จังหวะ โดยไม่ต้องสัมผัสตัวกัน",
+      "en": "Invent a four-beat signature move with the person on your right without touching.",
+      "kind": "wheel-task",
+      "category": "neighbor-challenge"
+    },
+    {
+      "id": "G1-GRP_H-040",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "หันไปหาคนทางขวา แล้วทายงานอดิเรกที่เขาอยากลองทำมากที่สุด ให้เจ้าตัวเฉลย",
+      "en": "Turn to the person on your right and guess which hobby they most want to try. Let them reveal the answer.",
+      "kind": "wheel-task",
+      "category": "neighbor-challenge"
+    },
+    {
+      "id": "G1-GRP_H-041",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "พูดประโยค “เช้าฟาดผัดฟัก เย็นฟาดฟักผัด” ให้ถูก 3 รอบภายใน 5 วินาที",
+      "en": "Say “เช้าฟาดผัดฟัก เย็นฟาดฟักผัด” correctly three times within 5 seconds.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge",
+      "timerSeconds": 5
+    },
+    {
+      "id": "G1-GRP_H-042",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "พูดชื่อจังหวัดไทย 12 จังหวัดภายใน 20 วินาที ห้ามซ้ำ",
+      "en": "Name twelve Thai provinces within 20 seconds without repeating.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge",
+      "timerSeconds": 20
+    },
+    {
+      "id": "G1-GRP_H-043",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "บอกชื่อประเทศ 10 ประเทศที่ไม่มีตัวอักษร A ในชื่อภาษาอังกฤษภายใน 30 วินาที",
+      "en": "Name ten countries whose English names do not contain the letter A within 30 seconds.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge",
+      "timerSeconds": 30
+    },
+    {
+      "id": "G1-GRP_H-044",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "คำนวณ 48 หาร 6 บวก 19 แล้วคูณ 3 ภายใน 10 วินาที",
+      "en": "Calculate 48 divided by 6, plus 19, then multiply by 3 within 10 seconds.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge",
+      "timerSeconds": 10
+    },
+    {
+      "id": "G1-GRP_H-045",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "จำลำดับคำ 10 คำที่คนในวงอ่าน แล้วทวนกลับจากคำสุดท้ายไปคำแรก",
+      "en": "Memorize ten words read by the group and repeat them from last to first.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge"
+    },
+    {
+      "id": "G1-GRP_H-046",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "นับจาก 1 ถึง 40 โดยข้ามเลขที่มี 3 หรือ 7 และห้ามหยุดคิดเกิน 2 วินาที",
+      "en": "Count from 1 to 40, skipping numbers containing 3 or 7, without pausing longer than 2 seconds.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge"
+    },
+    {
+      "id": "G1-GRP_H-047",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "บอกชื่อสิ่งของในบ้าน 12 อย่างที่ขึ้นต้นด้วยตัวอักษรภาษาอังกฤษ S ภายใน 20 วินาที",
+      "en": "Name twelve household objects beginning with the English letter S within 20 seconds.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge",
+      "timerSeconds": 20
+    },
+    {
+      "id": "G1-GRP_H-048",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "สะกดคำภาษาอังกฤษ 5 คำที่คนในวงเลือกให้ถูกทั้งหมด",
+      "en": "Spell five English words chosen by the group correctly.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge"
+    },
+    {
+      "id": "G1-GRP_H-049",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "พูดชื่ออาหาร 10 อย่างที่มีรสเปรี้ยวภายใน 20 วินาที",
+      "en": "Name ten sour foods within 20 seconds.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge",
+      "timerSeconds": 20
+    },
+    {
+      "id": "G1-GRP_H-050",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "จำชุดตัวเลข 8 หลัก แล้วทวนจากหน้าไปหลังและหลังไปหน้า",
+      "en": "Memorize an eight-digit sequence and repeat it forwards and backwards.",
+      "kind": "wheel-task",
+      "category": "solo-skill-challenge"
+    },
+    {
+      "id": "G1-GRP_H-051",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ทุกคนเลือกเลข 1–10 ในใจ คนหมุนทายผลรวมเลขของทั้งวงให้ใกล้ที่สุด",
+      "en": "Everyone secretly chooses a number from 1 to 10. The spinner guesses the group total as closely as possible.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    },
+    {
+      "id": "G1-GRP_H-052",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ทุกคนเลือกสัตว์หนึ่งชนิดในใจแล้วเผยพร้อมกัน กลุ่มที่เลือกซ้ำกันมากที่สุดเป็นผู้ชนะ",
+      "en": "Everyone secretly chooses an animal and reveals together. The largest matching group wins.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    },
+    {
+      "id": "G1-GRP_H-053",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "พร้อมกันชี้ไปยังสิ่งของที่คิดว่ามีสีสว่างที่สุดในห้อง",
+      "en": "Everyone points at the brightest-colored object in the room at the same time.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    },
+    {
+      "id": "G1-GRP_H-054",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "คนหมุนเลือกคำหนึ่งคำในใจ ทุกคนมีโอกาสถามคำถามใช่/ไม่ใช่คนละหนึ่งข้อ",
+      "en": "The spinner secretly chooses a word. Everyone gets one yes/no question.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    },
+    {
+      "id": "G1-GRP_H-055",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ทุกคนเลือกเลขคู่หรือเลขคี่ แล้วเปิดพร้อมกัน ฝั่งที่มีคนน้อยกว่าเลือกหมวดต่อไป",
+      "en": "Everyone chooses even or odd and reveals together. The smaller side chooses the next category.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    },
+    {
+      "id": "G1-GRP_H-056",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ทายว่าคนหมุนจะเลือกเพลงเร็ว เพลงช้า หรือเพลงเศร้า ก่อนเปิดเพลงตัวอย่าง",
+      "en": "Guess whether the spinner will choose an upbeat, slow, or sad song before a sample is played.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    },
+    {
+      "id": "G1-GRP_H-057",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ทุกคนชี้ไปยังมุมห้องที่คิดว่ามีสิ่งของมากที่สุด แล้วนับคร่าว ๆ เพื่อเทียบคำตอบ",
+      "en": "Everyone points to the corner they think contains the most objects, then compare estimates.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    },
+    {
+      "id": "G1-GRP_H-058",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "เลือกสีหนึ่งสีในใจ คนหมุนถามคำใบ้ได้ 5 คำถามเพื่อทายสี",
+      "en": "Think of a color. The spinner gets five clue questions to guess it.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    },
+    {
+      "id": "G1-GRP_H-059",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "ทุกคนเลือกชื่อประเทศในใจแล้วพูดพร้อมกัน ถ้าใครเลือกประเทศเดียวกันให้ยกมือ",
+      "en": "Everyone thinks of a country and says it at the same time. Raise your hand if you matched.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    },
+    {
+      "id": "G1-GRP_H-060",
+      "mode": "group",
+      "isNSFW": false,
+      "th": "คนหมุนทายว่าในวงมีคนเลือกเลข 7 กี่คน แล้วทุกคนเปิดนิ้วพร้อมกัน",
+      "en": "The spinner guesses how many people chose 7, then everyone reveals their fingers.",
+      "kind": "wheel-task",
+      "category": "luck-wildcard"
+    }
+  ]
+}
