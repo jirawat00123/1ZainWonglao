@@ -483,6 +483,7 @@ export function validateR6Content(): { valid: boolean; errors: string[]; packCou
         }
       }
       const contactAction = card.mode === "adult"
+        && card.archetype !== "this-or-that"
         && !/[?？]\\s*$/u.test(card.instruction.th)
         && /จูบ(?:แก้มคน|ซอกคอคน|ซอกคอลงมา|ใบหูคน|หลังมือคน|ปากแบบ|ไล่จาก)|นวดไหล่คน|นั่งตัก|กอดแนบชิด|ถอดเสื้อ|Lap Dance|เต้นยั่วยวนใกล้ชิด/iu.test(card.instruction.th);
 
