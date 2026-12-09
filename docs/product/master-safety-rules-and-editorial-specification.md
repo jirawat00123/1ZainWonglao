@@ -107,10 +107,10 @@ The principle of consent applies: if a challenge exceeds an individual’s perso
 
 ### 8.2 Difficulty
 
-- **General Basic / Medium / High:** retain the game's approved General progression and non-adult boundaries.
-- **Adult Basic:** clearly adult from the first record; never use General questions, generic party prompts or non-adult filler.
-- **Adult Medium:** direct bedroom/intimacy themes, including kissing, massage, sexting, suggestive-photo boundaries, adult-toy preferences, ONS/FWB and consensual close-contact actions where the game supports them.
-- **Adult High:** use the strongest directness and specificity permitted for the individual game, without softening the content into mild romance or generic party filler. For G4/G8 this may include a 10–15-second lap dance, French kiss, neck-to-collarbone kisses, one outer clothing layer removal, and frank questions about taking the lead/being led, preferred positions, what brings a person to orgasm more readily, sexting, adult-toy preferences and private fantasies. G8 Adult High should make this intensity unmistakable from the sample cards onward. Keep all wording non-graphic, voluntary, consensual and safe.
+- **General Basic / Medium / High:** Maintains the standard gameplay framework and content scope, excluding any 18+ material.
+- **Adult Basic (Warm-up):** Focuses on sexual tension from the outset—emphasizing romantic chemistry, eye contact, playful teasing, and personal preferences—without crossing into explicit physical acts or using generic, run-of-the-mill questions.
+- **Adult Medium (Heating Up):** Centers on intimacy and foreplay, such as kissing, touching the neck or earlobes, massages, sitting on a partner’s lap, 18+ themed chat, and other forms of mutually consented, close physical contact.
+- **Adult High (Ready for Bed):** Escalates the intensity to its peak, setting the stage for the bedroom. This includes activities like sensory touch while blindfolded, sitting on a partner’s lap, French kissing, caressing beneath clothing, removing one item of clothing, and exploring topics such as S/M roles or preferred sexual positions.
 
 ### 8.3 Content quality
 
