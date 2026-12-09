@@ -215,9 +215,11 @@ The expanded panel provides:
 Control behavior:
 - Pause stops playback while retaining the current track and position.
 - Play resumes the current source where browser/platform behavior permits.
+- Mini Player Play/Pause and Mute/Unmute controls are shown for Local Audio, where the V4 app directly controls the media element.
+- For embedded providers, show provider-control guidance in the Mini Player and use the provider's own controls in the expanded player when a custom programmatic control is not implemented.
 - Mute silences only Music Player audio. It must not modify future game SFX or unrelated application audio.
-- Pause and Mute are independent states. Muting must not pause playback; unmuting must not unexpectedly restart a paused track.
-- If an embedded platform does not expose programmatic mute/play controls, use the supported platform controls and explain the limitation rather than showing nonfunctional controls.
+- Pause and Mute are independent states for Local Audio. Muting must not pause playback; unmuting must not unexpectedly restart a paused track.
+- Do not display disabled or misleading custom transport controls for an embedded source; explain the provider-control limitation instead.
 - Changing screens or modes must not automatically pause, mute, restart, or replace the user's selected source.
 
 ### 7.5 Error and lifecycle behavior
