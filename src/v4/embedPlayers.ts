@@ -9,13 +9,14 @@ export interface SpotifyEmbedController {
   pause(): void;
   resume(): void;
   destroy(): void;
+  addListener(event: "ready", listener: () => void): void;
   addListener(event: "playback_update", listener: (event: SpotifyPlaybackUpdate) => void): void;
 }
 
 export interface SpotifyIFrameApi {
   createController(
     element: HTMLElement,
-    options: { url: string; width: number; height: number },
+    options: { url: string; width: string | number; height: string | number },
     callback: (controller: SpotifyEmbedController) => void
   ): void;
 }
