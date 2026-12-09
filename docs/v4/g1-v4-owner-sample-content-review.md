@@ -46,10 +46,10 @@ The owner-provided GRP_B and DUO_M samples are retained as the reference baselin
 | ID | Category | ภารกิจภาษาไทย (TH) | Task in English (EN) | timerSeconds |
 |---|---|---|---|---:|
 | DUO_H_01 | Duel | เป่ายิ้งฉุบแข่งกันแบบชนะ 2 ใน 3 ตา ใครแพ้รับบทปิดแก้ว! ถ้าเสมอให้เล่นตานั้นใหม่ | Play best-of-three rock-paper-scissors. The loser finishes their glass! Replay any tied round. | — |
-| DUO_H_02 | Quick Reflex | อีกฝ่ายสั่ง “ขึ้น” หรือ “ลง” แต่ต้องทำตรงข้ามให้ได้ 10 คำสั่งติด ใครทำผิดก่อนรับบทปิดแก้ว! | Your partner calls “up” or “down”; you must do the opposite for 10 calls in a row. Make a mistake and finish your glass! | 10 |
+| DUO_H_02 | Quick Reflex | อีกฝ่ายสั่ง “ขึ้น” หรือ “ลง” แต่ต้องทำตรงข้ามให้ได้ 10 คำสั่งติด ใครทำผิดก่อนรับบทปิดแก้ว! | Your partner calls “up” or “down”; you must do the opposite for 10 calls in a row. Make a mistake and finish your glass! | — |
 | DUO_H_03 | Chaos Rule | ตลอด 1 นาที ห้ามพูดคำว่า “ใช่” “ไม่” “โอเค” และห้ามหัวเราะ ใครหลุดอย่างใดอย่างหนึ่งรับบทปิดแก้ว! | For one minute, do not say “yes,” “no,” or “okay,” and do not laugh. Break any rule and finish your glass! | 60 |
 | DUO_H_04 | Partner Challenge | สบตาอีกฝ่ายแล้วกระซิบประโยคจีบที่ทำให้อีกฝ่ายใจเต้นภายใน 10 วินาที ถ้าไม่เล่นภารกิจนี้ รับบทปิดแก้วแทน | Look your partner in the eyes and whisper a line that makes their heart race within 10 seconds. Choose not to do the challenge and finish your glass instead. | 10 |
-| DUO_H_05 | Solo Skill Challenge | พูดประโยค “เช้าฟาดผัดฟัก เย็นฟาดฟักผัด” ให้ถูก 3 รอบติดกันภายใน 5 วินาที พลาดรับบทปิดแก้ว! | Say “Red lorry, yellow lorry” correctly 5 times in a row within 5 seconds. Stumble and finish your glass! | 5 |
+| DUO_H_05 | Solo Skill Challenge | พูดประโยค “เช้าฟาดผัดฟัก เย็นฟาดฟักผัด” ให้ถูก 3 รอบติดกันภายใน 5 วินาที พลาดรับบทปิดแก้ว! | Say “Unique New York” correctly 3 times in a row within 5 seconds. Stumble and finish your glass! | 5 |
 | DUO_H_06 | Luck / Wildcard | ซ่อนนิ้ว 0–5 พร้อมกัน แล้วทายว่าผลรวมเป็นเลขคู่หรือเลขคี่ ใครทายผิดรับบทปิดแก้ว! | Both hide 0–5 fingers, then guess whether the total will be even or odd. Guess wrong and finish your glass! | — |
 
 ## 5. Group · Basic — 1 shot
@@ -68,7 +68,7 @@ The owner-provided GRP_B and DUO_M samples are retained as the reference baselin
 | ID | Category | ภารกิจภาษาไทย (TH) | Task in English (EN) | timerSeconds |
 |---|---|---|---|---:|
 | GRP_M_01 | Duel | เลือกคู่แข่ง 1 คน ผลัดกันพูดชื่อจังหวัดที่มีทะเล ห้ามซ้ำ ใครคิดไม่ทันใน 3 วินาที รับไป 2 ช็อต! | Choose one opponent. Take turns naming coastal provinces without repeating. Hesitate for 3 seconds and take 2 shots! | 3 |
-| GRP_M_02 | Quick Reflex | คนหมุนวงล้อเรียก “ซ้าย” “ขวา” “บน” หรือ “ล่าง” ทุกคนต้องชี้ไปทิศตรงข้าม ใครพลาดก่อนรับไป 2 ช็อต! | The spinner calls “left,” “right,” “up,” or “down.” Everyone must point in the opposite direction. First mistake takes 2 shots! | 10 |
+| GRP_M_02 | Quick Reflex | ภายใน 10 วินาที คนหมุนวงล้อเรียก “ซ้าย” “ขวา” “บน” หรือ “ล่าง” ทุกคนต้องชี้ไปทิศตรงข้าม ใครพลาดก่อนรับไป 2 ช็อต! | Within 10 seconds, the spinner calls “left,” “right,” “up,” or “down.” Everyone must point in the opposite direction. First mistake takes 2 shots! | 10 |
 | GRP_M_03 | Chaos Rule | จนกว่าจะหมุนรอบถัดไป ห้ามเรียกชื่อเล่นของใครในวง ต้องใช้คำเรียกอื่นแทน ใครเผลอหลุดรับไป 2 ช็อต! | Until the next spin, nobody may use anyone’s nickname. Use another way to address them. Slip up and take 2 shots! | — |
 | GRP_M_04 | Neighbor Challenge | ให้คนทางขวาถามคำถามหนึ่งข้อ ต้องตอบให้ได้ภายใน 5 วินาทีโดยใช้ไม่เกิน 3 คำ ตอบไม่ทันรับไป 2 ช็อต! | Let the person on your right ask one question. Answer within 5 seconds using no more than 3 words. Fail and take 2 shots! | 5 |
 | GRP_M_05 | Solo Skill Challenge | บอกชื่อภาพยนตร์ให้ได้ 7 เรื่องภายใน 15 วินาที ห้ามซ้ำ ทำไม่ได้รับไป 2 ช็อต! | Name 7 movies within 15 seconds without repeating any. Fail and take 2 shots! | 15 |
@@ -82,7 +82,7 @@ The owner-provided GRP_B and DUO_M samples are retained as the reference baselin
 | GRP_H_02 | Quick Reflex | ทุกคนวางนิ้วชี้บนโต๊ะรอบแก้วกลาง คนหมุนพูด “ขึ้น” ให้ยกนิ้วออก พูด “ลง” ให้แตะโต๊ะไว้ ใครทำผิดจังหวะรับบทปิดแก้ว! | Everyone places one index finger on the table around the centre glass. The spinner says “Up” to lift a finger and “Down” to keep it on the table. React incorrectly and finish your glass! | — |
 | GRP_H_03 | Chaos Rule | จนกว่าจะจบรอบถัดไป ห้ามพูดชื่อเล่นของใครในวงเลย ใครหลุดเรียกชื่อเพื่อนรับบทปิดแก้ว! | Until the next round ends, nobody may say anyone’s nickname. Slip up and say one, and finish your glass! | — |
 | GRP_H_04 | Neighbor Challenge | ให้คนทางขวาตั้งคำถาม “จริงหรือท้า” 1 ข้อ ถ้าไม่กล้าตอบหรือไม่กล้าทำ รับบทปิดแก้วแทน! | The person on your right gives you one “Truth or Dare.” Choose not to answer or perform it, and finish your glass instead! | — |
-| GRP_H_05 | Solo Skill Challenge | พูดประโยค “เช้าฟาดผัดฟัก เย็นฟาดฟักผัด” 3 รอบติดกันภายใน 5 วินาที ลิ้นพันหรือพูดผิด รับบทปิดแก้ว! | Say “Red lorry, yellow lorry” 5 times fast within 5 seconds. Stumble and finish your glass! | 5 |
+| GRP_H_05 | Solo Skill Challenge | พูดประโยค “เช้าฟาดผัดฟัก เย็นฟาดฟักผัด” 3 รอบติดกันภายใน 5 วินาที ลิ้นพันหรือพูดผิด รับบทปิดแก้ว! | Say “Unique New York” 3 times fast within 5 seconds. Stumble and finish your glass! | 5 |
 | GRP_H_06 | Luck / Wildcard | ทุกคนเลือกเปิดเปอร์เซ็นต์แบตมือถือของตัวเองพร้อมกัน คนที่แบตเหลือน้อยที่สุด ณ วินาทีนี้รับบทปิดแก้ว! | Everyone chooses to show their own phone battery percentage at the same time. Whoever has the lowest battery right now finishes their glass! | — |
 
 ## 8. Review checklist for the Product Owner
