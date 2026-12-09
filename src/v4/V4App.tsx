@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { getAvailableGames, getGameById, pickRandomGame } from "./catalog";
 import type { PlayMode, V4GameId } from "./contentTypes";
 import { V4_MESSAGES, readV4Language, writeV4Language } from "./i18n";
+import GlobalControlBar from "./GlobalControlBar";
+import { getOppositeMode } from "./globalControls";
 import type { Language } from "./contentTypes";
 
 type Screen = "mode" | "lobby" | "game";
@@ -93,15 +95,34 @@ export default function V4App() {
   }
 
   function requestModeChange(): void {
+    if (!mode) return;
+    const nextMode = getOppositeMode(mode);
     if (screen === "lobby") {
-      setScreen("mode");
+      chooseMode(nextMode);
       return;
     }
     if (screen === "game") {
-      setPendingMode(mode === "duo" ? "group" : "duo");
+      setPendingMode(nextMode);
       setChangeModeOpen(true);
     }
   }
+
+  function cancelModeChange(): void {
+    setChangeModeOpen(false);
+    setPendingMode(null);
+  }
+
+  useEffect(() => {
+    if (!changeModeOpen) return;
+    function handleEscape(event: KeyboardEvent): void {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        cancelModeChange();
+      }
+    }
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [changeModeOpen]);
 
   function confirmModeChange(): void {
     if (!pendingMode) return;
@@ -111,7 +132,7 @@ export default function V4App() {
   const modeName = mode === "duo" ? copy.modeDuo : copy.modeGroup;
 
   return (
-    <div className="v4-app">
+    <div className="v4-app" id="v4-app-root">
       <header className="v4-topbar">
         <V4Brand subtitle={copy.brandSubtitle} />
         <div className="v4-topbar-actions">
@@ -123,6 +144,8 @@ export default function V4App() {
           />
         </div>
       </header>
+
+      <GlobalControlBar language={language} appElementId="v4-app-root" />
 
       <main className="v4-main">
         {screen === "mode" && (
@@ -181,7 +204,7 @@ export default function V4App() {
                 <strong>{availableGames.length}</strong>
                 <span>{copy.gamesAvailable}</span>
               </div>
-              <button type="button" className="v4-button v4-button--random" onClick={openRandomGame} disabled={availableGames.length === 0}>
+              <button type="button" className="v4-button v4-button--secondary" onClick={openRandomGame} disabled={availableGames.length === 0}>
                 <span aria-hidden="true">✧</span>
                 {copy.randomGame}
               </button>
@@ -253,32 +276,17 @@ export default function V4App() {
 
       {changeModeOpen && mode && (
         <div className="v4-modal-backdrop" role="presentation" onMouseDown={(event) => {
-          if (event.target === event.currentTarget) setChangeModeOpen(false);
+          if (event.target === event.currentTarget) cancelModeChange();
         }}>
           <section className="v4-modal" role="dialog" aria-modal="true" aria-labelledby="v4-switch-title">
             <span className="v4-modal-icon" aria-hidden="true">⇄</span>
             <h2 id="v4-switch-title">{copy.switchModeTitle}</h2>
             <p>{copy.switchModeDescription}</p>
-            <div className="v4-modal-options">
-              <button
-                type="button"
-                className={"v4-modal-option" + (pendingMode === "duo" ? " is-selected" : "")}
-                onClick={() => setPendingMode("duo")}
-                disabled={mode === "duo"}
-              >
-                ♡ {copy.duoTitle}
-              </button>
-              <button
-                type="button"
-                className={"v4-modal-option" + (pendingMode === "group" ? " is-selected" : "")}
-                onClick={() => setPendingMode("group")}
-                disabled={mode === "group"}
-              >
-                ✦ {copy.groupTitle}
-              </button>
+            <div className="v4-confirm-destination" aria-live="polite">
+              {pendingMode === "duo" ? copy.modeDuo : copy.modeGroup}
             </div>
             <div className="v4-modal-actions">
-              <button type="button" className="v4-button v4-button--quiet" onClick={() => setChangeModeOpen(false)}>
+              <button type="button" className="v4-button v4-button--quiet" onClick={cancelModeChange}>
                 {copy.cancel}
               </button>
               <button type="button" className="v4-button v4-button--random" onClick={confirmModeChange} disabled={!pendingMode}>
