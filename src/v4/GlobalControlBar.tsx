@@ -33,6 +33,18 @@ function spotifyUriToUrl(uri: string): string | null {
   return "https://open.spotify.com/" + match[1].toLowerCase() + "/" + match[2];
 }
 
+function getYouTubeErrorMessage(code: number, copy: typeof V4_MESSAGES["th"]): string {
+  switch (code) {
+    case 2: return copy.musicYoutubeErrorInvalid;
+    case 5: return copy.musicYoutubeErrorHtml5;
+    case 100: return copy.musicYoutubeErrorUnavailable;
+    case 101:
+    case 150: return copy.musicYoutubeErrorEmbedBlocked;
+    case 153: return copy.musicYoutubeErrorReferrer;
+    default: return copy.musicProviderError;
+  }
+}
+
 interface GlobalControlBarProps {
   language: Language;
   appElementId: string;
@@ -310,7 +322,9 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
               playsinline: 1,
               controls: 0,
               autoplay: 0,
-              origin: window.location.origin
+              ...(window.location.protocol === "http:" || window.location.protocol === "https:"
+                ? { origin: window.location.origin }
+                : {})
             },
             events: {
               onReady: (event) => {
@@ -319,6 +333,14 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
                   return;
                 }
                 youtubePlayerRef.current = event.target;
+                const iframe = event.target.getIframe();
+                iframe.referrerPolicy = "strict-origin-when-cross-origin";
+                iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+                const currentAllow = iframe.getAttribute("allow") ?? "";
+                if (!/\\bautoplay\\b/i.test(currentAllow)) {
+                  iframe.setAttribute("allow", (currentAllow ? currentAllow + "; " : "") + "autoplay");
+                }
+                iframe.setAttribute("allowfullscreen", "true");
                 if (embed.resourceType === "playlist") event.target.setLoop(loopEnabledRef.current);
                 event.target.setVolume(Math.round(volumeRef.current * 100));
                 setIsMuted(event.target.isMuted());
@@ -349,15 +371,22 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
               },
               onError: (event) => {
                 if (!cancelled) {
+                  const detail = getYouTubeErrorMessage(event.data, copy);
                   try {
                     event.target.destroy();
                   } catch {
                     // Ignore provider teardown errors.
                   }
                   if (youtubePlayerRef.current === event.target) youtubePlayerRef.current = null;
-                  setEmbedError(providerErrorTextRef.current);
+                  setEmbedError(detail);
                   setEmbedReady(false);
                   setIsPlaying(false);
+                }
+              },
+              onAutoplayBlocked: () => {
+                if (!cancelled) {
+                  setIsPlaying(false);
+                  setMusicError(copy.musicYoutubeAutoplayBlocked);
                 }
               }
             }
@@ -732,7 +761,7 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
             <span>{copy.musicChooseFile}</span>
             <input
               type="file"
-              accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac"
+              accept=".mp3,.m4a,.wav,.ogg,.aac,.flac,audio/mpeg,audio/mp4,audio/wav,audio/ogg,audio/aac,audio/flac"
               onChange={(event) => {
                 handleLocalFile(event.currentTarget.files?.[0]);
                 event.currentTarget.value = "";
