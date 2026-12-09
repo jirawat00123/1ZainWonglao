@@ -39,9 +39,12 @@ export interface YouTubePlayerEvent {
 export interface YouTubePlayerOptions {
   width: number;
   height: number;
+  videoId?: string;
   playerVars: {
-    listType: "playlist";
-    list: string;
+    listType?: "playlist";
+    list?: string;
+    playlist?: string;
+    loop?: 1;
     playsinline: 1;
     controls: 1;
     autoplay: 0;

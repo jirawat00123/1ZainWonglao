@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Language } from "./contentTypes";
+import { extractEmbeddedAudioArtwork } from "./audioArtwork";
 import { V4_MESSAGES } from "./i18n";
 import { resolvePlaylistUrl, type PlaylistResolution } from "./globalControls";
 import {
@@ -16,10 +17,35 @@ interface GlobalControlBarProps {
   appElementId: string;
 }
 
+function VinylDisc({
+  size,
+  coverArtUrl,
+  isPlaying
+}: {
+  size: "small" | "large";
+  coverArtUrl: string | null;
+  isPlaying: boolean;
+}) {
+  return (
+    <span
+      className={"v4-vinyl-disc v4-vinyl-disc--" + size + (isPlaying ? " is-playing" : "")}
+      aria-hidden="true"
+    >
+      <span className="v4-vinyl-label">
+        {coverArtUrl
+          ? <img src={coverArtUrl} alt="" />
+          : <span className="v4-vinyl-label-fallback">♫</span>}
+      </span>
+    </span>
+  );
+}
+
 export default function GlobalControlBar({ language, appElementId }: GlobalControlBarProps) {
   const copy = V4_MESSAGES[language];
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const objectUrlRef = useRef<string | null>(null);
+  const coverArtObjectUrlRef = useRef<string | null>(null);
+  const coverArtRequestRef = useRef(0);
   const embedContainerRef = useRef<HTMLDivElement | null>(null);
   const spotifyControllerRef = useRef<SpotifyEmbedController | null>(null);
   const youtubePlayerRef = useRef<YouTubePlayer | null>(null);
@@ -27,6 +53,7 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
 
   const [source, setSource] = useState<MusicSource>("none");
   const [localAudioUrl, setLocalAudioUrl] = useState<string | null>(null);
+  const [coverArtUrl, setCoverArtUrl] = useState<string | null>(null);
   const [playlist, setPlaylist] = useState<PlaylistResolution | null>(null);
   const [playlistInput, setPlaylistInput] = useState("");
   const [trackName, setTrackName] = useState("");
@@ -50,7 +77,17 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
     providerErrorTextRef.current = copy.musicProviderError;
   }, [copy.musicProviderError]);
 
+  function clearCoverArtwork(): void {
+    coverArtRequestRef.current += 1;
+    if (coverArtObjectUrlRef.current) {
+      URL.revokeObjectURL(coverArtObjectUrlRef.current);
+      coverArtObjectUrlRef.current = null;
+    }
+    setCoverArtUrl(null);
+  }
+
   function releaseCurrentSource(): void {
+    clearCoverArtwork();
     const audio = audioRef.current;
     if (audio) {
       audio.pause();
@@ -113,6 +150,8 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
       spotifyControllerRef.current = null;
       youtubePlayerRef.current = null;
       if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+      if (coverArtObjectUrlRef.current) URL.revokeObjectURL(coverArtObjectUrlRef.current);
+      coverArtRequestRef.current += 1;
     };
   }, []);
 
@@ -175,9 +214,11 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
           const player = new api.Player(mountNode, {
             width: Math.max(200, Math.floor(mountNode.clientWidth || 320)),
             height: 200,
+            ...(embed.resourceType === "video" ? { videoId: embed.resourceId } : {}),
             playerVars: {
-              listType: "playlist",
-              list: embed.playlistId,
+              ...(embed.resourceType === "playlist"
+                ? { listType: "playlist" as const, list: embed.resourceId }
+                : { loop: 1 as const, playlist: embed.resourceId }),
               playsinline: 1,
               controls: 1,
               autoplay: 0,
@@ -237,7 +278,44 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
       }
       host.replaceChildren();
     };
-  }, [embed?.provider, embed?.playlistId, embed?.originalUrl]);
+  }, [embed?.provider, embed?.resourceType, embed?.resourceId, embed?.originalUrl]);
+
+  useEffect(() => {
+    if (!embed || source !== "embed") return;
+
+    let cancelled = false;
+    setCoverArtUrl(null);
+
+    if (embed.provider === "youtube") {
+      if (embed.resourceType === "video") {
+        setCoverArtUrl("https://i.ytimg.com/vi/" + encodeURIComponent(embed.resourceId) + "/hqdefault.jpg");
+      }
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    const controller = new AbortController();
+    const endpoint = "https://open.spotify.com/oembed?url=" + encodeURIComponent(embed.originalUrl);
+    void fetch(endpoint, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("Spotify artwork request failed.");
+        return response.json() as Promise<{ thumbnail_url?: unknown }>;
+      })
+      .then((data) => {
+        if (!cancelled && typeof data.thumbnail_url === "string" && /^https:\/\//i.test(data.thumbnail_url)) {
+          setCoverArtUrl(data.thumbnail_url);
+        }
+      })
+      .catch(() => {
+        // Artwork is optional; the vinyl uses the application's music mark as fallback.
+      });
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [source, embed?.provider, embed?.resourceType, embed?.resourceId, embed?.originalUrl]);
 
   async function toggleFullscreen(): Promise<void> {
     const root = document.getElementById(appElementId);
@@ -300,6 +378,17 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
     setTrackName(file.name || copy.musicLocalTrack);
     setMusicError(copy.musicReadyToPlay);
     setExpanded(true);
+
+    const artworkRequest = coverArtRequestRef.current;
+    void extractEmbeddedAudioArtwork(file).then((artwork) => {
+      if (artworkRequest !== coverArtRequestRef.current) return;
+      if (coverArtObjectUrlRef.current) URL.revokeObjectURL(coverArtObjectUrlRef.current);
+      const artworkUrl = artwork ? URL.createObjectURL(artwork) : null;
+      coverArtObjectUrlRef.current = artworkUrl;
+      setCoverArtUrl(artworkUrl);
+    }).catch(() => {
+      if (artworkRequest === coverArtRequestRef.current) setCoverArtUrl(null);
+    });
   }
 
   async function togglePlayback(): Promise<void> {
@@ -364,7 +453,11 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
     setPlaylist(result);
     if (result.kind === "embed") {
       setSource("embed");
-      setTrackName(result.provider === "spotify" ? copy.musicSpotifyPlaylist : copy.musicYoutubePlaylist);
+      setTrackName(
+        result.provider === "spotify"
+          ? (result.resourceType === "playlist" ? copy.musicSpotifyPlaylist : copy.musicSpotifyResource)
+          : (result.resourceType === "playlist" ? copy.musicYoutubePlaylist : copy.musicYoutubeVideo)
+      );
       setMusicError("");
       setExpanded(true);
     } else {
@@ -400,30 +493,24 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
       <div className="v4-global-controls-row">
         <button
           type="button"
-          className="v4-control-button v4-fullscreen-button"
-          onClick={() => void toggleFullscreen()}
-          aria-label={fullscreenLabel}
-          title={fullscreenLabel}
-        >
-          <span aria-hidden="true">{fullscreenState === "native" || fullscreenState === "fallback" ? "⤢" : "⛶"}</span>
-          <span>{fullscreenLabel}</span>
-        </button>
-
-        <button
-          type="button"
-          className={"v4-music-icon-button" + (isPlaying ? " is-playing" : "") + (expanded ? " is-expanded" : "")}
+          className={"v4-music-icon-button v4-vinyl-trigger" + (isPlaying ? " is-playing" : "") + (expanded ? " is-expanded" : "")}
           onClick={() => setExpanded((value) => !value)}
           aria-label={musicButtonLabel}
           aria-expanded={expanded}
           aria-pressed={isPlaying}
           title={musicButtonLabel}
         >
-          <span className="v4-music-toggle-glyph" aria-hidden="true">♫</span>
-          <span className="v4-music-playing-bars" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
+          <VinylDisc size="small" coverArtUrl={coverArtUrl} isPlaying={isPlaying} />
+        </button>
+
+        <button
+          type="button"
+          className="v4-fullscreen-icon-button"
+          onClick={() => void toggleFullscreen()}
+          aria-label={fullscreenLabel}
+          title={fullscreenLabel}
+        >
+          <span aria-hidden="true">{fullscreenState === "native" || fullscreenState === "fallback" ? "⤢" : "⛶"}</span>
         </button>
       </div>
 
@@ -436,6 +523,14 @@ export default function GlobalControlBar({ language, appElementId }: GlobalContr
             <p>{trackName || copy.musicNoTrack} · {sourceLabel}</p>
           </div>
           <button type="button" className="v4-control-icon v4-music-panel-close" onClick={() => setExpanded(false)} aria-label={copy.collapseMusic} title={copy.collapseMusic}>×</button>
+        </div>
+
+        <div className="v4-music-feature">
+          <VinylDisc size="large" coverArtUrl={coverArtUrl} isPlaying={isPlaying} />
+          <div className="v4-music-feature-copy">
+            <strong>{trackName || copy.musicNoTrack}</strong>
+            <span>{sourceLabel}</span>
+          </div>
         </div>
 
         <div className="v4-music-panel-controls">

@@ -1,10 +1,21 @@
 import type { PlayMode } from "./contentTypes";
 
+export type SpotifyResourceType = "playlist" | "track" | "album" | "artist" | "show" | "episode";
+
 export type PlaylistResolution =
   | {
       kind: "embed";
-      provider: "spotify" | "youtube";
-      playlistId: string;
+      provider: "spotify";
+      resourceType: SpotifyResourceType;
+      resourceId: string;
+      embedUrl: string;
+      originalUrl: string;
+    }
+  | {
+      kind: "embed";
+      provider: "youtube";
+      resourceType: "playlist" | "video";
+      resourceId: string;
       embedUrl: string;
       originalUrl: string;
     }
@@ -14,40 +25,58 @@ export function getOppositeMode(mode: PlayMode): PlayMode {
   return mode === "duo" ? "group" : "duo";
 }
 
-function spotifyPlaylist(id: string, originalUrl?: string): PlaylistResolution {
-  const normalizedUrl = "https://open.spotify.com/playlist/" + id;
+function spotifyResource(type: SpotifyResourceType, id: string, originalUrl?: string): PlaylistResolution {
+  const normalizedUrl = "https://open.spotify.com/" + type + "/" + id;
   return {
     kind: "embed",
     provider: "spotify",
-    playlistId: id,
-    embedUrl: "https://open.spotify.com/embed/playlist/" + id + "?utm_source=generator&theme=0",
+    resourceType: type,
+    resourceId: id,
+    embedUrl: "https://open.spotify.com/embed/" + type + "/" + id + "?utm_source=generator&theme=0",
     originalUrl: originalUrl ?? normalizedUrl
   };
 }
 
-function youtubePlaylist(id: string, originalUrl: string): PlaylistResolution {
+function youtubePlaylist(id: string): PlaylistResolution {
   const encodedId = encodeURIComponent(id);
+  const originalUrl = "https://www.youtube.com/playlist?list=" + encodedId;
   return {
     kind: "embed",
     provider: "youtube",
-    playlistId: id,
+    resourceType: "playlist",
+    resourceId: id,
     embedUrl: "https://www.youtube.com/embed/videoseries?list=" + encodedId + "&playsinline=1",
     originalUrl
   };
 }
 
+function youtubeVideo(id: string): PlaylistResolution {
+  const encodedId = encodeURIComponent(id);
+  const originalUrl = "https://www.youtube.com/watch?v=" + encodedId;
+  return {
+    kind: "embed",
+    provider: "youtube",
+    resourceType: "video",
+    resourceId: id,
+    embedUrl: "https://www.youtube.com/embed/" + encodedId + "?playsinline=1&loop=1&playlist=" + encodedId,
+    originalUrl
+  };
+}
+
 /**
- * Recognizes common shared, embedded, localized and watch-page playlist URLs.
- * Unknown safe HTTP(S) URLs are preserved as external links. Unsafe URL schemes
- * and credential-bearing URLs are rejected.
+ * Resolves Spotify playlists/tracks/albums/artists/shows/episodes and common
+ * YouTube playlist/video URLs. Unknown safe HTTP(S) URLs remain external.
  */
 export function resolvePlaylistUrl(raw: string): PlaylistResolution | null {
   const input = raw.trim();
   if (!input) return null;
 
-  // Spotify's URI form is a safe, explicit content identifier, not an executable URL.
-  const spotifyUriMatch = input.match(/^spotify:playlist:([A-Za-z0-9]+)$/i);
-  if (spotifyUriMatch) return spotifyPlaylist(spotifyUriMatch[1]);
+  const spotifyUriMatch = input.match(/^spotify:(playlist|track|album|artist|show|episode):([A-Za-z0-9]+)$/i);
+  if (spotifyUriMatch) {
+    return spotifyResource(spotifyUriMatch[1].toLowerCase() as SpotifyResourceType, spotifyUriMatch[2]);
+  }
+  const legacySpotifyPlaylist = input.match(/^spotify:user:[^:]+:playlist:([A-Za-z0-9]+)$/i);
+  if (legacySpotifyPlaylist) return spotifyResource("playlist", legacySpotifyPlaylist[1]);
 
   let parsed: URL;
   try {
@@ -61,12 +90,27 @@ export function resolvePlaylistUrl(raw: string): PlaylistResolution | null {
 
   const hostname = parsed.hostname.toLowerCase().replace(/^www\./, "");
 
-  if (hostname === "open.spotify.com") {
-    // Spotify share links can include /intl-xx/ and/or /embed/ prefixes.
-    const normalizedPath = parsed.pathname
-      .replace(/^\/intl-[a-z]{2}(?:-[a-z]{2})?\//i, "/");
-    const match = normalizedPath.match(/^\/(?:embed\/)?playlist\/([A-Za-z0-9]+)\/?$/i);
-    if (match) return spotifyPlaylist(match[1], "https://open.spotify.com/playlist/" + match[1]);
+  if (hostname === "open.spotify.com" || hostname === "play.spotify.com") {
+    const segments = parsed.pathname
+      .replace(/^\/intl-[a-z]{2}(?:-[a-z]{2})?\//i, "/")
+      .split("/")
+      .filter(Boolean);
+    if (segments[0]?.toLowerCase() === "embed") segments.shift();
+    if (segments[0]?.toLowerCase() === "user" && segments[2]?.toLowerCase() === "playlist") {
+      const legacyId = segments[3];
+      if (legacyId && /^[A-Za-z0-9]+$/.test(legacyId)) return spotifyResource("playlist", legacyId);
+    }
+    const type = segments[0]?.toLowerCase();
+    const id = segments[1];
+    if (
+      type &&
+      ["playlist", "track", "album", "artist", "show", "episode"].includes(type) &&
+      id &&
+      /^[A-Za-z0-9]+$/.test(id) &&
+      segments.length === 2
+    ) {
+      return spotifyResource(type as SpotifyResourceType, id);
+    }
   }
 
   const isYouTubeHost =
@@ -77,15 +121,25 @@ export function resolvePlaylistUrl(raw: string): PlaylistResolution | null {
     hostname === "youtu.be";
 
   if (isYouTubeHost) {
-    const supportedPath =
-      parsed.pathname === "/playlist" ||
-      parsed.pathname === "/watch" ||
-      parsed.pathname === "/embed/videoseries" ||
-      (hostname === "youtu.be" && parsed.pathname.length > 1);
-    const playlistId = supportedPath ? parsed.searchParams.get("list") : null;
-    if (playlistId && /^[A-Za-z0-9_-]{8,}$/.test(playlistId)) {
-      return youtubePlaylist(playlistId, parsed.href);
+    const listId = parsed.searchParams.get("list");
+    if (listId && /^[A-Za-z0-9_-]{8,}$/.test(listId)) return youtubePlaylist(listId);
+
+    const parts = parsed.pathname.split("/").filter(Boolean);
+    let videoId: string | null = null;
+
+    if (hostname === "youtu.be") {
+      videoId = parts[0] ?? null;
+    } else if (parsed.pathname === "/watch") {
+      videoId = parsed.searchParams.get("v");
+    } else if (["shorts", "embed", "live", "v"].includes((parts[0] ?? "").toLowerCase())) {
+      if (parts[0]?.toLowerCase() === "embed" && parts[1]?.toLowerCase() === "videoseries") {
+        videoId = null;
+      } else {
+        videoId = parts[1] ?? null;
+      }
     }
+
+    if (videoId && /^[A-Za-z0-9_-]{11}$/.test(videoId)) return youtubeVideo(videoId);
   }
 
   return { kind: "external", url: parsed.href };

@@ -142,10 +142,9 @@ export default function V4App() {
             onChange={setLanguage}
             label={copy.languageLabel}
           />
+          <GlobalControlBar language={language} appElementId="v4-app-root" />
         </div>
       </header>
-
-      <GlobalControlBar language={language} appElementId="v4-app-root" />
 
       <main className="v4-main">
         {screen === "mode" && (

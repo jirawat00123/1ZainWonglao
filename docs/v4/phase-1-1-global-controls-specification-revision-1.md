@@ -375,3 +375,22 @@ Do not begin implementation of G1, G2, G3, or G8 gameplay/content packs until:
 - the Product Owner explicitly accepts the combined foundation.
 
 The existing requirement that the Product Owner defines each Phase 2 game's rules, safety, penalties/social rules, categories, bilingual samples, and final content-pack structure remains fully in force.
+
+
+---
+
+## UAT Polish Addendum — Header Controls, Vinyl Artwork and Provider Links
+
+**Date:** 9 December 2026  
+**Tracking:** PR #17, branch `feature/v4-phase-1-foundation`
+
+- Remove the standalone horizontal control strip. Place the music-vinyl trigger and icon-only fullscreen control beside the mode and language controls in the top-right Header row.
+- The music panel is a floating popover below the Header controls and must not consume a permanent row of vertical page space.
+- Use equal compact circular control buttons. The music trigger displays a vinyl disc; the fullscreen control displays only its icon with an accessible title/label.
+- The vinyl rotates continuously only while playback is active. Pause freezes the current rotation angle; resuming continues the animation.
+- Show a medium vinyl graphic in the expanded player. Prefer embedded/remote cover artwork when available; otherwise use the application's music mark.
+- Local MP3 artwork may be read from ID3v2.3/v2.4 APIC tags in the browser. Audio files remain local and are not uploaded.
+- Spotify resource embeds include playlists, tracks, albums, artists, shows and episodes, including Spotify URI and localized/embed share URL forms.
+- YouTube embeds include playlist links and individual video links, including youtu.be, watch, shorts, live and embed paths. A watch URL with a valid list parameter resolves as a playlist.
+- Other safe HTTP(S) providers remain external links. Invalid schemes and URLs containing credentials remain rejected.
+- Mobile portrait Header controls remain on a single line with compact sizing at 620px and 360px breakpoints. Actual device-width validation remains part of Product Owner UAT.

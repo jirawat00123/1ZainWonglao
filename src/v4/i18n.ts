@@ -61,7 +61,9 @@ export interface V4Messages {
   musicPlaybackBlocked: string;
   musicInvalidUrl: string;
   musicSpotifyPlaylist: string;
+  musicSpotifyResource: string;
   musicYoutubePlaylist: string;
+  musicYoutubeVideo: string;
   musicUsePlatformControls: string;
   musicExternalPlaylist: string;
   musicExternalFallback: string;
@@ -128,14 +130,16 @@ export const V4_MESSAGES: Record<Language, V4Messages> = {
     musicChooseFile: "เลือกไฟล์เพลงจากเครื่อง",
     musicClear: "นำเพลงออก",
     musicPlaylistLabel: "ลิงก์ Playlist",
-    musicPlaylistPlaceholder: "วางลิงก์ Spotify หรือ YouTube Playlist",
+    musicPlaylistPlaceholder: "วางลิงก์ Spotify หรือ YouTube Video / Playlist",
     musicLoadPlaylist: "เปิด Playlist",
     musicUnsupportedFile: "ไฟล์นี้ไม่ใช่รูปแบบเสียงที่รองรับ",
     musicReadyToPlay: "เลือกเพลงแล้ว กดเล่นเพื่อเริ่ม",
     musicPlaybackBlocked: "เบราว์เซอร์ยังไม่อนุญาตให้เล่น กดเล่นอีกครั้ง",
     musicInvalidUrl: "ลิงก์ไม่ถูกต้อง หรือใช้รูปแบบ URL ที่ไม่รองรับ",
     musicSpotifyPlaylist: "Spotify Playlist",
+    musicSpotifyResource: "Spotify Player",
     musicYoutubePlaylist: "YouTube Playlist",
+    musicYoutubeVideo: "YouTube Video",
     musicUsePlatformControls: "ใช้ปุ่มควบคุมภายในเครื่องเล่นของแพลตฟอร์ม",
     musicExternalPlaylist: "Playlist ภายนอก",
     musicExternalFallback: "แพลตฟอร์มนี้ยังไม่รองรับการฝังเครื่องเล่น เปิดลิงก์ภายนอกแทนได้",
@@ -200,14 +204,16 @@ export const V4_MESSAGES: Record<Language, V4Messages> = {
     musicChooseFile: "Choose an audio file",
     musicClear: "Clear track",
     musicPlaylistLabel: "Playlist URL",
-    musicPlaylistPlaceholder: "Paste a Spotify or YouTube playlist URL",
+    musicPlaylistPlaceholder: "Paste a Spotify link or YouTube video / playlist URL",
     musicLoadPlaylist: "Load playlist",
     musicUnsupportedFile: "This file is not a supported audio format",
     musicReadyToPlay: "Track selected. Press Play to start.",
     musicPlaybackBlocked: "The browser blocked playback. Press Play to try again.",
     musicInvalidUrl: "The URL is invalid or uses an unsupported URL scheme",
     musicSpotifyPlaylist: "Spotify playlist",
+    musicSpotifyResource: "Spotify player",
     musicYoutubePlaylist: "YouTube playlist",
+    musicYoutubeVideo: "YouTube video",
     musicUsePlatformControls: "Use the playback controls inside the provider's player",
     musicExternalPlaylist: "External playlist",
     musicExternalFallback: "This provider cannot be embedded here. Open the playlist externally instead.",
