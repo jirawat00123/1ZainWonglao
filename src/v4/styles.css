@@ -219,3 +219,163 @@ button:disabled { opacity: .42; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+/* Phase 1.1 — persistent global controls */
+.v4-global-controls {
+  position: relative;
+  z-index: 20;
+  width: min(1180px, calc(100% - 40px));
+  margin: 12px auto 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.v4-global-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 54px;
+  padding: 7px 10px;
+  border: 1px solid var(--v4-line);
+  border-radius: 16px;
+  background: rgba(15, 20, 33, .9);
+  backdrop-filter: blur(16px);
+}
+.v4-control-button, .v4-control-icon {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--v4-line);
+  border-radius: 11px;
+  padding: 0 12px;
+  color: var(--v4-text);
+  background: rgba(255,255,255,.045);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.v4-control-button:hover, .v4-control-icon:hover { border-color: rgba(205,187,255,.42); }
+.v4-control-button:disabled, .v4-control-icon:disabled { opacity: .35; cursor: not-allowed; }
+.v4-fullscreen-button { flex: 0 0 auto; }
+.v4-fullscreen-button span:first-child { font-size: 17px; }
+.v4-mini-player {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.v4-mini-player-track { min-width: 0; display: flex; align-items: center; gap: 10px; }
+.v4-mini-player-icon {
+  width: 34px; height: 34px; flex: 0 0 34px;
+  display: grid; place-items: center; border-radius: 11px;
+  color: #e0caff; background: rgba(183,145,255,.13); font-size: 19px;
+}
+.v4-mini-player-copy { min-width: 0; display: grid; gap: 3px; }
+.v4-mini-player-copy strong {
+  overflow: hidden; color: #f0edf8; font-size: 11px; text-overflow: ellipsis; white-space: nowrap;
+}
+.v4-mini-player-copy small { color: var(--v4-muted); font-size: 9px; }
+.v4-mini-player-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.v4-control-icon { width: 40px; padding: 0; font-size: 14px; }
+.v4-expand-player { min-height: 36px; }
+.v4-music-panel {
+  position: absolute;
+  left: -10000px;
+  top: 0;
+  width: min(520px, calc(100vw - 28px));
+  max-height: 75vh;
+  overflow: auto;
+  opacity: 0;
+  pointer-events: none;
+  border: 1px solid var(--v4-line);
+  border-radius: 18px;
+  padding: 18px;
+  color: var(--v4-text);
+  background: rgba(13, 18, 31, .98);
+  box-shadow: 0 20px 60px rgba(0,0,0,.45);
+}
+.v4-music-panel.is-expanded {
+  position: relative;
+  left: auto;
+  top: auto;
+  opacity: 1;
+  pointer-events: auto;
+  margin-top: 9px;
+}
+.v4-music-panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.v4-music-panel-heading strong { font-size: 15px; }
+.v4-music-panel-heading p { margin: 5px 0 0; color: var(--v4-muted); font-size: 11px; line-height: 1.6; }
+.v4-music-source-grid { display: flex; align-items: center; gap: 9px; margin-top: 16px; }
+.v4-file-picker {
+  min-height: 42px; flex: 1; display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(197,166,255,.3); border-radius: 11px; padding: 0 12px;
+  color: #e6d9ff; background: rgba(167,128,232,.12); font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.v4-file-picker input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.v4-clear-music { flex: 0 0 auto; }
+.v4-playlist-form { display: grid; gap: 7px; margin-top: 15px; }
+.v4-playlist-form label { color: #dce2f1; font-size: 10px; font-weight: 800; }
+.v4-playlist-form > div { display: flex; gap: 8px; }
+.v4-playlist-form input {
+  min-width: 0; flex: 1; min-height: 42px; border: 1px solid var(--v4-line); border-radius: 10px;
+  padding: 0 11px; color: var(--v4-text); background: rgba(255,255,255,.045); font: inherit; font-size: 11px;
+}
+.v4-embedded-player, .v4-external-player {
+  margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--v4-line);
+}
+.v4-embedded-player p, .v4-external-player p, .v4-music-feedback, .v4-music-hint, .v4-control-feedback {
+  margin: 0 0 8px; color: var(--v4-muted); font-size: 10px; line-height: 1.65;
+}
+.v4-embedded-player iframe {
+  display: block; width: 100%; max-width: 100%; min-height: 152px;
+  border: 0; border-radius: 12px; background: #101522;
+}
+.v4-external-player a { color: #d9c6ff; font-size: 11px; font-weight: 800; }
+.v4-music-feedback[role="status"] { margin-top: 12px; color: #e6c7a0; }
+.v4-music-hint { margin-top: 11px; }
+.v4-control-feedback { width: 100%; margin: 6px 0 0; color: #e6c7a0; }
+.v4-button--secondary {
+  min-height: 38px;
+  padding: 0 13px;
+  border-color: var(--v4-line);
+  color: #d4c5ef;
+  background: rgba(151,124,202,.09);
+  box-shadow: none;
+  font-size: 10px;
+}
+.v4-confirm-destination {
+  display: inline-flex;
+  margin-top: 15px;
+  padding: 8px 12px;
+  border: 1px solid rgba(196,165,255,.25);
+  border-radius: 999px;
+  color: #e3d4ff;
+  background: rgba(155,119,224,.1);
+  font-size: 10px;
+  font-weight: 900;
+}
+.v4-app--immersive { min-height: 100vh; min-height: 100dvh; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.v4-app--immersive .v4-main { width: min(1320px, calc(100% - 24px)); }
+.v4-app--immersive .v4-topbar { width: min(1320px, calc(100% - 24px)); }
+
+@media (max-width: 620px) {
+  .v4-global-controls { width: calc(100% - 28px); margin-top: 9px; }
+  .v4-global-controls-row { align-items: stretch; flex-direction: column; gap: 7px; padding: 8px; }
+  .v4-fullscreen-button { width: 100%; min-height: 36px; }
+  .v4-mini-player { width: 100%; gap: 7px; }
+  .v4-mini-player-track { flex: 1; }
+  .v4-mini-player-actions { gap: 4px; }
+  .v4-control-icon { width: 38px; min-height: 38px; }
+  .v4-expand-player { padding: 0 9px; font-size: 9px; }
+  .v4-music-panel { width: calc(100vw - 28px); padding: 14px; }
+  .v4-playlist-form > div { flex-direction: column; }
+  .v4-playlist-form > div .v4-control-button { width: 100%; }
+}
+@media (max-width: 360px) {
+  .v4-mini-player-copy strong { max-width: 90px; }
+  .v4-expand-player { max-width: 88px; white-space: normal; }
+}
